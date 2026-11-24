@@ -2,271 +2,277 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Night Atlas — Urban Skyglow &amp; Municipal Lighting Mitigation Lab</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Night Atlas — Urban light spill and upward escape</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <header class="topbar">
     <div class="brand">
-      <div class="brand-mark"></div>
       <span class="brand-title">Night Atlas</span>
-      <span class="brand-sub">International Skyglow Lab</span>
     </div>
-
-    <nav class="nav-tabs" aria-label="Primary Navigation">
-      <button class="nav-tab active" data-view="atlas">01 Atlas &amp; Simulation</button>
-      <button class="nav-tab" data-view="scenarios">02 Scenario Lab</button>
-      <button class="nav-tab" data-view="physics">03 Physics &amp; Math</button>
-      <button class="nav-tab" data-view="research">04 Research Paper</button>
-    </nav>
-
-    <div class="topbar-actions">
-      <button class="btn btn-primary" id="btn-topbar-paper">Manuscript &amp; PDF</button>
+    <details class="workspace-menu" id="workspace-menu">
+      <summary class="btn" aria-label="Workspace menu">Workspace</summary>
+      <nav class="workspace-links" aria-label="Workspaces">
+        <button class="btn" type="button" data-workspace="atlas" aria-current="page">Atlas</button>
+        <button class="btn" type="button" data-workspace="study">Paired Study</button>
+        <button class="btn" type="button" data-workspace="research">Research</button>
+      </nav>
+    </details>
+    <div class="atlas-header-controls">
+      <details class="site-menu" id="atlas-site-menu">
+        <summary class="btn">Site</summary>
+        <div class="hud-popover site-popover">
+          <div class="map-place"><strong id="map-place-name">Streetlight map</strong><span id="map-source">Loading live map…</span></div>
+          <div class="site-search" hidden>
+            <div class="search-wrap">
+              <input id="search-input" class="search-input" type="text" placeholder="Search for a city" aria-label="Search for a city" autocomplete="off" />
+              <div id="search-dropdown" class="search-dropdown"></div>
+            </div>
+            <div>
+              <label class="dock-section-label" for="city-preset-select">Study location</label>
+              <select id="city-preset-select" class="city-select"></select>
+              <p id="city-desc" class="site-description"></p>
+            </div>
+          </div>
+          <div class="lamp-picker" id="live-lamp-picker" hidden><label for="lamp-select">Map fixture</label><select class="city-select" id="lamp-select"></select></div>
+        </div>
+      </details>
+      <button type="button" class="btn inspector-trigger" id="inspector-toggle" disabled data-sheet-panel="fixture" aria-controls="lamp-inspector" aria-expanded="false">Inspector</button>
     </div>
   </header>
 
   <main class="app-main">
-    <section id="view-atlas" class="view-panel active">
-      <div class="atlas-layout">
-        <div id="map-container"></div>
-
-        <div class="map-floating-top">
-          <div class="search-wrap">
-            <input
-              id="search-input"
-              class="search-input"
-              type="text"
-              placeholder="Search any global municipality (e.g., Flagstaff, Geneva, Tokyo)..."
-              autocomplete="off"
-            />
-            <div id="search-dropdown" class="search-dropdown"></div>
-          </div>
-          <div class="pill-divider"></div>
-          <div class="seg-group">
-            <button class="seg-btn basemap-btn active" data-basemap="dark">Obsidian</button>
-            <button class="seg-btn basemap-btn" data-basemap="streets">Streets</button>
-            <button class="seg-btn basemap-btn" data-basemap="satellite">Satellite</button>
-          </div>
-          <div class="pill-divider"></div>
-          <button class="seg-btn viirs-on" id="btn-viirs-toggle" title="NASA GIBS VIIRS Black Marble Overlay">
-            NASA VIIRS
-          </button>
-        </div>
-
-        <aside class="dock-left">
-          <div>
-            <div class="dock-section-label">International Benchmark</div>
-            <select id="city-preset-select" class="city-select">
-              <option value="moscow">Moscow · Southern Observatory Corridor</option>
-              <option value="flagstaff">Flagstaff · Lowell Dark-Sky Buffer</option>
-              <option value="paranal">Antofagasta · Paranal Buffer Zone</option>
-              <option value="lavaux">Lavaux · Lake Geneva Corridor</option>
-              <option value="melbourne">Melbourne · Yarra River Buffer</option>
-            </select>
-            <p id="city-desc" style="font-size:11.5px;color:var(--text-secondary);margin:8px 0 0;"></p>
-          </div>
-
-          <div>
-            <div class="dock-section-label">Mitigation Scenarios</div>
-            <div class="scenario-list">
-              <button class="scenario-card active" data-scenario="baseline">
-                <div class="scenario-name">Baseline Reference</div>
-                <div class="scenario-meta">Unmitigated 4000K · UFR 0.14</div>
-              </button>
-              <button class="scenario-card" data-scenario="curfew">
-                <div class="scenario-name">Midnight Adaptive Dimming</div>
-                <div class="scenario-meta">50% Dimming 23:00–05:00</div>
-              </button>
-              <button class="scenario-card" data-scenario="shield_warm">
-                <div class="scenario-name">Full-Cutoff + 2700K Retrofit</div>
-                <div class="scenario-meta">UFR 0.01 · Warm Spectrum + Curfew</div>
-              </button>
+    <section id="view-atlas" class="atlas-view" aria-labelledby="atlas-title" aria-describedby="atlas-question">
+      <div class="atlas-workspace">
+        <section class="atlas-map" aria-label="Streetlight map">
+          <div class="map-stage">
+            <div id="map-container" class="map-starting" inert></div>
+            <div id="map-fallback" class="map-fallback" hidden>
+              <canvas id="corridor-map" aria-label="Synthetic street corridor plan with buildings"></canvas>
+              <div id="preview-lamps" role="group" aria-label="Synthetic lamps"></div>
+              <span class="map-north" aria-label="North">↑ N</span>
             </div>
+            <p id="map-instruction" class="map-instruction" role="status" hidden></p>
           </div>
+        </section>
 
-          <div>
-            <div class="dock-section-label">Temporal &amp; Flux Controls</div>
-            <div class="slider-row">
+        <div class="hud-bottom">
+          <div class="hud-controls" role="group" aria-label="Map controls">
+            <details id="live-layers" hidden>
+              <summary class="btn">Layers</summary>
+              <div class="hud-popover layer-popover">
+                <h2 class="visually-hidden" id="basemap-heading">Basemap</h2>
+                <div class="seg-group" role="group" aria-labelledby="basemap-heading">
+                  <button type="button" class="seg-btn basemap-btn" data-basemap="dark" aria-pressed="true">Dark</button>
+                  <button type="button" class="seg-btn basemap-btn" data-basemap="streets" aria-pressed="false">Streets</button>
+                  <button type="button" class="seg-btn basemap-btn" data-basemap="satellite" aria-pressed="false">Satellite</button>
+                </div>
+                <button type="button" class="seg-btn" id="btn-viirs-toggle" aria-pressed="false">VIIRS imagery <span class="toggle-state" aria-hidden="true">Off</span></button>
+                <span id="viirs-legend" class="visually-hidden" hidden>Nighttime radiance imagery · qualitative colors</span>
+              </div>
+            </details>
+            <button type="button" class="btn btn-primary mode-btn" data-mode="place_light" hidden>Place light</button>
+            <div class="hud-layer-group" aria-labelledby="layers-heading">
+              <h2 class="visually-hidden" id="layers-heading">Direct-light preview</h2>
+              <div class="seg-group" id="preview-layers" hidden role="group" aria-labelledby="layers-heading">
+                <button type="button" class="seg-btn" data-preview-layer="lux" aria-pressed="true">Direct lux</button>
+                <button type="button" class="seg-btn" data-preview-layer="plan" aria-pressed="false">Site plan</button>
+              </div>
+              <button type="button" class="seg-btn" id="simulation-layer" aria-pressed="true" hidden>Direct lux</button>
+            </div>
+            <div class="slider-row hud-dim">
               <div class="slider-header">
-                <span>Local Solar Time</span>
-                <span class="slider-val" id="hour-val">22:00</span>
+                <label for="dim-slider">Light output</label>
+                <output class="slider-val" id="dim-val" for="dim-slider">100%</output>
               </div>
-              <input id="hour-slider" type="range" min="18" max="23" step="1" value="22" />
+              <input id="dim-slider" type="range" min="0" max="100" step="5" value="100" />
             </div>
-            <div class="slider-row" style="margin-top:10px;">
-              <div class="slider-header">
-                <span>Luminous Flux Override</span>
-                <span class="slider-val" id="dim-val">100%</span>
+            <details class="dock-disclosure" id="atlas-tools-panel" hidden>
+              <summary class="btn">Tools</summary>
+              <div class="dock-controls hud-popover" id="atlas-map-controls" hidden>
+                <details class="lab-drawer">
+                  <summary>Field map overlay</summary>
+                  <div class="lab-drawer-body">
+                    <label class="btn file-action">Load GeoJSON
+                      <input id="qgis-geojson-input" type="file" accept=".geojson,.json" />
+                    </label>
+                    <button type="button" class="btn" id="btn-clear-overlay" disabled>Clear overlay</button>
+                    <p id="qgis-status" role="status">No overlay loaded</p>
+                  </div>
+                </details>
+                <button type="button" class="btn btn-danger" id="btn-clear-lights">Clear lights</button>
               </div>
-              <input id="dim-slider" type="range" min="20" max="100" step="5" value="100" />
-            </div>
+            </details>
           </div>
-        </aside>
-
-        <aside class="dock-right">
-          <div>
-            <div class="dock-section-label">Strict Unit-Separated Telemetry</div>
-            <div class="kpi-stack">
-              <div class="kpi-card">
-                <div class="kpi-label">Annual Energy</div>
-                <div class="kpi-value" id="kpi-energy">—</div>
-              </div>
-              <div class="kpi-card">
-                <div class="kpi-label">Operating Cost</div>
-                <div class="kpi-value" id="kpi-cost">—</div>
-                <div class="kpi-delta" id="kpi-cost-delta">Reference</div>
-              </div>
-              <div class="kpi-card">
-                <div class="kpi-label">Surface Illuminance $E_h$</div>
-                <div class="kpi-value" id="kpi-lux">—</div>
-              </div>
-              <div class="kpi-card">
-                <div class="kpi-label">VIIRS Uplight $L_{\text{NTL}}$</div>
-                <div class="kpi-value" id="kpi-radiance">—</div>
-                <div class="kpi-delta" id="kpi-rad-delta">VNP46A4 baseline</div>
-              </div>
+          <aside class="hud-utilities" aria-label="Ground illuminance legend">
+            <div class="lux-key" id="atlas-lux-key" hidden>
+              <span>Ground illuminance</span>
+              <div class="lux-scale"><span>0</span><div class="lux-gradient" aria-hidden="true"></div><span>20+ lx</span></div>
             </div>
-            <div class="kpi-card" style="margin-top:10px;">
-              <div class="kpi-label">Modeled Zenith Sky Brightness $\mu_z$</div>
-              <div class="kpi-value" id="kpi-skymag">—</div>
-              <div style="font-size:11px;color:var(--text-muted);margin-top:3px;">
-                Higher $\text{mag/arcsec}^2$ denotes darker sky
-              </div>
+            <p id="layer-context" role="status">Loading the dark basemap</p>
+          </aside>
+          <aside class="atlas-dock" id="lamp-inspector" aria-labelledby="inspector-title" hidden inert>
+            <header class="inspector-header">
+              <button class="sheet-handle" type="button" aria-label="Dismiss lamp inspector"></button>
+              <div><p class="section-label" id="inspector-kicker">Lamp inspector</p><h2 id="inspector-title">Select a lamp</h2></div>
+              <button type="button" class="btn inspector-close" id="inspector-close" aria-label="Close lamp inspector">×</button>
+            </header>
+            <div class="inspector-body">
+              <p class="fixture-location" id="inspector-location" hidden></p>
+              <p class="fixture-location" id="inspector-specs" hidden></p>
+              <section class="dock-section" aria-labelledby="falloff-heading">
+                <h3 id="falloff-heading">Circular baseline</h3>
+                <p id="falloff-empty">Select or place a lamp to see its circular prediction.</p>
+                <div id="falloff-readouts" hidden>
+                  <div class="falloff-metrics">
+                    <span>At 5 m <strong id="falloff-near"></strong></span>
+                    <span>At 15 m <strong id="falloff-far"></strong></span>
+                  </div>
+                  <p>Open-space preview at equal distances along and across the street.</p>
+                </div>
+              </section>
+              <section class="dock-section validation-note" hidden aria-labelledby="measurements-heading">
+                <h3 id="measurements-heading">Field validation</h3>
+                <p id="measurement-status">Field validation of these direct-light estimates is pending.</p>
+              </section>
+              <details class="dock-disclosure" id="atlas-fixture-panel" hidden>
+                <summary>Fixture settings</summary>
+                <div class="dock-controls">
+                  <div id="fixture-editor-empty" class="fixture-empty">
+                    Select a light on the map to edit its settings
+                  </div>
+                  <div id="fixture-editor-form" class="fixture-form" hidden>
+                    <div class="fixture-title" id="fx-edit-title"></div>
+                    <div class="fixture-fields">
+                      <div class="slider-row">
+                        <div class="slider-header">
+                          <label for="fx-edit-watt">Wattage (W)</label>
+                          <output id="fx-edit-watt-value" for="fx-edit-watt"></output>
+                        </div>
+                        <input id="fx-edit-watt" type="range" min="20" max="500" step="5" />
+                      </div>
+                      <div class="slider-row">
+                        <div class="slider-header">
+                          <label for="fx-edit-height">Height (m)</label>
+                          <output id="fx-edit-height-value" for="fx-edit-height"></output>
+                        </div>
+                        <input id="fx-edit-height" type="range" min="3" max="35" step="1" />
+                      </div>
+                      <div class="slider-row">
+                        <div class="slider-header">
+                          <label for="fx-edit-cct">Color temperature (K)</label>
+                          <output id="fx-edit-cct-value" for="fx-edit-cct"></output>
+                        </div>
+                        <input id="fx-edit-cct" type="range" min="2200" max="5000" step="100" />
+                      </div>
+                      <div class="slider-row">
+                        <div class="slider-header">
+                          <label for="fx-edit-ufr">Upward flux ratio</label>
+                          <output id="fx-edit-ufr-value" for="fx-edit-ufr"></output>
+                        </div>
+                        <input id="fx-edit-ufr" type="range" min="0" max="0.3" step="0.01" />
+                      </div>
+                    </div>
+                    <div class="fixture-stats" id="fx-edit-stats"></div>
+                    <div class="fixture-actions">
+                      <button class="btn btn-primary" id="btn-fx-move">Move on map</button>
+                      <button class="btn btn-danger" id="btn-fx-delete">Delete</button>
+                    </div>
+                  </div>
+                </div>
+              </details>
             </div>
-          </div>
-
-          <div style="margin-top:auto;">
-            <div class="dock-section-label">Fixture Inspection</div>
-            <button class="btn" id="btn-inspect-fixture" style="width:100%;justify-content:center;" disabled>
-              Click a fixture on map
-            </button>
-          </div>
-        </aside>
-
-        <div class="map-legend-bar">
-          <span>$E_h$ Ground Lux</span>
-          <div class="lux-gradient"></div>
-          <span>0 — 20+ lx</span>
-          <span style="opacity:0.4;">|</span>
-          <span>MapLibre GL · deck.gl · NASA GIBS VIIRS</span>
+          </aside>
         </div>
       </div>
+      <h1 class="visually-hidden" id="atlas-title">Streetlight falloff atlas</h1>
+      <p class="visually-hidden" id="atlas-question">How do buildings and surface reflectance change urban light spill and upward escape?</p>
     </section>
 
-    <section id="view-scenarios" class="view-panel view-scroll">
+    <section id="view-study" class="secondary-view" aria-labelledby="study-title" hidden>
       <div class="container-narrow">
-        <div class="hero-eyebrow">Municipal Mitigation Matrix</div>
-        <h1 class="hero-title">Scenario Comparison &amp; Payback</h1>
-        <p class="hero-lead">
-          Side-by-side evaluation of adaptive curfew dimming and full-cutoff warm-spectrum retrofits, keeping surface illuminance ($E_h$), upward satellite radiance ($L_{\text{NTL}}$), and zenith sky brightness ($\mu_z$) strictly separated.
-        </p>
-
-        <div class="card-surface">
-          <h2>Active Corridor Comparison</h2>
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>Scenario</th>
-                <th>Annual Energy</th>
-                <th>Operating Cost</th>
-                <th>Retrofit CapEx</th>
-                <th>Simple Payback</th>
-                <th>Upward Radiance $L_{\text{NTL}}$</th>
-                <th>Zenith Sky $\mu_z$</th>
-              </tr>
-            </thead>
-            <tbody id="scenario-table-body"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <section id="view-physics" class="view-panel view-scroll">
-      <div class="container-narrow">
-        <div class="hero-eyebrow">Mathematical &amp; Radiative Transfer Core</div>
-        <h1 class="hero-title">Governing Equations</h1>
-        <p class="hero-lead">
-          All telemetry in Night Atlas is computed from physical radiative transfer and photometric first principles, preserving unit integrity between spaceborne radiance, atmospheric skyglow, and street-level illuminance.
-        </p>
-
-        <div class="card-surface">
-          <h2>1. Surface Horizontal Illuminance ($E_h$)</h2>
-          <div class="eq-block">
-            $$E_h(r) = \sum_{i=1}^{N} \frac{I_i(\theta_i, \phi_i) \cdot \eta_{\text{dim}}(t)}{r_i^2 + h_i^2} \cos\theta_i, \quad \cos\theta_i = \frac{h_i}{\sqrt{r_i^2 + h_i^2}}$$
-            <div class="eq-caption">
-              Where $I_i$ is luminous intensity ($\text{cd}$), $h_i$ is pole height ($\text{m}$), $r_i$ is horizontal offset ($\text{m}$), and $\eta_{\text{dim}}(t) \in [0.2, 1.0]$ is the nocturnal dimming schedule.
-            </div>
-          </div>
-
-          <h2>2. Upward Radiance Calibration ($L_{\text{NTL}}$)</h2>
-          <div class="eq-block">
-            $$L_{\text{NTL}} = L_0 \cdot \eta_{\text{dim}}(t) \cdot \left(\frac{\text{UFR} + \rho(1 - \text{UFR})}{\text{UFR}_0 + \rho(1 - \text{UFR}_0)}\right) \cdot S_{\text{Rayleigh}}(\text{CCT})$$
-            <div class="eq-caption">
-              Calibrated against NASA Black Marble $\text{VNP46A2/VNP46A4}$ ($\text{nW}\cdot\text{cm}^{-2}\cdot\text{sr}^{-1}$), separating direct Upward Flux Ratio ($\text{UFR}$) from Lambertian ground albedo $\rho = 0.14$.
-            </div>
-          </div>
-
-          <h2>3. Zenith Sky Brightness ($\mu_z$)</h2>
-          <div class="eq-block">
-            $$\mu_z = \mu_0 - 2.5 \log_{10}\!\left(1 + \kappa \cdot L_{\text{NTL}}\right) \quad \left[\text{mag}\cdot\text{arcsec}^{-2}\right]$$
-            <div class="eq-caption">
-              Logarithmic transformation from modeled upward radiance to astronomical zenith surface brightness ($\mu_0 \approx 21.95\text{–}22.00\;\text{mag/arcsec}^2$ natural dark sky).
-            </div>
-          </div>
-
-          <h2>4. BACI Intervention Estimator</h2>
-          <div class="eq-block">
-            $$\Delta_{\text{BACI}} = \left(\bar{Y}_{\text{T,after}} - \bar{Y}_{\text{T,before}}\right) - \left(\bar{Y}_{\text{C,after}} - \bar{Y}_{\text{C,before}}\right)$$
-            <div class="eq-caption">
-              Before-After-Control-Impact estimator isolating municipal retrofit impact on $\text{VNP46A2}$ daily lunar-BRDF-corrected radiance from seasonal and atmospheric variance.
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="view-research" class="view-panel view-scroll">
-      <div class="container-narrow">
-        <div class="hero-eyebrow">Preprint Manuscript · International Dark-Sky Policy</div>
-        <h1 class="hero-title" style="font-size:38px;">
-          Satellite-Calibrated Urban Skyglow &amp; Municipal Lighting Mitigation: A Radiative Transfer Framework
-        </h1>
-        <div class="paper-meta">
-          <span><strong>Author:</strong> Mark Vilpan (Lyceum “Second School”, Moscow)</span>
-          <span><strong>Target Venues:</strong> JEI · IJSL · MDPI Remote Sensing</span>
-          <span><strong>Data:</strong> NASA Black Marble VNP46A2/A4</span>
-        </div>
-
+        <h1 id="study-title" tabindex="-1">Paired Study</h1>
+        <p>Hold lamps fixed across three Monte Carlo arms to isolate building occlusion and diffuse reflection. Compare bare asphalt and winter snow for light spill onto adjacent vegetated ground and upward flux toward overhead satellites.</p>
         <div class="paper-actions">
-          <button class="btn btn-primary" id="btn-print-paper">Print / Save as PDF</button>
-          <button class="btn" id="btn-export-bib">Export BibTeX (.bib)</button>
+          <button type="button" class="btn" id="study-run">Run synthetic corridor</button>
+          <button type="button" class="btn btn-primary" id="study-run-seasonal">Compare asphalt and snow</button>
+          <label class="btn file-action">Load batch results <input type="file" id="study-file" accept=".json,application/json" /></label>
         </div>
-
-        <div class="card-surface">
-          <h2>Abstract</h2>
-          <p>
-            Artificial light at night (ALAN) degrades astronomical sky quality, fragments nocturnal ecosystems, and imposes avoidable municipal electricity expenditure. While spaceborne sensors such as the Suomi NPP / NOAA-20 Visible Infrared Imaging Radiometer Suite (VIIRS) Day/Night Band provide global upward radiance ($L_{\text{NTL}}$ in $\text{nW}\cdot\text{cm}^{-2}\cdot\text{sr}^{-1}$), municipal engineers require street-level horizontal illuminance ($E_h$ in $\text{lux}$) and zenith sky brightness ($\mu_z$ in $\text{mag/arcsec}^2$) to evaluate retrofit policies. Here we present <em>Night Atlas</em>, an open radiative-transfer and spatial-planning framework uniting NASA Black Marble VNP46A2/A4 observations with inverse-square streetlamp photometry and Before-After-Control-Impact (BACI) evaluation across five international observatory and ecological buffer corridors.
-          </p>
-
-          <h3>1. Introduction &amp; Unit Separation</h3>
-          <p>
-            A persistent failure mode in civic lighting tools is the conflation of upward top-of-atmosphere radiance with ground-level illuminance. Night Atlas enforces strict physical separation across $L_{\text{NTL}}$, $E_h$, and $\mu_z$, enabling municipalities to test adaptive midnight dimming ($\eta_{\text{dim}} = 0.50$) and full-cutoff warm-spectrum LED retrofits ($\text{UFR} \le 0.01$, $\text{CCT} = 2700\;\text{K}$) without violating pedestrian safety thresholds.
-          </p>
-
-          <h3>2. References &amp; Primary Data Sources</h3>
-          <ol class="citation-list">
-            <li>Román, M. O., et al. (2018). <em>NASA's Black Marble nighttime lights product suite</em>. Remote Sensing of Environment, 210, 113–143. <a href="https://www.earthdata.nasa.gov/data/projects/black-marble" target="_blank" rel="noopener">NASA Earthdata Black Marble</a></li>
-            <li>NASA Global Imagery Browse Services (GIBS). <em>VIIRS Nighttime Lights WMTS API</em>. <a href="https://www.earthdata.nasa.gov/engage/open-data-services-software/earthdata-developer-portal/gibs-api" target="_blank" rel="noopener">NASA GIBS API Portal</a></li>
-            <li>Falchi, F., et al. (2016). <em>The new world atlas of artificial night sky brightness</em>. Science Advances, 2(6).</li>
-            <li>MapLibre Organization &amp; vis.gl. <em>MapLibre GL JS &amp; deck.gl WebGL Geospatial Stack</em>. <a href="https://maplibre.org/projects/gl-js/" target="_blank" rel="noopener">MapLibre GL JS</a> · <a href="https://deck.gl/docs/developer-guide/base-maps/using-with-maplibre" target="_blank" rel="noopener">deck.gl</a></li>
-          </ol>
+        <p role="status" id="study-status"></p>
+        <section class="report-section" id="study-seasonal" hidden>
+          <h2>Bare asphalt vs. winter snow</h2>
+          <p>Uniform ground reflectance changes from 0.14 to 0.70. Lamp settings, buildings, facade and roof reflectance, and the vegetated receiver mask stay fixed.</p>
+          <div id="study-seasonal-summary" class="study-scroll" tabindex="0" role="region" aria-label="Seasonal comparison results"></div>
+        </section>
+        <section class="report-section" id="study-project-report" aria-labelledby="study-project-title" hidden>
+          <h2 id="study-project-title"></h2>
+          <p id="study-project-note"></p>
+          <div class="study-scroll" id="study-project-table" tabindex="0" role="region" aria-label="Loaded project results"></div>
+          <figure class="study-map-card" id="study-project-map-card" hidden>
+            <canvas class="study-map" id="study-project-map" role="img" aria-label="Scenario lux differences, north up"></canvas>
+            <figcaption id="study-project-map-key"></figcaption>
+          </figure>
+        </section>
+        <div id="study-content" hidden>
+          <section class="report-section">
+            <h2>Ground exposure</h2>
+            <div class="study-map-card">
+              <div class="study-map-controls">
+                <div class="seg-group" id="study-layer" role="group" aria-label="Ground exposure layer"></div>
+                <label class="study-threshold">Threshold <select id="study-threshold" class="city-select"></select></label>
+              </div>
+              <canvas class="study-map" role="img" aria-label="Modeled ground results on a local grid, north up"></canvas>
+              <div class="lux-key study-lux-key" id="study-lux-key" hidden>
+                <span>Ground illuminance</span>
+                <div class="lux-scale"><span>0</span><div class="lux-gradient" aria-hidden="true"></div><span>20+ lx</span></div>
+              </div>
+              <p id="study-legend" role="status"></p>
+            </div>
+            <p id="study-transition"></p>
+            <p class="study-metric-context">Flat → 3D + reflection · Flux angles above the horizon</p>
+            <dl class="study-metrics" aria-label="Key results, flat compared with 3D with reflection">
+              <div><dt>Mean vegetation lux</dt><dd id="study-metric-lux"></dd></div>
+              <div><dt>0–15° upward flux (lm)</dt><dd id="study-metric-flux"></dd></div>
+              <div><dt>Area crossing below 1 lx (m²)</dt><dd id="study-metric-area"></dd></div>
+            </dl>
+            <div class="study-scroll" id="study-summary" tabindex="0" role="region" aria-label="Ground exposure results"></div>
+          </section>
+          <section class="report-section">
+            <h2>Upward flux by elevation</h2>
+            <div class="study-scroll" id="study-angular" tabindex="0" role="region" aria-label="Angular flux results"></div>
+          </section>
+          <details class="study-exports">
+            <summary class="btn">Export</summary>
+            <div class="study-export-options">
+            <button type="button" class="btn" id="study-json">Result JSON</button>
+            <button type="button" class="btn" id="study-ground-csv">Ground CSV</button>
+            <button type="button" class="btn" id="study-angular-csv">Angular CSV</button>
+            </div>
+          </details>
         </div>
+      </div>
+    </section>
+
+    <section id="view-research" class="secondary-view" aria-labelledby="research-title" hidden>
+      <div class="container-narrow">
+        <p class="section-label">Research · Mark Vilpan</p>
+        <h1 id="research-title" tabindex="-1">How do buildings and surface reflectance change urban light spill and upward escape?</h1>
+        <p>Holding streetlights constant, how much do 3D building geometry, diffuse facade reflection, and snow versus asphalt change light spill onto adjacent vegetated ground and light escaping within 0–15° of nadir?</p>
+        <div class="paper-actions">
+          <button type="button" class="btn" id="btn-print-paper">Print / save as PDF</button>
+          <button type="button" class="btn" id="btn-export-bib">Export BibTeX</button>
+        </div>
+        <section class="report-section">
+          <h2>Phase 1 · Moscow VIIRS observations</h2>
+          <p>The original December–January study examined the urban-to-park radiance gradient from Presnensky to Losiny Ostrov. It motivated the question of how building geometry and winter surface reflectance affect the light seen from above.</p>
+          <a class="btn" href="./Вильпан%20Марк.docx" download>Download Moscow study (Russian, DOCX)</a>
+        </section>
+        <section class="report-section">
+          <h2>Phase 2 · Matched transport simulations</h2>
+          <p>Flat, 3D occlusion, and 3D reflection runs isolate the roles of geometry and diffuse reflection. Asphalt and snow runs vary ground reflectance alone. Compare mean illuminance over the vegetated receiver mask and upward flux through the reporting plane.</p>
+          <p>Near nadir means 0–15° off the overhead viewing direction, equivalent to 75–90° above the horizon in solver output. This directional flux is the physical link to overhead VIIRS radiance. A quantitative satellite comparison would also need spectral response, viewing geometry, atmospheric transmission, and the satellite footprint.</p>
+        </section>
       </div>
     </section>
   </main>
@@ -276,10 +282,6 @@
     <button id="toast-close" class="toast-close" aria-label="Dismiss">&times;</button>
   </div>
 
-  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-  <script src="https://unpkg.com/deck.gl@9.0.32/dist.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
   <script type="module" src="js/app.js"></script>
 </body>
 </html>

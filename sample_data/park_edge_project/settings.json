@@ -1,0 +1,8 @@
+{
+  "seed": 1729,
+  "raysPerLamp": 16384,
+  "cellM": 2,
+  "receiverHeightM": 0.5,
+  "subsamples": 2,
+  "bounces": 4
+}

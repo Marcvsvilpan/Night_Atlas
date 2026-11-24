@@ -1,0 +1,4 @@
+id,x_m,y_m,height_m,lumens,dim,yaw_deg,tilt_deg,ies_file
+L1,500002,6099978,8,9600,1,0,0,example.ies
+L2,500002,6100000,8,9600,1,0,0,example.ies
+L3,500002,6100022,8,9600,1,0,0,example.ies

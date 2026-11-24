@@ -4,6 +4,12 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node tests/test_physics.mjs"
+    "test": "node tests/test_physics.mjs && node tests/test_study.mjs && node tests/test_workflow.mjs",
+    "test:legacy": "node legacy/test-policy-physics.mjs",
+    "benchmark": "node scripts/benchmark.mjs",
+    "study": "node scripts/study.mjs",
+    "import": "node scripts/import-project.mjs",
+    "validate": "node scripts/validate.mjs",
+    "compare": "node scripts/compare.mjs"
   }
 }

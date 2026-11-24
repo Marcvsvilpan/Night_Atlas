@@ -1,65 +1,75 @@
 import assert from "node:assert/strict";
-import {
-  walkersLawSkyglow,
-  computeScenarioMetrics,
-  computeBaciStats,
-  computeCalibrationMetrics,
-  auditMunicipalInventory
-} from "../js/physics.js";
-import { CITY_PRESETS, SCENARIOS, generateGridFixtures } from "../js/presets.js";
+import { computeLightSpreadRadiusM, previewGroundIlluminanceAt, previewFixture } from "../js/atlas-preview-physics.js";
+import { makePhotometry, horizontalIlluminance, SYNTHETIC_DOWN_EXPONENT } from "../js/study-photometry.js";
+import { fixture as originFixture, syntheticWall } from "../scripts/building-case.mjs";
 
-// 1. Walker's Law monotonic decay & aerosol scattering test
-const near = walkersLawSkyglow(40, 1.0, 0.2);
-const far = walkersLawSkyglow(40, 2.0, 0.2);
-assert.ok(near > far, "Skyglow must decay with distance");
-assert.ok(
-  walkersLawSkyglow(40, 1.0, 0.5) > walkersLawSkyglow(40, 1.0, 0.1),
-  "Higher aerosol optical depth must increase skyglow scatter"
+// 9. Height-based light spread & building ray-casting test
+const rShort = computeLightSpreadRadiusM(5, 0.01);
+const rTall = computeLightSpreadRadiusM(25, 0.14);
+assert.ok(rTall > rShort * 3, "Taller pole must illuminate a wider ground radius in meters");
+const wallBuilding = [
+  {
+    heightM: 20,
+    ring: [
+      [6.1433, 46.2040],
+      [6.1435, 46.2040],
+      [6.1435, 46.2048],
+      [6.1433, 46.2048],
+      [6.1433, 46.2040]
+    ]
+  }
+];
+// 10. Cosine-power photometry & 3D ray-building height occlusion test
+const luxCutoff = previewGroundIlluminanceAt(0, 10, 120, 130, 1.0, 0.01);
+const luxUnshielded = previewGroundIlluminanceAt(0, 10, 120, 130, 1.0, 0.25);
+assert.ok(luxCutoff > luxUnshielded, "Full-cutoff optics must concentrate more flux directly beneath the pole");
+const traceLowPole = previewFixture(
+  { id: "T1", lon: 6.1432, lat: 46.2044, heightM: 10, wattage: 120, ufr: 0.14 },
+  wallBuilding,
+  1.0
 );
+const traceTallTower = previewFixture(
+  { id: "T2", lon: 6.1432, lat: 46.2044, heightM: 100, wattage: 120, ufr: 0.14 },
+  wallBuilding,
+  1.0
+);
+assert.ok(traceLowPole.upwardVisibility < 1.0, "10m pole next to 20m building must have blocked upward rays");
+assert.equal(traceTallTower.upwardVisibility, 1.0, "100m tower above 20m building must have unobstructed upper hemisphere");
+assert.ok(traceLowPole.shadowedFraction > traceTallTower.shadowedFraction, "10m pole must cast more 3D building shadow than 100m tower");
 
-// 2. Unit separation & mitigation directionality test
-const city = CITY_PRESETS.moscow_presnensky;
-const base = computeScenarioMetrics(city, SCENARIOS.baseline, 23);
-const retro = computeScenarioMetrics(city, SCENARIOS.shield_warm, 23);
-assert.ok(retro.modeledRadiance < base.modeledRadiance, "Retrofit must reduce upward radiance");
-assert.ok(retro.zenithSkyMag > base.zenithSkyMag, "Retrofit must darken zenith sky (higher mag/arcsec^2)");
-assert.ok(retro.annualCost < base.annualCost, "Retrofit must reduce annual operating cost");
+console.log("Regression checks passed.");
 
-// 3. Fixture count sensitivity test (1 vs 100 lights must change sky brightness)
-const cityOne = { ...city, fixtures: generateGridFixtures(city.center, 1, 4000, 140, 12) };
-const cityHundred = { ...city, fixtures: generateGridFixtures(city.center, 100, 4000, 140, 12) };
-const mOne = computeScenarioMetrics(cityOne, SCENARIOS.baseline, 22);
-const mHundred = computeScenarioMetrics(cityHundred, SCENARIOS.baseline, 22);
-assert.ok(mHundred.modeledRadiance > mOne.modeledRadiance, "100 lights must produce higher radiance than 1 light");
-assert.ok(mHundred.zenithSkyMag < mOne.zenithSkyMag, "100 lights must brighten sky (lower mag/arcsec^2)");
+// Close-zoom regressions: meter-based mesh covers the center, dims linearly,
+// and clips against a long wall even when both endpoints lie far away.
+const openMesh = previewFixture(originFixture);
+const dimMesh = previewFixture(originFixture, [], 0.5);
+assert.equal(openMesh.groundCells.length, 96 * 32);
+assert.ok(openMesh.groundCells[0].polygon.some(([lon, lat]) => lon === 0 && lat === 0));
+assert.deepEqual(openMesh.groundCells.map(c => c.polygon), dimMesh.groundCells.map(c => c.polygon));
+assert.ok(Math.abs(dimMesh.groundCells[0].lux / openMesh.groundCells[0].lux - 0.5) < 1e-12);
+const longWall = syntheticWall();
+const blockedMesh = previewFixture(originFixture, longWall);
+assert.ok(blockedMesh.shadowedFraction > 0.3);
+assert.ok(blockedMesh.groundCells.every(c => c.polygon.every(([lon]) => lon * 111320 <= 5.01)));
+const lowWall = previewFixture(originFixture, syntheticWall(5));
+const frontShadow = lowWall.shadowPolygons.find(([a, b]) =>
+  Math.abs(a[0] * 111320 - 5) < 1e-9 && Math.abs(b[0] * 111320 - 5) < 1e-9);
+assert.ok(frontShadow, "The facing wall must cast a render shadow");
+assert.ok(frontShadow.slice(2).every(([lon]) => Math.abs(lon * 111320 - 10) < 1e-9),
+  "A wall at half lamp height projects a shadow out to twice its distance");
+assert.equal(previewFixture(originFixture, [], 0).groundCells.length, 0);
+console.log("Close-range mesh and wall-shadow regression checks passed.");
 
-// 4. Pole height sensitivity test (5m vs 30m must change ground illuminance)
-const cityLowPole = { ...city, fixtures: generateGridFixtures(city.center, 16, 4000, 140, 5) };
-const cityHighPole = { ...city, fixtures: generateGridFixtures(city.center, 16, 4000, 140, 30) };
-const mLow = computeScenarioMetrics(cityLowPole, SCENARIOS.baseline, 22);
-const mHigh = computeScenarioMetrics(cityHighPole, SCENARIOS.baseline, 22);
-assert.notEqual(mLow.meanGroundLux, mHigh.meanGroundLux, "Changing pole height must affect ground illuminance");
+// The circular preview and the paired solver use the same photometric law.
+const cosine = 10 / Math.hypot(15, 10);
+const intensity = makePhotometry({ yawDeg: 0, tiltDeg: 0, photometry: {
+  upwardFraction: 0.14, downExponent: SYNTHETIC_DOWN_EXPONENT, upExponent: 0.4
+} });
+const expectedLux = horizontalIlluminance(120 * 130, intensity([15 / Math.hypot(15, 10), 0, -cosine]), cosine, 325);
+assert.ok(Math.abs(previewGroundIlluminanceAt(15) - expectedLux) < 1e-12);
+assert.equal(previewGroundIlluminanceAt(0, 10, 0), 0);
 
-// 5. BACI estimator test
-const baci = computeBaciStats([50, 51, 49], [25, 24, 26], [45, 46, 44], [45, 46, 44]);
-assert.ok(baci.deltaBaci < -20, "BACI delta should detect -25 nW drop");
-assert.equal(baci.significant, true, "Drop should be statistically significant");
-
-// 6. SQM calibration R^2 edge-case test (constant observed with 10-mag error must NOT return R^2 = 1)
-const constantOff = computeCalibrationMetrics([
-  { observed: 19.0, modeled: 29.0 },
-  { observed: 19.0, modeled: 29.0 }
-]);
-assert.equal(constantOff.r2, null, "R^2 must be null when observed variance is 0");
-assert.equal(constantOff.rmse, 10, "RMSE must reflect 10-mag offset");
-assert.equal(constantOff.meanBias, 10, "Mean bias must reflect +10 mag offset");
-
-// 7. Municipal audit priority test
-const ranked = auditMunicipalInventory([
-  { id: "GOOD", wattage: 80, cct: 2700, ufr: 0.01 },
-  { id: "BAD", wattage: 180, cct: 5000, ufr: 0.18 }
-]);
-assert.equal(ranked[0].id, "BAD", "Worst offender should rank first");
-assert.equal(ranked[1].compliant, true, "2700K UFR 0.01 fixture should be compliant");
-
-console.log("All Night Atlas physics & statistical tests passed.");
+// Four tall walls can block every sampled upward direction.
+const ring = [[-1,-1], [1,-1], [1,1], [-1,1], [-1,-1]].map(point => point.map(value => value / 111320));
+assert.equal(previewFixture(originFixture, [{ ring, heightM: 30 }]).upwardVisibility, 0);
+console.log("Direct-light preview and shared photometry checks passed.");

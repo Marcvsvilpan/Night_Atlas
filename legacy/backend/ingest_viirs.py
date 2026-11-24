@@ -1,6 +1,9 @@
 """
-Night Atlas — NASA Black Marble (VNP46A2 / VNP46A4) HDF5 Ingestion CLI
-Extracts quality-filtered upward radiance [nW·cm^-2·sr^-1] from .h5 granules.
+Night Atlas exploratory local Black Marble HDF5 tile summary.
+Summarizes one dataset as radiance in nW·cm^-2·sr^-1 using provisional
+scale, fill, and quality rules. Verify the dataset and rules against the exact
+NASA product/version. The result covers the full tile and is separate from
+the building-effect simulation.
 
 Usage:
     python3 ingest_viirs.py --input VNP46A4.A2025001.h21v03.h5 --output viirs_series.csv

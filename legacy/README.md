@@ -1,0 +1,3 @@
+# Historical analyses
+
+This directory preserves the original policy scenarios, retrofit metrics, synthetic inventory and SQM fixtures, and experimental Black Marble/BACI backend. The Paired Study neither imports these modules nor calls the Python endpoints. The original sandbox kernel remains here for the archived policy tools and tests. Run those tests with npm run test:legacy. The current wall benchmark uses the active direct-light preview. The legacy Python dependencies are in backend/requirements.txt within this archive. The live VIIRS endpoint is a stub and the standalone HDF5 CLI applies provisional whole-tile rules.

@@ -1,0 +1,98 @@
+{
+  "type": "FeatureCollection",
+  "crs": {
+    "type": "name",
+    "properties": {
+      "name": "urn:ogc:def:crs:EPSG::32637"
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "reflectance": 0.1
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              499996,
+              6099760
+            ],
+            [
+              500004,
+              6099760
+            ],
+            [
+              500004,
+              6100240
+            ],
+            [
+              499996,
+              6100240
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "reflectance": 0.2
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              500010,
+              6099967
+            ],
+            [
+              500034,
+              6099967
+            ],
+            [
+              500034,
+              6100033
+            ],
+            [
+              500010,
+              6100033
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "reflectance": 0.2
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              499979,
+              6099967
+            ],
+            [
+              499988,
+              6099967
+            ],
+            [
+              499988,
+              6100033
+            ],
+            [
+              499979,
+              6100033
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

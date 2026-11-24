@@ -1,15 +1,18 @@
 cff-version: 1.2.0
 message: "If you use Night Atlas in academic research, please cite it using this metadata."
-title: "Night Atlas: Satellite-Calibrated Urban Skyglow & Municipal Lighting Mitigation Lab"
+title: "Night Atlas: Urban Light Spill and Upward Escape"
+abstract: "Paired simulations of how 3D buildings, diffuse facade reflectance, and asphalt versus winter snow affect light spill onto adjacent vegetation and near-nadir upward flux with streetlights held fixed. Motivated by the December–January Moscow VIIRS radiance gradient from Presnensky to Losiny Ostrov."
 authors:
   - family-names: "Vilpan"
     given-names: "Mark"
-version: "2.6.0"
+version: "2.7.0"
 date-released: "2026-11-16"
 license: "MIT"
 keywords:
   - light pollution
-  - NASA Black Marble
+  - vegetation exposure
+  - upward luminous flux
+  - surface reflectance
   - VIIRS
-  - radiative transfer
-  - urban planning
+  - building occlusion
+  - street lighting simulation
