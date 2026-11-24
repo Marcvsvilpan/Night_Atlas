@@ -466,7 +466,6 @@ body:has(.secondary-view:not([hidden])) .atlas-header-controls { display: none; 
 }
 .dock-disclosure > summary:hover, .dock-disclosure[open] > summary { background: var(--control-hover); }
 .dock-controls:not([hidden]) { display: grid; gap: 12px; padding-block: 12px; }
-.map-offline-note { padding: 12px; }
 .search-wrap { position: relative; min-width: 0; }
 .search-input, .city-select {
   display: block;

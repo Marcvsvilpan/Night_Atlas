@@ -17,9 +17,11 @@ export async function command(run) {
   }
 }
 
-export function args(usage, keys, required = []) {
+export function args(usage, keys, required = [], flags = []) {
   const { values } = parseArgs({ options: Object.fromEntries([
-    ...keys.map(key => [key, { type: 'string' }]), ['help', { type: 'boolean' }]
+    ...keys.map(key => [key, { type: 'string' }]),
+    ...flags.map(key => [key, { type: 'boolean' }]),
+    ['help', { type: 'boolean' }]
   ]) });
   if (values.help) {
     console.log(usage);

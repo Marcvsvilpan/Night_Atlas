@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseIes } from '../js/study-ies.js';
-import { overlappingBuildings } from '../scripts/project-geometry.mjs';
+import { overlappingBuildings } from '../js/study-geometry.js';
 
 const cwd = fileURLToPath(new URL('../', import.meta.url));
 const source = join(cwd, 'sample_data/park_edge_project');

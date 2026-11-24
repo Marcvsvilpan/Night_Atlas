@@ -156,15 +156,86 @@ export function buildingIntersector(buildings) {
   };
 }
 
+export function distanceToSegment(ax, ay, bx, by, x = 0, y = 0) {
+  const dx = bx - ax;
+  const dy = by - ay;
+  const t = Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy || 1)));
+  return Math.hypot(x - ax - t * dx, y - ay - t * dy);
+}
+
 export function distanceToLine(x, y, line) {
   let distance = Infinity;
   for (let i = 1; i < line.length; i++) {
-    const [ax, ay] = line[i - 1];
-    const [bx, by] = line[i];
-    const dx = bx - ax;
-    const dy = by - ay;
-    const t = Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy || 1)));
-    distance = Math.min(distance, Math.hypot(x - ax - t * dx, y - ay - t * dy));
+    distance = Math.min(distance, distanceToSegment(line[i - 1][0], line[i - 1][1], line[i][0], line[i][1], x, y));
   }
   return distance;
+}
+
+// Solid overlap preflight. Two buildings that share footprint area and height
+// interval would be solved as coincident surfaces, so every entry point rejects
+// them the same way instead of double-counting reflections.
+const OVERLAP_EPS = 1e-8;
+
+function solidEdges(rings) {
+  return rings.flatMap(ring => ring.map((point, i) => [point, ring[(i + 1) % ring.length]]));
+}
+
+function solidExtent(rings) {
+  return rings.flat().reduce(([west, south, east, north], [x, y]) =>
+    [Math.min(west, x), Math.min(south, y), Math.max(east, x), Math.max(north, y)],
+  [Infinity, Infinity, -Infinity, -Infinity]);
+}
+
+function verticalIntervals(segments, x) {
+  const crossings = [];
+  for (const [[ax, ay], [bx, by]] of segments) {
+    if ((ax > x) !== (bx > x)) crossings.push(ay + (x - ax) * (by - ay) / (bx - ax));
+  }
+  return crossings.sort((a, b) => a - b);
+}
+
+function solidsOverlap(a, b, west, east) {
+  // Between successive vertices or edge crossings the vertical interval order
+  // cannot change. A midpoint in each slab detects every positive-area overlap.
+  const breaks = [west, east];
+  for (const [[x]] of [...a, ...b]) if (x > west && x < east) breaks.push(x);
+  for (const [[ax, ay], [bx, by]] of a) {
+    for (const [[cx, cy], [dx, dy]] of b) {
+      const abx = bx - ax, aby = by - ay, cdx = dx - cx, cdy = dy - cy;
+      const denominator = abx * cdy - aby * cdx;
+      if (denominator === 0) continue;
+      const t = ((cx - ax) * cdy - (cy - ay) * cdx) / denominator;
+      const u = ((cx - ax) * aby - (cy - ay) * abx) / denominator;
+      const x = ax + t * abx;
+      if (t > 0 && t < 1 && u > 0 && u < 1 && x > west && x < east) breaks.push(x);
+    }
+  }
+  breaks.sort((x, y) => x - y);
+  for (let k = 1; k < breaks.length; k++) {
+    if (breaks[k] - breaks[k - 1] <= OVERLAP_EPS) continue;
+    const x = (breaks[k] + breaks[k - 1]) / 2;
+    const A = verticalIntervals(a, x), B = verticalIntervals(b, x);
+    let i = 0, j = 0;
+    while (i + 1 < A.length && j + 1 < B.length) {
+      if (Math.min(A[i + 1], B[j + 1]) - Math.max(A[i], B[j]) > OVERLAP_EPS) return true;
+      if (A[i + 1] <= B[j + 1]) i += 2;
+      else j += 2;
+    }
+  }
+  return false;
+}
+
+export function overlappingBuildings(buildings) {
+  const entries = buildings.map(building => ({ ...building, bounds: solidExtent(building.rings), edges: solidEdges(building.rings) }))
+    .sort((a, b) => a.bounds[0] - b.bounds[0]);
+  for (let i = 0; i < entries.length; i++) {
+    const a = entries[i];
+    for (let j = i + 1; j < entries.length && entries[j].bounds[0] < a.bounds[2]; j++) {
+      const b = entries[j];
+      if (Math.min(a.topM, b.topM) <= Math.max(a.baseM, b.baseM)) continue;
+      if (Math.min(a.bounds[3], b.bounds[3]) - Math.max(a.bounds[1], b.bounds[1]) <= OVERLAP_EPS) continue;
+      if (solidsOverlap(a.edges, b.edges, b.bounds[0], Math.min(a.bounds[2], b.bounds[2]))) return [a.id, b.id];
+    }
+  }
+  return null;
 }

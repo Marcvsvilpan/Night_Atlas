@@ -2,7 +2,7 @@
 
 import { sampleLuxDots } from "./lux-palette.js";
 import { previewGroundIlluminanceAt } from "./atlas-preview-physics.js";
-import { distanceToLine, insideRing } from "./study-geometry.js";
+import { METRES_PER_DEGREE_LAT, metresPerDegreeLon } from "./atlas-utils.js";
 
 let map = null;
 let deckOverlay = null;
@@ -123,6 +123,8 @@ export function toggleViirsOverlay(enabled) {
 
 export function moveToCity(city) {
   if (!map) return;
+  // Cached walls belong to the previous location. Keep only what the new tiles load.
+  buildingCache.clear();
   buildingViewPitch = city.pitch || 40;
   const camera = {
     center: city.center,
@@ -189,6 +191,17 @@ export function setQgisGeoJson(geojson) {
 
 const buildingCache = new Map();
 
+function ringExtent(ring) {
+  let west = Infinity, south = Infinity, east = -Infinity, north = -Infinity;
+  for (const [x, y] of ring) {
+    if (x < west) west = x;
+    if (x > east) east = x;
+    if (y < south) south = y;
+    if (y > north) north = y;
+  }
+  return [west, south, east, north];
+}
+
 export function captureBuildingGeometry() {
   const current = new Set();
   const zoomedOut = !map || map.getZoom() < 13;
@@ -205,7 +218,7 @@ export function captureBuildingGeometry() {
         for (const [ring] of polygons) {
           if (!ring || ring.length < 4) continue;
           const key = JSON.stringify([heightM, ring]);
-          if (!buildingCache.has(key)) buildingCache.set(key, { heightM, ring });
+          if (!buildingCache.has(key)) buildingCache.set(key, { heightM, ring, box: ringExtent(ring) });
           current.add(buildingCache.get(key));
         }
       }
@@ -221,30 +234,17 @@ export function captureBuildingGeometry() {
 
 function groundLightLayer(fixture, trace, dim) {
   const { lon, lat } = fixture;
-  const metresPerLon = 111320 * Math.cos(lat * Math.PI / 180);
-  const shadows = trace.shadowPolygons.map(polygon => {
-    const ring = polygon.map(([longitude, latitude]) => [
-      (longitude - lon) * metresPerLon, (latitude - lat) * 111320
-    ]);
-    ring.push(ring[0]);
-    const x = ring.map(point => point[0]);
-    const y = ring.map(point => point[1]);
-    return { ring, west: Math.min(...x), east: Math.max(...x), south: Math.min(...y), north: Math.max(...y) };
-  });
-  // Reject a dot if any part of its footprint intersects a projected shadow.
-  const occluded = (x, y, r) => shadows.some(({ ring, west, east, south, north }) =>
-    x + r >= west && x - r <= east && y + r >= south && y - r <= north &&
-    (insideRing(x, y, ring) || distanceToLine(x, y, ring) <= r));
+  const metresPerLon = metresPerDegreeLon(lat);
   const data = sampleLuxDots(trace.groundRadiusM, radius =>
     previewGroundIlluminanceAt(radius, fixture.heightM, fixture.wattage, fixture.efficacyLmW,
-      dim, fixture.ufr, fixture.downExponent), occluded);
+      dim, fixture.ufr, fixture.downExponent), trace.shadowedAt);
   return new deck.ScatterplotLayer({
     id: "ground-illuminance-" + fixture.id,
     beforeId: "3d-buildings",
     data,
     filled: true,
     radiusUnits: "meters",
-    getPosition: ({ x, y }) => [lon + x / metresPerLon, lat + y / 111320, 0.05],
+    getPosition: ({ x, y }) => [lon + x / metresPerLon, lat + y / METRES_PER_DEGREE_LAT, 0.05],
     getRadius: dot => dot.radiusM,
     getFillColor: dot => dot.color
   });
@@ -264,8 +264,7 @@ export function updateSimulationLayers({
       const h = Math.max(1, f.heightM || 10);
       const { cct } = f;
       const trace = traces[index];
-      if (!trace) continue;
-      if (simulationVisible && trace.groundCells.length) layers.push(groundLightLayer(f, trace, activeDim));
+      if (simulationVisible && trace?.groundCells.length) layers.push(groundLightLayer(f, trace, activeDim));
       lightPoles.push({
         source: [f.lon, f.lat, 0],
         target: [f.lon, f.lat, h],
@@ -277,7 +276,7 @@ export function updateSimulationLayers({
         cct,
         isSelected: f.id === selectedFixtureId
       });
-      const hits = f.id === selectedFixtureId ? trace.rayHits : [];
+      const hits = f.id === selectedFixtureId ? trace?.rayHits ?? [] : [];
       for (let i = 0; i < hits.length; i += 4) {
         const hit = hits[i];
         if (hit.hitWall) rayParticles.push({ position: [hit.lon, hit.lat, hit.z] });

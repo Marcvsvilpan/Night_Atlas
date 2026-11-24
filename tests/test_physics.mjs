@@ -52,11 +52,14 @@ const blockedMesh = previewFixture(originFixture, longWall);
 assert.ok(blockedMesh.shadowedFraction > 0.3);
 assert.ok(blockedMesh.groundCells.every(c => c.polygon.every(([lon]) => lon * 111320 <= 5.01)));
 const lowWall = previewFixture(originFixture, syntheticWall(5));
-const frontShadow = lowWall.shadowPolygons.find(([a, b]) =>
-  Math.abs(a[0] * 111320 - 5) < 1e-9 && Math.abs(b[0] * 111320 - 5) < 1e-9);
-assert.ok(frontShadow, "The facing wall must cast a render shadow");
-assert.ok(frontShadow.slice(2).every(([lon]) => Math.abs(lon * 111320 - 10) < 1e-9),
-  "A wall at half lamp height projects a shadow out to twice its distance");
+// shadowedAt takes local east/north metres from the fixture.
+const shadowed = metres => lowWall.shadowedAt(metres, 0);
+assert.equal(shadowed(4.9), false, "Ground in front of the wall stays lit");
+// The 1 m thick, 5 m wall spans x = 5–6 m. Its far top edge sets the shadow end at 2 × 6 m.
+assert.ok(shadowed(9.9), "A wall at half lamp height shadows ground beyond twice its front distance");
+assert.ok(shadowed(11.9), "The far top edge extends the shadow to twice its distance");
+assert.equal(shadowed(12.2), false, "The shadow ends at twice the far-edge distance");
+assert.equal(shadowed(-9.9), false, "Ground behind the lamp stays lit");
 assert.equal(previewFixture(originFixture, [], 0).groundCells.length, 0);
 console.log("Close-range mesh and wall-shadow regression checks passed.");
 

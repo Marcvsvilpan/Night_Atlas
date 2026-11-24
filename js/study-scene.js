@@ -1,4 +1,4 @@
-import { insidePolygon, insideRing } from './study-geometry.js';
+import { insidePolygon, insideRing, overlappingBuildings } from './study-geometry.js';
 
 export function number(value, label, min = -Infinity, max = Infinity) {
   if (!Number.isFinite(value) || value < min || value > max) {
@@ -160,6 +160,11 @@ export function validateScene(input) {
       tiltDeg: number(lamp.tiltDeg, lamp.id + ' tilt', -90, 90), photometry: lamp.photometry };
   });
   for (const items of [lamps, buildings]) requireCondition(new Set(items.map(item => item.id)).size === items.length, 'Duplicate object ID');
+  const overlap = overlappingBuildings(buildings);
+  if (overlap) {
+    throw Object.assign(new RangeError('Buildings ' + overlap.join(' and ') + ' overlap in footprint and height; ' +
+      'remove the intersecting volume or correct base and roof heights'), { code: 'OVERLAPPING_SOLIDS', item: overlap });
+  }
   return { id, crs, provenance, kind: input.kind, domain, receivers, planeM, lamps, buildings, vegetation, ground, streetEdges,
     defaultReflectance: number(input.defaultReflectance, 'Default ground reflectance', 0, 1) };
 }

@@ -4,6 +4,15 @@ import { diffuseDirection, direction, horizontalIlluminance, makePhotometry, rad
 
 export const STUDY_VERSION = 2;
 export const ARM_NAMES = { flat: 'Flat / no buildings', occlusion: '3D / occlusion only', reflection: '3D / occlusion + reflection' };
+// 0–15° off nadir for an overhead observer is 75–90° above the horizon for the solver.
+export const NEAR_NADIR_DEG = Object.freeze({ minDeg: 75, maxDeg: 90 });
+
+export function nearNadirLm(outcome) {
+  const bin = outcome?.bins?.find(({ minDeg, maxDeg }) =>
+    minDeg === NEAR_NADIR_DEG.minDeg && maxDeg === NEAR_NADIR_DEG.maxDeg);
+  if (!bin) throw new RangeError('Angular result has no 75–90° elevation bin');
+  return bin.upwardLm;
+}
 const ELEVATIONS = [0, 5, 10, 15, 30, 45, 60, 75, 90];
 const AZIMUTHS = 16;
 const TAU = 2 * Math.PI;
@@ -362,7 +371,7 @@ export function studyCsv(result) {
       for (const [index, flux] of bin.azimuthLm.entries()) {
         const direct = bin.directAzimuthLm[index];
         angular.push([arm, bin.minDeg, bin.maxDeg, index * azimuthStep, (index + 1) * azimuthStep, solidAngleSr,
-          flux, direct, Math.max(0, flux - direct), flux / solidAngleSr, outcome.emittedLm ? flux / outcome.emittedLm : null]);
+          flux, direct, flux - direct, flux / solidAngleSr, outcome.emittedLm ? flux / outcome.emittedLm : null]);
       }
     }
   }

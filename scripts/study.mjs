@@ -1,55 +1,25 @@
-import { readFile, mkdir, writeFile } from 'node:fs/promises';
-import { join } from 'node:path';
-import { parseArgs } from 'node:util';
 import { performance } from 'node:perf_hooks';
 import { runStudy, studyCsv } from '../js/study.js';
 import { runSeasonalStudy } from '../js/study-seasonal.js';
 import { syntheticCorridor } from '../js/study-example.js';
+import { args, atomicWrite, command, json, pretty } from './project-io.mjs';
 
-const { values } = parseArgs({ options: {
-  scene: { type: 'string' }, settings: { type: 'string' }, out: { type: 'string' },
-  seasonal: { type: 'boolean' }, convergence: { type: 'boolean' }, help: { type: 'boolean' }
-} });
-if (values.help) {
-  console.log('npm run study -- [--scene scene.json] [--settings settings.json] [--out directory] [--convergence | --seasonal]');
-  process.exit(0);
-}
-const scene = values.scene ? JSON.parse(await readFile(values.scene, 'utf8')) : syntheticCorridor();
-const settings = values.settings ? JSON.parse(await readFile(values.settings, 'utf8')) : {};
-const start = performance.now();
-if (values.seasonal) {
-  if (values.convergence) throw new Error('Run --seasonal and --convergence separately.');
-  const surfaces = runSeasonalStudy(scene, settings);
-  const report = {
-    scene: scene.id,
-    kind: scene.kind,
-    angleConvention: {
-      lowAngleLm: '0–15° above the horizon',
-      nearNadirLm: '75–90° above the horizon, equivalent to 0–15° off nadir'
-    },
-    surfaces
+const usage = 'npm run study -- [--scene scene.json] [--settings settings.json] [--out directory] [--convergence | --seasonal]';
+
+function summary(result) {
+  return {
+    meanVegetationLux: result.ground.meanLux,
+    thresholds: result.ground.thresholds,
+    upward: Object.fromEntries(Object.entries(result.upward).map(([arm, data]) => [arm, {
+      upwardLm: data.upwardLm, fractionOfEmitted: data.fractionOfEmitted, lowAngleLm: data.lowAngleLm,
+      nearZenithLm: data.nearZenithLm, sideLm: data.sideLm, residualLm: data.residualLm,
+      launchIntegrationErrorLm: data.launchIntegrationErrorLm, balanceErrorLm: data.balanceErrorLm
+    }])),
+    groundDifferences: result.ground.differences,
+    upwardDifferences: result.upwardDifferences
   };
-  const output = JSON.stringify(report, null, 2) + '\n';
-  if (values.out) {
-    await mkdir(values.out, { recursive: true });
-    await writeFile(join(values.out, 'seasonal.json'), output);
-  }
-  process.stdout.write(output);
-  process.exit(0);
 }
-const result = runStudy(scene, settings);
-const summary = result => ({
-  meanVegetationLux: result.ground.meanLux,
-  thresholds: result.ground.thresholds,
-  upward: Object.fromEntries(Object.entries(result.upward).map(([arm, data]) => [arm, {
-    upwardLm: data.upwardLm, fractionOfEmitted: data.fractionOfEmitted, lowAngleLm: data.lowAngleLm,
-    nearZenithLm: data.nearZenithLm, sideLm: data.sideLm, residualLm: data.residualLm,
-    launchIntegrationErrorLm: data.launchIntegrationErrorLm, balanceErrorLm: data.balanceErrorLm
-  }])),
-  groundDifferences: result.ground.differences,
-  upwardDifferences: result.upwardDifferences
-});
-const baseline = summary(result);
+
 function sensitivity(scene, result) {
   const settings = result.manifest.settings;
   const thresholdLx = settings.thresholds.includes(1) ? 1 : settings.thresholds[0];
@@ -122,15 +92,43 @@ function sensitivity(scene, result) {
     boundaryNote: scene.kind === 'surveyed' ? 'Run separately prepared surveyed boundary scenes with matching settings.' : null,
     reflectanceNote: 'Illustrative reflectance changes, capped at 1. These are not measured uncertainty bounds.', reflectanceStress };
 }
-const convergence = values.convergence ? sensitivity(scene, result) : [];
-const elapsedMs = Math.round(performance.now() - start);
-if (values.out) {
-  await mkdir(values.out, { recursive: true });
-  const csv = studyCsv(result);
-  await Promise.all([
-    writeFile(join(values.out, 'study.json'), JSON.stringify({ ...result, convergence, elapsedMs }, null, 2) + '\n'),
-    writeFile(join(values.out, 'ground.csv'), csv.ground),
-    writeFile(join(values.out, 'angular.csv'), csv.angular)
-  ]);
-}
-console.log(JSON.stringify({ scene: scene.id, kind: scene.kind, elapsedMs, ...baseline, ...(values.convergence ? { convergence } : {}) }, null, 2));
+
+await command(async () => {
+  const options = args(usage, ['scene', 'settings', 'out'], [], ['seasonal', 'convergence']);
+  if (!options) return;
+  if (options.seasonal && options.convergence) throw new Error('Run --seasonal and --convergence separately.');
+  const scene = options.scene ? await json(options.scene) : syntheticCorridor();
+  const settings = options.settings ? await json(options.settings) : {};
+  const start = performance.now();
+
+  if (options.seasonal) {
+    const surfaces = runSeasonalStudy(scene, settings);
+    const output = pretty({
+      scene: scene.id,
+      kind: scene.kind,
+      angleConvention: {
+        lowAngleLm: '0–15° above the horizon',
+        nearNadirLm: '75–90° above the horizon, equivalent to 0–15° off nadir'
+      },
+      surfaces
+    });
+    if (options.out) await atomicWrite(options.out, 'seasonal.json', output);
+    process.stdout.write(output);
+    return;
+  }
+
+  const result = runStudy(scene, settings);
+  const baseline = summary(result);
+  const convergence = options.convergence ? sensitivity(scene, result) : [];
+  const elapsedMs = Math.round(performance.now() - start);
+  if (options.out) {
+    const csv = studyCsv(result);
+    await Promise.all([
+      atomicWrite(options.out, 'study.json', pretty({ ...result, convergence, elapsedMs })),
+      atomicWrite(options.out, 'ground.csv', csv.ground),
+      atomicWrite(options.out, 'angular.csv', csv.angular)
+    ]);
+  }
+  console.log(JSON.stringify({ scene: scene.id, kind: scene.kind, elapsedMs, ...baseline,
+    ...(options.convergence ? { convergence } : {}) }, null, 2));
+});

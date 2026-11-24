@@ -28,16 +28,13 @@ export function summarizeGeoJson(geojson) {
   };
 }
 
+export const METRES_PER_DEGREE_LAT = 111320;
+
+export const metresPerDegreeLon = latitude => METRES_PER_DEGREE_LAT * Math.cos(latitude * Math.PI / 180);
+
 export function formatNumber(val, decimals = 0) {
   return new Intl.NumberFormat("en-US", {
     minimumFractionDigits: decimals,
     maximumFractionDigits: decimals
   }).format(val);
-}
-
-// Distance from the origin to a segment, including segments with distant endpoints.
-export function distanceToSegmentM(ax, ay, bx, by) {
-  const vx = bx - ax, vy = by - ay;
-  const t = Math.max(0, Math.min(1, -(ax * vx + ay * vy) / (vx * vx + vy * vy || 1)));
-  return Math.hypot(ax + t * vx, ay + t * vy);
 }

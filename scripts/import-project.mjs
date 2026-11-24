@@ -5,7 +5,7 @@ import { parseIes } from '../js/study-ies.js';
 import { validateScene } from '../js/study-scene.js';
 import { polygonAreaInCell } from '../js/study-geometry.js';
 import { makePhotometry } from '../js/study-photometry.js';
-import { utm, utmPoint, overlappingBuildings } from './project-geometry.mjs';
+import { utm, utmPoint } from './project-geometry.mjs';
 import { args, atomicWrite, command, diagnostic, numeric, parseCsv, pretty, problem, projectPath } from './project-io.mjs';
 
 const usage = 'npm run import -- --project directory --out directory';
@@ -117,11 +117,10 @@ async function importScene(root, report) {
       throw new Error('The receiver extent must include positive vegetated area.');
     }
   } catch (error) {
-    throw problem('SCENE', error.message, 'project.json', 'Correct the named geometry, height, reflectance, or fixture field.');
+    throw problem(error.code ?? 'SCENE', error.message, 'project.json', error.code === 'OVERLAPPING_SOLIDS' ?
+      'Remove intersecting volume or correct the base and roof heights.' :
+      'Correct the named geometry, height, reflectance, or fixture field.');
   }
-  const pair = overlappingBuildings(validated.buildings);
-  if (pair) throw problem('OVERLAPPING_SOLIDS', 'Buildings overlap in footprint and height.', manifest.layers.buildings,
-    'Remove intersecting volume or correct the base and roof heights.', pair);
   report.counts = { buildings: buildings.length, vegetation: vegetation.length, ground: ground.length,
     streetEdges: streetEdges.length, lamps: lamps.length };
   return scene;

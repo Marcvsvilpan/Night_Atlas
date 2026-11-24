@@ -1,4 +1,4 @@
-import { ARM_NAMES, runStudy } from './study.js';
+import { ARM_NAMES, nearNadirLm, runStudy } from './study.js';
 
 const surfaces = [
   { id: 'asphalt', label: 'Bare asphalt', reflectance: 0.14 },
@@ -19,7 +19,7 @@ export function runSeasonalStudy(scene, options) {
         return [arm, {
           meanVegetationLux: result.ground.meanLux[arm],
           lowAngleLm: upward.lowAngleLm,
-          nearNadirLm: upward.bins.find(bin => bin.minDeg === 75 && bin.maxDeg === 90).upwardLm
+          nearNadirLm: nearNadirLm(upward)
         }];
       }))
     };

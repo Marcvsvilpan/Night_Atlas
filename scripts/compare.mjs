@@ -1,10 +1,9 @@
 import assert from 'node:assert/strict';
 import { dirname, resolve } from 'node:path';
 import { createHash } from 'node:crypto';
-import { ARM_NAMES, runStudy } from '../js/study.js';
+import { ARM_NAMES, nearNadirLm, runStudy } from '../js/study.js';
 import { parseIes } from '../js/study-ies.js';
 import { number, validateScene } from '../js/study-scene.js';
-import { overlappingBuildings } from './project-geometry.mjs';
 import { args, atomicWrite, command, csv, json, pretty, problem, projectPath, readInput } from './project-io.mjs';
 
 const usage = 'npm run compare -- --scene scene.json [--settings settings.json] --override alternative.json [--convergence-report study.json] --out directory';
@@ -51,16 +50,19 @@ async function buildAlternative(scene, override, inputPath, iesHashes) {
 function endpoints(result, arm) {
   const upward = result.upward[arm];
   return { meanVegetationLx: result.ground.meanLux[arm], upwardLm: upward.upwardLm,
-    lowElevationLm: upward.lowAngleLm, nearNadirLm: upward.bins.find(bin => bin.minDeg === 75 && bin.maxDeg === 90).upwardLm };
+    lowElevationLm: upward.lowAngleLm, nearNadirLm: nearNadirLm(upward) };
 }
 
 await command(async () => {
   const options = args(usage, ['scene', 'settings', 'override', 'convergence-report', 'out'], ['scene', 'override', 'out']);
   if (!options) return;
   const scene = await json(options.scene);
-  const pair = overlappingBuildings(validateScene(scene).buildings);
-  if (pair) throw problem('OVERLAPPING_SOLIDS', 'Buildings overlap in footprint and height.', options.scene,
-    'Fix the project geometry and re-import it.', pair);
+  try {
+    validateScene(scene);
+  } catch (error) {
+    throw problem(error.code ?? 'SCENE', error.message, options.scene,
+      'Check the scene geometry, heights, reflectances, and lamps.');
+  }
   const settings = options.settings ? await json(options.settings) : {};
   const override = await json(options.override);
   const iesHashes = Object.create(null);

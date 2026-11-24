@@ -110,7 +110,8 @@ setQgisGeoJson(overlay);
 const picked = [];
 const rendererTrace = {
   groundRadiusM: 30,
-  shadowPolygons: [[[3, -40], [3, 40], [40, 40], [40, -40]].map(point => point.map(m => m / 111320))],
+  // Same contract as previewFixture: occluded when any part of the dot footprint lies past x = 3 m.
+  shadowedAt: (x, y, footprintM = 0) => x + footprintM > 3,
   groundCells: [{ polygon: [[0, 0, 0], [0.00001, 0, 0], [0, 0.00001, 0]], lux: 5 }],
   rayHits: []
 };

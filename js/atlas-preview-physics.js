@@ -1,7 +1,11 @@
 // Bounded, deterministic direct-light preview for the interactive map.
-import { distanceToSegmentM } from './atlas-utils.js';
+import { METRES_PER_DEGREE_LAT, metresPerDegreeLon } from './atlas-utils.js';
+import { distanceToSegment } from './study-geometry.js';
 import { cosinePowerIntensity, horizontalIlluminance, radians, SYNTHETIC_DOWN_EXPONENT } from './study-photometry.js';
 
+// Empirical preview extent: the bounding radius grows from 62° to 75° off nadir
+// as the upward fraction rises. It bounds the averaging disk for the
+// sampled statistics and is not a physical cutoff.
 export function computeLightSpreadRadiusM(heightM = 10, ufr = 0.14) {
   const h = Math.max(1, Number(heightM) || 10);
   const clampedUfr = Math.max(0, Math.min(1, Number(ufr) || 0));
@@ -50,8 +54,8 @@ export function previewFixture(
   const efficacy = Number(fixture.efficacyLmW) || 130;
   const spreadM = computeLightSpreadRadiusM(h, ufr);
 
-  const mPerLat = 111320;
-  const mPerLon = 111320 * Math.cos((lat0 * Math.PI) / 180);
+  const mPerLat = METRES_PER_DEGREE_LAT;
+  const mPerLon = metresPerDegreeLon(lat0);
   const radiusM = groundRadiusM ?? spreadM;
   const searchRadiusM = Math.max(radiusM * 1.6, 85);
 
@@ -63,29 +67,43 @@ export function previewFixture(
     if (bH <= 0.5) continue;
     const ring = b.ring;
     if (!Array.isArray(ring) || ring.length < 3) continue;
+    // Cached map geometry carries a bounding box; skip far buildings in constant time.
+    if (b.box) {
+      const [west, south, east, north] = b.box;
+      const gapX = Math.max((west - lon0) * mPerLon, 0, (lon0 - east) * mPerLon);
+      const gapY = Math.max((south - lat0) * mPerLat, 0, (lat0 - north) * mPerLat);
+      if (Math.hypot(gapX, gapY) > searchRadiusM) continue;
+    }
     for (let i = 0; i < ring.length - 1; i++) {
       const ax = (ring[i][0] - lon0) * mPerLon;
       const ay = (ring[i][1] - lat0) * mPerLat;
       const bx = (ring[i + 1][0] - lon0) * mPerLon;
       const by = (ring[i + 1][1] - lat0) * mPerLat;
-      if (distanceToSegmentM(ax, ay, bx, by) <= searchRadiusM) {
+      if (distanceToSegment(ax, ay, bx, by) <= searchRadiusM) {
         segments.push([ax, ay, bx, by, bH]);
       }
     }
     if (segments.length > previousCount) nearbyBuildings.push(b);
   }
 
-  // Project the same wall segments used by the point tests onto the ground.
-  // These polygons are for rendering only. The conservative cell mask still
-  // supplies the numerical preview statistics and benchmark.
-  const shadowPolygons = [];
-  for (const [ax, ay, bx, by, heightM] of segments) {
-    const nearestM = distanceToSegmentM(ax, ay, bx, by);
-    if (nearestM === 0 || nearestM >= radiusM) continue;
-    const extent = Math.min(2 * radiusM / nearestM, heightM >= h ? Infinity : h / (h - heightM));
-    shadowPolygons.push([[ax, ay], [bx, by], [bx * extent, by * extent], [ax * extent, ay * extent]]
-      .map(([x, y]) => [lon0 + x / mPerLon, lat0 + y / mPerLat]));
-  }
+  // One line-of-sight rule for the statistics, the map dots, and the benchmark:
+  // a wall at distance d along the ray to a ground point at radius r occludes it
+  // when the lamp-to-ground ray is no higher than the wall top at the wall.
+  const occludes = (distanceM, radius, heightM) => distanceM < radius && h * (1 - distanceM / radius) <= heightM;
+  const localSegments = segments.filter(([ax, ay, bx, by]) => distanceToSegment(ax, ay, bx, by) < radiusM);
+  // Exact point test in local east/north metres from the fixture.
+  const blockedPoint = (x, y) => {
+    const radius = Math.hypot(x, y);
+    if (radius === 0) return false;
+    return localSegments.some(([ax, ay, bx, by, heightM]) => {
+      const distanceM = raySegmentIntersect(x / radius, y / radius, ax, ay, bx, by);
+      return distanceM !== null && occludes(distanceM, radius, heightM);
+    });
+  };
+  // A footprint radius keeps rendered dots from bleeding through a wall edge.
+  const shadowedAt = (x, y, footprintM = 0) => blockedPoint(x, y) ||
+    (footprintM > 0 && [[footprintM, 0], [-footprintM, 0], [0, footprintM], [0, -footprintM]]
+      .some(([dx, dy]) => blockedPoint(x + dx, y + dy)));
 
   // 48 preview rays show ground and facade hits.
   const numPerim = 48;
@@ -125,14 +143,13 @@ export function previewFixture(
   const wallsAt = (angle) => {
     const dx = Math.cos(angle), dy = Math.sin(angle);
     const walls = [];
-    for (const [ax, ay, bx, by, heightM] of segments) {
+    for (const [ax, ay, bx, by, heightM] of localSegments) {
       const distanceM = raySegmentIntersect(dx, dy, ax, ay, bx, by);
       if (distanceM !== null && distanceM < radiusM) walls.push([distanceM, heightM]);
     }
     return walls;
   };
-  const blocked = (radius, walls) => walls.some(([distanceM, heightM]) =>
-    distanceM < radius && h * (1 - distanceM / radius) <= heightM);
+  const blocked = (radius, walls) => walls.some(([distanceM, heightM]) => occludes(distanceM, radius, heightM));
   const radialLux = Array.from({ length: nRings }, (_, ri) =>
     previewGroundIlluminanceAt((radiusM * ri / nRings + radiusM * (ri + 1) / nRings) / 2,
       h, wattage, efficacy, activeDim, ufr, fixture.downExponent));
@@ -192,7 +209,7 @@ export function previewFixture(
   return {
     rayHits,
     groundCells,
-    shadowPolygons,
+    shadowedAt,
     directMeanLux,
     peakGroundLux,
     shadowedFraction,

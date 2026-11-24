@@ -101,6 +101,18 @@
                     <p id="qgis-status" role="status">No overlay loaded</p>
                   </div>
                 </details>
+                <details class="research-summary" id="building-preview-panel">
+                  <summary>Building shadow preview</summary>
+                  <p>Fast direct-light preview for the selected fixture or first placed light. Tile geometry can be incomplete. Paired Study models reflected light and upward flux.</p>
+                  <p class="model-status">Fixture settings and environmental parameters are assumed or user-entered. NASA imagery provides satellite context. The simulation has no measured inputs.</p>
+                  <div class="seg-group building-model-control" role="group" aria-label="Map and lighting model">
+                    <button type="button" class="seg-btn" data-building-model="2d" aria-pressed="false">2D · Open space</button>
+                    <button type="button" class="seg-btn active" data-building-model="3d" aria-pressed="true">3D · Buildings</button>
+                  </div>
+                  <p id="building-model-status" role="status">On map: 3D · Buildings</p>
+                  <p id="building-geometry-status" role="status">Geometry status: waiting for the map.</p>
+                  <div id="building-experiment-result" aria-live="polite"></div>
+                </details>
                 <button type="button" class="btn btn-danger" id="btn-clear-lights">Clear lights</button>
               </div>
             </details>
@@ -222,7 +234,7 @@
                 <div class="seg-group" id="study-layer" role="group" aria-label="Ground exposure layer"></div>
                 <label class="study-threshold">Threshold <select id="study-threshold" class="city-select"></select></label>
               </div>
-              <canvas class="study-map" role="img" aria-label="Modeled ground results on a local grid, north up"></canvas>
+              <canvas class="study-map" id="study-ground-map" role="img" aria-label="Modeled ground results on a local grid, north up"></canvas>
               <div class="lux-key study-lux-key" id="study-lux-key" hidden>
                 <span>Ground illuminance</span>
                 <div class="lux-scale"><span>0</span><div class="lux-gradient" aria-hidden="true"></div><span>20+ lx</span></div>

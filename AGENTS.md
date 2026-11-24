@@ -11,7 +11,7 @@ Node runners live in `scripts/`, regression suites in `tests/`, the QGIS example
 Use Node.js 20 or newer. The solver and tests run offline without a dependency install or build step.
 
 - `python3 -m http.server 8765` serves the site at `http://localhost:8765`. The Atlas map needs WebGL and access to external tiles and CDN assets.
-- `npm test` runs the active preview and paired-study suites. `npm run test:legacy` runs the archived policy tests.
+- `npm test` runs the preview, paired-study, reference, and CLI workflow suites. `npm run test:legacy` runs the archived policy tests.
 - `npm run study` runs the reference synthetic corridor. `npm run study -- --seasonal` compares 0.14 asphalt and 0.70 snow with the same lamps, buildings, and solver settings. Add `-- --convergence --out /tmp/night-atlas-results` to compare solver settings and export JSON and CSV results.
 - `npm run benchmark` runs the direct-light preview wall benchmark. Add `-- --write-svg` to regenerate `figures/building-effect.svg`.
 

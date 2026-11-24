@@ -1,4 +1,4 @@
-// Historical sandbox camera presets
+// Camera presets for the Atlas location menu.
 export const CITY_PRESETS = {
   geneva: {
     id: "geneva",

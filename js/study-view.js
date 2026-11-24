@@ -1,10 +1,15 @@
-import { ARM_NAMES, STUDY_VERSION, studyCsv } from './study.js';
+import { ARM_NAMES, STUDY_VERSION, nearNadirLm, studyCsv } from './study.js';
 import { syntheticCorridor } from './study-example.js';
 import { luxColor, luxCssColor, luxGradient } from './lux-palette.js';
 
 const labels = { flat: 'Flat', occlusion: '3D occlusion', reflection: '3D + reflection',
   net: 'Net change', occlusionDelta: 'Occlusion change', reflectedAddition: 'Reflected addition' };
 const format = (value, digits = 2) => value == null ? '—' : Number(value).toLocaleString('en', { maximumFractionDigits: digits });
+
+// Loaded batch files may use other elevation edges; show a dash instead of failing the table.
+function optionalNearNadirLm(outcome) {
+  try { return nearNadirLm(outcome); } catch { return null; }
+}
 
 function table(headers, rows) {
   const grid = document.createElement('table');
@@ -131,7 +136,7 @@ export function initStudyView() {
   const thresholds = panel.querySelector('#study-threshold');
   const content = panel.querySelector('#study-content');
   const projectReport = panel.querySelector('#study-project-report');
-  const canvas = panel.querySelector('canvas');
+  const canvas = panel.querySelector('#study-ground-map');
   const luxKey = panel.querySelector('#study-lux-key');
   luxKey.querySelector('.lux-gradient').style.backgroundImage = luxGradient;
   let result;
@@ -187,7 +192,7 @@ export function initStudyView() {
         const sky = result.upward[arm];
         return [name, format(result.ground.meanLux[arm]), format(area.aboveM2, 1) + ' m² (' + format(100 * area.aboveFraction, 1) + '%)',
           format(area.largestM2, 1), format(sky.upwardLm, 1), sky.fractionOfEmitted === null ? '—' : format(sky.fractionOfEmitted * 100) + '%',
-          format(sky.lowAngleLm, 1), format(sky.bins.find(bin => bin.minDeg === 75 && bin.maxDeg === 90)?.upwardLm, 1),
+          format(sky.lowAngleLm, 1), format(optionalNearNadirLm(sky), 1),
           format(sky.nearZenithLm, 1)];
       })
     ));

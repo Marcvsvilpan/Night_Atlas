@@ -1,4 +1,4 @@
-// Night Atlas — Main Application Controller (v2.7 Complete Interactive Lab)
+// Night Atlas — Atlas workspace controller: fixture state, map events, and preview telemetry.
 import { luxGradient } from "./lux-palette.js";
 import { initStudyView } from "./study-view.js";
 import { initCorridorPreview, initInspector } from "./atlas-inspector.js";
@@ -127,7 +127,9 @@ function updateTelemetryAndMap() {
   const buildingTraces = fixtures.map((fixture) => previewFixture(fixture, geometry.buildings, state.dim));
   const openTraces = is3D ? null : fixtures.map((fixture, index) =>
     previewFixture(fixture, [], state.dim, { groundRadiusM: buildingTraces[index].groundRadiusM }));
-  const visibleTraces = is3D ? buildingTraces.map((trace) => trace.nearbyBuildings.length ? trace : null) : openTraces;
+  // With no footprints nearby the 3D trace equals the open-space trace, so it stays visible.
+  // The geometry status line reports whether tiles were loaded.
+  const visibleTraces = is3D ? buildingTraces : openTraces;
   const hasLux = visibleTraces.some(trace => trace?.groundCells.length);
   document.getElementById("atlas-lux-key").hidden = !state.simulationOn || !hasLux;
   document.getElementById("layer-context").textContent = !state.simulationOn ? "Fixture locations only" :
@@ -151,14 +153,11 @@ function updateTelemetryAndMap() {
       const fxStatsEl = document.getElementById("fx-edit-stats");
       if (fxStatsEl) {
         const trace = visibleTraces[state.city.fixtures.indexOf(state.selectedFixture)];
-        if (trace) {
-          const mean = formatNumber(trace.directMeanLux, 1);
-          const peak = formatNumber(trace.peakGroundLux, 1);
-          const escape = Math.round(trace.upwardVisibility * 100);
-          fxStatsEl.textContent = `Mean ${mean} lx (Peak ${peak} lx) · Sampled upward visibility ${escape}%`;
-        } else {
-          fxStatsEl.textContent = "3D lighting unavailable for this fixture. See the sandbox comparison for geometry status.";
-        }
+        const mean = formatNumber(trace.directMeanLux, 1);
+        const peak = formatNumber(trace.peakGroundLux, 1);
+        const escape = Math.round(trace.upwardVisibility * 100);
+        const openGround = is3D && !trace.nearbyBuildings.length ? " · No nearby footprints, same as open space" : "";
+        fxStatsEl.textContent = `Mean ${mean} lx (Peak ${peak} lx) · Sampled upward visibility ${escape}%${openGround}`;
       }
     } else {
       emptyEl.hidden = false;
@@ -366,7 +365,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   });
   const presetSelect = document.getElementById("city-preset-select");
   for (const preset of Object.values(CITY_PRESETS)) {
-    presetSelect.add(new Option(preset.name.replace(/ \([\d.]+ nW\)$/, ""), preset.id));
+    presetSelect.add(new Option(preset.name, preset.id));
   }
   presetSelect.value = state.city.id;
   document.getElementById("toast-close").addEventListener("click", () => {
@@ -445,7 +444,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       showFixtureSettings({ origin: document.querySelector("#atlas-site-menu summary"), focus: true });
     }
   });
-  injectResearchTools();
+  initBuildingPreviewPanel();
   const mapSizeObserver = new ResizeObserver(([entry]) => {
     if (entry.contentRect.width && entry.contentRect.height) mapInstance.resize();
   });
@@ -511,6 +510,8 @@ document.addEventListener("DOMContentLoaded", async () => {
   });
 
   mapInstance.on("click", (e) => {
+    // A deck fixture click also emits a map click; swallow it so placing a light
+    // does not immediately add a second fixture on top of the selected one.
     if (state._justClickedFixture) {
       state._justClickedFixture = false;
       if (state.interactionMode !== "place_light") return;
@@ -692,22 +693,8 @@ document.addEventListener("DOMContentLoaded", async () => {
 
 });
 
-function injectResearchTools() {
-  const panel = document.createElement('details');
-  panel.className = 'research-summary';
-  panel.innerHTML = `
-    <summary>Building shadow preview</summary>
-    <p>Fast direct-light preview for the selected fixture or first placed light. Tile geometry can be incomplete. Paired Study models reflected light and upward flux.</p>
-    <p class="model-status">Fixture settings and environmental parameters are assumed or user-entered. NASA imagery provides satellite context. The simulation has no measured inputs.</p>
-    <div class="seg-group building-model-control" role="group" aria-label="Map and lighting model">
-      <button type="button" class="seg-btn" data-building-model="2d" aria-pressed="false">2D · Open space</button>
-      <button type="button" class="seg-btn active" data-building-model="3d" aria-pressed="true">3D · Buildings</button>
-    </div>
-    <p id="building-model-status" role="status">On map: 3D · Buildings</p>
-    <p id="building-geometry-status" role="status">Geometry status: waiting for the map.</p>
-    <div id="building-experiment-result" aria-live="polite"></div>
-  `;
-  document.getElementById('btn-clear-lights').before(panel);
+function initBuildingPreviewPanel() {
+  const panel = document.getElementById('building-preview-panel');
   const modeButtons = panel.querySelectorAll('[data-building-model]');
   for (const button of modeButtons) {
     button.addEventListener('click', () => {
@@ -736,7 +723,7 @@ function renderBuildingExperiment(geometry, buildingTraces, openTraces) {
   const fixture = state.selectedFixture || state.city.fixtures[0];
   const index = state.city.fixtures.indexOf(fixture);
   const built = buildingTraces[index];
-  const nearby = built?.nearbyBuildings ?? [];
+  const nearby = built.nearbyBuildings;
   if (!fixture) {
     status.textContent = 'Geometry status: place a light to check for nearby footprints.';
   } else if (nearby.length) {
@@ -765,8 +752,7 @@ function renderBuildingExperiment(geometry, buildingTraces, openTraces) {
     const change = builtValue - openValue;
     const delta = `${change >= 0 ? '+' : ''}${formatNumber(change, 2)}${unit === '%' ? ' pp' : unit}`;
     return `<tr><th scope="row">${name}</th><td>${formatNumber(openValue, 2)}${unit}</td>
-      <td>${nearby.length ? formatNumber(builtValue, 2) + unit : 'Unavailable'}</td>
-      <td>${nearby.length ? delta : '—'}</td></tr>`;
+      <td>${formatNumber(builtValue, 2)}${unit}</td><td>${delta}</td></tr>`;
   }).join('');
   target.innerHTML = `
     <p><strong>${escapeHtml(fixture.id)}</strong> · same fixture, dimming, and ground grid</p>
@@ -777,5 +763,6 @@ function renderBuildingExperiment(geometry, buildingTraces, openTraces) {
         <tbody>${rowsHtml}</tbody>
       </table>
     </div>
+    ${nearby.length ? '' : '<p>No footprints are loaded near this fixture, so both columns use the same open-ground physics.</p>'}
     <p>Shadow fraction counts sampled ground cells equally. Upward visibility is a geometric sample. Use Paired Study for reflected light and upward flux.</p>`;
 }

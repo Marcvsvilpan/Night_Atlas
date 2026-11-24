@@ -1,7 +1,7 @@
 import { runStudy, STUDY_VERSION } from '../js/study.js';
 import { validateScene } from '../js/study-scene.js';
 import { measurementHeight, validateGround } from '../js/study-validate.js';
-import { overlappingBuildings, utmPoint } from './project-geometry.mjs';
+import { utmPoint } from './project-geometry.mjs';
 import { args, atomicWrite, command, csv, json, numeric, parseCsv, pretty, problem, readInput } from './project-io.mjs';
 
 const usage = 'npm run validate -- (--study study.json | --scene scene.json [--settings settings.json]) --measurements measurements.csv --arm flat|occlusion|reflection --out directory';
@@ -22,9 +22,6 @@ await command(async () => {
   }
   const source = options.scene ? await json(options.scene) : study.manifest.scene;
   const scene = validateScene(source);
-  const pair = overlappingBuildings(scene.buildings);
-  if (pair) throw problem('OVERLAPPING_SOLIDS', 'Buildings overlap in footprint and height.', options.scene ?? options.study,
-    'Fix the building geometry and re-run the import.', pair);
   const measurements = await readInput(options.measurements, text => parseCsv(text, columns).map((row, i) => {
     try {
       const xM = numeric(row.x_m, 'x_m'), yM = numeric(row.y_m, 'y_m');
