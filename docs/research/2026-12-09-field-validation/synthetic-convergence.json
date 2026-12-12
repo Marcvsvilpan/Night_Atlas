@@ -1,0 +1,328 @@
+{
+  "dataKind": "synthetic",
+  "predictionVersion": "surface-glow/2-field",
+  "seed": null,
+  "note": "Apply the pilot-frozen absolute numerical budget; no automatic accuracy or convergence claim.",
+  "runs": [
+    {
+      "numerical": {
+        "rings": 4,
+        "sectors": 16,
+        "cells": 4,
+        "subdivisions": 256
+      },
+      "predictions": [
+        {
+          "session": "synthetic-night",
+          "pair": "pair-1",
+          "baseline": {
+            "total": 2.2101086153944244e-10,
+            "direct": 0
+          },
+          "alternative": {
+            "total": 0,
+            "direct": 0
+          },
+          "change": -2.2101086153944244e-10,
+          "directChange": 0
+        }
+      ]
+    },
+    {
+      "numerical": {
+        "rings": 4,
+        "sectors": 16,
+        "cells": 4,
+        "subdivisions": 512
+      },
+      "predictions": [
+        {
+          "session": "synthetic-night",
+          "pair": "pair-1",
+          "baseline": {
+            "total": 2.2101086153341126e-10,
+            "direct": 0
+          },
+          "alternative": {
+            "total": 0,
+            "direct": 0
+          },
+          "change": -2.2101086153341126e-10,
+          "directChange": 0
+        }
+      ]
+    },
+    {
+      "numerical": {
+        "rings": 4,
+        "sectors": 16,
+        "cells": 4,
+        "subdivisions": 1024
+      },
+      "predictions": [
+        {
+          "session": "synthetic-night",
+          "pair": "pair-1",
+          "baseline": {
+            "total": 2.2101086153303425e-10,
+            "direct": 0
+          },
+          "alternative": {
+            "total": 0,
+            "direct": 0
+          },
+          "change": -2.2101086153303425e-10,
+          "directChange": 0
+        }
+      ]
+    },
+    {
+      "numerical": {
+        "rings": 4,
+        "sectors": 16,
+        "cells": 8,
+        "subdivisions": 256
+      },
+      "predictions": [
+        {
+          "session": "synthetic-night",
+          "pair": "pair-1",
+          "baseline": {
+            "total": 2.192779286745611e-10,
+            "direct": 0
+          },
+          "alternative": {
+            "total": 0,
+            "direct": 0
+          },
+          "change": -2.192779286745611e-10,
+          "directChange": 0
+        }
+      ]
+    },
+    {
+      "numerical": {
+        "rings": 4,
+        "sectors": 16,
+        "cells": 16,
+        "subdivisions": 256
+      },
+      "predictions": [
+        {
+          "session": "synthetic-night",
+          "pair": "pair-1",
+          "baseline": {
+            "total": 2.188508393658104e-10,
+            "direct": 0
+          },
+          "alternative": {
+            "total": 0,
+            "direct": 0
+          },
+          "change": -2.188508393658104e-10,
+          "directChange": 0
+        }
+      ]
+    },
+    {
+      "numerical": {
+        "rings": 8,
+        "sectors": 32,
+        "cells": 4,
+        "subdivisions": 256
+      },
+      "predictions": [
+        {
+          "session": "synthetic-night",
+          "pair": "pair-1",
+          "baseline": {
+            "total": 2.2101086153944237e-10,
+            "direct": 0
+          },
+          "alternative": {
+            "total": 0,
+            "direct": 0
+          },
+          "change": -2.2101086153944237e-10,
+          "directChange": 0
+        }
+      ]
+    },
+    {
+      "numerical": {
+        "rings": 16,
+        "sectors": 64,
+        "cells": 4,
+        "subdivisions": 256
+      },
+      "predictions": [
+        {
+          "session": "synthetic-night",
+          "pair": "pair-1",
+          "baseline": {
+            "total": 2.2101086153944219e-10,
+            "direct": 0
+          },
+          "alternative": {
+            "total": 0,
+            "direct": 0
+          },
+          "change": -2.2101086153944219e-10,
+          "directChange": 0
+        }
+      ]
+    },
+    {
+      "numerical": {
+        "rings": 8,
+        "sectors": 32,
+        "cells": 8,
+        "subdivisions": 512
+      },
+      "predictions": [
+        {
+          "session": "synthetic-night",
+          "pair": "pair-1",
+          "baseline": {
+            "total": 2.192779286685768e-10,
+            "direct": 0
+          },
+          "alternative": {
+            "total": 0,
+            "direct": 0
+          },
+          "change": -2.192779286685768e-10,
+          "directChange": 0
+        }
+      ]
+    }
+  ],
+  "differences": [
+    {
+      "numerical": {
+        "rings": 4,
+        "sectors": 16,
+        "cells": 4,
+        "subdivisions": 512
+      },
+      "rows": [
+        {
+          "session": "synthetic-night",
+          "pair": "pair-1",
+          "changeWm2sr": 6.031180641277263e-21,
+          "directChangeWm2sr": 0,
+          "baselineWm2sr": -6.031180641277263e-21,
+          "alternativeWm2sr": 0
+        }
+      ]
+    },
+    {
+      "numerical": {
+        "rings": 4,
+        "sectors": 16,
+        "cells": 4,
+        "subdivisions": 1024
+      },
+      "rows": [
+        {
+          "session": "synthetic-night",
+          "pair": "pair-1",
+          "changeWm2sr": 6.408194054842448e-21,
+          "directChangeWm2sr": 0,
+          "baselineWm2sr": -6.408194054842448e-21,
+          "alternativeWm2sr": 0
+        }
+      ]
+    },
+    {
+      "numerical": {
+        "rings": 4,
+        "sectors": 16,
+        "cells": 8,
+        "subdivisions": 256
+      },
+      "rows": [
+        {
+          "session": "synthetic-night",
+          "pair": "pair-1",
+          "changeWm2sr": 1.7329328648813492e-12,
+          "directChangeWm2sr": 0,
+          "baselineWm2sr": -1.7329328648813492e-12,
+          "alternativeWm2sr": 0
+        }
+      ]
+    },
+    {
+      "numerical": {
+        "rings": 4,
+        "sectors": 16,
+        "cells": 16,
+        "subdivisions": 256
+      },
+      "rows": [
+        {
+          "session": "synthetic-night",
+          "pair": "pair-1",
+          "changeWm2sr": 2.160022173632056e-12,
+          "directChangeWm2sr": 0,
+          "baselineWm2sr": -2.160022173632056e-12,
+          "alternativeWm2sr": 0
+        }
+      ]
+    },
+    {
+      "numerical": {
+        "rings": 8,
+        "sectors": 32,
+        "cells": 4,
+        "subdivisions": 256
+      },
+      "rows": [
+        {
+          "session": "synthetic-night",
+          "pair": "pair-1",
+          "changeWm2sr": 7.754818242684634e-26,
+          "directChangeWm2sr": 0,
+          "baselineWm2sr": -7.754818242684634e-26,
+          "alternativeWm2sr": 0
+        }
+      ]
+    },
+    {
+      "numerical": {
+        "rings": 16,
+        "sectors": 64,
+        "cells": 4,
+        "subdivisions": 256
+      },
+      "rows": [
+        {
+          "session": "synthetic-night",
+          "pair": "pair-1",
+          "changeWm2sr": 2.5849394142282115e-25,
+          "directChangeWm2sr": 0,
+          "baselineWm2sr": -2.5849394142282115e-25,
+          "alternativeWm2sr": 0
+        }
+      ]
+    },
+    {
+      "numerical": {
+        "rings": 8,
+        "sectors": 32,
+        "cells": 8,
+        "subdivisions": 512
+      },
+      "rows": [
+        {
+          "session": "synthetic-night",
+          "pair": "pair-1",
+          "changeWm2sr": 1.732932870865639e-12,
+          "directChangeWm2sr": 0,
+          "baselineWm2sr": -1.732932870865639e-12,
+          "alternativeWm2sr": 0
+        }
+      ]
+    }
+  ]
+}

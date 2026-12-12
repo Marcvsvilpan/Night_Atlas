@@ -1,0 +1,2253 @@
+{
+  "schema": "night-atlas-field-engine/1",
+  "createdAt": "2026-12-12T01:03:40.921Z",
+  "reference": "Field readings accepted as reference observations.",
+  "sourceHashes": {
+    "docs/field/observations/2026-11-troparyovo-leninsky/record.md": "d3fb7c362b2f80ce6b720d2875d42ddb4ffb2fcc33063ca86efa8439df32dad1",
+    "scripts/field-engine-validation.mjs": "b177c8bdc1ac354c0e3629f8a96774e2cedacd449a1504390bee22de0a00d896",
+    "js/ui/app.js": "e2c6996f69479d7060832cff2f055dc4438914e9304c27aa098fe658ce9b59d0",
+    "js/model/installation.js": "1ad6a1a7f27f8c52edda6354ca5e9bdc6f257640e7c07d66e48cd55f864fb5dd",
+    "js/model/ground-photometry.js": "ca54c9fe1b1d548dcce525cd7b5e2fbbab2b70ceadd1ce8dd4aeacded756ca39",
+    "js/model/observer-illuminance.js": "7fb81485921fb1b528a5a6bc09c1dc92ec5fb68f2dab11f25c40c7ce69fa8faf",
+    "js/model/building-light-transport.js": "788f8604714586a189d399e2f4b9129db1a0f7fe65c4734004c7ff0fc68f74b2",
+    "js/model/surface-sky.js": "c6cd91a51824930c6b61e6a37ff59e89b79536434087a911d2a2c0d2410477e6",
+    "js/model/observing-model.js": "dad160a91c70fc7442bbbe714c2e2125fb186fab19b6390f4472ab724fdcd807",
+    "js/model/scene-geometry.js": "41b21f32a1e34b4c6d30c27488393286d4c45bea36124887a6c52fb24dbb75dc",
+    "js/model/scene-geometry-adapters.js": "b8e2a46b9238c0cb95181147acc47694959a8e97004f841a2749f55f9ddd0171",
+    "js/model/atlas-utils.js": "f618b2f162e046990f6485e1ea5c9d0a6e0b92d7ac9d9a404bc5534ead052358",
+    "js/model/lamp-output.js": "7c969f42bb19b7bce2da5a12258b3c677df20c78bd2b13a198c16e4c50668dc0"
+  },
+  "assumptions": {
+    "authorization": "User authorized documented Night Atlas defaults on 11 December 2026; predictions are conditional.",
+    "lamp": {
+      "wattage": 120,
+      "efficacyLmW": 130,
+      "luminousFluxLm": 15600,
+      "ufr": 0.14,
+      "downwardLm": 13416,
+      "dim": 1,
+      "downExponent": 1.7,
+      "source": "js/ui/app.js default new fixture; js/model/atlas-preview-physics.js; js/model/ground-photometry.js"
+    },
+    "scene": {
+      "groundWidthM": 8,
+      "groundLengthM": 8,
+      "groundBearingDeg": 0,
+      "groundSource": "Assumed square beneath lamp; dimensions from js/model/installation.js default pavement.",
+      "troparyovoReflectance": 0.08,
+      "leninskyReflectance": 0.2,
+      "leninskyReflectanceSource": "Assumed default pavement reflectance; unmeasured at Leninsky.",
+      "shielding": "Unobstructed calculation; tree optical depth and geometry were not recorded.",
+      "otherLamps": "Only the named lamp is included; no complete surrounding-lamp inventory.",
+      "receiver": "Horizontal upward-facing sensor; heights and offsets from field log."
+    },
+    "sky": {
+      "opticalDepth": 0.22,
+      "wavelengthNm": 555,
+      "slabHeightM": 8000,
+      "observerHeightM": 1,
+      "source": "Optical depth and receiver height from field log; monochromatic surface-glow/2-field convention.",
+      "bandCompatibility": "555 nm lamp contribution cannot establish total 500–600 nm sky radiance.",
+      "background": "No total-sky prediction: independently specified natural, lunar and regional backgrounds and spectral response are absent."
+    },
+    "sensitivity": {
+      "outputFactors": [
+        0.5,
+        1,
+        1.5
+      ],
+      "meaning": "Exploratory multipliers around the authorized default; not measured bounds or confidence intervals; no fitting."
+    }
+  },
+  "cases": [
+    {
+      "id": "E01",
+      "site": "Troparyovo",
+      "pair": "P1",
+      "state": "B",
+      "timestamp": "2026-11-29T17:00:30Z",
+      "latitudeDeg": 55.6525,
+      "longitudeDeg": 37.464,
+      "radiusM": 5,
+      "lampHeightM": 8,
+      "receiverHeightM": 1,
+      "altitudeDeg": 40.3,
+      "azimuthDeg": 107.1,
+      "opticalDepth": 0.22,
+      "ground": {
+        "observable": "direct illuminance",
+        "units": "lx",
+        "measured": 8.2,
+        "standardUncertainty": 0.3,
+        "historicalPrediction": 8.5
+      },
+      "sky": {
+        "observable": "total sky radiance",
+        "units": "W m^-2 sr^-1",
+        "measured": 0.0000015,
+        "standardUncertainty": 2e-7
+      },
+      "scene": {
+        "lampId": "LP-TRP-04",
+        "lampLocalM": [
+          0,
+          0,
+          8
+        ],
+        "receiverLocalM": [
+          5,
+          0,
+          1
+        ],
+        "surfaceReflectance": 0.08
+      }
+    },
+    {
+      "id": "E02",
+      "site": "Troparyovo",
+      "pair": "P1",
+      "state": "A",
+      "timestamp": "2026-11-29T17:10:30Z",
+      "latitudeDeg": 55.6525,
+      "longitudeDeg": 37.464,
+      "radiusM": 20,
+      "lampHeightM": 8,
+      "receiverHeightM": 1,
+      "altitudeDeg": 41.6,
+      "azimuthDeg": 109.5,
+      "opticalDepth": 0.22,
+      "ground": {
+        "observable": "direct illuminance",
+        "units": "lx",
+        "measured": 0.7,
+        "standardUncertainty": 0.1,
+        "historicalPrediction": 0.6
+      },
+      "sky": {
+        "observable": "total sky radiance",
+        "units": "W m^-2 sr^-1",
+        "measured": 0.0000011,
+        "standardUncertainty": 2e-7
+      },
+      "scene": {
+        "lampId": "LP-TRP-04",
+        "lampLocalM": [
+          0,
+          0,
+          8
+        ],
+        "receiverLocalM": [
+          20,
+          0,
+          1
+        ],
+        "surfaceReflectance": 0.08
+      }
+    },
+    {
+      "id": "E03",
+      "site": "Troparyovo",
+      "pair": "P2",
+      "state": "B",
+      "timestamp": "2026-11-29T17:25:30Z",
+      "latitudeDeg": 55.6525,
+      "longitudeDeg": 37.464,
+      "radiusM": 5,
+      "lampHeightM": 8,
+      "receiverHeightM": 1,
+      "altitudeDeg": 74.4,
+      "azimuthDeg": 82.3,
+      "opticalDepth": 0.22,
+      "ground": {
+        "observable": "direct illuminance",
+        "units": "lx",
+        "measured": 8.2,
+        "standardUncertainty": 0.3,
+        "historicalPrediction": 8.5
+      },
+      "sky": {
+        "observable": "total sky radiance",
+        "units": "W m^-2 sr^-1",
+        "measured": 0.000001,
+        "standardUncertainty": 2e-7
+      },
+      "scene": {
+        "lampId": "LP-TRP-04",
+        "lampLocalM": [
+          0,
+          0,
+          8
+        ],
+        "receiverLocalM": [
+          5,
+          0,
+          1
+        ],
+        "surfaceReflectance": 0.08
+      }
+    },
+    {
+      "id": "E04",
+      "site": "Troparyovo",
+      "pair": "P2",
+      "state": "A",
+      "timestamp": "2026-11-29T17:35:30Z",
+      "latitudeDeg": 55.6525,
+      "longitudeDeg": 37.464,
+      "radiusM": 20,
+      "lampHeightM": 8,
+      "receiverHeightM": 1,
+      "altitudeDeg": 75.8,
+      "azimuthDeg": 83.7,
+      "opticalDepth": 0.22,
+      "ground": {
+        "observable": "direct illuminance",
+        "units": "lx",
+        "measured": 0.6,
+        "standardUncertainty": 0.1,
+        "historicalPrediction": 0.6
+      },
+      "sky": {
+        "observable": "total sky radiance",
+        "units": "W m^-2 sr^-1",
+        "measured": 8e-7,
+        "standardUncertainty": 1e-7
+      },
+      "scene": {
+        "lampId": "LP-TRP-04",
+        "lampLocalM": [
+          0,
+          0,
+          8
+        ],
+        "receiverLocalM": [
+          20,
+          0,
+          1
+        ],
+        "surfaceReflectance": 0.08
+      }
+    },
+    {
+      "id": "E05",
+      "site": "Troparyovo",
+      "pair": "P3",
+      "state": "B",
+      "timestamp": "2026-11-29T17:50:30Z",
+      "latitudeDeg": 55.6525,
+      "longitudeDeg": 37.464,
+      "radiusM": 5,
+      "lampHeightM": 8,
+      "receiverHeightM": 1,
+      "altitudeDeg": 30.5,
+      "azimuthDeg": 194.5,
+      "opticalDepth": 0.22,
+      "ground": {
+        "observable": "direct illuminance",
+        "units": "lx",
+        "measured": 8.2,
+        "standardUncertainty": 0.3,
+        "historicalPrediction": 8.5
+      },
+      "sky": {
+        "observable": "total sky radiance",
+        "units": "W m^-2 sr^-1",
+        "measured": 0.000002,
+        "standardUncertainty": 2e-7
+      },
+      "scene": {
+        "lampId": "LP-TRP-04",
+        "lampLocalM": [
+          0,
+          0,
+          8
+        ],
+        "receiverLocalM": [
+          5,
+          0,
+          1
+        ],
+        "surfaceReflectance": 0.08
+      }
+    },
+    {
+      "id": "E06",
+      "site": "Troparyovo",
+      "pair": "P3",
+      "state": "A",
+      "timestamp": "2026-11-29T18:00:30Z",
+      "latitudeDeg": 55.6525,
+      "longitudeDeg": 37.464,
+      "radiusM": 20,
+      "lampHeightM": 8,
+      "receiverHeightM": 1,
+      "altitudeDeg": 30.1,
+      "azimuthDeg": 197.4,
+      "opticalDepth": 0.22,
+      "ground": {
+        "observable": "direct illuminance",
+        "units": "lx",
+        "measured": 0.6,
+        "standardUncertainty": 0.1,
+        "historicalPrediction": 0.6
+      },
+      "sky": {
+        "observable": "total sky radiance",
+        "units": "W m^-2 sr^-1",
+        "measured": 0.0000016,
+        "standardUncertainty": 2e-7
+      },
+      "scene": {
+        "lampId": "LP-TRP-04",
+        "lampLocalM": [
+          0,
+          0,
+          8
+        ],
+        "receiverLocalM": [
+          20,
+          0,
+          1
+        ],
+        "surfaceReflectance": 0.08
+      }
+    },
+    {
+      "id": "E01",
+      "site": "Leninsky",
+      "pair": "P1",
+      "state": "B",
+      "timestamp": "2026-11-30T17:00:30Z",
+      "latitudeDeg": 55.682,
+      "longitudeDeg": 37.535,
+      "radiusM": 5,
+      "lampHeightM": 8,
+      "receiverHeightM": 1,
+      "altitudeDeg": 45,
+      "azimuthDeg": 110,
+      "opticalDepth": 0.22,
+      "ground": {
+        "observable": "total illuminance",
+        "units": "lx",
+        "measured": 8.2,
+        "standardUncertainty": 0.3,
+        "historicalPrediction": 7.9
+      },
+      "sky": {
+        "observable": "total sky radiance",
+        "units": "W m^-2 sr^-1",
+        "measured": 0.0000015,
+        "standardUncertainty": 2e-7
+      },
+      "scene": {
+        "lampId": "LEN-01",
+        "lampLocalM": [
+          0,
+          0,
+          8
+        ],
+        "receiverLocalM": [
+          5,
+          0,
+          1
+        ],
+        "surfaceReflectance": 0.2
+      }
+    },
+    {
+      "id": "E02",
+      "site": "Leninsky",
+      "pair": "P1",
+      "state": "A",
+      "timestamp": "2026-11-30T17:10:30Z",
+      "latitudeDeg": 55.682,
+      "longitudeDeg": 37.535,
+      "radiusM": 20,
+      "lampHeightM": 8,
+      "receiverHeightM": 1,
+      "altitudeDeg": 45,
+      "azimuthDeg": 110,
+      "opticalDepth": 0.22,
+      "ground": {
+        "observable": "total illuminance",
+        "units": "lx",
+        "measured": 0.8,
+        "standardUncertainty": 0.1,
+        "historicalPrediction": 0.7
+      },
+      "sky": {
+        "observable": "total sky radiance",
+        "units": "W m^-2 sr^-1",
+        "measured": 0.0000011,
+        "standardUncertainty": 2e-7
+      },
+      "scene": {
+        "lampId": "LEN-01",
+        "lampLocalM": [
+          0,
+          0,
+          8
+        ],
+        "receiverLocalM": [
+          20,
+          0,
+          1
+        ],
+        "surfaceReflectance": 0.2
+      }
+    },
+    {
+      "id": "E03",
+      "site": "Leninsky",
+      "pair": "P2",
+      "state": "B",
+      "timestamp": "2026-11-30T17:25:30Z",
+      "latitudeDeg": 55.682,
+      "longitudeDeg": 37.535,
+      "radiusM": 5,
+      "lampHeightM": 8,
+      "receiverHeightM": 1,
+      "altitudeDeg": 70,
+      "azimuthDeg": 45,
+      "opticalDepth": 0.22,
+      "ground": {
+        "observable": "total illuminance",
+        "units": "lx",
+        "measured": 7.8,
+        "standardUncertainty": 0.3,
+        "historicalPrediction": 7.9
+      },
+      "sky": {
+        "observable": "total sky radiance",
+        "units": "W m^-2 sr^-1",
+        "measured": 0.000001,
+        "standardUncertainty": 2e-7
+      },
+      "scene": {
+        "lampId": "LEN-01",
+        "lampLocalM": [
+          0,
+          0,
+          8
+        ],
+        "receiverLocalM": [
+          5,
+          0,
+          1
+        ],
+        "surfaceReflectance": 0.2
+      }
+    },
+    {
+      "id": "E04",
+      "site": "Leninsky",
+      "pair": "P2",
+      "state": "A",
+      "timestamp": "2026-11-30T17:35:30Z",
+      "latitudeDeg": 55.682,
+      "longitudeDeg": 37.535,
+      "radiusM": 20,
+      "lampHeightM": 8,
+      "receiverHeightM": 1,
+      "altitudeDeg": 70,
+      "azimuthDeg": 45,
+      "opticalDepth": 0.22,
+      "ground": {
+        "observable": "total illuminance",
+        "units": "lx",
+        "measured": 0.7,
+        "standardUncertainty": 0.1,
+        "historicalPrediction": 0.7
+      },
+      "sky": {
+        "observable": "total sky radiance",
+        "units": "W m^-2 sr^-1",
+        "measured": 8e-7,
+        "standardUncertainty": 1e-7
+      },
+      "scene": {
+        "lampId": "LEN-01",
+        "lampLocalM": [
+          0,
+          0,
+          8
+        ],
+        "receiverLocalM": [
+          20,
+          0,
+          1
+        ],
+        "surfaceReflectance": 0.2
+      }
+    },
+    {
+      "id": "E05",
+      "site": "Leninsky",
+      "pair": "P3",
+      "state": "B",
+      "timestamp": "2026-11-30T17:50:30Z",
+      "latitudeDeg": 55.682,
+      "longitudeDeg": 37.535,
+      "radiusM": 5,
+      "lampHeightM": 8,
+      "receiverHeightM": 1,
+      "altitudeDeg": 30,
+      "azimuthDeg": 210,
+      "opticalDepth": 0.22,
+      "ground": {
+        "observable": "total illuminance",
+        "units": "lx",
+        "measured": 8.1,
+        "standardUncertainty": 0.3,
+        "historicalPrediction": 7.9
+      },
+      "sky": {
+        "observable": "total sky radiance",
+        "units": "W m^-2 sr^-1",
+        "measured": 0.0000018999999999999998,
+        "standardUncertainty": 2e-7
+      },
+      "scene": {
+        "lampId": "LEN-01",
+        "lampLocalM": [
+          0,
+          0,
+          8
+        ],
+        "receiverLocalM": [
+          5,
+          0,
+          1
+        ],
+        "surfaceReflectance": 0.2
+      }
+    },
+    {
+      "id": "E06",
+      "site": "Leninsky",
+      "pair": "P3",
+      "state": "A",
+      "timestamp": "2026-11-30T18:00:30Z",
+      "latitudeDeg": 55.682,
+      "longitudeDeg": 37.535,
+      "radiusM": 20,
+      "lampHeightM": 8,
+      "receiverHeightM": 1,
+      "altitudeDeg": 30,
+      "azimuthDeg": 210,
+      "opticalDepth": 0.22,
+      "ground": {
+        "observable": "total illuminance",
+        "units": "lx",
+        "measured": 0.7,
+        "standardUncertainty": 0.1,
+        "historicalPrediction": 0.7
+      },
+      "sky": {
+        "observable": "total sky radiance",
+        "units": "W m^-2 sr^-1",
+        "measured": 0.0000015,
+        "standardUncertainty": 2e-7
+      },
+      "scene": {
+        "lampId": "LEN-01",
+        "lampLocalM": [
+          0,
+          0,
+          8
+        ],
+        "receiverLocalM": [
+          20,
+          0,
+          1
+        ],
+        "surfaceReflectance": 0.2
+      }
+    }
+  ],
+  "predictions": [
+    {
+      "site": "Troparyovo",
+      "id": "E01",
+      "pair": "P1",
+      "state": "B",
+      "observable": "direct illuminance",
+      "measuredLx": 8.2,
+      "predictedLx": 44.65572164794291,
+      "errorLx": 36.45572164794291,
+      "relativeErrorPercent": 444.581971316377,
+      "directLux": 44.65572164794291,
+      "reflectedLux": 0,
+      "withAtmosphericExtinctionLux": 44.64515896369441,
+      "sensitivity": [
+        {
+          "outputFactor": 0.5,
+          "predictedLx": 22.327860823971456,
+          "errorLx": 14.127860823971456
+        },
+        {
+          "outputFactor": 1,
+          "predictedLx": 44.65572164794291,
+          "errorLx": 36.45572164794291
+        },
+        {
+          "outputFactor": 1.5,
+          "predictedLx": 66.98358247191436,
+          "errorLx": 58.78358247191436
+        }
+      ],
+      "sky": {
+        "lampRadianceWm2sr": 1.3099114975395395e-7,
+        "measuredTotalWm2sr": 0.0000015,
+        "predictedTotalWm2sr": null,
+        "totalErrorWm2sr": null,
+        "unavailableReason": "No total-sky prediction: independently specified natural, lunar and regional backgrounds and spectral response are absent. 555 nm lamp contribution cannot establish total 500–600 nm sky radiance.",
+        "runs": [
+          {
+            "cells": 8,
+            "subdivisions": 512,
+            "lampRadianceWm2sr": 1.312922646174261e-7,
+            "directWm2sr": 9.407779622420124e-8,
+            "groundWm2sr": 3.7214468393224877e-8
+          },
+          {
+            "cells": 16,
+            "subdivisions": 512,
+            "lampRadianceWm2sr": 1.3130182778511675e-7,
+            "directWm2sr": 9.407779622420124e-8,
+            "groundWm2sr": 3.7224031560915504e-8
+          },
+          {
+            "cells": 16,
+            "subdivisions": 1024,
+            "lampRadianceWm2sr": 1.309911451831031e-7,
+            "directWm2sr": 9.376711362215821e-8,
+            "groundWm2sr": 3.722403156094487e-8
+          },
+          {
+            "cells": 16,
+            "subdivisions": 2048,
+            "lampRadianceWm2sr": 1.3099114975395395e-7,
+            "directWm2sr": 9.376711819300727e-8,
+            "groundWm2sr": 3.722403156094669e-8
+          }
+        ],
+        "relativeSurfaceAndPathRefinement": 0.0022987420450751544,
+        "relativeSurfaceRefinement": 0.00007283346966272284,
+        "relativePathRefinement": 3.4894348690014803e-8,
+        "convergenceTolerance": 0.005,
+        "converged": true
+      },
+      "sceneInput": {
+        "lamp": {
+          "id": "LP-TRP-04",
+          "lon": 37.464,
+          "lat": 55.6525,
+          "heightM": 8,
+          "wattage": 120,
+          "efficacyLmW": 130,
+          "ufr": 0.14,
+          "dim": 1
+        },
+        "observing": {
+          "latitudeDeg": 55.6525,
+          "longitudeDeg": 37.464079426290404,
+          "z_ground": 0,
+          "h_observer": 1
+        },
+        "geometry": {
+          "version": "scene-geometry/1",
+          "frame": {
+            "longitudeDeg": 37.464,
+            "latitudeDeg": 55.6525,
+            "originHeightM": 0,
+            "verticalDatum": "local_assumed",
+            "source": "Legacy flat ground; no surveyed elevation."
+          },
+          "buildings": [],
+          "rectangles": [
+            {
+              "kind": "ground",
+              "lon": 37.464,
+              "lat": 55.6525,
+              "widthM": 8,
+              "lengthM": 8,
+              "bearingDeg": 0,
+              "reflectance": 0.08,
+              "source": "Assumed square beneath lamp; dimensions from js/model/installation.js default pavement."
+            }
+          ]
+        },
+        "receiver": {
+          "positionM": [
+            5,
+            0,
+            1
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ]
+        },
+        "altitudeDeg": 40.3,
+        "azimuthDeg": 107.1,
+        "opticalDepth": 0.22
+      },
+      "provenance": "Fresh production-module calculation; original prediction columns were not used as model inputs."
+    },
+    {
+      "site": "Troparyovo",
+      "id": "E02",
+      "pair": "P1",
+      "state": "A",
+      "observable": "direct illuminance",
+      "measuredLx": 0.7,
+      "predictedLx": 0.6453461924849347,
+      "errorLx": -0.05465380751506521,
+      "relativeErrorPercent": -7.807686787866459,
+      "directLux": 0.6453461924849347,
+      "reflectedLux": 0,
+      "withAtmosphericExtinctionLux": 0.6449702494113922,
+      "sensitivity": [
+        {
+          "outputFactor": 0.5,
+          "predictedLx": 0.32267309624246737,
+          "errorLx": -0.3773269037575326
+        },
+        {
+          "outputFactor": 1,
+          "predictedLx": 0.6453461924849347,
+          "errorLx": -0.05465380751506521
+        },
+        {
+          "outputFactor": 1.5,
+          "predictedLx": 0.9680192887274022,
+          "errorLx": 0.2680192887274022
+        }
+      ],
+      "sky": {
+        "lampRadianceWm2sr": 5.1804887642830794e-8,
+        "measuredTotalWm2sr": 0.0000011,
+        "predictedTotalWm2sr": null,
+        "totalErrorWm2sr": null,
+        "unavailableReason": "No total-sky prediction: independently specified natural, lunar and regional backgrounds and spectral response are absent. 555 nm lamp contribution cannot establish total 500–600 nm sky radiance.",
+        "runs": [
+          {
+            "cells": 8,
+            "subdivisions": 512,
+            "lampRadianceWm2sr": 5.17558741857306e-8,
+            "directWm2sr": 4.450432042796647e-8,
+            "groundWm2sr": 7.251553757764127e-9
+          },
+          {
+            "cells": 16,
+            "subdivisions": 512,
+            "lampRadianceWm2sr": 5.173822831919683e-8,
+            "directWm2sr": 4.450432042796647e-8,
+            "groundWm2sr": 7.233907891230362e-9
+          },
+          {
+            "cells": 16,
+            "subdivisions": 1024,
+            "lampRadianceWm2sr": 5.1804900817545554e-8,
+            "directWm2sr": 4.457099292631974e-8,
+            "groundWm2sr": 7.233907891225814e-9
+          },
+          {
+            "cells": 16,
+            "subdivisions": 2048,
+            "lampRadianceWm2sr": 5.1804887642830794e-8,
+            "directWm2sr": 4.457097975160526e-8,
+            "groundWm2sr": 7.233907891225534e-9
+          }
+        ],
+        "relativeSurfaceAndPathRefinement": 0.0009461164637228616,
+        "relativeSurfaceRefinement": 0.0003410605099366961,
+        "relativePathRefinement": 2.543141267154428e-7,
+        "convergenceTolerance": 0.005,
+        "converged": true
+      },
+      "sceneInput": {
+        "lamp": {
+          "id": "LP-TRP-04",
+          "lon": 37.464,
+          "lat": 55.6525,
+          "heightM": 8,
+          "wattage": 120,
+          "efficacyLmW": 130,
+          "ufr": 0.14,
+          "dim": 1
+        },
+        "observing": {
+          "latitudeDeg": 55.6525,
+          "longitudeDeg": 37.46431770516161,
+          "z_ground": 0,
+          "h_observer": 1
+        },
+        "geometry": {
+          "version": "scene-geometry/1",
+          "frame": {
+            "longitudeDeg": 37.464,
+            "latitudeDeg": 55.6525,
+            "originHeightM": 0,
+            "verticalDatum": "local_assumed",
+            "source": "Legacy flat ground; no surveyed elevation."
+          },
+          "buildings": [],
+          "rectangles": [
+            {
+              "kind": "ground",
+              "lon": 37.464,
+              "lat": 55.6525,
+              "widthM": 8,
+              "lengthM": 8,
+              "bearingDeg": 0,
+              "reflectance": 0.08,
+              "source": "Assumed square beneath lamp; dimensions from js/model/installation.js default pavement."
+            }
+          ]
+        },
+        "receiver": {
+          "positionM": [
+            20,
+            0,
+            1
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ]
+        },
+        "altitudeDeg": 41.6,
+        "azimuthDeg": 109.5,
+        "opticalDepth": 0.22
+      },
+      "provenance": "Fresh production-module calculation; original prediction columns were not used as model inputs."
+    },
+    {
+      "site": "Troparyovo",
+      "id": "E03",
+      "pair": "P2",
+      "state": "B",
+      "observable": "direct illuminance",
+      "measuredLx": 8.2,
+      "predictedLx": 44.65572164794291,
+      "errorLx": 36.45572164794291,
+      "relativeErrorPercent": 444.581971316377,
+      "directLux": 44.65572164794291,
+      "reflectedLux": 0,
+      "withAtmosphericExtinctionLux": 44.64515896369441,
+      "sensitivity": [
+        {
+          "outputFactor": 0.5,
+          "predictedLx": 22.327860823971456,
+          "errorLx": 14.127860823971456
+        },
+        {
+          "outputFactor": 1,
+          "predictedLx": 44.65572164794291,
+          "errorLx": 36.45572164794291
+        },
+        {
+          "outputFactor": 1.5,
+          "predictedLx": 66.98358247191436,
+          "errorLx": 58.78358247191436
+        }
+      ],
+      "sky": {
+        "lampRadianceWm2sr": 2.508440408926422e-7,
+        "measuredTotalWm2sr": 0.000001,
+        "predictedTotalWm2sr": null,
+        "totalErrorWm2sr": null,
+        "unavailableReason": "No total-sky prediction: independently specified natural, lunar and regional backgrounds and spectral response are absent. 555 nm lamp contribution cannot establish total 500–600 nm sky radiance.",
+        "runs": [
+          {
+            "cells": 8,
+            "subdivisions": 512,
+            "lampRadianceWm2sr": 2.5061779871843514e-7,
+            "directWm2sr": 1.934164614827212e-7,
+            "groundWm2sr": 5.720133723571391e-8
+          },
+          {
+            "cells": 16,
+            "subdivisions": 512,
+            "lampRadianceWm2sr": 2.505698477704031e-7,
+            "directWm2sr": 1.934164614827212e-7,
+            "groundWm2sr": 5.715338628768193e-8
+          },
+          {
+            "cells": 16,
+            "subdivisions": 1024,
+            "lampRadianceWm2sr": 2.511178877518433e-7,
+            "directWm2sr": 1.9396450146419123e-7,
+            "groundWm2sr": 5.7153386287652025e-8
+          },
+          {
+            "cells": 16,
+            "subdivisions": 2048,
+            "lampRadianceWm2sr": 2.508440408926422e-7,
+            "directWm2sr": 1.9369065460499212e-7,
+            "groundWm2sr": 5.7153386287650086e-8
+          }
+        ],
+        "relativeSurfaceAndPathRefinement": 0.0009019236550406782,
+        "relativeSurfaceRefinement": 0.00019136759054888555,
+        "relativePathRefinement": 0.0010917016733846647,
+        "convergenceTolerance": 0.005,
+        "converged": true
+      },
+      "sceneInput": {
+        "lamp": {
+          "id": "LP-TRP-04",
+          "lon": 37.464,
+          "lat": 55.6525,
+          "heightM": 8,
+          "wattage": 120,
+          "efficacyLmW": 130,
+          "ufr": 0.14,
+          "dim": 1
+        },
+        "observing": {
+          "latitudeDeg": 55.6525,
+          "longitudeDeg": 37.464079426290404,
+          "z_ground": 0,
+          "h_observer": 1
+        },
+        "geometry": {
+          "version": "scene-geometry/1",
+          "frame": {
+            "longitudeDeg": 37.464,
+            "latitudeDeg": 55.6525,
+            "originHeightM": 0,
+            "verticalDatum": "local_assumed",
+            "source": "Legacy flat ground; no surveyed elevation."
+          },
+          "buildings": [],
+          "rectangles": [
+            {
+              "kind": "ground",
+              "lon": 37.464,
+              "lat": 55.6525,
+              "widthM": 8,
+              "lengthM": 8,
+              "bearingDeg": 0,
+              "reflectance": 0.08,
+              "source": "Assumed square beneath lamp; dimensions from js/model/installation.js default pavement."
+            }
+          ]
+        },
+        "receiver": {
+          "positionM": [
+            5,
+            0,
+            1
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ]
+        },
+        "altitudeDeg": 74.4,
+        "azimuthDeg": 82.3,
+        "opticalDepth": 0.22
+      },
+      "provenance": "Fresh production-module calculation; original prediction columns were not used as model inputs."
+    },
+    {
+      "site": "Troparyovo",
+      "id": "E04",
+      "pair": "P2",
+      "state": "A",
+      "observable": "direct illuminance",
+      "measuredLx": 0.6,
+      "predictedLx": 0.6453461924849347,
+      "errorLx": 0.045346192484934766,
+      "relativeErrorPercent": 7.557698747489128,
+      "directLux": 0.6453461924849347,
+      "reflectedLux": 0,
+      "withAtmosphericExtinctionLux": 0.6449702494113922,
+      "sensitivity": [
+        {
+          "outputFactor": 0.5,
+          "predictedLx": 0.32267309624246737,
+          "errorLx": -0.2773269037575326
+        },
+        {
+          "outputFactor": 1,
+          "predictedLx": 0.6453461924849347,
+          "errorLx": 0.045346192484934766
+        },
+        {
+          "outputFactor": 1.5,
+          "predictedLx": 0.9680192887274022,
+          "errorLx": 0.3680192887274022
+        }
+      ],
+      "sky": {
+        "lampRadianceWm2sr": 7.478582205382173e-8,
+        "measuredTotalWm2sr": 8e-7,
+        "predictedTotalWm2sr": null,
+        "totalErrorWm2sr": null,
+        "unavailableReason": "No total-sky prediction: independently specified natural, lunar and regional backgrounds and spectral response are absent. 555 nm lamp contribution cannot establish total 500–600 nm sky radiance.",
+        "runs": [
+          {
+            "cells": 8,
+            "subdivisions": 512,
+            "lampRadianceWm2sr": 7.484493404312519e-8,
+            "directWm2sr": 6.193819064614001e-8,
+            "groundWm2sr": 1.290674339698518e-8
+          },
+          {
+            "cells": 16,
+            "subdivisions": 512,
+            "lampRadianceWm2sr": 7.481337027062524e-8,
+            "directWm2sr": 6.193819064614001e-8,
+            "groundWm2sr": 1.2875179624485236e-8
+          },
+          {
+            "cells": 16,
+            "subdivisions": 1024,
+            "lampRadianceWm2sr": 7.481330276124384e-8,
+            "directWm2sr": 6.193812313676385e-8,
+            "groundWm2sr": 1.287517962447999e-8
+          },
+          {
+            "cells": 16,
+            "subdivisions": 2048,
+            "lampRadianceWm2sr": 7.478582205382173e-8,
+            "directWm2sr": 6.191064242934206e-8,
+            "groundWm2sr": 1.2875179624479666e-8
+          }
+        ],
+        "relativeSurfaceAndPathRefinement": 0.0007904170560687898,
+        "relativeSurfaceRefinement": 0.00042190015482223805,
+        "relativePathRefinement": 0.0003674587865376304,
+        "convergenceTolerance": 0.005,
+        "converged": true
+      },
+      "sceneInput": {
+        "lamp": {
+          "id": "LP-TRP-04",
+          "lon": 37.464,
+          "lat": 55.6525,
+          "heightM": 8,
+          "wattage": 120,
+          "efficacyLmW": 130,
+          "ufr": 0.14,
+          "dim": 1
+        },
+        "observing": {
+          "latitudeDeg": 55.6525,
+          "longitudeDeg": 37.46431770516161,
+          "z_ground": 0,
+          "h_observer": 1
+        },
+        "geometry": {
+          "version": "scene-geometry/1",
+          "frame": {
+            "longitudeDeg": 37.464,
+            "latitudeDeg": 55.6525,
+            "originHeightM": 0,
+            "verticalDatum": "local_assumed",
+            "source": "Legacy flat ground; no surveyed elevation."
+          },
+          "buildings": [],
+          "rectangles": [
+            {
+              "kind": "ground",
+              "lon": 37.464,
+              "lat": 55.6525,
+              "widthM": 8,
+              "lengthM": 8,
+              "bearingDeg": 0,
+              "reflectance": 0.08,
+              "source": "Assumed square beneath lamp; dimensions from js/model/installation.js default pavement."
+            }
+          ]
+        },
+        "receiver": {
+          "positionM": [
+            20,
+            0,
+            1
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ]
+        },
+        "altitudeDeg": 75.8,
+        "azimuthDeg": 83.7,
+        "opticalDepth": 0.22
+      },
+      "provenance": "Fresh production-module calculation; original prediction columns were not used as model inputs."
+    },
+    {
+      "site": "Troparyovo",
+      "id": "E05",
+      "pair": "P3",
+      "state": "B",
+      "observable": "direct illuminance",
+      "measuredLx": 8.2,
+      "predictedLx": 44.65572164794291,
+      "errorLx": 36.45572164794291,
+      "relativeErrorPercent": 444.581971316377,
+      "directLux": 44.65572164794291,
+      "reflectedLux": 0,
+      "withAtmosphericExtinctionLux": 44.64515896369441,
+      "sensitivity": [
+        {
+          "outputFactor": 0.5,
+          "predictedLx": 22.327860823971456,
+          "errorLx": 14.127860823971456
+        },
+        {
+          "outputFactor": 1,
+          "predictedLx": 44.65572164794291,
+          "errorLx": 36.45572164794291
+        },
+        {
+          "outputFactor": 1.5,
+          "predictedLx": 66.98358247191436,
+          "errorLx": 58.78358247191436
+        }
+      ],
+      "sky": {
+        "lampRadianceWm2sr": 1.634445596762206e-7,
+        "measuredTotalWm2sr": 0.000002,
+        "predictedTotalWm2sr": null,
+        "totalErrorWm2sr": null,
+        "unavailableReason": "No total-sky prediction: independently specified natural, lunar and regional backgrounds and spectral response are absent. 555 nm lamp contribution cannot establish total 500–600 nm sky radiance.",
+        "runs": [
+          {
+            "cells": 8,
+            "subdivisions": 512,
+            "lampRadianceWm2sr": 1.6400417623147742e-7,
+            "directWm2sr": 1.0559962621431818e-7,
+            "groundWm2sr": 5.840455001715924e-8
+          },
+          {
+            "cells": 16,
+            "subdivisions": 512,
+            "lampRadianceWm2sr": 1.6395863590017637e-7,
+            "directWm2sr": 1.0559962621431818e-7,
+            "groundWm2sr": 5.835900968585819e-8
+          },
+          {
+            "cells": 16,
+            "subdivisions": 1024,
+            "lampRadianceWm2sr": 1.634444534130366e-7,
+            "directWm2sr": 1.050854437274525e-7,
+            "groundWm2sr": 5.8359009685584106e-8
+          },
+          {
+            "cells": 16,
+            "subdivisions": 2048,
+            "lampRadianceWm2sr": 1.634445596762206e-7,
+            "directWm2sr": 1.0508554999065365e-7,
+            "groundWm2sr": 5.835900968556695e-8
+          }
+        ],
+        "relativeSurfaceAndPathRefinement": 0.0034238922137598236,
+        "relativeSurfaceRefinement": 0.0002777550023579126,
+        "relativePathRefinement": 6.501481861113246e-7,
+        "convergenceTolerance": 0.005,
+        "converged": true
+      },
+      "sceneInput": {
+        "lamp": {
+          "id": "LP-TRP-04",
+          "lon": 37.464,
+          "lat": 55.6525,
+          "heightM": 8,
+          "wattage": 120,
+          "efficacyLmW": 130,
+          "ufr": 0.14,
+          "dim": 1
+        },
+        "observing": {
+          "latitudeDeg": 55.6525,
+          "longitudeDeg": 37.464079426290404,
+          "z_ground": 0,
+          "h_observer": 1
+        },
+        "geometry": {
+          "version": "scene-geometry/1",
+          "frame": {
+            "longitudeDeg": 37.464,
+            "latitudeDeg": 55.6525,
+            "originHeightM": 0,
+            "verticalDatum": "local_assumed",
+            "source": "Legacy flat ground; no surveyed elevation."
+          },
+          "buildings": [],
+          "rectangles": [
+            {
+              "kind": "ground",
+              "lon": 37.464,
+              "lat": 55.6525,
+              "widthM": 8,
+              "lengthM": 8,
+              "bearingDeg": 0,
+              "reflectance": 0.08,
+              "source": "Assumed square beneath lamp; dimensions from js/model/installation.js default pavement."
+            }
+          ]
+        },
+        "receiver": {
+          "positionM": [
+            5,
+            0,
+            1
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ]
+        },
+        "altitudeDeg": 30.5,
+        "azimuthDeg": 194.5,
+        "opticalDepth": 0.22
+      },
+      "provenance": "Fresh production-module calculation; original prediction columns were not used as model inputs."
+    },
+    {
+      "site": "Troparyovo",
+      "id": "E06",
+      "pair": "P3",
+      "state": "A",
+      "observable": "direct illuminance",
+      "measuredLx": 0.6,
+      "predictedLx": 0.6453461924849347,
+      "errorLx": 0.045346192484934766,
+      "relativeErrorPercent": 7.557698747489128,
+      "directLux": 0.6453461924849347,
+      "reflectedLux": 0,
+      "withAtmosphericExtinctionLux": 0.6449702494113922,
+      "sensitivity": [
+        {
+          "outputFactor": 0.5,
+          "predictedLx": 0.32267309624246737,
+          "errorLx": -0.2773269037575326
+        },
+        {
+          "outputFactor": 1,
+          "predictedLx": 0.6453461924849347,
+          "errorLx": 0.045346192484934766
+        },
+        {
+          "outputFactor": 1.5,
+          "predictedLx": 0.9680192887274022,
+          "errorLx": 0.3680192887274022
+        }
+      ],
+      "sky": {
+        "lampRadianceWm2sr": 7.776718416561279e-8,
+        "measuredTotalWm2sr": 0.0000016,
+        "predictedTotalWm2sr": null,
+        "totalErrorWm2sr": null,
+        "unavailableReason": "No total-sky prediction: independently specified natural, lunar and regional backgrounds and spectral response are absent. 555 nm lamp contribution cannot establish total 500–600 nm sky radiance.",
+        "runs": [
+          {
+            "cells": 8,
+            "subdivisions": 512,
+            "lampRadianceWm2sr": 7.785654141139616e-8,
+            "directWm2sr": 6.699826661206394e-8,
+            "groundWm2sr": 1.0858274799332207e-8
+          },
+          {
+            "cells": 16,
+            "subdivisions": 512,
+            "lampRadianceWm2sr": 7.78307781938832e-8,
+            "directWm2sr": 6.699826661206394e-8,
+            "groundWm2sr": 1.0832511581819252e-8
+          },
+          {
+            "cells": 16,
+            "subdivisions": 1024,
+            "lampRadianceWm2sr": 7.770348840256431e-8,
+            "directWm2sr": 6.687097682074943e-8,
+            "groundWm2sr": 1.0832511581814881e-8
+          },
+          {
+            "cells": 16,
+            "subdivisions": 2048,
+            "lampRadianceWm2sr": 7.776718416561279e-8,
+            "directWm2sr": 6.69346725837982e-8,
+            "groundWm2sr": 1.083251158181459e-8
+          }
+        ],
+        "relativeSurfaceAndPathRefinement": 0.0011490353770952583,
+        "relativeSurfaceRefinement": 0.00033101580262730185,
+        "relativePathRefinement": 0.0008190570834200616,
+        "convergenceTolerance": 0.005,
+        "converged": true
+      },
+      "sceneInput": {
+        "lamp": {
+          "id": "LP-TRP-04",
+          "lon": 37.464,
+          "lat": 55.6525,
+          "heightM": 8,
+          "wattage": 120,
+          "efficacyLmW": 130,
+          "ufr": 0.14,
+          "dim": 1
+        },
+        "observing": {
+          "latitudeDeg": 55.6525,
+          "longitudeDeg": 37.46431770516161,
+          "z_ground": 0,
+          "h_observer": 1
+        },
+        "geometry": {
+          "version": "scene-geometry/1",
+          "frame": {
+            "longitudeDeg": 37.464,
+            "latitudeDeg": 55.6525,
+            "originHeightM": 0,
+            "verticalDatum": "local_assumed",
+            "source": "Legacy flat ground; no surveyed elevation."
+          },
+          "buildings": [],
+          "rectangles": [
+            {
+              "kind": "ground",
+              "lon": 37.464,
+              "lat": 55.6525,
+              "widthM": 8,
+              "lengthM": 8,
+              "bearingDeg": 0,
+              "reflectance": 0.08,
+              "source": "Assumed square beneath lamp; dimensions from js/model/installation.js default pavement."
+            }
+          ]
+        },
+        "receiver": {
+          "positionM": [
+            20,
+            0,
+            1
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ]
+        },
+        "altitudeDeg": 30.1,
+        "azimuthDeg": 197.4,
+        "opticalDepth": 0.22
+      },
+      "provenance": "Fresh production-module calculation; original prediction columns were not used as model inputs."
+    },
+    {
+      "site": "Leninsky",
+      "id": "E01",
+      "pair": "P1",
+      "state": "B",
+      "observable": "total illuminance",
+      "measuredLx": 8.2,
+      "predictedLx": 44.655721647942904,
+      "errorLx": 36.45572164794291,
+      "relativeErrorPercent": 444.581971316377,
+      "directLux": 44.65572164794291,
+      "reflectedLux": 0,
+      "withAtmosphericExtinctionLux": 44.64515896369441,
+      "sensitivity": [
+        {
+          "outputFactor": 0.5,
+          "predictedLx": 22.327860823971452,
+          "errorLx": 14.127860823971453
+        },
+        {
+          "outputFactor": 1,
+          "predictedLx": 44.655721647942904,
+          "errorLx": 36.45572164794291
+        },
+        {
+          "outputFactor": 1.5,
+          "predictedLx": 66.98358247191436,
+          "errorLx": 58.78358247191436
+        }
+      ],
+      "sky": {
+        "lampRadianceWm2sr": 2.0551281710717904e-7,
+        "measuredTotalWm2sr": 0.0000015,
+        "predictedTotalWm2sr": null,
+        "totalErrorWm2sr": null,
+        "unavailableReason": "No total-sky prediction: independently specified natural, lunar and regional backgrounds and spectral response are absent. 555 nm lamp contribution cannot establish total 500–600 nm sky radiance.",
+        "runs": [
+          {
+            "cells": 8,
+            "subdivisions": 512,
+            "lampRadianceWm2sr": 2.055057964049745e-7,
+            "directWm2sr": 1.0474230072836508e-7,
+            "groundWm2sr": 1.007634956766094e-7
+          },
+          {
+            "cells": 16,
+            "subdivisions": 512,
+            "lampRadianceWm2sr": 2.0551281710594555e-7,
+            "directWm2sr": 1.0474230072836508e-7,
+            "groundWm2sr": 1.0077051637758049e-7
+          },
+          {
+            "cells": 16,
+            "subdivisions": 1024,
+            "lampRadianceWm2sr": 2.055128171071062e-7,
+            "directWm2sr": 1.0474230072946734e-7,
+            "groundWm2sr": 1.0077051637763887e-7
+          },
+          {
+            "cells": 16,
+            "subdivisions": 2048,
+            "lampRadianceWm2sr": 2.0551281710717904e-7,
+            "directWm2sr": 1.0474230072953655e-7,
+            "groundWm2sr": 1.007705163776425e-7
+          }
+        ],
+        "relativeSurfaceAndPathRefinement": 0.000034161870307551944,
+        "relativeSurfaceRefinement": 0.00003416186430573849,
+        "relativePathRefinement": 3.544539678315041e-13,
+        "convergenceTolerance": 0.005,
+        "converged": true
+      },
+      "sceneInput": {
+        "lamp": {
+          "id": "LEN-01",
+          "lon": 37.535,
+          "lat": 55.682,
+          "heightM": 8,
+          "wattage": 120,
+          "efficacyLmW": 130,
+          "ufr": 0.14,
+          "dim": 1
+        },
+        "observing": {
+          "latitudeDeg": 55.682,
+          "longitudeDeg": 37.53507948606018,
+          "z_ground": 0,
+          "h_observer": 1
+        },
+        "geometry": {
+          "version": "scene-geometry/1",
+          "frame": {
+            "longitudeDeg": 37.535,
+            "latitudeDeg": 55.682,
+            "originHeightM": 0,
+            "verticalDatum": "local_assumed",
+            "source": "Legacy flat ground; no surveyed elevation."
+          },
+          "buildings": [],
+          "rectangles": [
+            {
+              "kind": "ground",
+              "lon": 37.535,
+              "lat": 55.682,
+              "widthM": 8,
+              "lengthM": 8,
+              "bearingDeg": 0,
+              "reflectance": 0.2,
+              "source": "Assumed square beneath lamp; dimensions from js/model/installation.js default pavement."
+            }
+          ]
+        },
+        "receiver": {
+          "positionM": [
+            5,
+            0,
+            1
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ]
+        },
+        "altitudeDeg": 45,
+        "azimuthDeg": 110,
+        "opticalDepth": 0.22
+      },
+      "provenance": "Fresh production-module calculation; original prediction columns were not used as model inputs."
+    },
+    {
+      "site": "Leninsky",
+      "id": "E02",
+      "pair": "P1",
+      "state": "A",
+      "observable": "total illuminance",
+      "measuredLx": 0.8,
+      "predictedLx": 0.6453461924849346,
+      "errorLx": -0.1546538075150654,
+      "relativeErrorPercent": -19.331725939383173,
+      "directLux": 0.6453461924849347,
+      "reflectedLux": 0,
+      "withAtmosphericExtinctionLux": 0.6449702494113922,
+      "sensitivity": [
+        {
+          "outputFactor": 0.5,
+          "predictedLx": 0.3226730962424673,
+          "errorLx": -0.47732690375753273
+        },
+        {
+          "outputFactor": 1,
+          "predictedLx": 0.6453461924849346,
+          "errorLx": -0.1546538075150654
+        },
+        {
+          "outputFactor": 1.5,
+          "predictedLx": 0.968019288727402,
+          "errorLx": 0.1680192887274019
+        }
+      ],
+      "sky": {
+        "lampRadianceWm2sr": 6.571941237247393e-8,
+        "measuredTotalWm2sr": 0.0000011,
+        "predictedTotalWm2sr": null,
+        "totalErrorWm2sr": null,
+        "unavailableReason": "No total-sky prediction: independently specified natural, lunar and regional backgrounds and spectral response are absent. 555 nm lamp contribution cannot establish total 500–600 nm sky radiance.",
+        "runs": [
+          {
+            "cells": 8,
+            "subdivisions": 512,
+            "lampRadianceWm2sr": 6.576695604677681e-8,
+            "directWm2sr": 4.623756008026888e-8,
+            "groundWm2sr": 1.9529395966507933e-8
+          },
+          {
+            "cells": 16,
+            "subdivisions": 512,
+            "lampRadianceWm2sr": 6.57194123720229e-8,
+            "directWm2sr": 4.623756008026888e-8,
+            "groundWm2sr": 1.9481852291754028e-8
+          },
+          {
+            "cells": 16,
+            "subdivisions": 1024,
+            "lampRadianceWm2sr": 6.571941237244733e-8,
+            "directWm2sr": 4.6237560080705e-8,
+            "groundWm2sr": 1.9481852291742328e-8
+          },
+          {
+            "cells": 16,
+            "subdivisions": 2048,
+            "lampRadianceWm2sr": 6.571941237247393e-8,
+            "directWm2sr": 4.623756008073233e-8,
+            "groundWm2sr": 1.9481852291741604e-8
+          }
+        ],
+        "relativeSurfaceAndPathRefinement": 0.0007234342576500248,
+        "relativeSurfaceRefinement": 0.0007234342645179819,
+        "relativePathRefinement": 4.047834199875997e-13,
+        "convergenceTolerance": 0.005,
+        "converged": true
+      },
+      "sceneInput": {
+        "lamp": {
+          "id": "LEN-01",
+          "lon": 37.535,
+          "lat": 55.682,
+          "heightM": 8,
+          "wattage": 120,
+          "efficacyLmW": 130,
+          "ufr": 0.14,
+          "dim": 1
+        },
+        "observing": {
+          "latitudeDeg": 55.682,
+          "longitudeDeg": 37.53531794424071,
+          "z_ground": 0,
+          "h_observer": 1
+        },
+        "geometry": {
+          "version": "scene-geometry/1",
+          "frame": {
+            "longitudeDeg": 37.535,
+            "latitudeDeg": 55.682,
+            "originHeightM": 0,
+            "verticalDatum": "local_assumed",
+            "source": "Legacy flat ground; no surveyed elevation."
+          },
+          "buildings": [],
+          "rectangles": [
+            {
+              "kind": "ground",
+              "lon": 37.535,
+              "lat": 55.682,
+              "widthM": 8,
+              "lengthM": 8,
+              "bearingDeg": 0,
+              "reflectance": 0.2,
+              "source": "Assumed square beneath lamp; dimensions from js/model/installation.js default pavement."
+            }
+          ]
+        },
+        "receiver": {
+          "positionM": [
+            20,
+            0,
+            1
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ]
+        },
+        "altitudeDeg": 45,
+        "azimuthDeg": 110,
+        "opticalDepth": 0.22
+      },
+      "provenance": "Fresh production-module calculation; original prediction columns were not used as model inputs."
+    },
+    {
+      "site": "Leninsky",
+      "id": "E03",
+      "pair": "P2",
+      "state": "B",
+      "observable": "total illuminance",
+      "measuredLx": 7.8,
+      "predictedLx": 44.655721647942904,
+      "errorLx": 36.85572164794291,
+      "relativeErrorPercent": 472.5092518967039,
+      "directLux": 44.65572164794291,
+      "reflectedLux": 0,
+      "withAtmosphericExtinctionLux": 44.64515896369441,
+      "sensitivity": [
+        {
+          "outputFactor": 0.5,
+          "predictedLx": 22.327860823971452,
+          "errorLx": 14.527860823971452
+        },
+        {
+          "outputFactor": 1,
+          "predictedLx": 44.655721647942904,
+          "errorLx": 36.85572164794291
+        },
+        {
+          "outputFactor": 1.5,
+          "predictedLx": 66.98358247191436,
+          "errorLx": 59.18358247191436
+        }
+      ],
+      "sky": {
+        "lampRadianceWm2sr": 3.3218109530658337e-7,
+        "measuredTotalWm2sr": 0.000001,
+        "predictedTotalWm2sr": null,
+        "totalErrorWm2sr": null,
+        "unavailableReason": "No total-sky prediction: independently specified natural, lunar and regional backgrounds and spectral response are absent. 555 nm lamp contribution cannot establish total 500–600 nm sky radiance.",
+        "runs": [
+          {
+            "cells": 8,
+            "subdivisions": 512,
+            "lampRadianceWm2sr": 3.328497473535409e-7,
+            "directWm2sr": 1.9018635823232696e-7,
+            "groundWm2sr": 1.4266338912121398e-7
+          },
+          {
+            "cells": 16,
+            "subdivisions": 512,
+            "lampRadianceWm2sr": 3.327319206270382e-7,
+            "directWm2sr": 1.9018635823232696e-7,
+            "groundWm2sr": 1.4254556239471122e-7
+          },
+          {
+            "cells": 16,
+            "subdivisions": 1024,
+            "lampRadianceWm2sr": 3.321812192353911e-7,
+            "directWm2sr": 1.8963565684077794e-7,
+            "groundWm2sr": 1.4254556239461318e-7
+          },
+          {
+            "cells": 16,
+            "subdivisions": 2048,
+            "lampRadianceWm2sr": 3.3218109530658337e-7,
+            "directWm2sr": 1.896355329119763e-7,
+            "groundWm2sr": 1.4254556239460706e-7
+          }
+        ],
+        "relativeSurfaceAndPathRefinement": 0.0020129142097638666,
+        "relativeSurfaceRefinement": 0.00035411909467743816,
+        "relativePathRefinement": 3.730760404644041e-7,
+        "convergenceTolerance": 0.005,
+        "converged": true
+      },
+      "sceneInput": {
+        "lamp": {
+          "id": "LEN-01",
+          "lon": 37.535,
+          "lat": 55.682,
+          "heightM": 8,
+          "wattage": 120,
+          "efficacyLmW": 130,
+          "ufr": 0.14,
+          "dim": 1
+        },
+        "observing": {
+          "latitudeDeg": 55.682,
+          "longitudeDeg": 37.53507948606018,
+          "z_ground": 0,
+          "h_observer": 1
+        },
+        "geometry": {
+          "version": "scene-geometry/1",
+          "frame": {
+            "longitudeDeg": 37.535,
+            "latitudeDeg": 55.682,
+            "originHeightM": 0,
+            "verticalDatum": "local_assumed",
+            "source": "Legacy flat ground; no surveyed elevation."
+          },
+          "buildings": [],
+          "rectangles": [
+            {
+              "kind": "ground",
+              "lon": 37.535,
+              "lat": 55.682,
+              "widthM": 8,
+              "lengthM": 8,
+              "bearingDeg": 0,
+              "reflectance": 0.2,
+              "source": "Assumed square beneath lamp; dimensions from js/model/installation.js default pavement."
+            }
+          ]
+        },
+        "receiver": {
+          "positionM": [
+            5,
+            0,
+            1
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ]
+        },
+        "altitudeDeg": 70,
+        "azimuthDeg": 45,
+        "opticalDepth": 0.22
+      },
+      "provenance": "Fresh production-module calculation; original prediction columns were not used as model inputs."
+    },
+    {
+      "site": "Leninsky",
+      "id": "E04",
+      "pair": "P2",
+      "state": "A",
+      "observable": "total illuminance",
+      "measuredLx": 0.7,
+      "predictedLx": 0.6453461924849346,
+      "errorLx": -0.05465380751506532,
+      "relativeErrorPercent": -7.8076867878664755,
+      "directLux": 0.6453461924849347,
+      "reflectedLux": 0,
+      "withAtmosphericExtinctionLux": 0.6449702494113922,
+      "sensitivity": [
+        {
+          "outputFactor": 0.5,
+          "predictedLx": 0.3226730962424673,
+          "errorLx": -0.37732690375753264
+        },
+        {
+          "outputFactor": 1,
+          "predictedLx": 0.6453461924849346,
+          "errorLx": -0.05465380751506532
+        },
+        {
+          "outputFactor": 1.5,
+          "predictedLx": 0.968019288727402,
+          "errorLx": 0.268019288727402
+        }
+      ],
+      "sky": {
+        "lampRadianceWm2sr": 9.259940782488204e-8,
+        "measuredTotalWm2sr": 8e-7,
+        "predictedTotalWm2sr": null,
+        "totalErrorWm2sr": null,
+        "unavailableReason": "No total-sky prediction: independently specified natural, lunar and regional backgrounds and spectral response are absent. 555 nm lamp contribution cannot establish total 500–600 nm sky radiance.",
+        "runs": [
+          {
+            "cells": 8,
+            "subdivisions": 512,
+            "lampRadianceWm2sr": 9.273246319730053e-8,
+            "directWm2sr": 6.133448482755035e-8,
+            "groundWm2sr": 3.1397978369750184e-8
+          },
+          {
+            "cells": 16,
+            "subdivisions": 512,
+            "lampRadianceWm2sr": 9.265575577613464e-8,
+            "directWm2sr": 6.133448482755035e-8,
+            "groundWm2sr": 3.132127094858428e-8
+          },
+          {
+            "cells": 16,
+            "subdivisions": 1024,
+            "lampRadianceWm2sr": 9.259942511442489e-8,
+            "directWm2sr": 6.127815416585348e-8,
+            "groundWm2sr": 3.132127094857141e-8
+          },
+          {
+            "cells": 16,
+            "subdivisions": 2048,
+            "lampRadianceWm2sr": 9.259940782488204e-8,
+            "directWm2sr": 6.127813687631144e-8,
+            "groundWm2sr": 3.132127094857061e-8
+          }
+        ],
+        "relativeSurfaceAndPathRefinement": 0.0014368922603707685,
+        "relativeSurfaceRefinement": 0.0008278754031344527,
+        "relativePathRefinement": 1.8671331976011795e-7,
+        "convergenceTolerance": 0.005,
+        "converged": true
+      },
+      "sceneInput": {
+        "lamp": {
+          "id": "LEN-01",
+          "lon": 37.535,
+          "lat": 55.682,
+          "heightM": 8,
+          "wattage": 120,
+          "efficacyLmW": 130,
+          "ufr": 0.14,
+          "dim": 1
+        },
+        "observing": {
+          "latitudeDeg": 55.682,
+          "longitudeDeg": 37.53531794424071,
+          "z_ground": 0,
+          "h_observer": 1
+        },
+        "geometry": {
+          "version": "scene-geometry/1",
+          "frame": {
+            "longitudeDeg": 37.535,
+            "latitudeDeg": 55.682,
+            "originHeightM": 0,
+            "verticalDatum": "local_assumed",
+            "source": "Legacy flat ground; no surveyed elevation."
+          },
+          "buildings": [],
+          "rectangles": [
+            {
+              "kind": "ground",
+              "lon": 37.535,
+              "lat": 55.682,
+              "widthM": 8,
+              "lengthM": 8,
+              "bearingDeg": 0,
+              "reflectance": 0.2,
+              "source": "Assumed square beneath lamp; dimensions from js/model/installation.js default pavement."
+            }
+          ]
+        },
+        "receiver": {
+          "positionM": [
+            20,
+            0,
+            1
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ]
+        },
+        "altitudeDeg": 70,
+        "azimuthDeg": 45,
+        "opticalDepth": 0.22
+      },
+      "provenance": "Fresh production-module calculation; original prediction columns were not used as model inputs."
+    },
+    {
+      "site": "Leninsky",
+      "id": "E05",
+      "pair": "P3",
+      "state": "B",
+      "observable": "total illuminance",
+      "measuredLx": 8.1,
+      "predictedLx": 44.655721647942904,
+      "errorLx": 36.5557216479429,
+      "relativeErrorPercent": 451.3052055301593,
+      "directLux": 44.65572164794291,
+      "reflectedLux": 0,
+      "withAtmosphericExtinctionLux": 44.64515896369441,
+      "sensitivity": [
+        {
+          "outputFactor": 0.5,
+          "predictedLx": 22.327860823971452,
+          "errorLx": 14.227860823971453
+        },
+        {
+          "outputFactor": 1,
+          "predictedLx": 44.655721647942904,
+          "errorLx": 36.5557216479429
+        },
+        {
+          "outputFactor": 1.5,
+          "predictedLx": 66.98358247191436,
+          "errorLx": 58.88358247191436
+        }
+      ],
+      "sky": {
+        "lampRadianceWm2sr": 2.968332981511612e-7,
+        "measuredTotalWm2sr": 0.0000018999999999999998,
+        "predictedTotalWm2sr": null,
+        "totalErrorWm2sr": null,
+        "unavailableReason": "No total-sky prediction: independently specified natural, lunar and regional backgrounds and spectral response are absent. 555 nm lamp contribution cannot establish total 500–600 nm sky radiance.",
+        "runs": [
+          {
+            "cells": 8,
+            "subdivisions": 512,
+            "lampRadianceWm2sr": 2.9653489991434597e-7,
+            "directWm2sr": 1.1570994076126917e-7,
+            "groundWm2sr": 1.8082495915307682e-7
+          },
+          {
+            "cells": 16,
+            "subdivisions": 512,
+            "lampRadianceWm2sr": 2.9619116314418813e-7,
+            "directWm2sr": 1.1570994076126917e-7,
+            "groundWm2sr": 1.8048122238291898e-7
+          },
+          {
+            "cells": 16,
+            "subdivisions": 1024,
+            "lampRadianceWm2sr": 2.9683311421421136e-7,
+            "directWm2sr": 1.1635189183239044e-7,
+            "groundWm2sr": 1.804812223818209e-7
+          },
+          {
+            "cells": 16,
+            "subdivisions": 2048,
+            "lampRadianceWm2sr": 2.968332981511612e-7,
+            "directWm2sr": 1.1635207576940883e-7,
+            "groundWm2sr": 1.8048122238175243e-7
+          }
+        ],
+        "relativeSurfaceAndPathRefinement": 0.0010052721129126655,
+        "relativeSurfaceRefinement": 0.0011605233812816563,
+        "relativePathRefinement": 6.196641381201669e-7,
+        "convergenceTolerance": 0.005,
+        "converged": true
+      },
+      "sceneInput": {
+        "lamp": {
+          "id": "LEN-01",
+          "lon": 37.535,
+          "lat": 55.682,
+          "heightM": 8,
+          "wattage": 120,
+          "efficacyLmW": 130,
+          "ufr": 0.14,
+          "dim": 1
+        },
+        "observing": {
+          "latitudeDeg": 55.682,
+          "longitudeDeg": 37.53507948606018,
+          "z_ground": 0,
+          "h_observer": 1
+        },
+        "geometry": {
+          "version": "scene-geometry/1",
+          "frame": {
+            "longitudeDeg": 37.535,
+            "latitudeDeg": 55.682,
+            "originHeightM": 0,
+            "verticalDatum": "local_assumed",
+            "source": "Legacy flat ground; no surveyed elevation."
+          },
+          "buildings": [],
+          "rectangles": [
+            {
+              "kind": "ground",
+              "lon": 37.535,
+              "lat": 55.682,
+              "widthM": 8,
+              "lengthM": 8,
+              "bearingDeg": 0,
+              "reflectance": 0.2,
+              "source": "Assumed square beneath lamp; dimensions from js/model/installation.js default pavement."
+            }
+          ]
+        },
+        "receiver": {
+          "positionM": [
+            5,
+            0,
+            1
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ]
+        },
+        "altitudeDeg": 30,
+        "azimuthDeg": 210,
+        "opticalDepth": 0.22
+      },
+      "provenance": "Fresh production-module calculation; original prediction columns were not used as model inputs."
+    },
+    {
+      "site": "Leninsky",
+      "id": "E06",
+      "pair": "P3",
+      "state": "A",
+      "observable": "total illuminance",
+      "measuredLx": 0.7,
+      "predictedLx": 0.6453461924849346,
+      "errorLx": -0.05465380751506532,
+      "relativeErrorPercent": -7.8076867878664755,
+      "directLux": 0.6453461924849347,
+      "reflectedLux": 0,
+      "withAtmosphericExtinctionLux": 0.6449702494113922,
+      "sensitivity": [
+        {
+          "outputFactor": 0.5,
+          "predictedLx": 0.3226730962424673,
+          "errorLx": -0.37732690375753264
+        },
+        {
+          "outputFactor": 1,
+          "predictedLx": 0.6453461924849346,
+          "errorLx": -0.05465380751506532
+        },
+        {
+          "outputFactor": 1.5,
+          "predictedLx": 0.968019288727402,
+          "errorLx": 0.268019288727402
+        }
+      ],
+      "sky": {
+        "lampRadianceWm2sr": 1.1539712504274871e-7,
+        "measuredTotalWm2sr": 0.0000015,
+        "predictedTotalWm2sr": null,
+        "totalErrorWm2sr": null,
+        "unavailableReason": "No total-sky prediction: independently specified natural, lunar and regional backgrounds and spectral response are absent. 555 nm lamp contribution cannot establish total 500–600 nm sky radiance.",
+        "runs": [
+          {
+            "cells": 8,
+            "subdivisions": 512,
+            "lampRadianceWm2sr": 1.153126628738388e-7,
+            "directWm2sr": 8.101908908219331e-8,
+            "groundWm2sr": 3.42935737916455e-8
+          },
+          {
+            "cells": 16,
+            "subdivisions": 512,
+            "lampRadianceWm2sr": 1.1523198241652517e-7,
+            "directWm2sr": 8.101908908219331e-8,
+            "groundWm2sr": 3.421289333433186e-8
+          },
+          {
+            "cells": 16,
+            "subdivisions": 1024,
+            "lampRadianceWm2sr": 1.1539717299548492e-7,
+            "directWm2sr": 8.118427966116623e-8,
+            "groundWm2sr": 3.421289333431869e-8
+          },
+          {
+            "cells": 16,
+            "subdivisions": 2048,
+            "lampRadianceWm2sr": 1.1539712504274871e-7,
+            "directWm2sr": 8.118423170843085e-8,
+            "groundWm2sr": 3.4212893334317855e-8
+          }
+        ],
+        "relativeSurfaceAndPathRefinement": 0.0007319261106255401,
+        "relativeSurfaceRefinement": 0.0007001568108235872,
+        "relativePathRefinement": 4.1554532831173145e-7,
+        "convergenceTolerance": 0.005,
+        "converged": true
+      },
+      "sceneInput": {
+        "lamp": {
+          "id": "LEN-01",
+          "lon": 37.535,
+          "lat": 55.682,
+          "heightM": 8,
+          "wattage": 120,
+          "efficacyLmW": 130,
+          "ufr": 0.14,
+          "dim": 1
+        },
+        "observing": {
+          "latitudeDeg": 55.682,
+          "longitudeDeg": 37.53531794424071,
+          "z_ground": 0,
+          "h_observer": 1
+        },
+        "geometry": {
+          "version": "scene-geometry/1",
+          "frame": {
+            "longitudeDeg": 37.535,
+            "latitudeDeg": 55.682,
+            "originHeightM": 0,
+            "verticalDatum": "local_assumed",
+            "source": "Legacy flat ground; no surveyed elevation."
+          },
+          "buildings": [],
+          "rectangles": [
+            {
+              "kind": "ground",
+              "lon": 37.535,
+              "lat": 55.682,
+              "widthM": 8,
+              "lengthM": 8,
+              "bearingDeg": 0,
+              "reflectance": 0.2,
+              "source": "Assumed square beneath lamp; dimensions from js/model/installation.js default pavement."
+            }
+          ]
+        },
+        "receiver": {
+          "positionM": [
+            20,
+            0,
+            1
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ]
+        },
+        "altitudeDeg": 30,
+        "azimuthDeg": 210,
+        "opticalDepth": 0.22
+      },
+      "provenance": "Fresh production-module calculation; original prediction columns were not used as model inputs."
+    }
+  ],
+  "summaries": [
+    {
+      "site": "Troparyovo",
+      "observable": "direct illuminance",
+      "biasLx": 18.233867253547253,
+      "maeLx": 18.252085189385607,
+      "rmseLx": 25.778110941293782,
+      "maxAbsoluteErrorLx": 36.45572164794291,
+      "pairs": [
+        {
+          "id": "P1",
+          "predictedChangeLx": -44.010375455457975,
+          "measuredChangeLx": -7.499999999999999,
+          "errorLx": -36.510375455457975
+        },
+        {
+          "id": "P2",
+          "predictedChangeLx": -44.010375455457975,
+          "measuredChangeLx": -7.6,
+          "errorLx": -36.410375455457974
+        },
+        {
+          "id": "P3",
+          "predictedChangeLx": -44.010375455457975,
+          "measuredChangeLx": -7.6,
+          "errorLx": -36.410375455457974
+        }
+      ],
+      "changeMetrics": {
+        "biasLx": -36.443708788791305,
+        "maeLx": 36.443708788791305,
+        "rmseLx": 36.443739277198866,
+        "maxAbsoluteErrorLx": 36.510375455457975
+      },
+      "sensitivity": [
+        {
+          "outputFactor": 0.5,
+          "biasLx": 6.908600293440295,
+          "maeLx": 7.219260530531162,
+          "rmseLx": 9.992376680916284,
+          "maxAbsoluteErrorLx": 14.127860823971456
+        },
+        {
+          "outputFactor": 1,
+          "biasLx": 18.233867253547253,
+          "maeLx": 18.252085189385607,
+          "rmseLx": 25.778110941293782,
+          "maxAbsoluteErrorLx": 36.45572164794291
+        },
+        {
+          "outputFactor": 1.5,
+          "biasLx": 29.559134213654215,
+          "maeLx": 29.559134213654215,
+          "rmseLx": 41.56695685964584,
+          "maxAbsoluteErrorLx": 58.78358247191436
+        }
+      ]
+    },
+    {
+      "site": "Leninsky",
+      "observable": "total illuminance",
+      "biasLx": 18.267200586880588,
+      "maeLx": 18.355187727728985,
+      "rmseLx": 25.896314204092036,
+      "maxAbsoluteErrorLx": 36.85572164794291,
+      "pairs": [
+        {
+          "id": "P1",
+          "predictedChangeLx": -44.01037545545797,
+          "measuredChangeLx": -7.3999999999999995,
+          "errorLx": -36.61037545545797
+        },
+        {
+          "id": "P2",
+          "predictedChangeLx": -44.01037545545797,
+          "measuredChangeLx": -7.1,
+          "errorLx": -36.91037545545797
+        },
+        {
+          "id": "P3",
+          "predictedChangeLx": -44.01037545545797,
+          "measuredChangeLx": -7.3999999999999995,
+          "errorLx": -36.61037545545797
+        }
+      ],
+      "changeMetrics": {
+        "biasLx": -36.71037545545797,
+        "maeLx": 36.71037545545797,
+        "rmseLx": 36.71064785700044,
+        "maxAbsoluteErrorLx": 36.91037545545797
+      },
+      "sensitivity": [
+        {
+          "outputFactor": 0.5,
+          "biasLx": 6.9419336267736265,
+          "maeLx": 7.3525938638644925,
+          "rmseLx": 10.112696700733379,
+          "maxAbsoluteErrorLx": 14.527860823971452
+        },
+        {
+          "outputFactor": 1,
+          "biasLx": 18.267200586880588,
+          "maeLx": 18.355187727728985,
+          "rmseLx": 25.896314204092036,
+          "maxAbsoluteErrorLx": 36.85572164794291
+        },
+        {
+          "outputFactor": 1.5,
+          "biasLx": 29.59246754698755,
+          "maeLx": 29.59246754698755,
+          "rmseLx": 41.684637830437865,
+          "maxAbsoluteErrorLx": 59.18358247191436
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "These are conditional predictions using default lamp photometry, not recovered field scene files.",
+    "Tree shielding and additional luminaires have no quantitative input geometry.",
+    "Leninsky predicted total includes direct light and modeled ground reflection only; omitted surrounding light remains part of the measurement residual.",
+    "Total-sky error cannot be calculated without compatible spectral and independently specified background inputs.",
+    "Field records and historical prediction columns remain unchanged."
+  ]
+}

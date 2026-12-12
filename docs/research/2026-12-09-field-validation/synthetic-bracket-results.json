@@ -1,0 +1,350 @@
+{
+  "dataKind": "synthetic",
+  "scenario": "synthetic-reflection.json",
+  "scenarioSha256": "1b5f0cf8c2697562c223f0088234a0aa32918574a1461e0455ef418d9d34fc4e",
+  "installation": {
+    "name": "Synthetic shielded lamp over pavement",
+    "surfaces": [
+      {
+        "kind": "ground",
+        "lon": 37.775,
+        "lat": 55.862,
+        "widthM": 8,
+        "lengthM": 8,
+        "bearingDeg": 0,
+        "reflectance": 0.2,
+        "source": "Assumed 8 m square of diffuse pavement."
+      }
+    ],
+    "baseline": {
+      "dim": 1,
+      "kind": "hypothetical",
+      "source": "Illustrative positions and assumed fixture specifications.",
+      "unknowns": "Actual output, spectrum, angular photometry and operating schedule are unknown.",
+      "fixtures": [
+        {
+          "id": "FX-C1",
+          "dim": 1,
+          "enabled": true,
+          "lon": 37.775,
+          "lat": 55.862,
+          "wattage": 120,
+          "efficacyLmW": 130,
+          "heightM": 10,
+          "cct": 4000,
+          "ufr": 0
+        }
+      ]
+    },
+    "alternative": {
+      "dim": 1,
+      "kind": "hypothetical",
+      "source": "Illustrative positions and assumed fixture specifications.",
+      "unknowns": "Actual output, spectrum, angular photometry and operating schedule are unknown.",
+      "fixtures": [
+        {
+          "id": "FX-C1",
+          "dim": 1,
+          "enabled": false,
+          "lon": 37.775,
+          "lat": 55.862,
+          "wattage": 120,
+          "efficacyLmW": 130,
+          "heightM": 10,
+          "cct": 4000,
+          "ufr": 0
+        }
+      ]
+    }
+  },
+  "observing": {
+    "latitudeDeg": 55.862,
+    "longitudeDeg": 37.765,
+    "elevationM": 0,
+    "target": "polaris",
+    "date": "2026-12-05",
+    "minute": 780,
+    "opticalDepth": 0.05
+  },
+  "schemaVersion": 2,
+  "storedModels": {
+    "sky": "surface-glow/1",
+    "ground": "open-ground/1",
+    "geometry": "Astronomy Engine 2.1.19",
+    "score": "planning/1"
+  },
+  "models": {
+    "sky": "surface-glow/1",
+    "ground": "open-ground/1",
+    "geometry": "Astronomy Engine 2.1.19",
+    "score": "planning/1"
+  },
+  "analysisVersion": "field-comparison/2",
+  "predictionVersion": "surface-glow/2-field",
+  "units": "W m⁻² sr⁻¹",
+  "statisticsWeighting": "equal pairs (legacy descriptive summary)",
+  "statistics": {
+    "pilot": {
+      "pairs": 0,
+      "sessions": 0,
+      "bias": null,
+      "meanAbsoluteError": null
+    },
+    "tuning": {
+      "pairs": 0,
+      "sessions": 0,
+      "bias": null,
+      "meanAbsoluteError": null
+    },
+    "evaluation": {
+      "pairs": 1,
+      "sessions": 1,
+      "bias": 8.789891384605509e-10,
+      "meanAbsoluteError": 8.789891384605509e-10
+    }
+  },
+  "directStatistics": {
+    "pilot": {
+      "independentSiteCount": 0,
+      "sessions": 0,
+      "bias": null,
+      "meanAbsoluteError": null,
+      "reductionInMaeWithReflections": null
+    },
+    "tuning": {
+      "independentSiteCount": 0,
+      "sessions": 0,
+      "bias": null,
+      "meanAbsoluteError": null,
+      "reductionInMaeWithReflections": null
+    },
+    "evaluation": {
+      "independentSiteCount": 1,
+      "sessions": 1,
+      "bias": 1.0999999999999933e-9,
+      "meanAbsoluteError": 1.0999999999999933e-9,
+      "reductionInMaeWithReflections": 2.2101086153944242e-10
+    }
+  },
+  "sessionStatistics": {
+    "pilot": {
+      "weighting": "equal sessions; equal contrasts within session",
+      "sessions": [],
+      "bias": null,
+      "meanAbsoluteError": null,
+      "directBias": null,
+      "directMeanAbsoluteError": null,
+      "reflectionImprovement": null,
+      "uncertaintyInterval": null
+    },
+    "tuning": {
+      "weighting": "equal sessions; equal contrasts within session",
+      "sessions": [],
+      "bias": null,
+      "meanAbsoluteError": null,
+      "directBias": null,
+      "directMeanAbsoluteError": null,
+      "reflectionImprovement": null,
+      "uncertaintyInterval": null
+    },
+    "evaluation": {
+      "weighting": "equal sessions; equal contrasts within session",
+      "sessions": [
+        {
+          "session": "synthetic-night",
+          "pairs": 1,
+          "bias": 8.789891384605509e-10,
+          "meanAbsoluteError": 8.789891384605509e-10,
+          "directBias": 1.0999999999999933e-9,
+          "directMeanAbsoluteError": 1.0999999999999933e-9,
+          "reflectionImprovement": 2.2101086153944242e-10
+        }
+      ],
+      "bias": 8.789891384605509e-10,
+      "meanAbsoluteError": 8.789891384605509e-10,
+      "directBias": 1.0999999999999933e-9,
+      "directMeanAbsoluteError": 1.0999999999999933e-9,
+      "reflectionImprovement": 2.2101086153944242e-10,
+      "uncertaintyInterval": null
+    }
+  },
+  "pairs": [
+    {
+      "session": "synthetic-night",
+      "role": "evaluation",
+      "pair": "pair-1",
+      "predicted": -2.2101086153944244e-10,
+      "directOnly": 0,
+      "measured": -1.0999999999999933e-9,
+      "directResidual": 1.0999999999999933e-9,
+      "residual": 8.789891384605509e-10,
+      "standardUncertainty": 1.1401754250991381e-10,
+      "reflectionImprovement": 2.2101086153944242e-10,
+      "weights": [
+        -0.75,
+        1,
+        -0.25
+      ],
+      "conditions": {
+        "baseline": {
+          "state": "baseline",
+          "stateLog": "synthetic/log-B",
+          "quantity": "line-integrated radiance",
+          "units": "W m⁻² sr⁻¹",
+          "sourceSpectrum": "555 nm line",
+          "spectrumEvidence": "synthetic/line-source",
+          "instrument": "synthetic radiometer",
+          "spectralResponse": "calibrated 555 nm line",
+          "calibration": "synthetic/calibration",
+          "responseEvidence": "synthetic/response",
+          "angularResponse": "uniform circular",
+          "fovDiameterDeg": 0.5,
+          "tracking": "fixed horizontal",
+          "altitudeDeg": 60,
+          "azimuthDeg": 20,
+          "latitudeDeg": 55.862,
+          "longitudeDeg": 37.765,
+          "elevationM": 0,
+          "opticalDepth": 0.05,
+          "steadyDuringExposure": true,
+          "startUtc": "2026-12-06T01:00:00.000Z",
+          "endUtc": "2026-12-06T01:00:20Z",
+          "exposureS": 20,
+          "rawRef": "synthetic/raw-B",
+          "calibratedRef": "synthetic/cal-B",
+          "radiance": 3e-8,
+          "standardUncertainty": 1e-10,
+          "z_ground": 0,
+          "h_observer": 0
+        },
+        "alternative": {
+          "state": "alternative",
+          "stateLog": "synthetic/log-A",
+          "quantity": "line-integrated radiance",
+          "units": "W m⁻² sr⁻¹",
+          "sourceSpectrum": "555 nm line",
+          "spectrumEvidence": "synthetic/line-source",
+          "instrument": "synthetic radiometer",
+          "spectralResponse": "calibrated 555 nm line",
+          "calibration": "synthetic/calibration",
+          "responseEvidence": "synthetic/response",
+          "angularResponse": "uniform circular",
+          "fovDiameterDeg": 0.5,
+          "tracking": "fixed horizontal",
+          "altitudeDeg": 60,
+          "azimuthDeg": 20,
+          "latitudeDeg": 55.862,
+          "longitudeDeg": 37.765,
+          "elevationM": 0,
+          "opticalDepth": 0.05,
+          "steadyDuringExposure": true,
+          "startUtc": "2026-12-06T01:01:00Z",
+          "endUtc": "2026-12-06T01:01:20Z",
+          "exposureS": 20,
+          "rawRef": "synthetic/raw-A",
+          "calibratedRef": "synthetic/cal-A",
+          "radiance": 2.99e-8,
+          "standardUncertainty": 1e-10,
+          "z_ground": 0,
+          "h_observer": 0
+        }
+      },
+      "exposures": [
+        {
+          "state": "baseline",
+          "stateLog": "synthetic/log-B",
+          "quantity": "line-integrated radiance",
+          "units": "W m⁻² sr⁻¹",
+          "sourceSpectrum": "555 nm line",
+          "spectrumEvidence": "synthetic/line-source",
+          "instrument": "synthetic radiometer",
+          "spectralResponse": "calibrated 555 nm line",
+          "calibration": "synthetic/calibration",
+          "responseEvidence": "synthetic/response",
+          "angularResponse": "uniform circular",
+          "fovDiameterDeg": 0.5,
+          "tracking": "fixed horizontal",
+          "altitudeDeg": 60,
+          "azimuthDeg": 20,
+          "latitudeDeg": 55.862,
+          "longitudeDeg": 37.765,
+          "elevationM": 0,
+          "opticalDepth": 0.05,
+          "steadyDuringExposure": true,
+          "startUtc": "2026-12-06T01:00:00.000Z",
+          "endUtc": "2026-12-06T01:00:20Z",
+          "exposureS": 20,
+          "rawRef": "synthetic/raw-B",
+          "calibratedRef": "synthetic/cal-B",
+          "radiance": 3e-8,
+          "standardUncertainty": 1e-10,
+          "z_ground": 0,
+          "h_observer": 0
+        },
+        {
+          "state": "alternative",
+          "stateLog": "synthetic/log-A",
+          "quantity": "line-integrated radiance",
+          "units": "W m⁻² sr⁻¹",
+          "sourceSpectrum": "555 nm line",
+          "spectrumEvidence": "synthetic/line-source",
+          "instrument": "synthetic radiometer",
+          "spectralResponse": "calibrated 555 nm line",
+          "calibration": "synthetic/calibration",
+          "responseEvidence": "synthetic/response",
+          "angularResponse": "uniform circular",
+          "fovDiameterDeg": 0.5,
+          "tracking": "fixed horizontal",
+          "altitudeDeg": 60,
+          "azimuthDeg": 20,
+          "latitudeDeg": 55.862,
+          "longitudeDeg": 37.765,
+          "elevationM": 0,
+          "opticalDepth": 0.05,
+          "steadyDuringExposure": true,
+          "startUtc": "2026-12-06T01:01:00Z",
+          "endUtc": "2026-12-06T01:01:20Z",
+          "exposureS": 20,
+          "rawRef": "synthetic/raw-A",
+          "calibratedRef": "synthetic/cal-A",
+          "radiance": 2.99e-8,
+          "standardUncertainty": 1e-10,
+          "z_ground": 0,
+          "h_observer": 0
+        },
+        {
+          "state": "baseline",
+          "stateLog": "synthetic/log-B",
+          "quantity": "line-integrated radiance",
+          "units": "W m⁻² sr⁻¹",
+          "sourceSpectrum": "555 nm line",
+          "spectrumEvidence": "synthetic/line-source",
+          "instrument": "synthetic radiometer",
+          "spectralResponse": "calibrated 555 nm line",
+          "calibration": "synthetic/calibration",
+          "responseEvidence": "synthetic/response",
+          "angularResponse": "uniform circular",
+          "fovDiameterDeg": 0.5,
+          "tracking": "fixed horizontal",
+          "altitudeDeg": 60,
+          "azimuthDeg": 20,
+          "latitudeDeg": 55.862,
+          "longitudeDeg": 37.765,
+          "elevationM": 0,
+          "opticalDepth": 0.05,
+          "steadyDuringExposure": true,
+          "startUtc": "2026-12-06T01:04:00Z",
+          "endUtc": "2026-12-06T01:04:20Z",
+          "exposureS": 20,
+          "rawRef": "synthetic/raw-B",
+          "calibratedRef": "synthetic/cal-B",
+          "radiance": 3.4e-8,
+          "standardUncertainty": 1e-10,
+          "z_ground": 0,
+          "h_observer": 0
+        }
+      ]
+    }
+  ],
+  "excluded": []
+}

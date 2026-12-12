@@ -1,0 +1,133 @@
+{
+  "dataKind": "synthetic",
+  "scenario": "synthetic-reflection.json",
+  "scenarioSha256": "1b5f0cf8c2697562c223f0088234a0aa32918574a1461e0455ef418d9d34fc4e",
+  "scenarioVersion": 2,
+  "skyModel": "surface-glow/1",
+  "sessions": [
+    {
+      "id": "synthetic-night",
+      "role": "evaluation",
+      "pairs": [
+        {
+          "id": "pair-1",
+          "backgroundStable": true,
+          "errorCorrelation": 0,
+          "exposures": [
+            {
+              "state": "baseline",
+              "stateLog": "synthetic/log-B",
+              "quantity": "line-integrated radiance",
+              "units": "W m\u207b\u00b2 sr\u207b\u00b9",
+              "sourceSpectrum": "555 nm line",
+              "spectrumEvidence": "synthetic/line-source",
+              "instrument": "synthetic radiometer",
+              "spectralResponse": "calibrated 555 nm line",
+              "calibration": "synthetic/calibration",
+              "responseEvidence": "synthetic/response",
+              "angularResponse": "uniform circular",
+              "fovDiameterDeg": 0.5,
+              "tracking": "fixed horizontal",
+              "altitudeDeg": 60,
+              "azimuthDeg": 20,
+              "latitudeDeg": 55.862,
+              "longitudeDeg": 37.765,
+              "elevationM": 0,
+              "opticalDepth": 0.05,
+              "steadyDuringExposure": true,
+              "startUtc": "2026-12-06T01:00:00.000Z",
+              "endUtc": "2026-12-06T01:00:20Z",
+              "exposureS": 20,
+              "rawRef": "synthetic/raw-B",
+              "calibratedRef": "synthetic/cal-B",
+              "radiance": 3e-08,
+              "standardUncertainty": 1e-10,
+              "z_ground": 0,
+              "h_observer": 0
+            },
+            {
+              "state": "alternative",
+              "stateLog": "synthetic/log-A",
+              "quantity": "line-integrated radiance",
+              "units": "W m\u207b\u00b2 sr\u207b\u00b9",
+              "sourceSpectrum": "555 nm line",
+              "spectrumEvidence": "synthetic/line-source",
+              "instrument": "synthetic radiometer",
+              "spectralResponse": "calibrated 555 nm line",
+              "calibration": "synthetic/calibration",
+              "responseEvidence": "synthetic/response",
+              "angularResponse": "uniform circular",
+              "fovDiameterDeg": 0.5,
+              "tracking": "fixed horizontal",
+              "altitudeDeg": 60,
+              "azimuthDeg": 20,
+              "latitudeDeg": 55.862,
+              "longitudeDeg": 37.765,
+              "elevationM": 0,
+              "opticalDepth": 0.05,
+              "steadyDuringExposure": true,
+              "startUtc": "2026-12-06T01:01:00Z",
+              "endUtc": "2026-12-06T01:01:20Z",
+              "exposureS": 20,
+              "rawRef": "synthetic/raw-A",
+              "calibratedRef": "synthetic/cal-A",
+              "radiance": 2.99e-08,
+              "standardUncertainty": 1e-10,
+              "z_ground": 0,
+              "h_observer": 0
+            },
+            {
+              "state": "baseline",
+              "stateLog": "synthetic/log-B",
+              "quantity": "line-integrated radiance",
+              "units": "W m\u207b\u00b2 sr\u207b\u00b9",
+              "sourceSpectrum": "555 nm line",
+              "spectrumEvidence": "synthetic/line-source",
+              "instrument": "synthetic radiometer",
+              "spectralResponse": "calibrated 555 nm line",
+              "calibration": "synthetic/calibration",
+              "responseEvidence": "synthetic/response",
+              "angularResponse": "uniform circular",
+              "fovDiameterDeg": 0.5,
+              "tracking": "fixed horizontal",
+              "altitudeDeg": 60,
+              "azimuthDeg": 20,
+              "latitudeDeg": 55.862,
+              "longitudeDeg": 37.765,
+              "elevationM": 0,
+              "opticalDepth": 0.05,
+              "steadyDuringExposure": true,
+              "startUtc": "2026-12-06T01:04:00Z",
+              "endUtc": "2026-12-06T01:04:20Z",
+              "exposureS": 20,
+              "rawRef": "synthetic/raw-B",
+              "calibratedRef": "synthetic/cal-B",
+              "radiance": 3.4e-08,
+              "standardUncertainty": 1e-10,
+              "z_ground": 0,
+              "h_observer": 0
+            }
+          ],
+          "errorCorrelations": [
+            [
+              1,
+              0.2,
+              0.2
+            ],
+            [
+              0.2,
+              1,
+              0.2
+            ],
+            [
+              0.2,
+              0.2,
+              1
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "protocolVersion": "field-comparison/2"
+}

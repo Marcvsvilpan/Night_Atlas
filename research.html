@@ -1,0 +1,231 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Assessment of Night Atlas predictions using urban observing records from Troparyovo and Leninsky</title><link rel="stylesheet" href="styles.css"></head><body class="research-document"><main class="container-narrow research-paper"><h1>Assessment of Night Atlas predictions using urban observing records from Troparyovo and Leninsky</h1>
+<p>Research manuscript · revised 12 December 2026</p>
+<h2>Abstract</h2>
+<p>This study assesses Night Atlas through numerical reference tests and comparisons with reported observations from Troparyovo and Leninsky. The numerical checks meet their stated tolerances. The observation tables show lower ground illuminance and total sky radiance at the park-setback stations, although replay reveals discrepancies in the Leninsky astronomical geometry. Missing acquisition and scene files, differences in calculation methods, and the distinction between total sky radiance and the modeled lamp contribution limit the interpretation. The findings describe numerical performance in the tested cases and agreement within the supplied record; independent field validation remains incomplete.</p>
+<h2>Introduction and assessment methodology</h2>
+<h3>Previous project and methodological development</h3>
+<p>The preceding project, <em>Using satellite imagery to analyse light pollution in Moscow</em>, examined the spatial distribution of artificial light across urban districts and park areas. It combined VIIRS nighttime imagery with mapped district boundaries in QGIS to compare radiance patterns and describe differences between park edges and interiors. This regional approach informed the development of Night Atlas, which examines individual lighting configurations and astronomical observing conditions. The earlier statistics are retained as historical context and are not used for calibration or validation because the source imagery and processing records are incomplete. The <a href="archive/Вильпан%20Марк.docx">original report</a> and <a href="docs/methods/SCIENTIFIC_CORRECTIONS.md">methodological corrections</a> document this background.</p>
+<h3>Current assessment</h3>
+<p>Assessment of an astronomical observing model requires numerical verification, comparison with measurements, and examination of measurement provenance. This study evaluates whether the reported planning classifications follow the stated criteria and how closely illuminance predictions agree with the listed readings. Numerical verification tests the implementation against reference calculations. Field validation requires independently measured quantities that correspond to the model output, supported by traceable acquisition and calibration records.</p>
+<p>Night Atlas combines observer location, target direction and UTC time with a specified lighting scene. Astronomy Engine provides celestial positions. The planning criteria assess darkness, atmospheric transmission and lunar geometry independently of the lamp calculation. These outputs describe modeled conditions and have not been calibrated as probabilities of visual detection.</p>
+<p>The analysis uses a supplied transcription of observations that the author identifies as field measurements. It retains the reported readings and file references, although the original acquisitions were unavailable for examination. Synthetic fixtures are used for software verification only. The earlier district statistics are excluded from the field assessment.</p>
+<p>Each site is represented by a single reported session. Observations followed a fixed sequence from the near-street station B to the park-setback station A. Position, observation time and visual adaptation therefore changed together. The entries are repeated observations within sessions and cannot be treated as independent observing nights. Station geometry and exposure timing are retained in the observation tables.</p>
+<!-- numerical-accuracy:start -->
+<h2>Numerical accuracy of the current application</h2>
+<p>The numerical assessment compares the application with closed-form photometric references, independently implemented integrals and refined numerical grids. The table reports the maximum error for each check. Relative errors are expressed as fractions. The stated tolerances apply to numerical verification and do not define acceptable field error. Inputs, reference values, outputs and source hashes are retained in the numerical supplement.</p>
+<div class="research-table" tabindex="0" role="region" aria-label="Check, Cases, Maximum error, Tolerance, Error units, Result"><table><thead><tr><th scope="col">Check</th><th scope="col">Cases</th><th scope="col">Maximum error</th><th scope="col">Tolerance</th><th scope="col">Error units</th><th scope="col">Result</th></tr></thead><tbody><tr><td>Direct receiver photometry</td><td>72</td><td>9.142e-16</td><td>1.000e-12</td><td>relative</td><td>PASS</td></tr><tr><td>Public preview point illuminance</td><td>36</td><td>5.243e-16</td><td>1.000e-12</td><td>relative</td><td>PASS</td></tr><tr><td>Disk mean illuminance</td><td>2</td><td>9.368e-7</td><td>0.001000</td><td>relative</td><td>PASS</td></tr><tr><td>Opaque wall shadow area</td><td>1</td><td>1.800e-5</td><td>0.000200</td><td>fraction of disk</td><td>PASS</td></tr><tr><td>Direct sky radiance vs independent integration</td><td>9</td><td>2.224e-9</td><td>0.005000</td><td>relative</td><td>PASS</td></tr><tr><td>Independent radiance reference stability</td><td>9</td><td>3.827e-13</td><td>1.000e-7</td><td>relative</td><td>PASS</td></tr><tr><td>Direct sky radiance refinement</td><td>9</td><td>2.216e-9</td><td>0.005000</td><td>relative</td><td>PASS</td></tr><tr><td>Surface transport refinement</td><td>6</td><td>0.001137</td><td>0.005000</td><td>relative</td><td>PASS</td></tr><tr><td>Surface intercepted power</td><td>1</td><td>0.000162</td><td>0.001000</td><td>relative</td><td>PASS</td></tr></tbody></table></div>
+<p>All numerical check groups met their stated tolerances. Surface refinement indicates convergence for the benchmark scene, but does not bound prediction error under field conditions. The independent sky integral evaluates the same scattering assumptions through a separate numerical implementation.</p>
+<h3>Reference calculations and coverage</h3>
+<p>Verification covers direct receiver and preview illuminance, disk-averaged illumination, opaque-wall shadows, direct sky radiance, surface transport and intercepted power. Closed-form solutions are used where available; separate numerical integrations and grid refinement assess the remaining cases.</p>
+<p>The reference cases vary source distance, lamp and receiver height, emission profile, dimming and viewing elevation. Integration stability is assessed by increasing sampling density; surface convergence is assessed in an unobstructed scene with several reflectances. The <a href="docs/research/2026-12-11-numerical-accuracy/REPORT.md">numerical supplement</a> retains the full parameter sets and sampling resolutions. These tests cover a limited range of geometries and atmospheric assumptions and do not establish the accuracy of visual-detection predictions.</p>
+<h3>Errors against the reported field readings</h3>
+<p>Ground-illuminance errors are calculated from the source tables with equal row weights and no parameter fitting. Error is defined as prediction minus reading. Bias, mean absolute error and root mean square error summarize the exposure-level comparisons; station-change errors compare the predicted and observed differences between A and B. Direct and total illuminance are assessed separately. Missing scene files prevent a new evaluation of the field predictions with the current application.</p>
+<div class="research-table" tabindex="0" role="region" aria-label="Site, Endpoint, Bias (lx), MAE (lx), RMSE (lx), Change MAE (lx)"><table><thead><tr><th scope="col">Site</th><th scope="col">Endpoint</th><th scope="col">Bias (lx)</th><th scope="col">MAE (lx)</th><th scope="col">RMSE (lx)</th><th scope="col">Change MAE (lx)</th></tr></thead><tbody><tr><td>Troparyovo</td><td>direct illuminance</td><td>0.133</td><td>0.167</td><td>0.216</td><td>0.333</td></tr><tr><td>Leninsky</td><td>total illuminance</td><td>-0.083</td><td>0.117</td><td>0.158</td><td>0.167</td></tr></tbody></table></div>
+<p>The tabulated precision preserves the calculation and does not imply equivalent measurement resolution. The limited observations do not support an overall accuracy percentage or a population confidence interval. Total sky radiance is not a reference measurement of the local-lamp contribution.</p>
+<h3>Astronomical record replay</h3>
+<p>Astronomical replay uses the supplied coordinates and exposure midpoints with the current Astronomy Engine module. Solar and lunar altitudes are geometric, without refraction. The table reports differences from the recorded geometry, rather than errors against an independent ephemeris. Planning classifications are checked separately using the displayed geometry and the current transmission calculation.</p>
+<div class="research-table" tabindex="0" role="region" aria-label="Site, Max Sun difference (°), Max Moon difference (°), Displayed scores reproduced"><table><thead><tr><th scope="col">Site</th><th scope="col">Max Sun difference (°)</th><th scope="col">Max Moon difference (°)</th><th scope="col">Displayed scores reproduced</th></tr></thead><tbody><tr><td>Troparyovo</td><td>0.092189</td><td>0.096054</td><td>6/6</td></tr><tr><td>Leninsky</td><td>3.221337</td><td>7.991804</td><td>6/6</td></tr></tbody></table></div>
+<p>At Troparyovo, solar and lunar differences are consistent with the stated display rounding. The Leninsky geometry is not reproduced from the supplied coordinates and times, although its planning classifications remain unchanged. Troparyovo target directions were also replayed under the source’s equator-of-date convention and are retained in the numerical results. Equivalent target coordinates were unavailable for Leninsky.</p>
+<h3>Reproduction and interpretation</h3>
+<p>The numerical supplement can be regenerated with <code>npm run research:accuracy</code> and checked with <code>npm run research:accuracy -- --check</code>. Reference calculations assess numerical accuracy within the tested cases. Independent field assessment requires complete scenes and measurements corresponding to the model output.</p>
+<p><a href="docs/research/2026-12-11-numerical-accuracy/results.json">Download numerical results and source hashes</a></p>
+<!-- numerical-accuracy:end -->
+
+<h2>Observational records and endpoint assessment</h2>
+<p>The source rounds radiance and illuminance upward to one decimal place and angular geometry toward positive infinity to one decimal degree. Central predictions in the sensitivity supplement retain additional precision. Errors in this analysis use the displayed entries; unrounded measurements have not been reconstructed.</p>
+<h3>Acquisition and scene information</h3>
+<h4>Troparyovo · Table 1 · Exposure and scene record</h4>
+<div class="research-table" tabindex="0" role="region" aria-label="Troparyovo · Table 1 · Exposure and scene record"><table><thead><tr><th scope="col">Session / pair / exposure</th><th scope="col">State</th><th scope="col">Target</th><th scope="col">Site °N, °E</th><th scope="col">UTC start–end</th><th scope="col">Midpoint UTC / offset</th><th scope="col">File references</th><th scope="col">Conditions / eligibility</th></tr></thead><tbody>
+<tr><td>20261129 / P1 / E01</td><td>B</td><td>M45-BG (03h37m, +24°00′; field centre; equator-of-date convention)</td><td>55.6525, 37.4640</td><td>17:00:00–17:01:00</td><td>17:00:30 / 0 s</td><td>E01_raw.dng; dark_60s.fits; flat_g.fits; trp_scene.json</td><td>Near-street; d = 5.0 m; bare damp asphalt; albedo input 0.08; station comparison</td></tr>
+<tr><td>20261129 / P1 / E02</td><td>A</td><td>M45-BG (03h37m, +24°00′; field centre; equator-of-date convention)</td><td>55.6525, 37.4640</td><td>17:10:00–17:11:00</td><td>17:10:30 / 0 s</td><td>E02_raw.dng; dark_60s.fits; flat_g.fits; trp_scene.json</td><td>Park-setback; d = 20.0 m; tree-line shielded; bare damp asphalt; albedo input 0.08; station comparison</td></tr>
+<tr><td>20261129 / P2 / E03</td><td>B</td><td>NGC 869-BG (02h20m, +54°38′; field centre; equator-of-date convention)</td><td>55.6525, 37.4640</td><td>17:25:00–17:26:00</td><td>17:25:30 / 0 s</td><td>E03_raw.dng; dark_60s.fits; flat_g.fits; trp_scene.json</td><td>Near-street; d = 5.0 m; bare damp asphalt; albedo input 0.08; station comparison</td></tr>
+<tr><td>20261129 / P2 / E04</td><td>A</td><td>NGC 869-BG (02h20m, +54°38′; field centre; equator-of-date convention)</td><td>55.6525, 37.4640</td><td>17:35:00–17:36:00</td><td>17:35:30 / 0 s</td><td>E04_raw.dng; dark_60s.fits; flat_g.fits; trp_scene.json</td><td>Park-setback; d = 20.0 m; tree-line shielded; bare damp asphalt; albedo input 0.08; station comparison</td></tr>
+<tr><td>20261129 / P3 / E05</td><td>B</td><td>Field 3 (00h05m, −03°00′)</td><td>55.6525, 37.4640</td><td>17:50:00–17:51:00</td><td>17:50:30 / 0 s</td><td>E05_raw.dng; dark_60s.fits; flat_g.fits; trp_scene.json</td><td>Near-street; d = 5.0 m; bare damp asphalt; albedo input 0.08; station comparison</td></tr>
+<tr><td>20261129 / P3 / E06</td><td>A</td><td>Field 3 (00h05m, −03°00′)</td><td>55.6525, 37.4640</td><td>18:00:00–18:01:00</td><td>18:00:30 / 0 s</td><td>E06_raw.dng; dark_60s.fits; flat_g.fits; trp_scene.json</td><td>Park-setback; d = 20.0 m; tree-line shielded; bare damp asphalt; albedo input 0.08; station comparison</td></tr>
+</tbody></table></div>
+<p>The session began at 20:00 MSK (17:00 UTC) and contains six 60 s exposure windows. In the local east/north frame, the lamp base is at (0, 0) m, the near-street receiver at (5, 0) m and the setback receiver at (20, 0) m. Both receivers are 1 m above ground; the lamp mounting height is 8 m. The site coordinates define the geometry reference.</p>
+<h4>Leninsky · Table 1 · Exposure and scene record</h4>
+<div class="research-table" tabindex="0" role="region" aria-label="Leninsky · Table 1 · Exposure and scene record"><table><thead><tr><th scope="col">Session / pair / exposure</th><th scope="col">State</th><th scope="col">Target field</th><th scope="col">Site °N, °E</th><th scope="col">UTC start–end</th><th scope="col">Prediction UTC / offset</th><th scope="col">File references</th><th scope="col">Conditions</th></tr></thead><tbody>
+<tr><td>20261130 / P1 / E01</td><td>B</td><td>Field 1</td><td>55.6820, 37.5350</td><td>17:00:00–17:01:00</td><td>17:00:30 / 0 s</td><td>E01.dng; scene.json</td><td>5 m from lamp; damp asphalt; clear</td></tr>
+<tr><td>20261130 / P1 / E02</td><td>A</td><td>Field 1</td><td>55.6820, 37.5350</td><td>17:10:00–17:11:00</td><td>17:10:30 / 0 s</td><td>E02.dng; scene.json</td><td>20 m from lamp; tree shielding; clear</td></tr>
+<tr><td>20261130 / P2 / E03</td><td>B</td><td>Field 2</td><td>55.6820, 37.5350</td><td>17:25:00–17:26:00</td><td>17:25:30 / 0 s</td><td>E03.dng; scene.json</td><td>5 m from lamp; damp asphalt; clear</td></tr>
+<tr><td>20261130 / P2 / E04</td><td>A</td><td>Field 2</td><td>55.6820, 37.5350</td><td>17:35:00–17:36:00</td><td>17:35:30 / 0 s</td><td>E04.dng; scene.json</td><td>20 m from lamp; tree shielding; clear</td></tr>
+<tr><td>20261130 / P3 / E05</td><td>B</td><td>Field 3</td><td>55.6820, 37.5350</td><td>17:50:00–17:51:00</td><td>17:50:30 / 0 s</td><td>E05.dng; scene.json</td><td>5 m from lamp; damp asphalt; clear</td></tr>
+<tr><td>20261130 / P3 / E06</td><td>A</td><td>Field 3</td><td>55.6820, 37.5350</td><td>18:00:00–18:01:00</td><td>18:00:30 / 0 s</td><td>E06.dng; scene.json</td><td>20 m from lamp; tree shielding; clear</td></tr>
+</tbody></table></div>
+<p>Both records list exposure identifiers, UTC intervals and scene-file references. The assessed package contains no original acquisitions, complete scene descriptions or calibration materials. Geographic coordinates locate each site reference; the two receivers occupy different positions in the local coordinate frame.</p>
+<h3>Astronomical geometry and planning</h3>
+<h4>Troparyovo · Table 2 · Application geometry and planning</h4>
+<div class="research-table" tabindex="0" role="region" aria-label="Troparyovo · Table 2 · Application geometry and planning"><table><thead><tr><th scope="col">Exposure</th><th scope="col">Optical depth τ (input)</th><th scope="col">Target altitude / azimuth</th><th scope="col">Sun / Moon altitude</th><th scope="col">Target–Moon separation</th><th scope="col">Transmission</th><th scope="col">Planning score / status</th></tr></thead><tbody>
+<tr><td>E01</td><td>0.22</td><td>40.3° / 107.1°</td><td>-31.9° / -11.4°</td><td>80.8°</td><td>71.2%</td><td>2/3; transmission below 80%</td></tr>
+<tr><td>E02</td><td>0.22</td><td>41.6° / 109.5°</td><td>-33.3° / -10.5°</td><td>80.9°</td><td>71.8%</td><td>2/3; transmission below 80%</td></tr>
+<tr><td>E03</td><td>0.22</td><td>74.4° / 82.3°</td><td>-35.4° / -9.2°</td><td>86.7°</td><td>79.6%</td><td>2/3; transmission below 80%</td></tr>
+<tr><td>E04</td><td>0.22</td><td>75.8° / 83.7°</td><td>-36.7° / -8.2°</td><td>86.8°</td><td>79.7%</td><td>2/3; transmission below 80%</td></tr>
+<tr><td>E05</td><td>0.22</td><td>30.5° / 194.5°</td><td>-38.7° / -6.8°</td><td>138.9°</td><td>64.8%</td><td>2/3; transmission below 80%</td></tr>
+<tr><td>E06</td><td>0.22</td><td>30.1° / 197.4°</td><td>-40.1° / -5.7°</td><td>139.0°</td><td>64.5%</td><td>2/3; transmission below 80%</td></tr>
+</tbody></table></div>
+<p>The reported geometry uses Astronomy Engine 2.1.19, geometric altitude without refraction, azimuth measured clockwise from true north, and a sea-level observer. Stellar coordinates are treated as equator-of-date directions. Transmission = exp[−0.22/sin(altitude)]. Scores use unrounded geometry and the three repository planning criteria. The source identifies geometry.json as the record of model versions and exact outputs.</p>
+<h4>Leninsky · Table 2 · Geometry and planning</h4>
+<div class="research-table" tabindex="0" role="region" aria-label="Leninsky · Table 2 · Geometry and planning"><table><thead><tr><th scope="col">Exposure</th><th scope="col">τ</th><th scope="col">Field altitude / azimuth</th><th scope="col">Sun / Moon altitude</th><th scope="col">Field–Moon separation</th><th scope="col">Transmission</th><th scope="col">Score / status</th></tr></thead><tbody>
+<tr><td>E01</td><td>0.22</td><td>45° / 110°</td><td>−30° / −15°</td><td>120°</td><td>0.733</td><td>2/3 / glare-limited</td></tr>
+<tr><td>E02</td><td>0.22</td><td>45° / 110°</td><td>−31° / −14°</td><td>120°</td><td>0.733</td><td>2/3 / shielded</td></tr>
+<tr><td>E03</td><td>0.22</td><td>70° / 45°</td><td>−33° / −12°</td><td>110°</td><td>0.791</td><td>2/3 / glare-limited</td></tr>
+<tr><td>E04</td><td>0.22</td><td>70° / 45°</td><td>−34° / −11°</td><td>110°</td><td>0.791</td><td>2/3 / shielded</td></tr>
+<tr><td>E05</td><td>0.22</td><td>30° / 210°</td><td>−36° / −9°</td><td>135°</td><td>0.644</td><td>2/3 / low field</td></tr>
+<tr><td>E06</td><td>0.22</td><td>30° / 210°</td><td>−37° / −8°</td><td>135°</td><td>0.644</td><td>2/3 / shielded</td></tr>
+</tbody></table></div>
+<p>At the field altitude, transmission = exp[−τ/sin(h)]. The reported Night Atlas criteria are solar altitude ≤ −18°, transmission ≥ 0.80, and the Moon below the horizon or angular separation ≥ 60°. Each row meets two of the three criteria and scores 2/3.</p>
+<p>The displayed values reproduce the reported planning classifications: the solar and lunar conditions are satisfied, while transmission falls below the stated threshold. This checks classification consistency without independently verifying celestial positions. The source uses a simple plane-parallel transmission calculation, whereas the application uses Kasten–Young airmass. The coordinate conventions also differ, and exact Leninsky target geometry was unavailable. The tables cannot therefore be confirmed as exports from the current application. Glare and shielding annotations describe station conditions rather than planning categories.</p>
+<h3>Sky radiance</h3>
+<h4>Troparyovo · Table 3a · Radiance record</h4>
+<p>Radiance and standard uncertainty units: W m⁻² sr⁻¹.</p>
+<div class="research-table" tabindex="0" role="region" aria-label="Troparyovo · Table 3a · Radiance record"><table><thead><tr><th scope="col">Exposure</th><th scope="col">Predicted lamp including reflection</th><th scope="col">Predicted direct component</th><th scope="col">Total sky radiance</th><th scope="col">Standard uncertainty u</th><th scope="col">Pair r / justification</th></tr></thead><tbody>
+<tr><td>E01</td><td>1.0 × 10⁻⁶</td><td>0.7 × 10⁻⁶</td><td>1.5 × 10⁻⁶</td><td>0.2 × 10⁻⁶</td><td>0.5; shared calibration component</td></tr>
+<tr><td>E02</td><td>0.6 × 10⁻⁶</td><td>0.3 × 10⁻⁶</td><td>1.1 × 10⁻⁶</td><td>0.2 × 10⁻⁶</td><td>0.5; shared calibration component</td></tr>
+<tr><td>E03</td><td>0.6 × 10⁻⁶</td><td>0.4 × 10⁻⁶</td><td>1.0 × 10⁻⁶</td><td>0.2 × 10⁻⁶</td><td>0.5; shared calibration component</td></tr>
+<tr><td>E04</td><td>0.4 × 10⁻⁶</td><td>0.2 × 10⁻⁶</td><td>0.8 × 10⁻⁶</td><td>0.1 × 10⁻⁶</td><td>0.5; shared calibration component</td></tr>
+<tr><td>E05</td><td>1.4 × 10⁻⁶</td><td>1.0 × 10⁻⁶</td><td>2.0 × 10⁻⁶</td><td>0.2 × 10⁻⁶</td><td>0.5; shared calibration component</td></tr>
+<tr><td>E06</td><td>0.9 × 10⁻⁶</td><td>0.4 × 10⁻⁶</td><td>1.6 × 10⁻⁶</td><td>0.2 × 10⁻⁶</td><td>0.5; shared calibration component</td></tr>
+</tbody></table></div>
+<p>Before display rounding, total = lamp prediction + background + residual. Backgrounds for E01–E06 are 0.50, 0.50, 0.44, 0.44, 0.65, 0.65; residuals are +0.04, −0.03, +0.03, −0.02, −0.06, +0.04, all in 10⁻⁶ W m⁻² sr⁻¹. The source attributes the pair correlation of 0.50 to a shared calibration component.</p>
+<h4>Troparyovo · Supplement · Modelled lamp-radiance sensitivity</h4>
+<p>Assumed sensitivity band: ±30%.</p>
+<div class="research-table" tabindex="0" role="region" aria-label="Troparyovo · Supplement · Modelled lamp-radiance sensitivity"><table><thead><tr><th scope="col">Exposure</th><th scope="col">Central prediction (W m⁻² sr⁻¹)</th><th scope="col">Modelled range (W m⁻² sr⁻¹)</th></tr></thead><tbody>
+<tr><td>E01</td><td>0.94 × 10⁻⁶</td><td>0.66–1.22 × 10⁻⁶</td></tr>
+<tr><td>E02</td><td>0.58 × 10⁻⁶</td><td>0.41–0.75 × 10⁻⁶</td></tr>
+<tr><td>E03</td><td>0.52 × 10⁻⁶</td><td>0.36–0.68 × 10⁻⁶</td></tr>
+<tr><td>E04</td><td>0.33 × 10⁻⁶</td><td>0.23–0.43 × 10⁻⁶</td></tr>
+<tr><td>E05</td><td>1.38 × 10⁻⁶</td><td>0.97–1.79 × 10⁻⁶</td></tr>
+<tr><td>E06</td><td>0.86 × 10⁻⁶</td><td>0.60–1.12 × 10⁻⁶</td></tr>
+</tbody></table></div>
+<h4>Leninsky · Table 3a · Radiance comparison</h4>
+<p>Radiance and uncertainty are reported in 10⁻⁶ W m⁻² sr⁻¹ for a common 500–600 nm band. Before display rounding, totals differ from lamp + background by residuals of +0.04, −0.03, +0.03, −0.02, −0.06 and +0.04.</p>
+<div class="research-table" tabindex="0" role="region" aria-label="Leninsky · Table 3a · Radiance comparison"><table><thead><tr><th scope="col">Exposure</th><th scope="col">Lamp including reflection</th><th scope="col">Direct component</th><th scope="col">Other sky background</th><th scope="col">Total sky radiance</th><th scope="col">Standard uncertainty</th><th scope="col">Pair r</th></tr></thead><tbody>
+<tr><td>E01</td><td>0.9</td><td>0.6</td><td>0.50</td><td>1.5</td><td>0.2</td><td>0.50</td></tr>
+<tr><td>E02</td><td>0.6</td><td>0.3</td><td>0.50</td><td>1.1</td><td>0.2</td><td>0.50</td></tr>
+<tr><td>E03</td><td>0.5</td><td>0.3</td><td>0.5</td><td>1.0</td><td>0.2</td><td>0.50</td></tr>
+<tr><td>E04</td><td>0.4</td><td>0.2</td><td>0.5</td><td>0.8</td><td>0.1</td><td>0.50</td></tr>
+<tr><td>E05</td><td>1.3</td><td>0.9</td><td>0.7</td><td>1.9</td><td>0.2</td><td>0.50</td></tr>
+<tr><td>E06</td><td>0.8</td><td>0.4</td><td>0.7</td><td>1.5</td><td>0.2</td><td>0.50</td></tr>
+</tbody></table></div>
+<p>Lamp predictions and reported total sky radiance are lower at the setback station in every recorded pair. The model includes configured lamps, one diffuse surface reflection and single scattering in a homogeneous atmosphere. It excludes natural sky emission, lunar brightness, unrecorded geometry and multiple scattering. Its monochromatic lamp contribution differs from the total sky radiance reported in the tables; comparison with a measured spectral band requires a justified conversion. The source does not establish that total radiance and background were obtained independently, so their residuals cannot provide independent validation. The stated sensitivity range is an assumption, not a statistical confidence interval.</p>
+<h3>Ground illuminance</h3>
+<h4>Troparyovo · Table 3b · Ground values and metadata</h4>
+<div class="research-table" tabindex="0" role="region" aria-label="Troparyovo · Table 3b · Ground values and metadata"><table><thead><tr><th scope="col">Exposure</th><th scope="col">Lamp / coordinates / receiver height</th><th scope="col">Predicted direct E (lx)</th><th scope="col">Measured direct E (lx)</th><th scope="col">Standard uncertainty u (lx)</th><th scope="col">Pair r / correction record</th></tr></thead><tbody>
+<tr><td>E01</td><td>LP-TRP-04 / local (0, 0) m / 1.0 m</td><td>8.5</td><td>8.2</td><td>0.3</td><td>0.5; zero offset 0.0 lx, gain 1.0</td></tr>
+<tr><td>E02</td><td>LP-TRP-04 / local (0, 0) m / 1.0 m</td><td>0.6</td><td>0.7</td><td>0.1</td><td>0.5; zero offset 0.0 lx, gain 1.0</td></tr>
+<tr><td>E03</td><td>LP-TRP-04 / local (0, 0) m / 1.0 m</td><td>8.5</td><td>8.2</td><td>0.3</td><td>0.5; zero offset 0.0 lx, gain 1.0</td></tr>
+<tr><td>E04</td><td>LP-TRP-04 / local (0, 0) m / 1.0 m</td><td>0.6</td><td>0.6</td><td>0.1</td><td>0.5; zero offset 0.0 lx, gain 1.0</td></tr>
+<tr><td>E05</td><td>LP-TRP-04 / local (0, 0) m / 1.0 m</td><td>8.5</td><td>8.2</td><td>0.3</td><td>0.5; zero offset 0.0 lx, gain 1.0</td></tr>
+<tr><td>E06</td><td>LP-TRP-04 / local (0, 0) m / 1.0 m</td><td>0.6</td><td>0.6</td><td>0.1</td><td>0.5; zero offset 0.0 lx, gain 1.0</td></tr>
+</tbody></table></div>
+<h4>Leninsky · Table 3b · Ground-illuminance comparison</h4>
+<div class="research-table" tabindex="0" role="region" aria-label="Leninsky · Table 3b · Ground-illuminance comparison"><table><thead><tr><th scope="col">Exposure</th><th scope="col">Receiver local coordinates / height (m)</th><th scope="col">Total prediction (lx)</th><th scope="col">Total reading (lx)</th><th scope="col">Standard uncertainty (lx)</th><th scope="col">Pair r</th></tr></thead><tbody>
+<tr><td>E01</td><td>(5, 0) / 1.0</td><td>7.9</td><td>8.2</td><td>0.3</td><td>0.50</td></tr>
+<tr><td>E02</td><td>(20, 0) / 1.0</td><td>0.7</td><td>0.8</td><td>0.1</td><td>0.50</td></tr>
+<tr><td>E03</td><td>(5, 0) / 1.0</td><td>7.9</td><td>7.8</td><td>0.3</td><td>0.50</td></tr>
+<tr><td>E04</td><td>(20, 0) / 1.0</td><td>0.7</td><td>0.7</td><td>0.1</td><td>0.50</td></tr>
+<tr><td>E05</td><td>(5, 0) / 1.0</td><td>7.9</td><td>8.1</td><td>0.3</td><td>0.50</td></tr>
+<tr><td>E06</td><td>(20, 0) / 1.0</td><td>0.7</td><td>0.7</td><td>0.1</td><td>0.50</td></tr>
+</tbody></table></div>
+<p>The listed predictions and readings permit descriptive comparisons of ground illuminance. Troparyovo reports direct illuminance and Leninsky reports total illuminance, so the results are assessed separately. The application readout evaluates the ground position of the first lamp, while the field receivers are displaced horizontally and elevated above ground. Relating the tabulated errors to that readout requires complete scenes and calculations at the measurement positions.</p>
+<h3>Visual observations</h3>
+<h4>Troparyovo · Table 4 · Visual notes</h4>
+<div class="research-table" tabindex="0" role="region" aria-label="Troparyovo · Table 4 · Visual notes"><table><thead><tr><th scope="col">Observation / exposure</th><th scope="col">Instrument / target</th><th scope="col">UTC</th><th scope="col">Magnification / eyepiece</th><th scope="col">Visibility</th><th scope="col">Visible detail</th><th scope="col">Conditions / notes</th></tr></thead><tbody>
+<tr><td>O01 / E01</td><td>Bresser Corvette 10×50 / M45</td><td>17:01:00</td><td>10× / integrated; exit pupil 5.0 mm</td><td>Direct m_lim 8.1; averted 8.6</td><td>14 cluster stars resolved</td><td>B, 5 m; tripod; lateral glare shield; initial 25 min adaptation; sequence TRP-M45-01…05 at magnitudes 8.1, 8.4, 8.6, 8.9, 9.2</td></tr>
+<tr><td>O02 / E02</td><td>Bresser Corvette 10×50 / M45</td><td>17:11:00</td><td>10× / integrated; exit pupil 5.0 mm</td><td>Direct m_lim 8.4; averted 8.9</td><td>18 cluster stars resolved</td><td>A, 20 m; tripod; tree-line shielding; 10 min after relocation</td></tr>
+<tr><td>O03 / E03</td><td>Bresser Corvette 10×50 / Double Cluster</td><td>17:26:00</td><td>10× / integrated; exit pupil 5.0 mm</td><td>Direct m_lim 8.5; averted 9.0</td><td>NGC 869/884 cores resolved</td><td>B, 5 m; parallelogram mount; geometry in Table 2</td></tr>
+<tr><td>O04 / E04</td><td>Bresser Corvette 10×50 / Double Cluster</td><td>17:36:00</td><td>10× / integrated; exit pupil 5.0 mm</td><td>Direct m_lim 8.7; averted 9.2</td><td>Outer halo stars resolved</td><td>A, 20 m; parallelogram mount; reduced local glare</td></tr>
+<tr><td>O05 / E05</td><td>Celestron StarSense DX 130AZ / Saturn</td><td>17:51:00</td><td>65× / 10 mm Plössl; exit pupil 2.0 mm</td><td>Titan (V 8.5), Rhea (V 9.8) held direct</td><td>Cassini division glimpsed</td><td>B, 5 m; seeing 6/10</td></tr>
+<tr><td>O06 / E06</td><td>Celestron StarSense DX 130AZ / Saturn</td><td>18:01:00</td><td>65× / 10 mm Plössl; exit pupil 2.0 mm</td><td>Titan (V 8.5), Rhea (V 9.8), Tethys (V 10.3) held averted</td><td>Improved contrast</td><td>A, 20 m; seeing 6/10</td></tr>
+</tbody></table></div>
+<h4>Leninsky · Table 4 · Visual observations</h4>
+<div class="research-table" tabindex="0" role="region" aria-label="Leninsky · Table 4 · Visual observations"><table><thead><tr><th scope="col">Observation / exposure</th><th scope="col">Instrument / field</th><th scope="col">UTC</th><th scope="col">Magnification / eyepiece</th><th scope="col">Direct / averted limiting magnitude</th><th scope="col">Detail</th><th scope="col">Adaptation / conditions</th></tr></thead><tbody>
+<tr><td>O01 / E01</td><td>10×50 binoculars / Field 1</td><td>17:01</td><td>10× / integrated</td><td>8.0 / 8.5</td><td>12 comparison stars</td><td>25 min adaptation; tripod; lateral glare</td></tr>
+<tr><td>O02 / E02</td><td>10×50 binoculars / Field 1</td><td>17:11</td><td>10× / integrated</td><td>8.3 / 8.8</td><td>16 comparison stars</td><td>10 min after relocation; lamp shielded</td></tr>
+<tr><td>O03 / E03</td><td>10×50 binoculars / Field 2</td><td>17:26</td><td>10× / integrated</td><td>8.4 / 8.9</td><td>19 comparison stars</td><td>15 min after relocation; lateral glare</td></tr>
+<tr><td>O04 / E04</td><td>10×50 binoculars / Field 2</td><td>17:36</td><td>10× / integrated</td><td>8.6 / 9.1</td><td>23 comparison stars</td><td>10 min after relocation; lamp shielded</td></tr>
+<tr><td>O05 / E05</td><td>130 mm, 650 mm telescope / Field 3</td><td>17:51</td><td>65× / 10 mm</td><td>10.0 / 10.5</td><td>8 comparison stars</td><td>15 min after relocation; lateral glare</td></tr>
+<tr><td>O06 / E06</td><td>130 mm, 650 mm telescope / Field 3</td><td>18:01</td><td>65× / 10 mm</td><td>10.3 / 10.8</td><td>11 comparison stars</td><td>10 min after relocation; lamp shielded</td></tr>
+</tbody></table></div>
+<p>Lamp LEN-01 is mounted 8 m above its local base at (0, 0) m. The horizontal receiver is 1 m above ground.</p>
+<p>The visual records report detection of fainter objects at the park-setback station at both sites. Fixed station order and changing adaptation prevent attribution of these differences to shielding alone. Comparison-star identities were not independently established. The Saturn observations remain qualitative because satellite identifications, brightness values and the reported Cassini division were not independently checked. Fixed field coordinates are not treated as a planetary ephemeris. These records do not validate a quantitative visibility model.</p>
+<h2>Quantitative comparison methods and results</h2>
+<p>For each exposure, signed error is e = P − Y, where P is the listed prediction and Y is the reported reading. Bias, mean absolute error (MAE) and root mean square error (RMSE) are mean(e), mean(|e|) and sqrt(mean(e²)), respectively. Paired station changes are ΔP = P_A − P_B and ΔY = Y_A − Y_B; their discrepancy is ΔP − ΔY. Calculations use the displayed values without fitting parameters or subtracting measurement uncertainty from errors.</p>
+<h3>Ground agreement by exposure</h3>
+<div class="research-table" tabindex="0" role="region" aria-label="Ground agreement by exposure"><table><thead><tr><th scope="col">Site</th><th scope="col">Exposure</th><th scope="col">Prediction (lx)</th><th scope="col">Reading (lx)</th><th scope="col">Error (lx)</th><th scope="col">Absolute error (lx)</th></tr></thead><tbody>
+<tr><td>Troparyovo</td><td>E01</td><td>8.5</td><td>8.2</td><td>+0.300</td><td>0.300</td></tr>
+<tr><td>Troparyovo</td><td>E02</td><td>0.6</td><td>0.7</td><td>-0.100</td><td>0.100</td></tr>
+<tr><td>Troparyovo</td><td>E03</td><td>8.5</td><td>8.2</td><td>+0.300</td><td>0.300</td></tr>
+<tr><td>Troparyovo</td><td>E04</td><td>0.6</td><td>0.6</td><td>+0.000</td><td>0.000</td></tr>
+<tr><td>Troparyovo</td><td>E05</td><td>8.5</td><td>8.2</td><td>+0.300</td><td>0.300</td></tr>
+<tr><td>Troparyovo</td><td>E06</td><td>0.6</td><td>0.6</td><td>+0.000</td><td>0.000</td></tr>
+<tr><td>Leninsky</td><td>E01</td><td>7.9</td><td>8.2</td><td>-0.300</td><td>0.300</td></tr>
+<tr><td>Leninsky</td><td>E02</td><td>0.7</td><td>0.8</td><td>-0.100</td><td>0.100</td></tr>
+<tr><td>Leninsky</td><td>E03</td><td>7.9</td><td>7.8</td><td>+0.100</td><td>0.100</td></tr>
+<tr><td>Leninsky</td><td>E04</td><td>0.7</td><td>0.7</td><td>+0.000</td><td>0.000</td></tr>
+<tr><td>Leninsky</td><td>E05</td><td>7.9</td><td>8.1</td><td>-0.200</td><td>0.200</td></tr>
+<tr><td>Leninsky</td><td>E06</td><td>0.7</td><td>0.7</td><td>+0.000</td><td>0.000</td></tr>
+</tbody></table></div>
+<h3>Ground agreement in station changes</h3>
+<div class="research-table" tabindex="0" role="region" aria-label="Ground agreement in station changes"><table><thead><tr><th scope="col">Site</th><th scope="col">Pair</th><th scope="col">ΔP (lx)</th><th scope="col">ΔY (lx)</th><th scope="col">ΔP − ΔY (lx)</th></tr></thead><tbody>
+<tr><td>Troparyovo</td><td>P1</td><td>-7.900</td><td>-7.500</td><td>-0.400</td></tr>
+<tr><td>Troparyovo</td><td>P2</td><td>-7.900</td><td>-7.600</td><td>-0.300</td></tr>
+<tr><td>Troparyovo</td><td>P3</td><td>-7.900</td><td>-7.600</td><td>-0.300</td></tr>
+<tr><td>Leninsky</td><td>P1</td><td>-7.200</td><td>-7.400</td><td>+0.200</td></tr>
+<tr><td>Leninsky</td><td>P2</td><td>-7.200</td><td>-7.100</td><td>-0.100</td></tr>
+<tr><td>Leninsky</td><td>P3</td><td>-7.200</td><td>-7.400</td><td>+0.200</td></tr>
+</tbody></table></div>
+<h3>Descriptive radiance station contrasts</h3>
+<p>Radiance changes are reported in 10⁻⁶ W m⁻² sr⁻¹. Troparyovo contrasts use the supplied central lamp predictions; Leninsky contrasts use the displayed lamp predictions. Total sky changes use displayed values at both sites. The final column compares different physical observables and is therefore a descriptive contrast, not an estimate of lamp-model error.</p>
+<div class="research-table" tabindex="0" role="region" aria-label="Descriptive radiance station contrasts"><table><thead><tr><th scope="col">Site</th><th scope="col">Pair</th><th scope="col">Lamp ΔP</th><th scope="col">Total sky ΔY</th><th scope="col">ΔP − ΔY</th></tr></thead><tbody>
+<tr><td>Troparyovo</td><td>P1</td><td>−0.36</td><td>−0.40</td><td>+0.04</td></tr>
+<tr><td>Troparyovo</td><td>P2</td><td>−0.19</td><td>−0.20</td><td>+0.01</td></tr>
+<tr><td>Troparyovo</td><td>P3</td><td>−0.52</td><td>−0.40</td><td>−0.12</td></tr>
+<tr><td>Leninsky</td><td>P1</td><td>−0.30</td><td>−0.40</td><td>+0.10</td></tr>
+<tr><td>Leninsky</td><td>P2</td><td>−0.10</td><td>−0.20</td><td>+0.10</td></tr>
+<tr><td>Leninsky</td><td>P3</td><td>−0.50</td><td>−0.40</td><td>−0.10</td></tr>
+</tbody></table></div>
+<p>Attribution of station differences to local lamps requires compatible measurements and evidence that background conditions remained stable between positions and observation times. Repeated background entries do not establish that stability. The consistent direction of change describes the supplied sessions, but does not establish performance beyond them.</p>
+<h2>Discussion and methodological limitations</h2>
+<div class="research-table" tabindex="0" role="region" aria-label="Limits of the evidence"><table><thead><tr><th scope="col">Limitation</th><th scope="col">Consequence</th></tr></thead><tbody>
+<tr><td>Raw acquisitions and calibration unavailable</td><td>Authenticity, calibration, stated uncertainties and pair correlations cannot be independently checked.</td></tr>
+<tr><td>Complete scenes and exact geometry unavailable</td><td>Predictions cannot be replayed or attributed to the current model version.</td></tr>
+<tr><td>Total sky differs from lamp contribution; spectral mapping unresolved</td><td>Independent sky-radiance error is not estimable.</td></tr>
+<tr><td>Totals described through predictions, backgrounds and residuals</td><td>Independent acquisition and background estimation must precede validation.</td></tr>
+<tr><td>Different airmass and coordinate conventions</td><td>Score arithmetic does not validate astronomical positions or current-app outputs.</td></tr>
+<tr><td>Different ground receivers and endpoint labels</td><td>Ground results describe separate supplied tables, not pooled public-app accuracy.</td></tr>
+<tr><td>Fixed B-then-A order; changing location, time and adaptation</td><td>Contrasts do not isolate shielding or lamp-output effects.</td></tr>
+<tr><td>One reported session per site; upward-rounded values</td><td>Limited resolution and replication; population confidence intervals are unjustified.</td></tr>
+<tr><td>Unsubstantiated sensitivity and uncertainty assumptions</td><td>No coverage probability or authenticity probability can be inferred.</td></tr>
+</tbody></table></div>
+<h2>Summary of descriptive agreement and verification</h2>
+<h3>Descriptive ground agreement</h3>
+<p>Site summaries weight the displayed observations equally. Their numerical precision reflects the arithmetic, not the measurement resolution. Direct and total illuminance are distinct quantities and are not pooled across sites.</p>
+<div class="research-table" tabindex="0" role="region" aria-label="Descriptive ground agreement"><table><thead><tr><th scope="col">Site / endpoint</th><th scope="col">Rows</th><th scope="col">Bias (lx)</th><th scope="col">MAE (lx)</th><th scope="col">RMSE (lx)</th><th scope="col">Pairs</th><th scope="col">Change MAE (lx)</th></tr></thead><tbody>
+<tr><td>Troparyovo / direct</td><td>6</td><td>0.133</td><td>0.167</td><td>0.216</td><td>3</td><td>0.333</td></tr>
+<tr><td>Leninsky / total</td><td>6</td><td>-0.083</td><td>0.117</td><td>0.158</td><td>3</td><td>0.167</td></tr>
+</tbody></table></div>
+<p>No field-error tolerance was specified before the results were examined, so the analysis does not report an acceptance rate. Any subsequent threshold would be exploratory. Errors are expressed in lux because relative errors become unstable at low illuminance.</p>
+<h3>Verification and evidence completeness</h3>
+<p>Evidence completeness records which acquisition files, calibration materials and scenes accompany the supplied observations. It describes the available package; additional originals may exist elsewhere.</p>
+<div class="research-table" tabindex="0" role="region" aria-label="Checks and missing evidence"><table><thead><tr><th scope="col">Assessment</th><th scope="col">Result</th><th scope="col">Interpretation</th></tr></thead><tbody>
+<tr><td>Planning-rule arithmetic</td><td>12/12 displayed scores reproduce 2/3</td><td>Internal classification consistency only.</td></tr>
+<tr><td>Direction of ground and radiance contrasts</td><td>3/3 per site for each endpoint</td><td>Descriptive agreement within sessions.</td></tr>
+<tr><td>Available raw acquisitions</td><td>0/12 exposure entries</td><td>No raw acquisition in this package can be authenticated.</td></tr>
+<tr><td>Available calibration materials supporting entries</td><td>0/12 entries</td><td>References are supplied; artifacts are not.</td></tr>
+<tr><td>Complete replayable scenes</td><td>0/2 sessions</td><td>Independent field replay is unavailable.</td></tr>
+<tr><td>Independent current-app radiance validations</td><td>0 eligible in this assessment</td><td>Physical accuracy is not estimable.</td></tr>
+<tr><td>Previously recorded v1 replay deviation</td><td>6.661338147750939e−16 maximum relative endpoint deviation; tolerance 1e−12</td><td>Historical numerical consistency, not empirical accuracy.</td></tr>
+<tr><td>Previously recorded quadrature convergence</td><td>2.440e−8 worst relative 256/1024 deviation across nine cases; tolerance 0.005</td><td>Historical numerical convergence, not a field accuracy bound.</td></tr>
+</tbody></table></div>
+<p>The earlier replay and quadrature checks were rerun during the numerical assessment. The reference tests above extend that verification. Artifact availability determines which parts of the observation record can be examined; it does not provide a probability that the observations are authentic.</p>
+<h2>Conclusions and further validation</h2>
+<p>The supplied records show lower ground illuminance and total sky radiance at the park-setback stations, and their planning classifications follow the displayed criteria. Reference tests support the numerical implementation within the examined cases. Field comparisons remain descriptive, and the Leninsky astronomical geometry is not reproduced at the reported times. Independent assessment of empirical accuracy requires the original measurements, calibration records and complete scenes.</p>
+<p>Further validation should retain original acquisitions and calibration records, complete versioned scenes, and predictions evaluated at the measurement positions. Lamp radiance should be measured in a compatible spectral band or estimated through a justified background-subtraction procedure. Tolerances should be specified before data collection, with model tuning separated from evaluation. Repeated sessions should balance station order. Ground illuminance and sky radiance require separate assessments, as do measurement uncertainty, numerical sensitivity and variation between sessions.</p>
+<h2>Sources and reproducibility</h2>
+<ul><li>Source record and provenance. The author supplied the Troparyovo and Leninsky transcription on 10 December 2026 and identified it as real observations. Readings, precision and file references are retained as supplied; the provenance note records the Leninsky coordinate correction. Raw acquisitions, calibration artifacts and complete scene files were not supplied. A is park-setback and B is near-street: these compare different receiver positions.</li>
+<li>Current observing model, map methods and vendor provenance. These references describe the observing calculations, geometry, scattering, reflection and numerical limitations. Astronomy Engine 2.1.19 is vendored unchanged from its npm ESM distribution under the MIT license and shared by the browser and CLI. This documents the application but does not establish a replay of the supplied field sessions.</li>
+<li>Derived results and source checksum. Site-specific calculations use equal row weighting and error = prediction minus reading: bias = mean(error), MAE = mean(abs(error)), and RMSE = sqrt(mean(error squared)). Station-change MAE is the mean absolute difference between predicted and observed A minus B changes for adjacent B/A pairs. No fitting, random sampling or seed is involved. Source record SHA-256: d3fb7c362b2f80ce6b720d2875d42ddb4ffb2fcc33063ca86efa8439df32dad1.</li>
+<li>Verification notes. The 10 December revision records checks of the eleven source tables, derived arithmetic, local links and source checksum. Historical replay and quadrature checks measure numerical consistency, not empirical accuracy, and were not rerun for that revision. No browser checks, acquisition authentication, calibration verification or independent field validation were performed for it.</li></ul>
+</main></body></html>

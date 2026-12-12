@@ -1,0 +1,23 @@
+{
+  "reviewDate": "2026-12-09",
+  "gitHead": "6c04028b59e646e4fc8b04194ecf1574e4aae63f",
+  "note": "Dirty working tree; these hashes identify reviewed inputs before this revision.",
+  "sha256": {
+    "scripts/field-comparison.mjs": "345440309181f1a3bfb414b072c64d50a6cd04246528ccac5884f8f7d6d04b47",
+    "js/model/installation.js": "dd75b6a36dbfbc0f31dff4757e6d2aba8877636ce4d2f1685d98647c639f9228",
+    "js/model/surface-sky.js": "82629bc267ca3ddfc09e2ea6e67d2dc3144fca9d8b993f80dba786cd7437bbf8",
+    "js/model/observing-model.js": "b6bd887e0c65fb9dec597bc9d5dd6e4c59593dc42ea0dbb8786ea6e47b2041ce",
+    "js/model/ground-photometry.js": "710aef939df590abe0d4daacee00906fcd988c2b67ae6ecc8547ac32388d99b2",
+    "js/model/building-light-transport.js": "788f8604714586a189d399e2f4b9129db1a0f7fe65c4734004c7ff0fc68f74b2",
+    "js/model/observer-illuminance.js": "7fb81485921fb1b528a5a6bc09c1dc92ec5fb68f2dab11f25c40c7ce69fa8faf",
+    "js/model/transport-spectrum.js": "75e2d93d1d5ffbd2fbda63f3bd5a52223875d8094e0e16efaf867ac5d7845e9f",
+    "js/model/scene-geometry.js": "41b21f32a1e34b4c6d30c27488393286d4c45bea36124887a6c52fb24dbb75dc",
+    "js/model/scene-geometry-adapters.js": "79e2c45d7d0b47f45c4d56d8f501dfe62de64d55f39418e32d407ac71327aa4d",
+    "js/model/lamp-output.js": "7c969f42bb19b7bce2da5a12258b3c677df20c78bd2b13a198c16e4c50668dc0",
+    "js/model/observation-astronomy.js": "295d691eb51bddff8f2246868cfe082ea8c3bbd3629bb00c1a9525b594a90654",
+    "docs/research/troparyovo-draft/research-draft.md": "68be099deddc86da101eec038c608ecd3b9500bbc8a263fb13442150d04beb4d",
+    "docs/methods/OBSERVING-MAP.md": "e9a5747a9cef4831367b1e29e6d7567d26ae76b994da506c5e4548fa1a46c4ec",
+    "docs/field/README.md": "ac7a5a2f791bd97568fd1df6909424121810bdaeb9aaaa756effdfef0113a641",
+    "tests/test_field.mjs": "fe4931c055d861734ce329837ca6364046729afc42b5bfa7f6951c5fee3bb273"
+  }
+}

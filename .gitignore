@@ -2,3 +2,18 @@
 __pycache__/
 *.pyc
 .env
+node_modules/
+
+dist/
+.env.*
+!.env.example
+
+# Local tooling, logs, and credentials
+*.log
+coverage/
+.vscode/
+.idea/
+.codex/
+.cline/
+*.pem
+*.key
