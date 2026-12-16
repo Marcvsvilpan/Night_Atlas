@@ -1,0 +1,144 @@
+/* One-column article. The reader inherits Night Atlas's system face and white ink. */
+body.research-document:has(.paper-reader) { padding-top: 0; }
+.paper-reader {
+  max-width: 43rem;
+  font-variant-numeric: proportional-nums;
+  --rule: color-mix(in srgb, currentColor 32%, transparent);
+}
+.paper-reader nav, .paper-reader footer {
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+  flex-wrap: wrap;
+  padding: .65rem 0;
+  font-size: .9rem;
+  font-weight: 500;
+  border-bottom: 1px solid var(--rule);
+}
+.paper-reader :is(nav, footer) a { text-decoration: none; gap: .3em; }
+.paper-reader :is(nav, footer) a:hover { text-decoration: underline; text-underline-offset: .22em; }
+.paper-reader nav .journal-name { margin-right: auto; font-weight: 600; }
+.paper-reader .research-header {
+  padding: clamp(2.5rem, 6vw, 4.5rem) 0 2.6rem;
+  text-align: center;
+}
+.paper-reader h1 {
+  margin: 0 auto;
+  font-size: clamp(1.7rem, 4.5vw, 2.24rem);
+  font-weight: 600;
+  line-height: 1.17;
+  letter-spacing: -.025em;
+}
+.paper-reader p { max-width: none; margin: 0; color: inherit; line-height: 1.58; }
+.paper-reader .paper-author { margin: 1.5rem 0 .1rem; font-size: 1.18rem; font-weight: 500; }
+.paper-reader .paper-date { font-size: .94rem; color: var(--secondary); }
+.paper-date span { padding: 0 .3em; }
+.paper-reader .paper-abstract { margin: 0 6% 2.8rem; }
+.paper-reader .paper-abstract h2 { margin: 0 0 .65rem; font-size: 1.125rem; text-align: center; }
+.paper-abstract p { font-size: 1rem; line-height: 1.53; }
+.paper-abstract .keywords { margin: .85rem 0 0; font-size: .93rem; color: var(--secondary); }
+.keywords em { margin-right: .4em; font-weight: 500; color: var(--ink); }
+.paper-reader h2, .paper-reader h3 {
+  border: none;
+  padding: 0;
+  margin: 2.45rem 0 .8rem;
+  font-size: 1.45rem;
+  letter-spacing: -.015em;
+  line-height: 1.25;
+}
+.paper-reader h3 { margin-top: 1.9rem; font-size: 1.18rem; }
+.section-number { display: inline-block; margin-right: .6em; font-variant-numeric: tabular-nums; }
+.paper-prose + .paper-prose { text-indent: 1.55em; }
+.paper-reader :is(.paper-prose, .paper-reference) a { text-decoration-color: var(--rule); text-underline-offset: .17em; }
+.paper-reader :is(.paper-prose, .paper-reference) a:hover { text-decoration-color: currentColor; }
+@media (min-width: 640px) {
+  .paper-reader .paper-prose, .paper-abstract p:first-of-type {
+    text-align: justify;
+    -webkit-hyphens: auto;
+    hyphens: auto;
+    hyphenate-limit-chars: 9 4 4;
+    -webkit-hyphenate-limit-before: 4;
+    -webkit-hyphenate-limit-after: 4;
+    -webkit-hyphenate-limit-lines: 2;
+  }
+}
+.paper-formula {
+  display: grid;
+  grid-template-columns: 2.5em minmax(0, 1fr) 2.5em;
+  align-items: center;
+  margin: 1.6rem 0;
+  scroll-margin-top: 2rem;
+  break-inside: avoid;
+}
+.formula-expression {
+  grid-column: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: safe center;
+  gap: .7rem 1.8rem;
+  padding-block: .35rem;
+  overflow-x: auto;
+}
+.formula-expression math { flex: none; font-family: "Latin Modern Math", "STIX Two Math", math; font-size: 1.25rem; }
+.paper-formula a { justify-self: end; text-decoration: none; font-variant-numeric: tabular-nums; }
+.paper-reader .paper-table { margin: 1.8rem 0 .65rem; }
+.paper-reader .research-table { border: 0; border-radius: 0; margin: 0; }
+.paper-reader .research-table table {
+  width: 100%;
+  min-width: 0;
+  font-variant-numeric: tabular-nums;
+  border-block: 1.5px solid currentColor;
+  font-size: .91rem;
+}
+.paper-reader .research-table :is(td, th) {
+  background: none;
+  height: auto;
+  padding: .45rem .48rem;
+  border: 0;
+  text-align: right;
+  font-weight: 400;
+  vertical-align: middle;
+}
+.paper-reader .research-table tr > :first-child { text-align: left; padding-left: .1rem; }
+.paper-reader .research-table tr > :last-child { padding-right: .1rem; }
+.paper-reader .research-table thead th { font-weight: 600; border-bottom: 1px solid var(--rule); }
+.paper-reader .research-table tbody :is(td, th) { white-space: nowrap; }
+.paper-reader .table-caption, .paper-reader figcaption {
+  font-size: .96rem;
+  font-weight: 400;
+  text-align: center;
+  text-wrap: balance;
+  line-height: 1.45;
+  padding: 0 0 .75rem;
+}
+.paper-reader figure { margin: 2rem 0 .4rem; }
+.paper-reader figure img { border-radius: 0; }
+.paper-reader figcaption { padding: .85rem 0 0; }
+.paper-reader .research-table-note { margin: .5rem 0 1.6rem; font-size: .91rem; line-height: 1.5; }
+.paper-reader .research-table-note em { font-style: normal; }
+.paper-reader .paper-reference { position: relative; margin-bottom: .7rem; padding-left: 2.2rem; font-size: .96rem; scroll-margin-top: 2rem; }
+.paper-reference span { position: absolute; left: 0; }
+.paper-reader .paper-reference + .research-table-note { margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); }
+.paper-reader footer { border: 0; border-top: 1px solid var(--rule); justify-content: space-between; }
+.paper-reader footer .paper-actions { margin: 0; }
+.paper-reader footer .benchmark-download { font: inherit; padding: 0; color: inherit; background: none; }
+@media (max-width: 640px) {
+  .paper-reader .paper-abstract { margin-inline: 0; }
+  .paper-reader nav { gap: .8rem; font-size: .83rem; }
+  .paper-reader .research-header { padding-bottom: 2rem; }
+  .paper-reader h2 { font-size: 1.3rem; }
+  .paper-reader .paper-prose { font-size: 1rem; }
+  .paper-reader .research-table table { min-width: max-content; }
+  .paper-formula { grid-template-columns: 0 minmax(0, 1fr) 1.8em; }
+  .formula-expression math { font-size: clamp(.9rem, 4.2vw, 1.13rem); }
+}
+@media print {
+  .paper-reader nav, .paper-reader footer { display: none; }
+  .paper-reader { max-width: none; font-size: 11pt; }
+  .paper-reader :is(p, strong, a, .keywords em) { color: var(--print-ink); }
+  .paper-reader .research-header { padding-top: 0; }
+  .paper-reader .research-table table { table-layout: auto; font-size: 8pt; }
+  .paper-reader .research-table :is(th, td) { white-space: normal; padding: .35em; }
+  .paper-reader .paper-table, .paper-reader figure { break-inside: avoid; }
+}
