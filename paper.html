@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>When does calibration direction matter for streetlight illuminance? — Night Atlas</title>
+  <meta name="author" content="Mark Vilpan">
+  <meta name="description" content="A study of two Moscow field records and 144 perpendicular path pairs from one streetlight’s published photometry.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="research-document">
+<main class="container-narrow research-paper paper-reader">
+  <nav aria-label="Night Atlas"><a href="research.html">Night Atlas Research</a><a href="index.html">Open planner</a></nav>
+  <header class="research-header">
+    <h1>When does calibration direction matter for streetlight illuminance?</h1>
+    <p>Mark Vilpan  •  Moscow, Russia  •  16 December 2026</p>
+    <div class="paper-actions">
+        
+        <a class="benchmark-download" href="output/pdf/Night-Atlas-Directional-Calibration.pdf" download>Download PDF</a>
+        <a href="output/Night-Atlas-Paper-and-Analysis.zip" download>Paper, data and code (ZIP)</a>
+      </div>
+  </header>
+  <h2>Abstract</h2>
+  <p>Given the geometry, one direct illuminance reading fixes the intensity of a point source along a single ray. How well does that reading predict illuminance along another ray? At two Moscow sites, readings fell sharply between 5 and 20 m. At Troparyovo the default Night Atlas model nearly reproduced the 20 m mean despite overestimating the 5 m mean more than fivefold. Neither field session sampled a second direction. To isolate direction, I used a published angular intensity table for one streetlight and compared predictions from a 5 m reference on the same or a perpendicular path. Across 144 path pairs at 8 and 12 m, matching the path reduced mean absolute error from 4.16 to 2.09 lx under a constant-intensity model. It increased error for 30 pairs. For a given path pair and radius, the gap between the two mean absolute errors equals the overlap length of the predicted and target illuminance intervals. When they overlap, matching helps only if the brighter path stays brighter. These results explain how a calibration can fail even with exact geometry and noiseless readings. They describe one fixture and leave the frequency of such failures in Moscow open.</p>
+  <p class="research-table-note"><em>Keywords   illuminance, street lighting, photometry, angular distribution, calibration, light pollution</em></p>
+  <h2>1   Why one good prediction can mislead</h2>
+  <p>At the edge of a park, an observer can move away from a streetlight or walk around it. A map that draws circular contours around the lamp treats the second movement as irrelevant. That assumption matters when someone uses a single meter reading to estimate the light reaching a nearby observing position.</p>
+  <p>Night Atlas is a tool for comparing urban observing sites. It grew out of a study of satellite imagery and light pollution in Moscow. At ground level, a puzzling result emerged. The default model predicted 0.645 lx at a station where the mean reading was 0.633 lx. Only 15 m closer to the lamp, the same model predicted 44.66 lx where the meter recorded 8.2 lx. What information had the apparently successful prediction missed?</p>
+  <p>Field comparisons have shown that discrepancies between lighting software and measured illuminance vary with fixture and location [1]. Spatial reconstruction can use several measured points [2]. Here the measurement budget is deliberately smaller. Each prediction uses just one calibration position. The question is how much it matters which position supplies that reading.</p>
+  <p>Consider two paths at right angles to each other. To predict the light 12 m along one path, should the observer calibrate at 5 m along that same path? This seems reasonable if the brighter side of a fixture stays brighter as distance increases. A beam aimed across a road could violate that assumption. I test it by exchanging the two calibration readings while keeping the target positions and the prediction rule fixed.</p>
+  <h2>2   Two sites, six station comparisons</h2>
+  <p>Each site contributed one evening of observations [3]. The 5 and 20 m stations lay on one line extending from an 8 m lamp. The horizontal sensor was 1 m above ground. In all three pairs per site, the near reading preceded the tree-shielded far reading by ten minutes.</p>
+  <div class="research-table" role="region" aria-label="Table 1.  All recorded horizontal illuminances, in lux" tabindex="0">
+    <table><caption>Table 1.  All recorded horizontal illuminances, in lux</caption><thead><tr><th scope="col">Site and date</th><th scope="col">Quantity</th><th scope="col">Pair 1</th><th scope="col">Pair 2</th><th scope="col">Pair 3</th><th scope="col">Means</th></tr></thead><tbody><tr><th scope="row">Troparyovo, 29 Nov</th><td>Direct</td><td>8.2 / 0.7</td><td>8.2 / 0.6</td><td>8.2 / 0.6</td><td>8.20 / 0.63</td></tr>
+<tr><th scope="row">Leninsky, 30 Nov</th><td>Total</td><td>8.2 / 0.8</td><td>7.8 / 0.7</td><td>8.1 / 0.7</td><td>8.03 / 0.73</td></tr></tbody></table>
+  </div>
+  <p class="research-table-note"><em>Each cell lists 5 m / 20 m. Both dates are in 2026. Pairs began at 17:00, 17:25 and 17:50 in Coordinated Universal Time. The displayed means retain an extra decimal for comparison.</em></p>
+  <p>The mean drop was 7.57 lx at Troparyovo and 7.30 lx at Leninsky. Troparyovo reports direct light, although the transcription does not describe how the lamp was isolated. Leninsky reports total light, which includes any reflections and other sources. Only the Troparyovo readings enter the single-lamp comparison.</p>
+  <h3>2.1   What can one calibration correct?</h3>
+  <p>I recalculated the Troparyovo predictions using the Night Atlas 2.7.0 equations [4]. The default model assumes a downward flux of 13,416 lumens and a cosine-power beam with exponent 1.7. Those defaults describe an assumed source. The two calibrated alternatives use the same 5 m mean, allowing the shape of the beam to vary while holding the reference reading fixed.</p>
+  <div class="research-table" role="region" aria-label="Table 2.  Retrospective predictions at Troparyovo" tabindex="0">
+    <table><caption>Table 2.  Retrospective predictions at Troparyovo</caption><thead><tr><th scope="col">Model</th><th scope="col">5 m (lx)</th><th scope="col">20 m (lx)</th><th scope="col">20 m error (lx)</th></tr></thead><tbody><tr><th scope="row">Default cosine beam</th><td>44.656</td><td>0.645</td><td>+0.012</td></tr>
+<tr><th scope="row">Scaled cosine beam</th><td>8.200</td><td>0.119</td><td>−0.515</td></tr>
+<tr><th scope="row">Uniform intensity</th><td>8.200</td><td>0.549</td><td>−0.085</td></tr></tbody></table>
+  </div>
+  <p class="research-table-note"><em>Signed error equals prediction minus the mean of the displayed 20 m readings. The calibrated models match 5 m by construction. Both stations were known when these models were compared.</em></p>
+  <h3>2.2   How much can rounding explain?</h3>
+  <p>The record rounds upward to 0.1 lx. A displayed value d therefore places the unrounded value above d − 0.1 and at most d. Applying these limits to the station means puts the far-to-near ratio between approximately 6.50% and 7.82%. The uniform model gives 6.69% and the cosine model 1.45%. Rounding alone cannot reconcile the cosine prediction with this ratio.</p>
+  <p>This range describes display rounding only. The log also lists standard uncertainties of 0.3 and 0.1 lx at the near and far stations. The original instrument files were unavailable. Time, shielding and position changed together, so this comparison cannot identify the actual beam shape.</p>
+  <h2>3   Separating distance from direction</h2>
+  <p>For an unobstructed point source, let r be horizontal distance, h the vertical gap, R the slant distance and θ the angle from downward vertical. Let φ denote azimuth around the lamp. The photometric distance law [5] gives the illuminance E on a horizontal surface for luminous intensity I in the receiver’s direction.</p>
+  <p class="research-equation">E = I(θ, φ) cos θ / R² = I(θ, φ) h / R³,     R = √(r² + h²)   (1)</p>
+  <p>One reading determines I along one ray. Predicting along a second ray requires an assumption about the source. If intensity varies as cosⁿ θ along a path and h is fixed, the prediction P at radius r from a 5 m reference is</p>
+  <p class="research-equation">P(r) = E(5) × [R(5) / R(r)]<sup>3 + n</sup>   (2)</p>
+  <p>The primary model assumes constant intensity (n = 0). The sensitivity analysis sets n = 1.7. Both scale factors are positive and equal across paths at matched geometry. They preserve the ordering of the two 5 m readings, even if the actual ordering changes farther away.</p>
+  <h3>3.1   A lower bound for a circular prediction</h3>
+  <p>At equal radius and height, an azimuth-independent model using a common calibration must give the same prediction p for two illuminances x and y. The triangle inequality gives a sharp lower bound on its mean absolute error.</p>
+  <p class="research-equation">(|p − x| + |p − y|) / 2  ≥  |x − y| / 2.   (3)</p>
+  <p>Every p between x and y attains this bound. More precise calibration of a shared intensity cannot remove the discrepancy between the two directions.</p>
+  <h3>3.2   When does matching the path help?</h3>
+  <p>Let a and b be predictions from the two 5 m references and x and y the corresponding target values. Matching assigns a to x and b to y. Crossing swaps them. Define gain G as crossed minus matched mean absolute error at a given radius.</p>
+  <p class="research-equation">G = (|b − x| + |a − y| − |a − x| − |b − y|) / 2.   (4)</p>
+  <p>Suppose a ≥ b. The function f(t) = (|b − t| − |a − t|) / 2 is constant below b and above a, with slope 1 between them. Thus G = f(x) − f(y) is the signed length of the overlap between the prediction interval and the target interval. Relabeling the paths covers a &lt; b. When the overlap has positive length, matching helps if the orderings agree and hurts if they differ. Zero overlap gives a tie.</p>
+  <h2>4   A streetlight with a changing beam</h2>
+  <p>To examine direction with geometry held fixed, I used the manufacturer’s angular intensity table for one Signify DigiStreet streetlight [6]. This asymmetric fixture serves as a case study. The Moscow lamps were not identified by model. All values in Sections 4 and 5 are calculated.</p>
+  <h3>4.1   Calculation and comparison</h3>
+  <p>I set h = 7 m, assumed zero tilt and excluded reflections and obstructions. For each horizontal direction in the file, I interpolated linearly between neighboring candela values at θ = arctan(r/h), then applied Equation 1. I used the 5 m value to predict at 8 and 12 m. Neither target entered the calibration. Both radii come from the pilot design.</p>
+  <p>Along the 0° and 90° planes, labeled X and Y, X is brighter at 5 and 8 m. At 12 m, Y is brighter. Both models in Equation 2 still put X first.</p>
+  <figure><img src="docs/research/2026-12-15-directional-calibration/direction-switch.png" alt="Figure 1.  The brighter path switches between 8 and 12 m."><figcaption>Figure 1.  The brighter path switches between 8 and 12 m.</figcaption></figure>
+  <p class="research-table-note"><em>The lines connect three sampled radii. They do not locate the exact crossing. The X and Y paths share a vertical gap of 7 m. Values are rounded for display.</em></p>
+  <div class="research-table" role="region" aria-label="Table 3.  Error from matching or crossing the two 5 m references, n = 0" tabindex="0">
+    <table><caption>Table 3.  Error from matching or crossing the two 5 m references, n = 0</caption><thead><tr><th scope="col">Radius</th><th scope="col">Prediction X / Y</th><th scope="col">Matched error</th><th scope="col">Crossed error</th><th scope="col">Gain</th></tr></thead><tbody><tr><th scope="row">8 m</th><td>13.842 / 11.439</td><td>0.734</td><td>1.669</td><td>+0.935</td></tr>
+<tr><th scope="row">12 m</th><td>6.201 / 5.125</td><td>2.858</td><td>2.345</td><td>−0.513</td></tr>
+<tr><th scope="row">Both radii</th><td>—</td><td>1.796</td><td>2.007</td><td>+0.211</td></tr></tbody></table>
+  </div>
+  <p class="research-table-note"><em>All entries after radius are in lux. Each error is the average absolute error across the two paths. The final row weights the two radii equally.</em></p>
+  <p>At 12 m the target interval runs from 0.999 to 5.638 lx. The predictions span 5.125 to 6.201 lx. Their overlap is 0.513 lx, and the ordering is reversed. Matching therefore costs 0.513 lx. A single shared prediction would face a minimum error of 2.320 lx at this radius, by Equation 3.</p>
+  <h2>5   Does the choice of axes drive the result?</h2>
+  <p>The 0° and 90° example could be unusual. I therefore rotated the path pair through the full horizontal grid in 2.5° steps. Each starting azimuth φ was paired with φ + 90° modulo 360°. Omitting the duplicate 360° plane left 144 pairs. Each direction appears twice, once in each role. The sweep describes one optical design, so the cases are dependent.</p>
+  <p>For each pair I averaged the two directional errors at each radius, then weighted 8 and 12 m equally. Positive gain favors matching. Absolute gains no larger than 0.0000000001 lx count as numerical ties. The comparison uses unrounded values throughout.</p>
+  <div class="research-table" role="region" aria-label="Table 4.  Mean absolute errors and directional comparisons across the angular grid" tabindex="0">
+    <table><caption>Table 4.  Mean absolute errors and directional comparisons across the angular grid</caption><thead><tr><th scope="col">Beam</th><th scope="col">Radius</th><th scope="col">Matched (lx)</th><th scope="col">Crossed (lx)</th><th scope="col">Gain (lx)</th><th scope="col">Better / tie / worse</th></tr></thead><tbody><tr><th scope="row">Uniform</th><td>8 m</td><td>1.983</td><td>5.139</td><td>3.156</td><td>104 / 30 / 10</td></tr>
+<tr><th scope="row">Uniform</th><td>12 m</td><td>2.204</td><td>3.177</td><td>0.973</td><td>66 / 40 / 38</td></tr>
+<tr><th scope="row">Uniform</th><td>Both</td><td>2.094</td><td>4.158</td><td>2.064</td><td>100 / 14 / 30</td></tr>
+<tr><th scope="row">Cosine 1.7</th><td>Both</td><td>2.974</td><td>4.150</td><td>1.176</td><td>84 / 20 / 40</td></tr></tbody></table>
+  </div>
+  <p class="research-table-note"><em>Counts refer to matched predictions relative to crossed predictions. Each row sums to 144. The last row changes only the assumed angular decay in Equation 2.</em></p>
+  <figure><img src="docs/research/2026-12-15-directional-calibration/orientation-sweep.png" alt="Figure 2.  Matching the path helps at some starting azimuths and hurts at others."><figcaption>Figure 2.  Matching the path helps at some starting azimuths and hurts at others.</figcaption></figure>
+  <p class="research-table-note"><em>Each curve shows gain averaged over 8 and 12 m. The horizontal axis is the first path’s azimuth in the fixture coordinate system. The point at 360° repeats 0° only to close the plot.</em></p>
+  <p>For the uniform model, the brighter path reversed relative to 5 m in 30 pairs at 8 m and 56 pairs at 12 m. Only 10 and 38 pairs, respectively, suffered a strict loss from matching. The remaining reversals produced ties because the prediction and target intervals did not overlap in positive length.</p>
+  <p>Matching improved average accuracy under both exponents. For the paths in Figure 1, the result depended on the exponent. With n = 1.7, its two-radius gain changed from +0.211 to −0.238 lx. One conveniently oriented test could therefore support the wrong conclusion about the fixture as a whole.</p>
+  <h2>6   What one measurement can support</h2>
+  <p>What if the observer chooses either 5 m reference with equal probability? The expected error is the midpoint of the matched and crossed errors. For the uniform model this gives 3.126 lx. Matching lowers that expectation by 1.032 lx, half the gain against deliberately crossing paths.</p>
+  <p>For this fixture, the preferable path on average is the one leading to the target. For a map of an entire park, however, a single reading cannot reveal a reversal. Measuring a second bearing at the same radius gives a direct check on circular contours. Equation 3 quantifies what they must miss.</p>
+  <h3>6.1   A field test that could overturn the result</h3>
+  <p>A follow-up could sample two new lamps per site along perpendicular paths at 5, 8 and 12 m. At each position, three sequences would bracket a shaded reading with two open readings. Subtracting the shaded value from the interpolated open value estimates direct light. A pilot would check screen size, drift and meter response.</p>
+  <p>The observer would save predictions before measuring the four targets and reverse visit order across lamps. Consistently negative gains would challenge the same-path recommendation. If plausible measurement errors change the sign, the result would remain inconclusive.</p>
+  <h3>6.2   Scope and reproducibility</h3>
+  <p>The angular analysis covers one fixture in idealized conditions. The field records cannot separate the effects of trees, source output and time. Horizontal lux also cannot determine how faint a star is visible. The accompanying code reproduces the field arithmetic, the angular sweep and the interval identity from the included data.</p>
+  <h2>References</h2>
+  <p>[1] J. C. Medina, K. A. Avrenli and R. F. Benekohal. Field and software evaluation of illuminance from LED luminaires for roadway applications. Transportation Research Record, 2384, 55–64 (2013). <a href="https://doi.org/10.3141/2384-07">doi.org/10.3141/2384-07</a></p>
+  <p>[2] Q. Yao, H. Wang, J. Uttley and X. Zhuang. Illuminance reconstruction of road lighting in urban areas for efficient and healthy lighting performance evaluation. Applied Sciences, 8(9), 1646 (2018). <a href="https://doi.org/10.3390/app8091646">doi.org/10.3390/app8091646</a></p>
+  <p>[3] M. Vilpan. Night Atlas field record, Troparyovo and Leninsky, 29–30 November 2026, Tables 1 and 3b. Transcribed observations. Ground readings are reproduced in Table 1 and observations.json.</p>
+  <p>[4] M. Vilpan. Night Atlas, version 2.7.0 (2026). Ground photometry module and conditional field comparison. Numerical inputs and calculations are included in reproduce.mjs.</p>
+  <p>[5] International Commission on Illumination. Photometric distance law. International Lighting Vocabulary. <a href="https://cie.co.at/eilv/912">cie.co.at/eilv/912</a></p>
+  <p>[6] Signify. Philips DigiStreet BGP761 LED84-4S/740 I DM10 DGR 62 S. Product 910925866496, test LVE1603230, issued 18 December 2017. Type C intensity data retrieved 15 December 2026. <a href="https://api.microservices.signify.com/api/configurator/v2/getPhotometricAssets/ies?id=910925866496&amp;locale=en_AA">Manufacturer photometry archive</a></p>
+  <p class="research-table-note"><em>Assistance disclosure. OpenAI Codex helped develop the directional comparison, derive and check the mathematics, write the analysis code, and draft and format this manuscript. The November readings come from the author’s field record.</em></p>
+  <div class="paper-actions">
+        
+        <a class="benchmark-download" href="output/pdf/Night-Atlas-Directional-Calibration.pdf" download>Download PDF</a>
+        <a href="output/Night-Atlas-Paper-and-Analysis.zip" download>Paper, data and code (ZIP)</a>
+      </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Research — Night Atlas</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="research-document">
+<main class="container-narrow">
+  <nav><a href="index.html">Open planner</a></nav>
+  <article class="container-narrow research-paper benchmarks">
+    <header class="research-header">
+      <p class="section-label">Night Atlas · Research <time datetime="2026-12-16">16 December 2026</time></p>
+      <h1 id="research-title" tabindex="-1">When does calibration direction matter for streetlight illuminance?</h1>
+      <p>Mark Vilpan</p>
+      <p class="research-deck">Two evenings of measurements in Moscow raised a question. Does a reading taken on one side of a streetlight predict the light on another side?</p>
+      <p>In a simulation using one fixture’s published photometry, calibrating along the target path instead of a perpendicular path reduced mean absolute error from 4.16 to 2.09 lx. Across 144 path pairs, matching helped in 100, made no difference in 14 and increased error in 30.</p>
+      <div class="paper-actions">
+        <a class="benchmark-download" href="paper.html" target="_blank" rel="noopener">Read the paper</a>
+        <a href="output/pdf/Night-Atlas-Directional-Calibration.pdf" download>Download PDF</a>
+        <a href="output/Night-Atlas-Paper-and-Analysis.zip" download>Paper, data and code (ZIP)</a>
+      </div>
+    </header>
+    <section class="model-checks">
+      <h2>Testing the light model</h2>
+      <p class="section-label">Numerical checks <time datetime="2026-12-15T11:29:56.030Z">2026-12-15 UTC</time></p>
+      <p class="research-deck">How closely do the planner’s calculations match known solutions? We tested ground illumination, building shadows and the light that reaches the sky.</p>
+      <dl class="benchmark-summary">
+        <div><dt>Groups passed</dt><dd>11 / 11</dd></div>
+        <div><dt>Case comparisons</dt><dd>169</dd></div>
+        <div><dt>Largest change with finer surface sampling</dt><dd>0.1137%</dd></div>
+      </dl>
+    </section>
+    <h2>Numerical results</h2>
+    <p>Each row compares the largest difference in a group with its tolerance. Expand a test name to see the reference calculation. All errors are relative except shadow area, which uses the fraction of the full disk.</p>
+    <table class="benchmark-table">
+      <thead><tr><th scope="col">Test</th><th scope="col">Cases</th><th scope="col">Max. error</th><th scope="col">Tolerance</th></tr></thead>
+      <tbody>
+        <tr>
+          <th scope="row"><details><summary>Direct receiver photometry</summary><p>Closed-form cosine-power point-source illuminance, 13,416 downward lm. Error expressed as a relative difference.</p></details></th>
+          <td data-label="Cases">72</td><td data-label="Max. error">9.142 × 10<sup>−14</sup>%</td><td data-label="Tolerance">1.000 × 10<sup>−10</sup>%</td>
+        </tr>
+        <tr>
+          <th scope="row"><details><summary>Public preview point illuminance</summary><p>Closed-form reference evaluated independently of the production helper. Error expressed as a relative difference.</p></details></th>
+          <td data-label="Cases">36</td><td data-label="Max. error">5.243 × 10<sup>−14</sup>%</td><td data-label="Tolerance">1.000 × 10<sup>−10</sup>%</td>
+        </tr>
+        <tr>
+          <th scope="row"><details><summary>Disk mean illuminance</summary><p>Exact open-disk flux integral, wall reference subtracts a 200,000-bin independent radial integral of the circular segment. Error expressed as a relative difference.</p></details></th>
+          <td data-label="Cases">2</td><td data-label="Max. error">9.368 × 10<sup>−5</sup>%</td><td data-label="Tolerance">0.1%</td>
+        </tr>
+        <tr>
+          <th scope="row"><details><summary>Opaque wall shadow area</summary><p>Exact circle-segment area divided by disk area. Error expressed as a fraction of the full disk.</p></details></th>
+          <td data-label="Cases">1</td><td data-label="Max. error">0.0018%</td><td data-label="Tolerance">0.02%</td>
+        </tr>
+        <tr>
+          <th scope="row"><details><summary>Direct sky radiance vs independent integration</summary><p>Composite Simpson integration in metres, 400,000 intervals, same physics, independently implemented integrand. Error expressed as a relative difference.</p></details></th>
+          <td data-label="Cases">9</td><td data-label="Max. error">2.224 × 10<sup>−7</sup>%</td><td data-label="Tolerance">0.5%</td>
+        </tr>
+        <tr>
+          <th scope="row"><details><summary>Independent radiance reference stability</summary><p>200,000 versus 400,000 physical path intervals. Error expressed as a relative difference.</p></details></th>
+          <td data-label="Cases">9</td><td data-label="Max. error">3.827 × 10<sup>−11</sup>%</td><td data-label="Tolerance">1.000 × 10<sup>−5</sup>%</td>
+        </tr>
+        <tr>
+          <th scope="row"><details><summary>Direct sky radiance refinement</summary><p>Production 256 versus 1,024 log-Gauss subdivisions. Error expressed as a relative difference.</p></details></th>
+          <td data-label="Cases">9</td><td data-label="Max. error">2.216 × 10<sup>−7</sup>%</td><td data-label="Tolerance">0.5%</td>
+        </tr>
+        <tr>
+          <th scope="row"><details><summary>Mounted lamp sky radiance</summary><p>Independent Simpson integration from the exact height crossing, 800,000 intervals. The previous solver uses the same lamp and observer positions. Error expressed as a relative difference.</p></details></th>
+          <td data-label="Cases">12</td><td data-label="Max. error">0.0005891%</td><td data-label="Tolerance">0.001%</td>
+        </tr>
+        <tr>
+          <th scope="row"><details><summary>Mounted lamp reference stability</summary><p>Difference between 400,000 and 800,000 Simpson intervals. Error expressed as a relative difference.</p></details></th>
+          <td data-label="Cases">12</td><td data-label="Max. error">3.889 × 10<sup>−8</sup>%</td><td data-label="Tolerance">1.000 × 10<sup>−4</sup>%</td>
+        </tr>
+        <tr>
+          <th scope="row"><details><summary>Surface transport refinement</summary><p>Stored synthetic 8 m square scene, default 8×8 / 256 versus 32×32 / 1,024. Convergence is not an independent physical reference. Error expressed as a relative difference.</p></details></th>
+          <td data-label="Cases">6</td><td data-label="Max. error">0.1137%</td><td data-label="Tolerance">0.5%</td>
+        </tr>
+        <tr>
+          <th scope="row"><details><summary>Surface intercepted power</summary><p>Independent angular integral of an 8 m square at 10 m lamp height, no extinction, 200,000 azimuth samples. Error expressed as a relative difference.</p></details></th>
+          <td data-label="Cases">1</td><td data-label="Max. error">0.0162%</td><td data-label="Tolerance">0.1%</td>
+        </tr>
+      </tbody>
+    </table>
+    <h2>Reading the results</h2>
+    <p>For direct light, we compared the model with formulas and a separate numerical integration. For reflected light, we increased the sampling density over an eight-metre square. The change stayed below the 0.5% tolerance in that scene.</p>
+    <p>For 12 mounted lamp cases, starting the upward-light integral at lamp height reduced the largest numerical difference from 1.099% to 0.0005891%. Both versions used identical lamp positions. These errors measure agreement with a separate calculation under the same physical assumptions.</p>
+    <p>These tests establish numerical agreement for the cases shown. Real sites also depend on lamp output, local obstructions and background light. The planner estimates the contribution of the lamps you place. When we applied default lamp settings to two historical sites, the predicted ground light differed substantially from the reported readings. The original lighting scenes could not be reconstructed. Use these estimates to compare lighting scenarios. Measuring sky brightness at a site requires field calibration.</p>
+    <h2>Reproduce the checks</h2>
+    <p>Run <code>npm run research:check</code> from the project directory. The download includes case inputs, reference values, errors and source file hashes.</p>
+    <a class="benchmark-download" href="benchmarks.json" download>Download benchmark data <span>JSON</span></a>
+  </article>
+</main>
+</body>
+</html>

@@ -1,0 +1,1743 @@
+{
+  "schema": "night-atlas-benchmarks/1",
+  "generatedAt": "2026-12-15T11:29:56.030Z",
+  "runtime": "v20.3.1",
+  "checks": [
+    {
+      "name": "Direct receiver photometry",
+      "n": 72,
+      "metric": "relativeError",
+      "worst": 9.141665529261319e-16,
+      "tolerance": 1e-12,
+      "units": "relative",
+      "passed": true,
+      "reference": "Closed-form cosine-power point-source illuminance; 13,416 downward lm.",
+      "cases": [
+        {
+          "radiusM": 0,
+          "lampHeightM": 4,
+          "receiverHeightM": 0,
+          "exponent": 0,
+          "actual": 133.45141978255424,
+          "expected": 133.45141978255424,
+          "relativeError": 0
+        },
+        {
+          "radiusM": 0,
+          "lampHeightM": 4,
+          "receiverHeightM": 0,
+          "exponent": 1,
+          "actual": 266.9028395651085,
+          "expected": 266.9028395651085,
+          "relativeError": 0
+        },
+        {
+          "radiusM": 0,
+          "lampHeightM": 4,
+          "receiverHeightM": 0,
+          "exponent": 1.7,
+          "actual": 360.3188334128965,
+          "expected": 360.3188334128965,
+          "relativeError": 0
+        },
+        {
+          "radiusM": 0,
+          "lampHeightM": 4,
+          "receiverHeightM": 1,
+          "exponent": 0,
+          "actual": 237.24696850231865,
+          "expected": 237.24696850231868,
+          "relativeError": 1.1979798776702277e-16
+        },
+        {
+          "radiusM": 0,
+          "lampHeightM": 4,
+          "receiverHeightM": 1,
+          "exponent": 1,
+          "actual": 474.4939370046373,
+          "expected": 474.49393700463736,
+          "relativeError": 1.1979798776702277e-16
+        },
+        {
+          "radiusM": 0,
+          "lampHeightM": 4,
+          "receiverHeightM": 1,
+          "exponent": 1.7,
+          "actual": 640.5668149562604,
+          "expected": 640.5668149562605,
+          "relativeError": 1.7747850039558927e-16
+        },
+        {
+          "radiusM": 0,
+          "lampHeightM": 8,
+          "receiverHeightM": 0,
+          "exponent": 0,
+          "actual": 33.36285494563856,
+          "expected": 33.36285494563856,
+          "relativeError": 0
+        },
+        {
+          "radiusM": 0,
+          "lampHeightM": 8,
+          "receiverHeightM": 0,
+          "exponent": 1,
+          "actual": 66.72570989127712,
+          "expected": 66.72570989127712,
+          "relativeError": 0
+        },
+        {
+          "radiusM": 0,
+          "lampHeightM": 8,
+          "receiverHeightM": 0,
+          "exponent": 1.7,
+          "actual": 90.07970835322412,
+          "expected": 90.07970835322412,
+          "relativeError": 0
+        },
+        {
+          "radiusM": 0,
+          "lampHeightM": 8,
+          "receiverHeightM": 1,
+          "exponent": 0,
+          "actual": 43.575973806548326,
+          "expected": 43.57597380654832,
+          "relativeError": 1.6305837223844767e-16
+        },
+        {
+          "radiusM": 0,
+          "lampHeightM": 8,
+          "receiverHeightM": 1,
+          "exponent": 1,
+          "actual": 87.15194761309665,
+          "expected": 87.15194761309665,
+          "relativeError": 0
+        },
+        {
+          "radiusM": 0,
+          "lampHeightM": 8,
+          "receiverHeightM": 1,
+          "exponent": 1.7,
+          "actual": 117.65512927768049,
+          "expected": 117.65512927768047,
+          "relativeError": 1.2078397943588715e-16
+        },
+        {
+          "radiusM": 0,
+          "lampHeightM": 20,
+          "receiverHeightM": 0,
+          "exponent": 0,
+          "actual": 5.3380567913021695,
+          "expected": 5.33805679130217,
+          "relativeError": 1.6638609412086495e-16
+        },
+        {
+          "radiusM": 0,
+          "lampHeightM": 20,
+          "receiverHeightM": 0,
+          "exponent": 1,
+          "actual": 10.676113582604339,
+          "expected": 10.676113582604339,
+          "relativeError": 0
+        },
+        {
+          "radiusM": 0,
+          "lampHeightM": 20,
+          "receiverHeightM": 0,
+          "exponent": 1.7,
+          "actual": 14.412753336515859,
+          "expected": 14.412753336515859,
+          "relativeError": 0
+        },
+        {
+          "radiusM": 0,
+          "lampHeightM": 20,
+          "receiverHeightM": 1,
+          "exponent": 0,
+          "actual": 5.9147443670938165,
+          "expected": 5.9147443670938165,
+          "relativeError": 0
+        },
+        {
+          "radiusM": 0,
+          "lampHeightM": 20,
+          "receiverHeightM": 1,
+          "exponent": 1,
+          "actual": 11.829488734187633,
+          "expected": 11.829488734187633,
+          "relativeError": 0
+        },
+        {
+          "radiusM": 0,
+          "lampHeightM": 20,
+          "receiverHeightM": 1,
+          "exponent": 1.7,
+          "actual": 15.969809791153306,
+          "expected": 15.96980979115331,
+          "relativeError": 2.224643702875268e-16
+        },
+        {
+          "radiusM": 5,
+          "lampHeightM": 4,
+          "receiverHeightM": 0,
+          "exponent": 0,
+          "actual": 32.53324527893391,
+          "expected": 32.53324527893392,
+          "relativeError": 2.1840512056760418e-16
+        },
+        {
+          "radiusM": 5,
+          "lampHeightM": 4,
+          "receiverHeightM": 0,
+          "exponent": 1,
+          "actual": 40.64671441324674,
+          "expected": 40.64671441324674,
+          "relativeError": 0
+        },
+        {
+          "radiusM": 5,
+          "lampHeightM": 4,
+          "receiverHeightM": 0,
+          "exponent": 1.7,
+          "actual": 39.4754290257445,
+          "expected": 39.4754290257445,
+          "relativeError": 0
+        },
+        {
+          "radiusM": 5,
+          "lampHeightM": 4,
+          "receiverHeightM": 1,
+          "exponent": 0,
+          "actual": 32.31067719242409,
+          "expected": 32.310677192424095,
+          "relativeError": 2.1990957711239232e-16
+        },
+        {
+          "radiusM": 5,
+          "lampHeightM": 4,
+          "receiverHeightM": 1,
+          "exponent": 1,
+          "actual": 33.24741254098236,
+          "expected": 33.247412540982374,
+          "relativeError": 4.2742738845271087e-16
+        },
+        {
+          "radiusM": 5,
+          "lampHeightM": 4,
+          "receiverHeightM": 1,
+          "exponent": 1.7,
+          "actual": 28.187650504654805,
+          "expected": 28.187650504654812,
+          "relativeError": 2.520758995655788e-16
+        },
+        {
+          "radiusM": 5,
+          "lampHeightM": 8,
+          "receiverHeightM": 0,
+          "exponent": 0,
+          "actual": 20.34455328407677,
+          "expected": 20.34455328407677,
+          "relativeError": 0
+        },
+        {
+          "radiusM": 5,
+          "lampHeightM": 8,
+          "receiverHeightM": 0,
+          "exponent": 1,
+          "actual": 34.504293361276495,
+          "expected": 34.504293361276495,
+          "relativeError": 0
+        },
+        {
+          "radiusM": 5,
+          "lampHeightM": 8,
+          "receiverHeightM": 0,
+          "exponent": 1.7,
+          "actual": 41.50337311316849,
+          "expected": 41.50337311316849,
+          "relativeError": 0
+        },
+        {
+          "radiusM": 5,
+          "lampHeightM": 8,
+          "receiverHeightM": 1,
+          "exponent": 0,
+          "actual": 23.479759363702705,
+          "expected": 23.479759363702705,
+          "relativeError": 0
+        },
+        {
+          "radiusM": 5,
+          "lampHeightM": 8,
+          "receiverHeightM": 1,
+          "exponent": 1,
+          "actual": 38.21253218024928,
+          "expected": 38.212532180249276,
+          "relativeError": 1.8594494926650134e-16
+        },
+        {
+          "radiusM": 5,
+          "lampHeightM": 8,
+          "receiverHeightM": 1,
+          "exponent": 1.7,
+          "actual": 44.65572164794291,
+          "expected": 44.655721647942904,
+          "relativeError": 1.591157212421472e-16
+        },
+        {
+          "radiusM": 5,
+          "lampHeightM": 20,
+          "receiverHeightM": 0,
+          "exponent": 0,
+          "actual": 4.874047775465087,
+          "expected": 4.874047775465088,
+          "relativeError": 1.822260389344202e-16
+        },
+        {
+          "radiusM": 5,
+          "lampHeightM": 20,
+          "receiverHeightM": 0,
+          "exponent": 1,
+          "actual": 9.457041789434985,
+          "expected": 9.457041789434987,
+          "relativeError": 1.8783430156613268e-16
+        },
+        {
+          "radiusM": 5,
+          "lampHeightM": 20,
+          "receiverHeightM": 0,
+          "exponent": 1.7,
+          "actual": 12.498962010838289,
+          "expected": 12.498962010838289,
+          "relativeError": 0
+        },
+        {
+          "radiusM": 5,
+          "lampHeightM": 20,
+          "receiverHeightM": 1,
+          "exponent": 0,
+          "actual": 5.349532436611682,
+          "expected": 5.349532436611682,
+          "relativeError": 0
+        },
+        {
+          "radiusM": 5,
+          "lampHeightM": 20,
+          "receiverHeightM": 1,
+          "exponent": 1,
+          "actual": 10.34679321141552,
+          "expected": 10.346793211415518,
+          "relativeError": 1.7168187312764818e-16
+        },
+        {
+          "radiusM": 5,
+          "lampHeightM": 20,
+          "receiverHeightM": 1,
+          "exponent": 1.7,
+          "actual": 13.644621785636845,
+          "expected": 13.644621785636847,
+          "relativeError": 1.301873270881096e-16
+        },
+        {
+          "radiusM": 20,
+          "lampHeightM": 4,
+          "receiverHeightM": 0,
+          "exponent": 0,
+          "actual": 1.0066144875560743,
+          "expected": 1.0066144875560743,
+          "relativeError": 0
+        },
+        {
+          "radiusM": 20,
+          "lampHeightM": 4,
+          "receiverHeightM": 0,
+          "exponent": 1,
+          "actual": 0.394826685747202,
+          "expected": 0.39482668574720187,
+          "relativeError": 2.811924990642618e-16
+        },
+        {
+          "radiusM": 20,
+          "lampHeightM": 4,
+          "receiverHeightM": 0,
+          "exponent": 1.7,
+          "actual": 0.17041177301903224,
+          "expected": 0.17041177301903218,
+          "relativeError": 3.257471608200341e-16
+        },
+        {
+          "radiusM": 20,
+          "lampHeightM": 4,
+          "receiverHeightM": 1,
+          "exponent": 0,
+          "actual": 0.7744251952949947,
+          "expected": 0.7744251952949949,
+          "relativeError": 2.867218244887421e-16
+        },
+        {
+          "radiusM": 20,
+          "lampHeightM": 4,
+          "receiverHeightM": 1,
+          "exponent": 1,
+          "actual": 0.2297571684613053,
+          "expected": 0.22975716846130534,
+          "relativeError": 1.2080395924753653e-16
+        },
+        {
+          "radiusM": 20,
+          "lampHeightM": 4,
+          "receiverHeightM": 1,
+          "exponent": 1.7,
+          "actual": 0.08156137887179957,
+          "expected": 0.08156137887179957,
+          "relativeError": 0
+        },
+        {
+          "radiusM": 20,
+          "lampHeightM": 8,
+          "receiverHeightM": 0,
+          "exponent": 0,
+          "actual": 1.7090556225330427,
+          "expected": 1.7090556225330429,
+          "relativeError": 1.299223980761564e-16
+        },
+        {
+          "radiusM": 20,
+          "lampHeightM": 8,
+          "receiverHeightM": 0,
+          "exponent": 1,
+          "actual": 1.2694546471586612,
+          "expected": 1.269454647158661,
+          "relativeError": 1.749133814445593e-16
+        },
+        {
+          "radiusM": 20,
+          "lampHeightM": 8,
+          "receiverHeightM": 0,
+          "exponent": 1.7,
+          "actual": 0.8567076717142955,
+          "expected": 0.8567076717142954,
+          "relativeError": 1.2959181542095567e-16
+        },
+        {
+          "radiusM": 20,
+          "lampHeightM": 8,
+          "receiverHeightM": 1,
+          "exponent": 0,
+          "actual": 1.570983811340243,
+          "expected": 1.5709838113402432,
+          "relativeError": 1.4134111588050028e-16
+        },
+        {
+          "radiusM": 20,
+          "lampHeightM": 8,
+          "receiverHeightM": 1,
+          "exponent": 1,
+          "actual": 1.0379503386344566,
+          "expected": 1.0379503386344564,
+          "relativeError": 2.1392603929120217e-16
+        },
+        {
+          "radiusM": 20,
+          "lampHeightM": 8,
+          "receiverHeightM": 1,
+          "exponent": 1.7,
+          "actual": 0.6453461924849347,
+          "expected": 0.6453461924849345,
+          "relativeError": 3.4407052758774105e-16
+        },
+        {
+          "radiusM": 20,
+          "lampHeightM": 20,
+          "receiverHeightM": 0,
+          "exponent": 0,
+          "actual": 1.8872880777443333,
+          "expected": 1.8872880777443335,
+          "relativeError": 1.1765273544800678e-16
+        },
+        {
+          "radiusM": 20,
+          "lampHeightM": 20,
+          "receiverHeightM": 0,
+          "exponent": 1,
+          "actual": 2.6690283956510847,
+          "expected": 2.6690283956510847,
+          "relativeError": 0
+        },
+        {
+          "radiusM": 20,
+          "lampHeightM": 20,
+          "receiverHeightM": 0,
+          "exponent": 1.7,
+          "actual": 2.8270042686846693,
+          "expected": 2.82700426868467,
+          "relativeError": 3.141765399998391e-16
+        },
+        {
+          "radiusM": 20,
+          "lampHeightM": 20,
+          "receiverHeightM": 1,
+          "exponent": 0,
+          "actual": 1.9325013102125843,
+          "expected": 1.9325013102125848,
+          "relativeError": 2.298002115202761e-16
+        },
+        {
+          "radiusM": 20,
+          "lampHeightM": 20,
+          "receiverHeightM": 1,
+          "exponent": 1,
+          "actual": 2.6620184751167137,
+          "expected": 2.662018475116714,
+          "relativeError": 1.6682424032785566e-16
+        },
+        {
+          "radiusM": 20,
+          "lampHeightM": 20,
+          "receiverHeightM": 1,
+          "exponent": 1.7,
+          "actual": 2.7681379193763243,
+          "expected": 2.768137919376325,
+          "relativeError": 3.2085771936545564e-16
+        },
+        {
+          "radiusM": 100,
+          "lampHeightM": 4,
+          "receiverHeightM": 0,
+          "exponent": 0,
+          "actual": 0.00852043364789215,
+          "expected": 0.008520433647892152,
+          "relativeError": 2.0359567924174326e-16
+        },
+        {
+          "radiusM": 100,
+          "lampHeightM": 4,
+          "receiverHeightM": 0,
+          "exponent": 1,
+          "actual": 0.0006810900375759384,
+          "expected": 0.0006810900375759386,
+          "relativeError": 3.183726416977933e-16
+        },
+        {
+          "radiusM": 100,
+          "lampHeightM": 4,
+          "receiverHeightM": 0,
+          "exponent": 1.7,
+          "actual": 0.00009654666569065072,
+          "expected": 0.00009654666569065068,
+          "relativeError": 4.211184423341881e-16
+        },
+        {
+          "radiusM": 100,
+          "lampHeightM": 4,
+          "receiverHeightM": 1,
+          "exponent": 0,
+          "actual": 0.00639703021596449,
+          "expected": 0.006397030215964489,
+          "relativeError": 1.3558818837900866e-16
+        },
+        {
+          "radiusM": 100,
+          "lampHeightM": 4,
+          "receiverHeightM": 1,
+          "exponent": 1,
+          "actual": 0.0003836492096405435,
+          "expected": 0.00038364920964054344,
+          "relativeError": 1.4130123889755143e-16
+        },
+        {
+          "radiusM": 100,
+          "lampHeightM": 4,
+          "receiverHeightM": 1,
+          "exponent": 1.7,
+          "actual": 0.00004447502628275631,
+          "expected": 0.00004447502628275627,
+          "relativeError": 9.141665529261319e-16
+        },
+        {
+          "radiusM": 100,
+          "lampHeightM": 8,
+          "receiverHeightM": 0,
+          "exponent": 0,
+          "actual": 0.016919098783031876,
+          "expected": 0.01691909878303188,
+          "relativeError": 2.0506097850986682e-16
+        },
+        {
+          "radiusM": 100,
+          "lampHeightM": 8,
+          "receiverHeightM": 0,
+          "exponent": 1,
+          "actual": 0.002698434586558101,
+          "expected": 0.0026984345865581016,
+          "relativeError": 1.6071572427752231e-16
+        },
+        {
+          "radiusM": 100,
+          "lampHeightM": 8,
+          "receiverHeightM": 0,
+          "exponent": 1.7,
+          "actual": 0.0006203530677657628,
+          "expected": 0.0006203530677657624,
+          "relativeError": 5.243153756248784e-16
+        },
+        {
+          "radiusM": 100,
+          "lampHeightM": 8,
+          "receiverHeightM": 1,
+          "exponent": 0,
+          "actual": 0.014837370856771089,
+          "expected": 0.01483737085677109,
+          "relativeError": 1.1691582644408727e-16
+        },
+        {
+          "radiusM": 100,
+          "lampHeightM": 8,
+          "receiverHeightM": 1,
+          "exponent": 1,
+          "actual": 0.0020721613285768978,
+          "expected": 0.0020721613285768978,
+          "relativeError": 0
+        },
+        {
+          "radiusM": 100,
+          "lampHeightM": 8,
+          "receiverHeightM": 1,
+          "exponent": 1.7,
+          "actual": 0.0004340931820776399,
+          "expected": 0.0004340931820776396,
+          "relativeError": 6.244063586165642e-16
+        },
+        {
+          "radiusM": 100,
+          "lampHeightM": 20,
+          "receiverHeightM": 0,
+          "exponent": 0,
+          "actual": 0.04026457950224298,
+          "expected": 0.04026457950224298,
+          "relativeError": 0
+        },
+        {
+          "radiusM": 100,
+          "lampHeightM": 20,
+          "receiverHeightM": 0,
+          "exponent": 1,
+          "actual": 0.01579306742988808,
+          "expected": 0.015793067429888074,
+          "relativeError": 4.393632797879091e-16
+        },
+        {
+          "radiusM": 100,
+          "lampHeightM": 20,
+          "receiverHeightM": 0,
+          "exponent": 1.7,
+          "actual": 0.006816470920761289,
+          "expected": 0.006816470920761287,
+          "relativeError": 2.5448996939065167e-16
+        },
+        {
+          "radiusM": 100,
+          "lampHeightM": 20,
+          "receiverHeightM": 1,
+          "exponent": 0,
+          "actual": 0.03846752738560974,
+          "expected": 0.03846752738560974,
+          "relativeError": 0
+        },
+        {
+          "radiusM": 100,
+          "lampHeightM": 20,
+          "receiverHeightM": 1,
+          "exponent": 1,
+          "actual": 0.014360747010044491,
+          "expected": 0.014360747010044493,
+          "relativeError": 1.2079618663036613e-16
+        },
+        {
+          "radiusM": 100,
+          "lampHeightM": 20,
+          "receiverHeightM": 1,
+          "exponent": 1.7,
+          "actual": 0.005987530445957224,
+          "expected": 0.005987530445957223,
+          "relativeError": 1.4486134906821989e-16
+        }
+      ]
+    },
+    {
+      "name": "Public preview point illuminance",
+      "n": 36,
+      "metric": "relativeError",
+      "worst": 5.243153756248784e-16,
+      "tolerance": 1e-12,
+      "units": "relative",
+      "passed": true,
+      "reference": "Closed-form reference evaluated independently of the production helper.",
+      "cases": [
+        {
+          "r": 0,
+          "h": 4,
+          "dim": 0.1,
+          "actual": 36.03188334128964,
+          "expected": 36.03188334128965,
+          "relativeError": 1.9719833377287697e-16
+        },
+        {
+          "r": 0,
+          "h": 4,
+          "dim": 0.5,
+          "actual": 180.15941670644824,
+          "expected": 180.15941670644824,
+          "relativeError": 0
+        },
+        {
+          "r": 0,
+          "h": 4,
+          "dim": 1,
+          "actual": 360.3188334128965,
+          "expected": 360.3188334128965,
+          "relativeError": 0
+        },
+        {
+          "r": 0,
+          "h": 8,
+          "dim": 0.1,
+          "actual": 9.00797083532241,
+          "expected": 9.007970835322414,
+          "relativeError": 3.9439666754575385e-16
+        },
+        {
+          "r": 0,
+          "h": 8,
+          "dim": 0.5,
+          "actual": 45.03985417661206,
+          "expected": 45.03985417661206,
+          "relativeError": 0
+        },
+        {
+          "r": 0,
+          "h": 8,
+          "dim": 1,
+          "actual": 90.07970835322412,
+          "expected": 90.07970835322412,
+          "relativeError": 0
+        },
+        {
+          "r": 0,
+          "h": 20,
+          "dim": 0.1,
+          "actual": 1.4412753336515858,
+          "expected": 1.441275333651586,
+          "relativeError": 1.5406119826006013e-16
+        },
+        {
+          "r": 0,
+          "h": 20,
+          "dim": 0.5,
+          "actual": 7.2063766682579296,
+          "expected": 7.2063766682579296,
+          "relativeError": 0
+        },
+        {
+          "r": 0,
+          "h": 20,
+          "dim": 1,
+          "actual": 14.412753336515859,
+          "expected": 14.412753336515859,
+          "relativeError": 0
+        },
+        {
+          "r": 5,
+          "h": 4,
+          "dim": 0.1,
+          "actual": 3.9475429025744506,
+          "expected": 3.9475429025744506,
+          "relativeError": 0
+        },
+        {
+          "r": 5,
+          "h": 4,
+          "dim": 0.5,
+          "actual": 19.73771451287225,
+          "expected": 19.73771451287225,
+          "relativeError": 0
+        },
+        {
+          "r": 5,
+          "h": 4,
+          "dim": 1,
+          "actual": 39.4754290257445,
+          "expected": 39.4754290257445,
+          "relativeError": 0
+        },
+        {
+          "r": 5,
+          "h": 8,
+          "dim": 0.1,
+          "actual": 4.150337311316849,
+          "expected": 4.15033731131685,
+          "relativeError": 2.1400150230640345e-16
+        },
+        {
+          "r": 5,
+          "h": 8,
+          "dim": 0.5,
+          "actual": 20.751686556584247,
+          "expected": 20.751686556584247,
+          "relativeError": 0
+        },
+        {
+          "r": 5,
+          "h": 8,
+          "dim": 1,
+          "actual": 41.50337311316849,
+          "expected": 41.50337311316849,
+          "relativeError": 0
+        },
+        {
+          "r": 5,
+          "h": 20,
+          "dim": 0.1,
+          "actual": 1.2498962010838288,
+          "expected": 1.249896201083829,
+          "relativeError": 1.7765043587818622e-16
+        },
+        {
+          "r": 5,
+          "h": 20,
+          "dim": 0.5,
+          "actual": 6.2494810054191445,
+          "expected": 6.2494810054191445,
+          "relativeError": 0
+        },
+        {
+          "r": 5,
+          "h": 20,
+          "dim": 1,
+          "actual": 12.498962010838289,
+          "expected": 12.498962010838289,
+          "relativeError": 0
+        },
+        {
+          "r": 20,
+          "h": 4,
+          "dim": 0.1,
+          "actual": 0.017041177301903222,
+          "expected": 0.01704117730190322,
+          "relativeError": 2.0359197551252131e-16
+        },
+        {
+          "r": 20,
+          "h": 4,
+          "dim": 0.5,
+          "actual": 0.08520588650951612,
+          "expected": 0.08520588650951609,
+          "relativeError": 3.257471608200341e-16
+        },
+        {
+          "r": 20,
+          "h": 4,
+          "dim": 1,
+          "actual": 0.17041177301903224,
+          "expected": 0.17041177301903218,
+          "relativeError": 3.257471608200341e-16
+        },
+        {
+          "r": 20,
+          "h": 8,
+          "dim": 0.1,
+          "actual": 0.08567076717142955,
+          "expected": 0.08567076717142955,
+          "relativeError": 0
+        },
+        {
+          "r": 20,
+          "h": 8,
+          "dim": 0.5,
+          "actual": 0.42835383585714776,
+          "expected": 0.4283538358571477,
+          "relativeError": 1.2959181542095567e-16
+        },
+        {
+          "r": 20,
+          "h": 8,
+          "dim": 1,
+          "actual": 0.8567076717142955,
+          "expected": 0.8567076717142954,
+          "relativeError": 1.2959181542095567e-16
+        },
+        {
+          "r": 20,
+          "h": 20,
+          "dim": 0.1,
+          "actual": 0.2827004268684669,
+          "expected": 0.282700426868467,
+          "relativeError": 3.927206749997989e-16
+        },
+        {
+          "r": 20,
+          "h": 20,
+          "dim": 0.5,
+          "actual": 1.4135021343423346,
+          "expected": 1.413502134342335,
+          "relativeError": 3.141765399998391e-16
+        },
+        {
+          "r": 20,
+          "h": 20,
+          "dim": 1,
+          "actual": 2.8270042686846693,
+          "expected": 2.82700426868467,
+          "relativeError": 3.141765399998391e-16
+        },
+        {
+          "r": 100,
+          "h": 4,
+          "dim": 0.1,
+          "actual": 0.000009654666569065072,
+          "expected": 0.000009654666569065068,
+          "relativeError": 3.509320352784901e-16
+        },
+        {
+          "r": 100,
+          "h": 4,
+          "dim": 0.5,
+          "actual": 0.00004827333284532536,
+          "expected": 0.00004827333284532534,
+          "relativeError": 4.211184423341881e-16
+        },
+        {
+          "r": 100,
+          "h": 4,
+          "dim": 1,
+          "actual": 0.00009654666569065072,
+          "expected": 0.00009654666569065068,
+          "relativeError": 4.211184423341881e-16
+        },
+        {
+          "r": 100,
+          "h": 8,
+          "dim": 0.1,
+          "actual": 0.00006203530677657627,
+          "expected": 0.00006203530677657625,
+          "relativeError": 2.1846473984369926e-16
+        },
+        {
+          "r": 100,
+          "h": 8,
+          "dim": 0.5,
+          "actual": 0.0003101765338828814,
+          "expected": 0.0003101765338828812,
+          "relativeError": 5.243153756248784e-16
+        },
+        {
+          "r": 100,
+          "h": 8,
+          "dim": 1,
+          "actual": 0.0006203530677657628,
+          "expected": 0.0006203530677657624,
+          "relativeError": 5.243153756248784e-16
+        },
+        {
+          "r": 100,
+          "h": 20,
+          "dim": 0.1,
+          "actual": 0.0006816470920761289,
+          "expected": 0.0006816470920761288,
+          "relativeError": 1.5905623086915726e-16
+        },
+        {
+          "r": 100,
+          "h": 20,
+          "dim": 0.5,
+          "actual": 0.0034082354603806445,
+          "expected": 0.0034082354603806437,
+          "relativeError": 2.5448996939065167e-16
+        },
+        {
+          "r": 100,
+          "h": 20,
+          "dim": 1,
+          "actual": 0.006816470920761289,
+          "expected": 0.006816470920761287,
+          "relativeError": 2.5448996939065167e-16
+        }
+      ]
+    },
+    {
+      "name": "Disk mean illuminance",
+      "n": 2,
+      "metric": "relativeError",
+      "worst": 9.367735890120687e-7,
+      "tolerance": 0.001,
+      "units": "relative",
+      "passed": true,
+      "reference": "Exact open-disk flux integral; wall reference subtracts a 200,000-bin independent radial integral of the circular segment.",
+      "cases": [
+        {
+          "case": "open",
+          "actual": 4.071540893374324,
+          "expected": 4.071540893374323,
+          "relativeError": 2.1814306744296018e-16
+        },
+        {
+          "case": "opaque wall at 5 m",
+          "actual": 3.1364377580559526,
+          "expected": 3.1364348199266496,
+          "relativeError": 9.367735890120687e-7
+        }
+      ]
+    },
+    {
+      "name": "Opaque wall shadow area",
+      "n": 1,
+      "metric": "absoluteError",
+      "worst": 0.000017996577034995465,
+      "tolerance": 0.0002,
+      "units": "fraction of disk",
+      "passed": true,
+      "reference": "Exact circle-segment area divided by disk area.",
+      "cases": [
+        {
+          "actual": 0.40014286501133467,
+          "expected": 0.40016086158836967,
+          "absoluteError": 0.000017996577034995465
+        }
+      ]
+    },
+    {
+      "name": "Direct sky radiance vs independent integration",
+      "n": 9,
+      "metric": "relativeError",
+      "worst": 2.2243907076819356e-9,
+      "tolerance": 0.005,
+      "units": "relative",
+      "passed": true,
+      "reference": "Composite Simpson integration in metres, 400,000 intervals; same physics, independently implemented integrand.",
+      "cases": [
+        {
+          "distanceM": 100,
+          "altitudeDeg": 10,
+          "opticalDepth": 0.05,
+          "actual": 4.955482179246921e-8,
+          "refined": 4.955482179314637e-8,
+          "expected": 4.955482179314641e-8,
+          "relativeError": 1.3665596997032712e-11,
+          "relativeRefinement": 1.3664795769867215e-11,
+          "referenceRefinement": 3.82719509390685e-13
+        },
+        {
+          "distanceM": 100,
+          "altitudeDeg": 45,
+          "opticalDepth": 0.05,
+          "actual": 7.2172677240205924e-9,
+          "refined": 7.217267723995719e-9,
+          "expected": 7.217267723995649e-9,
+          "relativeError": 3.4561044879359375e-12,
+          "relativeRefinement": 3.4463625253600604e-12,
+          "referenceRefinement": 1.5701751445770965e-14
+        },
+        {
+          "distanceM": 100,
+          "altitudeDeg": 90,
+          "opticalDepth": 0.05,
+          "actual": 3.3447458507284516e-9,
+          "refined": 3.3447458507107657e-9,
+          "expected": 3.3447458507107235e-9,
+          "relativeError": 5.3002935587675356e-12,
+          "relativeRefinement": 5.2876808781265045e-12,
+          "referenceRefinement": 1.7558829911930526e-14
+        },
+        {
+          "distanceM": 1000,
+          "altitudeDeg": 10,
+          "opticalDepth": 0.05,
+          "actual": 4.905838490500091e-9,
+          "refined": 4.9058384904672505e-9,
+          "expected": 4.905838490466999e-9,
+          "relativeError": 6.745470249397937e-12,
+          "relativeRefinement": 6.694212364184951e-12,
+          "referenceRefinement": 2.377421649665323e-14
+        },
+        {
+          "distanceM": 1000,
+          "altitudeDeg": 45,
+          "opticalDepth": 0.05,
+          "actual": 6.872226588461945e-10,
+          "refined": 6.8722265882509e-10,
+          "expected": 6.872226588249937e-10,
+          "relativeError": 3.085003909960744e-11,
+          "relativeRefinement": 3.070981301694283e-11,
+          "referenceRefinement": 5.266000958273234e-15
+        },
+        {
+          "distanceM": 1000,
+          "altitudeDeg": 90,
+          "opticalDepth": 0.05,
+          "actual": 2.978690209251577e-10,
+          "refined": 2.9786902091964033e-10,
+          "expected": 2.978690209196152e-10,
+          "relativeError": 1.860707762932824e-11,
+          "relativeRefinement": 1.8522726423455292e-11,
+          "referenceRefinement": 2.3604452671827778e-14
+        },
+        {
+          "distanceM": 10000,
+          "altitudeDeg": 10,
+          "opticalDepth": 0.05,
+          "actual": 4.4895554309735744e-10,
+          "refined": 4.489555430442327e-10,
+          "expected": 4.4895554304404616e-10,
+          "relativeError": 1.187451058732769e-10,
+          "relativeRefinement": 1.1832963215646286e-10,
+          "referenceRefinement": 1.957608975887768e-15
+        },
+        {
+          "distanceM": 10000,
+          "altitudeDeg": 45,
+          "opticalDepth": 0.05,
+          "actual": 3.4473345377112847e-11,
+          "refined": 3.447334530072936e-11,
+          "expected": 3.447334530043066e-11,
+          "relativeError": 2.2243907076819356e-9,
+          "relativeRefinement": 2.2157259647604165e-9,
+          "referenceRefinement": 2.2870032324067933e-14
+        },
+        {
+          "distanceM": 10000,
+          "altitudeDeg": 90,
+          "opticalDepth": 0.05,
+          "actual": 1.0644278717957377e-11,
+          "refined": 1.0644278710966994e-11,
+          "expected": 1.0644278710939794e-11,
+          "relativeError": 6.592820803747276e-10,
+          "relativeRefinement": 6.567267146479617e-10,
+          "referenceRefinement": 2.747215468287454e-14
+        }
+      ]
+    },
+    {
+      "name": "Independent radiance reference stability",
+      "n": 9,
+      "metric": "referenceRefinement",
+      "worst": 3.82719509390685e-13,
+      "tolerance": 1e-7,
+      "units": "relative",
+      "passed": true,
+      "reference": "200,000 versus 400,000 physical path intervals.",
+      "cases": [
+        {
+          "distanceM": 100,
+          "altitudeDeg": 10,
+          "opticalDepth": 0.05,
+          "actual": 4.955482179246921e-8,
+          "refined": 4.955482179314637e-8,
+          "expected": 4.955482179314641e-8,
+          "relativeError": 1.3665596997032712e-11,
+          "relativeRefinement": 1.3664795769867215e-11,
+          "referenceRefinement": 3.82719509390685e-13
+        },
+        {
+          "distanceM": 100,
+          "altitudeDeg": 45,
+          "opticalDepth": 0.05,
+          "actual": 7.2172677240205924e-9,
+          "refined": 7.217267723995719e-9,
+          "expected": 7.217267723995649e-9,
+          "relativeError": 3.4561044879359375e-12,
+          "relativeRefinement": 3.4463625253600604e-12,
+          "referenceRefinement": 1.5701751445770965e-14
+        },
+        {
+          "distanceM": 100,
+          "altitudeDeg": 90,
+          "opticalDepth": 0.05,
+          "actual": 3.3447458507284516e-9,
+          "refined": 3.3447458507107657e-9,
+          "expected": 3.3447458507107235e-9,
+          "relativeError": 5.3002935587675356e-12,
+          "relativeRefinement": 5.2876808781265045e-12,
+          "referenceRefinement": 1.7558829911930526e-14
+        },
+        {
+          "distanceM": 1000,
+          "altitudeDeg": 10,
+          "opticalDepth": 0.05,
+          "actual": 4.905838490500091e-9,
+          "refined": 4.9058384904672505e-9,
+          "expected": 4.905838490466999e-9,
+          "relativeError": 6.745470249397937e-12,
+          "relativeRefinement": 6.694212364184951e-12,
+          "referenceRefinement": 2.377421649665323e-14
+        },
+        {
+          "distanceM": 1000,
+          "altitudeDeg": 45,
+          "opticalDepth": 0.05,
+          "actual": 6.872226588461945e-10,
+          "refined": 6.8722265882509e-10,
+          "expected": 6.872226588249937e-10,
+          "relativeError": 3.085003909960744e-11,
+          "relativeRefinement": 3.070981301694283e-11,
+          "referenceRefinement": 5.266000958273234e-15
+        },
+        {
+          "distanceM": 1000,
+          "altitudeDeg": 90,
+          "opticalDepth": 0.05,
+          "actual": 2.978690209251577e-10,
+          "refined": 2.9786902091964033e-10,
+          "expected": 2.978690209196152e-10,
+          "relativeError": 1.860707762932824e-11,
+          "relativeRefinement": 1.8522726423455292e-11,
+          "referenceRefinement": 2.3604452671827778e-14
+        },
+        {
+          "distanceM": 10000,
+          "altitudeDeg": 10,
+          "opticalDepth": 0.05,
+          "actual": 4.4895554309735744e-10,
+          "refined": 4.489555430442327e-10,
+          "expected": 4.4895554304404616e-10,
+          "relativeError": 1.187451058732769e-10,
+          "relativeRefinement": 1.1832963215646286e-10,
+          "referenceRefinement": 1.957608975887768e-15
+        },
+        {
+          "distanceM": 10000,
+          "altitudeDeg": 45,
+          "opticalDepth": 0.05,
+          "actual": 3.4473345377112847e-11,
+          "refined": 3.447334530072936e-11,
+          "expected": 3.447334530043066e-11,
+          "relativeError": 2.2243907076819356e-9,
+          "relativeRefinement": 2.2157259647604165e-9,
+          "referenceRefinement": 2.2870032324067933e-14
+        },
+        {
+          "distanceM": 10000,
+          "altitudeDeg": 90,
+          "opticalDepth": 0.05,
+          "actual": 1.0644278717957377e-11,
+          "refined": 1.0644278710966994e-11,
+          "expected": 1.0644278710939794e-11,
+          "relativeError": 6.592820803747276e-10,
+          "relativeRefinement": 6.567267146479617e-10,
+          "referenceRefinement": 2.747215468287454e-14
+        }
+      ]
+    },
+    {
+      "name": "Direct sky radiance refinement",
+      "n": 9,
+      "metric": "relativeRefinement",
+      "worst": 2.2157259647604165e-9,
+      "tolerance": 0.005,
+      "units": "relative",
+      "passed": true,
+      "reference": "Production 256 versus 1,024 log-Gauss subdivisions.",
+      "cases": [
+        {
+          "distanceM": 100,
+          "altitudeDeg": 10,
+          "opticalDepth": 0.05,
+          "actual": 4.955482179246921e-8,
+          "refined": 4.955482179314637e-8,
+          "expected": 4.955482179314641e-8,
+          "relativeError": 1.3665596997032712e-11,
+          "relativeRefinement": 1.3664795769867215e-11,
+          "referenceRefinement": 3.82719509390685e-13
+        },
+        {
+          "distanceM": 100,
+          "altitudeDeg": 45,
+          "opticalDepth": 0.05,
+          "actual": 7.2172677240205924e-9,
+          "refined": 7.217267723995719e-9,
+          "expected": 7.217267723995649e-9,
+          "relativeError": 3.4561044879359375e-12,
+          "relativeRefinement": 3.4463625253600604e-12,
+          "referenceRefinement": 1.5701751445770965e-14
+        },
+        {
+          "distanceM": 100,
+          "altitudeDeg": 90,
+          "opticalDepth": 0.05,
+          "actual": 3.3447458507284516e-9,
+          "refined": 3.3447458507107657e-9,
+          "expected": 3.3447458507107235e-9,
+          "relativeError": 5.3002935587675356e-12,
+          "relativeRefinement": 5.2876808781265045e-12,
+          "referenceRefinement": 1.7558829911930526e-14
+        },
+        {
+          "distanceM": 1000,
+          "altitudeDeg": 10,
+          "opticalDepth": 0.05,
+          "actual": 4.905838490500091e-9,
+          "refined": 4.9058384904672505e-9,
+          "expected": 4.905838490466999e-9,
+          "relativeError": 6.745470249397937e-12,
+          "relativeRefinement": 6.694212364184951e-12,
+          "referenceRefinement": 2.377421649665323e-14
+        },
+        {
+          "distanceM": 1000,
+          "altitudeDeg": 45,
+          "opticalDepth": 0.05,
+          "actual": 6.872226588461945e-10,
+          "refined": 6.8722265882509e-10,
+          "expected": 6.872226588249937e-10,
+          "relativeError": 3.085003909960744e-11,
+          "relativeRefinement": 3.070981301694283e-11,
+          "referenceRefinement": 5.266000958273234e-15
+        },
+        {
+          "distanceM": 1000,
+          "altitudeDeg": 90,
+          "opticalDepth": 0.05,
+          "actual": 2.978690209251577e-10,
+          "refined": 2.9786902091964033e-10,
+          "expected": 2.978690209196152e-10,
+          "relativeError": 1.860707762932824e-11,
+          "relativeRefinement": 1.8522726423455292e-11,
+          "referenceRefinement": 2.3604452671827778e-14
+        },
+        {
+          "distanceM": 10000,
+          "altitudeDeg": 10,
+          "opticalDepth": 0.05,
+          "actual": 4.4895554309735744e-10,
+          "refined": 4.489555430442327e-10,
+          "expected": 4.4895554304404616e-10,
+          "relativeError": 1.187451058732769e-10,
+          "relativeRefinement": 1.1832963215646286e-10,
+          "referenceRefinement": 1.957608975887768e-15
+        },
+        {
+          "distanceM": 10000,
+          "altitudeDeg": 45,
+          "opticalDepth": 0.05,
+          "actual": 3.4473345377112847e-11,
+          "refined": 3.447334530072936e-11,
+          "expected": 3.447334530043066e-11,
+          "relativeError": 2.2243907076819356e-9,
+          "relativeRefinement": 2.2157259647604165e-9,
+          "referenceRefinement": 2.2870032324067933e-14
+        },
+        {
+          "distanceM": 10000,
+          "altitudeDeg": 90,
+          "opticalDepth": 0.05,
+          "actual": 1.0644278717957377e-11,
+          "refined": 1.0644278710966994e-11,
+          "expected": 1.0644278710939794e-11,
+          "relativeError": 6.592820803747276e-10,
+          "relativeRefinement": 6.567267146479617e-10,
+          "referenceRefinement": 2.747215468287454e-14
+        }
+      ]
+    },
+    {
+      "name": "Mounted lamp sky radiance",
+      "n": 12,
+      "metric": "relativeError",
+      "worst": 0.0000058909933640297004,
+      "tolerance": 0.00001,
+      "units": "relative",
+      "passed": true,
+      "reference": "Independent Simpson integration from the exact height crossing, 800,000 intervals. The previous solver uses the same lamp and observer positions.",
+      "cases": [
+        {
+          "northM": 4.9720963332213035,
+          "altitudeDeg": 10,
+          "heightM": 10,
+          "previous": 5.3502653751144575e-9,
+          "actual": 5.339169075576521e-9,
+          "expected": 5.339169889061917e-9,
+          "previousError": 0.002078129425188563,
+          "relativeError": 1.5236177398675e-7,
+          "referenceRefinement": 2.6573048172783655e-12
+        },
+        {
+          "northM": 4.9720963332213035,
+          "altitudeDeg": 35,
+          "heightM": 10,
+          "previous": 3.03530496921483e-8,
+          "actual": 3.002310171567653e-8,
+          "expected": 3.00231270489531e-8,
+          "previousError": 0.01098895004032253,
+          "relativeError": 8.437920715131108e-7,
+          "referenceRefinement": 1.3423065284931464e-13
+        },
+        {
+          "northM": 4.9720963332213035,
+          "altitudeDeg": 70,
+          "heightM": 10,
+          "previous": 3.178064725509267e-7,
+          "actual": 3.2072347026869967e-7,
+          "expected": 3.207215808999949e-7,
+          "previousError": 0.009089217946880663,
+          "relativeError": 0.0000058909933640297004,
+          "referenceRefinement": 3.8888034577853117e-10
+        },
+        {
+          "northM": 4.9720963332213035,
+          "altitudeDeg": 90,
+          "heightM": 10,
+          "previous": 6.770392003125531e-8,
+          "actual": 6.820706024605282e-8,
+          "expected": 6.820695249260265e-8,
+          "previousError": 0.007375090705040494,
+          "relativeError": 0.00000157980156322707,
+          "referenceRefinement": 3.5004849693773345e-13
+        },
+        {
+          "northM": 19.888385332855208,
+          "altitudeDeg": 10,
+          "heightM": 10,
+          "previous": 7.533544988200944e-9,
+          "actual": 7.511618639285832e-9,
+          "expected": 7.511625063984671e-9,
+          "previousError": 0.0029181334304570405,
+          "relativeError": 8.553007883792675e-7,
+          "referenceRefinement": 1.0204385600869642e-11
+        },
+        {
+          "northM": 19.888385332855208,
+          "altitudeDeg": 35,
+          "heightM": 10,
+          "previous": 1.818161838050102e-7,
+          "actual": 1.8017546396075604e-7,
+          "expected": 1.801744548329362e-7,
+          "previousError": 0.009111885331337806,
+          "relativeError": 0.000005600837370549106,
+          "referenceRefinement": 7.95381270310081e-12
+        },
+        {
+          "northM": 19.888385332855208,
+          "altitudeDeg": 70,
+          "heightM": 10,
+          "previous": 2.622949846395822e-8,
+          "actual": 2.6248837338341696e-8,
+          "expected": 2.6248786527600677e-8,
+          "previousError": 0.0007348173456390132,
+          "relativeError": 0.000001935736761236016,
+          "referenceRefinement": 2.168101221891001e-14
+        },
+        {
+          "northM": 19.888385332855208,
+          "altitudeDeg": 90,
+          "heightM": 10,
+          "previous": 1.6979961759513928e-8,
+          "actual": 1.7011405019401507e-8,
+          "expected": 1.701137808577861e-8,
+          "previousError": 0.0018467831416283912,
+          "relativeError": 0.0000015832710766425266,
+          "referenceRefinement": 9.919528218697663e-15
+        },
+        {
+          "northM": 99.44192666043487,
+          "altitudeDeg": 10,
+          "heightM": 10,
+          "previous": 1.1606807275946523e-7,
+          "actual": 1.1601613885862831e-7,
+          "expected": 1.1601571229180317e-7,
+          "previousError": 0.000451322209963783,
+          "relativeError": 0.000003676802190966192,
+          "referenceRefinement": 6.752302010113985e-13
+        },
+        {
+          "northM": 99.44192666043487,
+          "altitudeDeg": 35,
+          "heightM": 10,
+          "previous": 1.1827969998830524e-8,
+          "actual": 1.1820810489662173e-8,
+          "expected": 1.182078862431367e-8,
+          "previousError": 0.0006075207623697366,
+          "relativeError": 0.0000018497368659399798,
+          "referenceRefinement": 8.957026622488647e-15
+        },
+        {
+          "northM": 99.44192666043487,
+          "altitudeDeg": 70,
+          "heightM": 10,
+          "previous": 4.411234737376624e-9,
+          "actual": 4.411790257539144e-9,
+          "expected": 4.411782953637035e-9,
+          "previousError": 0.00012426183839318191,
+          "relativeError": 0.0000016555442972066044,
+          "referenceRefinement": 4.181104975875221e-14
+        },
+        {
+          "northM": 99.44192666043487,
+          "altitudeDeg": 90,
+          "heightM": 10,
+          "previous": 3.362275415258823e-9,
+          "actual": 3.3635325164687808e-9,
+          "expected": 3.3635271341975844e-9,
+          "previousError": 0.0003721447423553441,
+          "relativeError": 0.0000016001866438598709,
+          "referenceRefinement": 3.848750454496536e-14
+        }
+      ]
+    },
+    {
+      "name": "Mounted lamp reference stability",
+      "n": 12,
+      "metric": "referenceRefinement",
+      "worst": 3.8888034577853117e-10,
+      "tolerance": 0.000001,
+      "units": "relative",
+      "passed": true,
+      "reference": "Difference between 400,000 and 800,000 Simpson intervals.",
+      "cases": [
+        {
+          "northM": 4.9720963332213035,
+          "altitudeDeg": 10,
+          "heightM": 10,
+          "previous": 5.3502653751144575e-9,
+          "actual": 5.339169075576521e-9,
+          "expected": 5.339169889061917e-9,
+          "previousError": 0.002078129425188563,
+          "relativeError": 1.5236177398675e-7,
+          "referenceRefinement": 2.6573048172783655e-12
+        },
+        {
+          "northM": 4.9720963332213035,
+          "altitudeDeg": 35,
+          "heightM": 10,
+          "previous": 3.03530496921483e-8,
+          "actual": 3.002310171567653e-8,
+          "expected": 3.00231270489531e-8,
+          "previousError": 0.01098895004032253,
+          "relativeError": 8.437920715131108e-7,
+          "referenceRefinement": 1.3423065284931464e-13
+        },
+        {
+          "northM": 4.9720963332213035,
+          "altitudeDeg": 70,
+          "heightM": 10,
+          "previous": 3.178064725509267e-7,
+          "actual": 3.2072347026869967e-7,
+          "expected": 3.207215808999949e-7,
+          "previousError": 0.009089217946880663,
+          "relativeError": 0.0000058909933640297004,
+          "referenceRefinement": 3.8888034577853117e-10
+        },
+        {
+          "northM": 4.9720963332213035,
+          "altitudeDeg": 90,
+          "heightM": 10,
+          "previous": 6.770392003125531e-8,
+          "actual": 6.820706024605282e-8,
+          "expected": 6.820695249260265e-8,
+          "previousError": 0.007375090705040494,
+          "relativeError": 0.00000157980156322707,
+          "referenceRefinement": 3.5004849693773345e-13
+        },
+        {
+          "northM": 19.888385332855208,
+          "altitudeDeg": 10,
+          "heightM": 10,
+          "previous": 7.533544988200944e-9,
+          "actual": 7.511618639285832e-9,
+          "expected": 7.511625063984671e-9,
+          "previousError": 0.0029181334304570405,
+          "relativeError": 8.553007883792675e-7,
+          "referenceRefinement": 1.0204385600869642e-11
+        },
+        {
+          "northM": 19.888385332855208,
+          "altitudeDeg": 35,
+          "heightM": 10,
+          "previous": 1.818161838050102e-7,
+          "actual": 1.8017546396075604e-7,
+          "expected": 1.801744548329362e-7,
+          "previousError": 0.009111885331337806,
+          "relativeError": 0.000005600837370549106,
+          "referenceRefinement": 7.95381270310081e-12
+        },
+        {
+          "northM": 19.888385332855208,
+          "altitudeDeg": 70,
+          "heightM": 10,
+          "previous": 2.622949846395822e-8,
+          "actual": 2.6248837338341696e-8,
+          "expected": 2.6248786527600677e-8,
+          "previousError": 0.0007348173456390132,
+          "relativeError": 0.000001935736761236016,
+          "referenceRefinement": 2.168101221891001e-14
+        },
+        {
+          "northM": 19.888385332855208,
+          "altitudeDeg": 90,
+          "heightM": 10,
+          "previous": 1.6979961759513928e-8,
+          "actual": 1.7011405019401507e-8,
+          "expected": 1.701137808577861e-8,
+          "previousError": 0.0018467831416283912,
+          "relativeError": 0.0000015832710766425266,
+          "referenceRefinement": 9.919528218697663e-15
+        },
+        {
+          "northM": 99.44192666043487,
+          "altitudeDeg": 10,
+          "heightM": 10,
+          "previous": 1.1606807275946523e-7,
+          "actual": 1.1601613885862831e-7,
+          "expected": 1.1601571229180317e-7,
+          "previousError": 0.000451322209963783,
+          "relativeError": 0.000003676802190966192,
+          "referenceRefinement": 6.752302010113985e-13
+        },
+        {
+          "northM": 99.44192666043487,
+          "altitudeDeg": 35,
+          "heightM": 10,
+          "previous": 1.1827969998830524e-8,
+          "actual": 1.1820810489662173e-8,
+          "expected": 1.182078862431367e-8,
+          "previousError": 0.0006075207623697366,
+          "relativeError": 0.0000018497368659399798,
+          "referenceRefinement": 8.957026622488647e-15
+        },
+        {
+          "northM": 99.44192666043487,
+          "altitudeDeg": 70,
+          "heightM": 10,
+          "previous": 4.411234737376624e-9,
+          "actual": 4.411790257539144e-9,
+          "expected": 4.411782953637035e-9,
+          "previousError": 0.00012426183839318191,
+          "relativeError": 0.0000016555442972066044,
+          "referenceRefinement": 4.181104975875221e-14
+        },
+        {
+          "northM": 99.44192666043487,
+          "altitudeDeg": 90,
+          "heightM": 10,
+          "previous": 3.362275415258823e-9,
+          "actual": 3.3635325164687808e-9,
+          "expected": 3.3635271341975844e-9,
+          "previousError": 0.0003721447423553441,
+          "relativeError": 0.0000016001866438598709,
+          "referenceRefinement": 3.848750454496536e-14
+        }
+      ]
+    },
+    {
+      "name": "Surface transport refinement",
+      "n": 6,
+      "metric": "relativeError",
+      "worst": 0.0011374118855802286,
+      "tolerance": 0.005,
+      "units": "relative",
+      "passed": true,
+      "reference": "Stored synthetic 8 m square scene; default 8×8 / 256 versus 32×32 / 1,024. Convergence is not an independent physical reference.",
+      "cases": [
+        {
+          "reflectance": 0,
+          "endpoint": "radianceWm2sr",
+          "coarse": 1.4717530982140455e-9,
+          "medium": 1.4717530981904663e-9,
+          "fine": 1.4719369003966633e-9,
+          "relativeError": 0.00012487096598252605,
+          "fineRefinement": 0.0001248709820016889
+        },
+        {
+          "reflectance": 0,
+          "endpoint": "observerLux",
+          "coarse": 0.0004055214775401882,
+          "medium": 0.0004055214775401882,
+          "fine": 0.0004055214775401882,
+          "relativeError": 0,
+          "fineRefinement": 0
+        },
+        {
+          "reflectance": 0.2,
+          "endpoint": "radianceWm2sr",
+          "coarse": 1.9490349435906086e-9,
+          "medium": 1.9481055817410683e-9,
+          "fine": 1.948057866558024e-9,
+          "relativeError": 0.0005015646862231052,
+          "fineRefinement": 0.000024493719546789323
+        },
+        {
+          "reflectance": 0.2,
+          "endpoint": "observerLux",
+          "coarse": 0.0004395945829448833,
+          "medium": 0.000439528324122509,
+          "fine": 0.0004395118180700935,
+          "relativeError": 0.00018831091995027442,
+          "fineRefinement": 0.00003755542339675965
+        },
+        {
+          "reflectance": 0.6,
+          "endpoint": "radianceWm2sr",
+          "coarse": 2.9035986343437356e-9,
+          "medium": 2.900810548842273e-9,
+          "fine": 2.9002997988807427e-9,
+          "relativeError": 0.0011374118855802286,
+          "fineRefinement": 0.00017610247110566745
+        },
+        {
+          "reflectance": 0.6,
+          "endpoint": "observerLux",
+          "coarse": 0.0005077407937542734,
+          "medium": 0.0005075420172871504,
+          "fine": 0.0005074924991299038,
+          "relativeError": 0.0004892577226171993,
+          "fineRefinement": 0.000097574165788683
+        }
+      ]
+    },
+    {
+      "name": "Surface intercepted power",
+      "n": 1,
+      "metric": "relativeError",
+      "worst": 0.00016200611505898265,
+      "tolerance": 0.001,
+      "units": "relative",
+      "passed": true,
+      "reference": "Independent angular integral of an 8 m square at 10 m lamp height, no extinction; 200,000 azimuth samples.",
+      "cases": [
+        {
+          "actual": 4.318774946927684,
+          "expected": 4.318075392308844,
+          "relativeError": 0.00016200611505898265
+        }
+      ]
+    }
+  ],
+  "sourceHashes": {
+    "docs/benchmarks/transport-v1/synthetic-scene.json": "348400549a503ca8994d14cf87bf4e7a03097415d96af7c3a431a29edf0975d1",
+    "js/model/atlas-facade-reflection.js": "08c29405a22fe1a5326d346ae9c1f8dfa31313860f63630d75e389b2bbe78aac",
+    "js/model/atlas-preview-physics.js": "988bd4ab300711f3267caabada85b31476b6779bc6b7c1c6030d669898eab91b",
+    "js/model/atlas-utils.js": "f8d9be24f3d8206e65f161b2352a87bb58269007efc6b780243d0e02b8f010a7",
+    "js/model/building-light-transport.js": "4f0e541a6b5871e4f8407e411f8bf9a90c8ba037895fa45e37ed06c589649d52",
+    "js/model/field-statistics.js": "b1a1dec9e7abdf11f7d2b48178302e6b38edd02c6625bf8eeed10fff7be1f25a",
+    "js/model/ground-photometry.js": "89b3d6f58423d448f6840e9358e52a74d40ac5c3f68b055c811f77425d3d0a41",
+    "js/model/installation.js": "121cae7306d02cb5c2b454317ad9957a9f80bdd455b0e5593c5fbe269f3ead17",
+    "js/model/lamp-output.js": "7c969f42bb19b7bce2da5a12258b3c677df20c78bd2b13a198c16e4c50668dc0",
+    "js/model/messier-catalogue.js": "54add79f70913152ebe8961b420f3d6e646d52e7f2929fbc14f1460f2e142762",
+    "js/model/observation-astronomy.js": "295d691eb51bddff8f2246868cfe082ea8c3bbd3629bb00c1a9525b594a90654",
+    "js/model/observer-illuminance.js": "ad684f6168613538b748294f4ea29693b2217cc41f5d878ae35a3efbba847098",
+    "js/model/observing-model.js": "09158d11792c813f2186a9bea930759cfc4e07e4c1b79575e8d1ff841d6d097b",
+    "js/model/observing-opportunity.js": "86139106e50614ae38282fe254ea829dd2fa43c0f72825a29d86ad4bed04c331",
+    "js/model/research-visual-limit.js": "db01d0689f6455b5b9cbc5416de415347fe8182fa44ebaa66e54bff376d0d756",
+    "js/model/satellite-class.js": "e13a918f65b8d6b96f900354c93e7515d4ac95c431776c9d358ace3902255cbd",
+    "js/model/scene-geometry-adapters.js": "6b6f66acc803e465b04e0d1214a200cd2b4c1d2fddc5ebb5c477f8c2f0983cfd",
+    "js/model/scene-geometry.js": "2aa37a80d58933432fb94bedaf399048ced2d1b1ceeae1de2aa98452cc9d05d4",
+    "js/model/stellar-detection.mjs": "de0325544fae4bc811444270b2d9a0f5118fecd378e00d733d133d771cd028fb",
+    "js/model/study-geometry.js": "9aaac7d9582726bd3befbb4c22af991caf7446364624c32edc6e69aebffb05ad",
+    "js/model/surface-sky.js": "ed22a3e3e86b2d60720c95d07bee0bbb8029fe8bef9e5f9898fe1c5dda007689",
+    "js/model/telescope.js": "c7aef16c8b57c1c942f42660e7c48b8793609ac907989267c17bf06c15c2f666",
+    "js/model/total-sky-background.js": "2d3df31792e365e3bbc367d3b538201bc3f05ed9df6f4331182165ce099372f1",
+    "js/model/transport-spectrum.js": "75e2d93d1d5ffbd2fbda63f3bd5a52223875d8094e0e16efaf867ac5d7845e9f",
+    "js/model/visual-limiting-magnitude.js": "be9ca76e89c8eda86abf469ead0536a6b2bca01eababdfa6593568f429839944",
+    "js/model/visual-targets.js": "aca1e592d21c2affad569bf437ff49ac7d8770d1ec93eb96de4ed536204f8474",
+    "js/vendor/astronomy-engine.js": "068f1445ed0c636c94818fe6d20d7d125120e605e0bab9fc4675c3d531be5ad7",
+    "scripts/research-accuracy-report.mjs": "d7d17a6a9989510aabaaf3ce943c399210c21cbb18ab43b29757898fcb884279",
+    "scripts/research-accuracy.mjs": "e01edaa376ffe996ae9865fd02cb31bfc672e8f960012b131c5a0e362f971132"
+  }
+}
