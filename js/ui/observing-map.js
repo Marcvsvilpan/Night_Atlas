@@ -37,6 +37,9 @@ export function initObservingMap(onChange, openStudy) {
         </div>
         <p id="observer-location"></p>
         <button id="observer-place" class="btn" disabled title="Map placement becomes available when the live map loads">Select on map</button><form id="observer-form"><div class="observer-fields"><label>Latitude °N<input id="observer-lat" aria-describedby="observer-error" type="number" min="-85" max="85" step="any" required></label><label>Longitude °E<input id="observer-lon" aria-describedby="observer-error" type="number" min="-180" max="180" step="any" required></label></div></form></details>
+      <div id="site-results"></div>
+      <details id="astronomy">
+        <summary>Astronomy</summary>
       <details id="object-menu" class="object-menu">
         <summary class="btn"><span class="visually-hidden">Choose target · </span><span id="selected-object-name">Polaris</span></summary>
         <div class="object-menu-body"><label for="observing-target">Select object</label><select id="observing-target"></select></div>
@@ -62,10 +65,12 @@ export function initObservingMap(onChange, openStudy) {
         <p class="observer-caption">Look north with east on the left. The amber ring marks your target above the horizon. Small dots show Messier positions. The two inner circles mark 30° and 60° altitude. The dashed map arrow shows horizontal bearing, measured clockwise from true north.</p>
         <dl id="observing-metrics"></dl>
       </details>
-      <details><summary>Lamp contribution analysis</summary><div id="site-results"></div></details></div>`;
+      <details><summary>Planning criteria</summary><p id="planning-summary" role="status"></p><ul id="planning-conditions"></ul></details>
+      </details></div>`;
   document.querySelector('.atlas-workspace').append(panel);
   const get = id => document.getElementById(id);
   panel.append(get('lamp-inspector'));
+  get('object-menu').before(get('time-strip'));
   get('inspector-close').innerHTML = icon('close');
   const targetPicker = initTargetPicker(panel);
   get('observing-date').value = new Date().toISOString().slice(0, 10);

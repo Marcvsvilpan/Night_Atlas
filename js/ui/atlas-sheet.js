@@ -22,7 +22,7 @@ export function initAtlasSheet(sheet, onChange) {
     toggle.setAttribute('aria-expanded', String(level > 0));
     toggle.title = level ? 'Collapse planner' : 'Expand planner';
     toggle.setAttribute('aria-label', toggle.title);
-    handle.setAttribute('aria-label', ['Show target', 'Expand planner', 'Collapse planner'][level]);
+    handle.setAttribute('aria-label', ['Show predictions', 'Expand planner', 'Collapse planner'][level]);
     onChange(level);
     if (immediate || reduced.matches) spring.set(stops[level]);
     else spring.to(stops[level], speed);

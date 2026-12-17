@@ -11,17 +11,36 @@
   <nav><a href="index.html">Open planner</a></nav>
   <article class="container-narrow research-paper benchmarks">
     <header class="research-header">
-      <p class="section-label">Night Atlas · Research <time datetime="2026-12-16">16 December 2026</time></p>
-      <h1 id="research-title" tabindex="-1">When does calibration direction matter for streetlight illuminance?</h1>
-      <p>Mark Vilpan</p>
-      <p class="research-deck">Two evenings of measurements in Moscow raised a question. Does a reading taken on one side of a streetlight predict the light on another side?</p>
-      <p>In a simulation using one fixture’s published photometry, calibrating along the target path instead of a perpendicular path reduced mean absolute error from 4.16 to 2.09 lx. Across 144 path pairs, matching helped in 100, made no difference in 14 and increased error in 30.</p>
-      <div class="paper-actions">
-        <a class="benchmark-download" href="paper.html" target="_blank" rel="noopener">Read the paper</a>
-        <a href="output/pdf/Night-Atlas-Directional-Calibration.pdf" download>Download PDF</a>
-        <a href="output/Night-Atlas-Paper-and-Analysis.zip" download>Paper, data and code (ZIP)</a>
-      </div>
+      <p class="section-label">Night Atlas · Research</p>
+      <h1 id="research-title" tabindex="-1">How accurately can Night Atlas predict artificial light pollution in urban and park environments?</h1>
+      <p class="research-deck">Independent field validation is pending. Compare ground illuminance and sky brightness across sites, distances and lighting conditions.</p>
     </header>
+    <section class="field-work" aria-labelledby="field-title">
+      <h2 id="field-title">Field validation</h2>
+      <p>Compare saved predictions with independent measurements. Files stay in this browser.</p>
+      <div class="field-actions">
+        <label class="benchmark-download file-action">Open CSV<input id="validation-file" type="file" accept=".csv,text/csv" aria-describedby="validation-status"></label>
+        <a href="docs/field/validation.csv" download>Download template</a>
+        <button id="clear-validation" type="button" class="btn" hidden>Clear data</button>
+      </div>
+      <details class="field-guide">
+        <summary>Measurement and file requirements</summary>
+        <p>Use a consistent instrument, orientation and procedure. Match predictions and readings at the same time and position. Record horizontal distance to the chosen lamp in metres. Keep separate sessions for calibration and validation.</p>
+        <p>Use one row per independent session and quantity. Enter urban or park, calibration or validation, and lx or mag/arcsec². Supply numerical predictions and measurements in the same unit. Optional columns record measurement uncertainty (one standard deviation), buildings, vegetation and surrounding lighting.</p>
+        <p>For direct lux, isolate the same lamps and subtract background light. Sky comparisons require independently supplied predictions with matching background, spectral response and viewing direction. The map reports lamp radiance in W m⁻² sr⁻¹, which cannot be compared directly with total sky brightness in mag/arcsec².</p>
+      </details>
+      <p id="validation-status" role="status"></p>
+      <div id="validation-output" hidden>
+        <label>Quantity <select id="validation-unit"></select></label>
+        <div id="validation-results"></div>
+      </div>
+    </section>
+    <nav class="research-links" aria-label="Research tools">
+      <a href="index.html#methods">Methods and equations</a>
+      <a href="index.html#maths-calculator">Advanced analysis</a>
+    </nav>
+    <details class="research-fold" id="verification">
+      <summary>Numerical verification</summary>
     <section class="model-checks">
       <h2>Testing the light model</h2>
       <p class="section-label">Numerical checks <time datetime="2026-12-15T11:29:56.030Z">2026-12-15 UTC</time></p>
@@ -90,7 +109,22 @@
     <h2>Reproduce the checks</h2>
     <p>Run <code>npm run research:check</code> from the project directory. The download includes case inputs, reference values, errors and source file hashes.</p>
     <a class="benchmark-download" href="benchmarks.json" download>Download benchmark data <span>JSON</span></a>
+    </details>
+    <details class="research-fold" id="previous-study">
+      <summary>Previous study · Streetlight calibration</summary>
+      <h2>When does calibration direction matter for streetlight illuminance?</h2>
+      <p>Mark Vilpan · 16 December 2026</p>
+      <div class="paper-actions">
+        <a class="benchmark-download" href="paper.html" target="_blank" rel="noopener">Read the paper</a>
+        <a href="output/pdf/Night-Atlas-Directional-Calibration.pdf" download>Download PDF</a>
+        <a href="output/Night-Atlas-Paper-and-Analysis.zip" download>Paper, data and code (ZIP)</a>
+      </div>
+    </details>
   </article>
 </main>
+<script type="module">
+  import { initValidation } from './js/ui/validation.js';
+  initValidation();
+</script>
 </body>
 </html>

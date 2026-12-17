@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Night Atlas — Observing planner</title>
-  <meta name="description" content="Plan an observing session and estimate how nearby lamps affect ground illuminance and sky radiance toward a celestial target." />
+  <title>Night Atlas — Light pollution map</title>
+  <meta name="description" content="Map artificial lighting, estimate ground illuminance and directional sky radiance, and compare predictions with urban and park measurements." />
   <link rel="stylesheet" href="js/vendor/maplibre/maplibre-gl.css" />
   <link rel="stylesheet" href="styles.css" />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
@@ -14,37 +14,44 @@
   <dialog id="welcome-dialog" class="welcome-dialog" aria-labelledby="welcome-title" aria-describedby="welcome-description">
     <form method="dialog">
       <h1 id="welcome-title">Night Atlas</h1>
-      <p id="welcome-description">Choose a target and time, then place lamps on the map to see how they change the light in your sky.</p>
+      <p id="welcome-description">Place lamps on the map to estimate their light on the ground and in the sky. Open Astronomy to change your target and time.</p>
       <button class="welcome-continue" value="continue" autofocus>Close</button>
     </form>
   </dialog>
   <header class="topbar">
     <div class="atlas-header-controls"></div>
-    <details id="more-menu" class="workspace-menu">
-      <summary class="btn" aria-label="More" title="More"></summary>
-      <nav id="workspace-menu" class="hud-popover" aria-label="Workspaces">
-        <button type="button" data-workspace="atlas" aria-current="page">Map</button>
-        <button type="button" data-workspace="research">Research</button>
-        <button type="button" data-workspace="methods">Maths</button>
-        <button type="button" id="welcome-open">About Night Atlas</button>
-      </nav>
-    </details>
-    <button class="btn" id="return-map" type="button">Back to map</button>
+    <nav id="workspace-menu" aria-label="Workspaces">
+      <a class="btn" href="#research" id="open-research">Research</a>
+      <a class="btn" href="#map" id="return-map" hidden>Back to map</a>
+    </nav>
   </header>
 
   <template id="results-template">
-    <section class="study-section"><h3>Modeled lamp contributions</h3>
+    <section class="predictions" id="predictions" aria-labelledby="prediction-heading">
+      <h3 id="prediction-heading">Predicted light</h3>
+      <dl>
+        <div><dt>Ground illuminance</dt><dd id="ground-value"></dd></div>
+        <div><dt>Sky radiance</dt><dd id="sky-value"></dd></div>
+      </dl>
+      <p id="ground-label"></p>
       <p id="target-context"></p>
-      <table class="scenario-table"><tbody>
-        <tr><th scope="row">Lamp radiance toward target</th><td><strong id="sky-value"></strong></td></tr>
-        <tr><th scope="row" id="ground-label">Open ground</th><td><span id="ground-value"></span></td></tr>
-      </tbody></table>
       <p role="status" id="sky-note"></p>
-      <h4>Planning criteria</h4><p id="planning-summary" role="status"></p><ul id="planning-conditions"></ul>
-      <button class="btn" id="study-methods">Maths and equations</button>
     </section>
-    <div class="study-actions"><button class="btn" id="study-export">Export scene JSON</button><label class="btn file-action">Import scene JSON<input id="study-import" type="file" accept=".json,application/json"></label></div>
-    <p role="status" id="study-status"></p>
+    <div id="scene-controls">
+      <div class="scene-heading"><h3>Lighting</h3><span id="lamp-count"></span></div>
+      <div id="lamp-list"></div>
+            <div class="slider-row scene-dim">
+              <div class="slider-header">
+                <label for="dim-slider">Scene output</label>
+                <output class="slider-val" id="dim-val" for="dim-slider">100%</output>
+              </div>
+              <input id="dim-slider" type="range" min="0" max="100" step="any" value="100" />
+            </div>
+    </div>
+    <details id="scene-files"><summary>Scene files</summary>
+      <div class="study-actions"><button class="btn" id="study-export">Export JSON</button><label class="btn file-action">Import JSON<input id="study-import" type="file" accept=".json,application/json"></label></div>
+      <p role="status" id="study-status"></p>
+    </details>
   </template>
   <main class="app-main">
     <section id="view-atlas" class="atlas-view" aria-labelledby="atlas-title" aria-describedby="atlas-question">
@@ -78,13 +85,6 @@
               <h2 class="visually-hidden" id="layers-heading">Ground illuminance preview</h2>
               <button type="button" class="seg-btn" id="simulation-layer" aria-pressed="true" hidden>Ground illuminance</button>
             </div>
-            <div class="slider-row hud-dim">
-              <div class="slider-header">
-                <label for="dim-slider">Scene output</label>
-                <output class="slider-val" id="dim-val" for="dim-slider">100%</output>
-              </div>
-              <input id="dim-slider" type="range" min="0" max="100" step="any" value="100" />
-            </div>
                 <button type="button" class="seg-btn" id="btn-viirs-toggle" aria-pressed="false">VIIRS imagery <span class="toggle-state" aria-hidden="true">Off</span></button>
               </div>
             </details>
@@ -93,7 +93,7 @@
               <summary class="btn" title="Tools" aria-label="Tools">Tools</summary>
               <div class="dock-controls hud-popover" id="atlas-map-controls" hidden>
                 <details class="lab-drawer">
-                  <summary>Field-data overlay</summary>
+                  <summary>Field data</summary>
                   <div class="lab-drawer-body">
                     <label class="btn file-action">Load GeoJSON
                       <input id="qgis-geojson-input" type="file" accept=".geojson,.json" />
@@ -103,18 +103,17 @@
                   </div>
                 </details>
                 <details class="research-summary" id="building-preview-panel">
-                  <summary>Building effects on illumination</summary>
-                  <p>The ground preview includes direct illumination and one diffuse façade reflection with 40% reflectance. Map geometry may be incomplete. Sky-radiance estimates use the saved scene surfaces.</p>
-                  <p class="model-status">Lamp and environmental parameters are assumed or user-specified. NASA imagery provides spatial context.</p>
+                  <summary>Buildings and shadows</summary>
                   <div class="seg-group building-model-control" role="group" aria-label="Map and lighting model">
                     <button type="button" class="seg-btn" data-building-model="2d" aria-pressed="false">2D · Open space</button>
                     <button type="button" class="seg-btn active" data-building-model="3d" aria-pressed="true">3D · Buildings</button>
                   </div>
-                  <p id="building-model-status" role="status">Displayed model: 3D · Buildings</p>
+                  <p class="visually-hidden" id="building-model-status" role="status">Displayed model: 3D · Buildings</p>
                   <p id="building-geometry-status" role="status">Map geometry is loading.</p>
-                  <p>Building geometry comes from map tiles and has not been surveyed for this scene. Heights may be estimated; buildings with no height data are omitted.</p>
-                  <div id="building-experiment-result" aria-live="polite"></div>
+                  <p>The preview uses map heights and one façade reflection at 40% reflectance. Predictions use saved geometry.</p>
+                  <a class="diagnostics-link" href="#building-diagnostics">Compare building effects in Research</a>
                 </details>
+                <button type="button" class="btn" id="welcome-open">About Night Atlas</button>
                 <button type="button" class="btn btn-danger" id="btn-clear-lights">Remove all lamps</button>
               </div>
             </details>
@@ -132,8 +131,6 @@
               <button type="button" class="btn inspector-close" id="inspector-close" aria-label="Close lamp inspector">Close</button>
             </header>
             <div class="inspector-body">
-              <p class="fixture-location" id="inspector-location" hidden></p>
-              <p class="fixture-location" id="inspector-specs" hidden></p>
               <details class="dock-disclosure" id="atlas-fixture-panel" hidden>
                 <summary>Lamp parameters</summary>
                 <div class="dock-controls">
@@ -181,13 +178,18 @@
                       </div>
                       <p id="fx-feedback" role="status"></p>
                     </details>
-                    <div class="fixture-stats" id="fx-edit-stats"></div>
                     <div class="fixture-actions">
                       <button class="btn btn-primary" id="btn-fx-move">Move on map</button>
                       <button class="btn btn-danger" id="btn-fx-delete">Delete lamp</button>
                     </div>
                   </div>
                 </div>
+              </details>
+              <details id="fixture-details">
+                <summary>Location and specifications</summary>
+                <p class="fixture-location" id="inspector-location" hidden></p>
+                <p class="fixture-location" id="inspector-specs" hidden></p>
+                <div class="fixture-stats" id="fx-edit-stats"></div>
               </details>
             </div>
           </aside>
@@ -210,7 +212,7 @@
           <p class="visually-hidden" id="time-help">Drag or use arrow keys to change time in ten-minute steps from noon to noon UTC. The line shows altitude above the horizon. Diagonal stripes mark astronomical night with the Moon below the horizon.</p>
         </div>
       </section>
-      <h1 class="visually-hidden" id="atlas-title">Observing planner</h1>
+      <h1 class="visually-hidden" id="atlas-title">Light pollution map</h1>
       <p class="visually-hidden" id="atlas-question">Estimate the contribution of configured lamps to sky radiance along the target sightline.</p>
     </section>
 
@@ -218,17 +220,41 @@
       <!-- public-research:start -->
 <article class="container-narrow research-paper benchmarks">
     <header class="research-header">
-      <p class="section-label">Night Atlas · Research <time datetime="2026-12-16">16 December 2026</time></p>
-      <h1 id="research-title" tabindex="-1">When does calibration direction matter for streetlight illuminance?</h1>
-      <p>Mark Vilpan</p>
-      <p class="research-deck">Two evenings of measurements in Moscow raised a question. Does a reading taken on one side of a streetlight predict the light on another side?</p>
-      <p>In a simulation using one fixture’s published photometry, calibrating along the target path instead of a perpendicular path reduced mean absolute error from 4.16 to 2.09 lx. Across 144 path pairs, matching helped in 100, made no difference in 14 and increased error in 30.</p>
-      <div class="paper-actions">
-        <a class="benchmark-download" href="paper.html" target="_blank" rel="noopener">Read the paper</a>
-        <a href="output/pdf/Night-Atlas-Directional-Calibration.pdf" download>Download PDF</a>
-        <a href="output/Night-Atlas-Paper-and-Analysis.zip" download>Paper, data and code (ZIP)</a>
-      </div>
+      <p class="section-label">Night Atlas · Research</p>
+      <h1 id="research-title" tabindex="-1">How accurately can Night Atlas predict artificial light pollution in urban and park environments?</h1>
+      <p class="research-deck">Independent field validation is pending. Compare ground illuminance and sky brightness across sites, distances and lighting conditions.</p>
     </header>
+    <section class="field-work" aria-labelledby="field-title">
+      <h2 id="field-title">Field validation</h2>
+      <p>Compare saved predictions with independent measurements. Files stay in this browser.</p>
+      <div class="field-actions">
+        <label class="benchmark-download file-action">Open CSV<input id="validation-file" type="file" accept=".csv,text/csv" aria-describedby="validation-status"></label>
+        <a href="docs/field/validation.csv" download>Download template</a>
+        <button id="clear-validation" type="button" class="btn" hidden>Clear data</button>
+      </div>
+      <details class="field-guide">
+        <summary>Measurement and file requirements</summary>
+        <p>Use a consistent instrument, orientation and procedure. Match predictions and readings at the same time and position. Record horizontal distance to the chosen lamp in metres. Keep separate sessions for calibration and validation.</p>
+        <p>Use one row per independent session and quantity. Enter urban or park, calibration or validation, and lx or mag/arcsec². Supply numerical predictions and measurements in the same unit. Optional columns record measurement uncertainty (one standard deviation), buildings, vegetation and surrounding lighting.</p>
+        <p>For direct lux, isolate the same lamps and subtract background light. Sky comparisons require independently supplied predictions with matching background, spectral response and viewing direction. The map reports lamp radiance in W m⁻² sr⁻¹, which cannot be compared directly with total sky brightness in mag/arcsec².</p>
+      </details>
+      <p id="validation-status" role="status"></p>
+      <div id="validation-output" hidden>
+        <label>Quantity <select id="validation-unit"></select></label>
+        <div id="validation-results"></div>
+      </div>
+    </section>
+    <nav class="research-links" aria-label="Research tools">
+      <a href="#methods">Methods and equations</a>
+      <a href="#maths-calculator">Advanced analysis</a>
+    </nav>
+    <details class="research-fold" id="building-diagnostics">
+      <summary>Building effects on the map</summary>
+      <p>Compare the selected lamp with and without nearby buildings. The preview uses map tiles unless your scene includes saved geometry. Building heights may be estimated or missing.</p>
+      <div id="building-experiment-result"></div>
+    </details>
+    <details class="research-fold" id="verification">
+      <summary>Numerical verification</summary>
     <section class="model-checks">
       <h2>Testing the light model</h2>
       <p class="section-label">Numerical checks <time datetime="2026-12-15T11:29:56.030Z">2026-12-15 UTC</time></p>
@@ -297,12 +323,24 @@
     <h2>Reproduce the checks</h2>
     <p>Run <code>npm run research:check</code> from the project directory. The download includes case inputs, reference values, errors and source file hashes.</p>
     <a class="benchmark-download" href="benchmarks.json" download>Download benchmark data <span>JSON</span></a>
+    </details>
+    <details class="research-fold" id="previous-study">
+      <summary>Previous study · Streetlight calibration</summary>
+      <h2>When does calibration direction matter for streetlight illuminance?</h2>
+      <p>Mark Vilpan · 16 December 2026</p>
+      <div class="paper-actions">
+        <a class="benchmark-download" href="paper.html" target="_blank" rel="noopener">Read the paper</a>
+        <a href="output/pdf/Night-Atlas-Directional-Calibration.pdf" download>Download PDF</a>
+        <a href="output/Night-Atlas-Paper-and-Analysis.zip" download>Paper, data and code (ZIP)</a>
+      </div>
+    </details>
   </article>
       <!-- public-research:end -->
     </section>
 <section id="view-methods" class="secondary-view" aria-labelledby="methods-title" hidden>
       <div class="container-narrow">
-        <h1 id="methods-title" tabindex="-1">Maths, methods and limitations</h1>
+        <a class="research-back" href="#research">← Research</a>
+        <h1 id="methods-title" tabindex="-1">Methods and equations</h1>
         <p class="visually-hidden" id="scroll-help">Scroll sideways or use the left and right arrow keys to read the full width.</p>
         <section class="report-section" aria-labelledby="methods-history">
           <h2 id="methods-history">Project background and model development</h2>

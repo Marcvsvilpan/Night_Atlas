@@ -1,3 +1,4 @@
+import { initValidation } from './validation.js';
 import { icon } from './icons.js';
 import { lampDragPosition } from './lamp-drag.js';
 import { satelliteClass } from "../model/satellite-class.js";
@@ -74,7 +75,7 @@ function showFixtureSettings(options) {
   const left = sheet.mobile ? 26 : panel.getBoundingClientRect().right + 26;
   const right = mapRect.width - 84;
   const top = document.querySelector(".topbar").getBoundingClientRect().bottom + 28;
-  const bottom = mapRect.height - 32 - (sheet.mobile ? sheet.height : document.getElementById('time-strip').offsetHeight + 40);
+  const bottom = mapRect.height - 32 - (sheet.mobile ? sheet.height : 40);
   const clamp = (value, min, max) => max < min ? (min + max) / 2 : Math.min(max, Math.max(min, value));
   const offset = [point.x - clamp(point.x, left, right), point.y - clamp(point.y, top, bottom)];
   if (offset.some(Boolean)) mapInstance.panBy(offset, { duration: matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 220 });
@@ -137,6 +138,7 @@ function updateTelemetryAndMap() {
   const geometry = buildingGeometry ?? captureBuildingGeometry();
   const is3D = state.buildingModel === "3d";
   const fixtures = state.city.fixtures;
+  document.getElementById("btn-clear-lights").hidden = !fixtures.length;
   if (fixtures.length) ensureSimulationRenderer();
   inspector.setLamp(state.selectedFixture, state.dim);
   const previewBuildings = lampScene?.geometry ?? geometry.buildings;
@@ -157,7 +159,8 @@ function updateTelemetryAndMap() {
   latestTraces = visibleTraces;
   const hasLux = visibleTraces.some(trace => trace?.groundCells.length);
   document.getElementById("atlas-lux-key").hidden = !state.simulationOn || !hasLux;
-  document.querySelector(".hud-utilities").hidden = fixtures.length === 0;
+  document.querySelector(".hud-utilities").hidden = !state.simulationOn ||
+    !state.dim || !fixtures.some(f => f.enabled !== false && f.dim !== 0);
   document.getElementById("layer-context").textContent = !state.simulationOn ? "Fixture locations only" :
     hasLux ? "Ground illuminance · amber points indicate façade intersections" :
     fixtures.length ? "Check lamp settings and building heights to preview ground light." : "Place a lamp on the map to see ground light.";
@@ -305,18 +308,15 @@ async function handleCitySearch(query, version) {
 }
 
 function initWorkspaces() {
-  const menu = document.getElementById("workspace-menu");
-  const buttons = [...menu.querySelectorAll("[data-workspace]")];
   const tools = document.getElementById("atlas-tools-panel");
   const layers = document.getElementById("live-layers");
-  const more = document.getElementById("more-menu");
   const place = document.querySelector('[data-mode="place_light"]');
   document.querySelector(".atlas-header-controls").append(place, layers, tools);
-  for (const [disclosure, name] of [[layers, 'layers'], [tools, 'tools'], [more, 'more']]) {
+  for (const [disclosure, name] of [[layers, 'layers'], [tools, 'tools']]) {
     disclosure.querySelector('summary').innerHTML = icon(name);
   }
   place.innerHTML = icon('plus') + '<span>Place lamp</span>';
-  document.getElementById('return-map').addEventListener('click', () => buttons[0].click());
+  initValidation();
   const time = document.getElementById('time-toggle');
   time.innerHTML = icon('up');
   time.addEventListener('click', () => {
@@ -325,7 +325,7 @@ function initWorkspaces() {
     time.title = expanded ? 'Collapse timeline' : 'Expand timeline';
     time.setAttribute('aria-label', time.title);
   });
-  const popovers = [tools, layers, more];
+  const popovers = [tools, layers];
   function closePopovers(except) {
     for (const disclosure of popovers) {
       if (disclosure !== except) disclosure.open = false;
@@ -344,20 +344,41 @@ function initWorkspaces() {
     });
   }
   const atlas = document.getElementById("view-atlas");
-  buttons.forEach(button => button.addEventListener("click", () => {
-    const destination = button.dataset.workspace;
-    const inAtlas = destination === "atlas";
+  const research = document.getElementById('view-research');
+  const methods = document.getElementById('view-methods');
+  const entry = document.getElementById('open-research');
+  const back = document.getElementById('return-map');
+  function navigate() {
+    const hash = location.hash.slice(1);
+    const anchor = hash && document.getElementById(hash);
+    const inMethods = hash === 'methods' || (anchor && methods.contains(anchor));
+    const inResearch = hash === 'research' || (anchor && research.contains(anchor));
+    const inMap = !inMethods && !inResearch;
     closePopovers();
-    atlas.inert = !inAtlas;
-    for (const choice of buttons) {
-      if (choice === button) choice.setAttribute("aria-current", "page");
-      else choice.removeAttribute("aria-current");
-      const name = choice.dataset.workspace;
-      if (name !== "atlas") document.getElementById("view-" + name).hidden = name !== destination;
+    const returning = atlas.inert;
+    atlas.inert = !inMap;
+    research.hidden = !inResearch;
+    methods.hidden = !inMethods;
+    entry.hidden = !inMap;
+    back.hidden = inMap;
+    if (inMap) {
+      if (returning) entry.focus({ preventScroll: true });
+      return;
     }
-    const focusTarget = inAtlas ? more.querySelector("summary") : document.querySelector("#view-" + destination + " h1");
-    focusTarget.focus({ preventScroll: true });
-  }));
+    const view = inMethods ? methods : research;
+    if (anchor && view.contains(anchor)) {
+      if (anchor.matches('details')) anchor.open = true;
+      const focus = anchor.matches('details') ? anchor.querySelector('summary') : anchor;
+      if (!focus.hasAttribute('tabindex') && !focus.matches('summary,a,button')) focus.tabIndex = -1;
+      focus.focus({ preventScroll: true });
+      anchor.scrollIntoView({ block: 'start' });
+    } else {
+      view.scrollTop = 0;
+      view.querySelector('h1').focus({ preventScroll: true });
+    }
+  }
+  window.addEventListener('hashchange', navigate);
+  queueMicrotask(navigate);
   document.addEventListener("click", event => {
     for (const disclosure of popovers) {
       if (disclosure.open && !disclosure.contains(event.target)) disclosure.open = false;
@@ -368,8 +389,8 @@ function initWorkspaces() {
 document.addEventListener("DOMContentLoaded", async () => {
   const welcome = document.getElementById("welcome-dialog");
   const welcomeTrigger = document.getElementById("welcome-open");
-  welcomeTrigger.addEventListener("click", () => { document.getElementById("more-menu").open = false; welcome.showModal(); });
-  welcome.addEventListener("close", () => document.querySelector("#more-menu summary").focus({ preventScroll: true }));
+  welcomeTrigger.addEventListener("click", () => { document.getElementById("atlas-tools-panel").open = false; welcome.showModal(); });
+  welcome.addEventListener("close", () => document.querySelector("#atlas-tools-panel summary").focus({ preventScroll: true }));
   document.querySelector(".lux-gradient").style.backgroundImage = luxGradient;
   initWorkspaces();
   let site, target, score;
@@ -390,6 +411,14 @@ document.addEventListener("DOMContentLoaded", async () => {
     document.getElementById('dim-slider').setAttribute('aria-valuetext', document.getElementById('dim-val').value);
     if (mapInstance && !document.getElementById('map-container').inert) updateTelemetryAndMap();
   }, () => ({ site, target, score }));
+  document.getElementById('lamp-list').addEventListener('click', event => {
+    const button = event.target.closest('button');
+    if (!button) return;
+    state.selectedFixture = state.city.fixtures.find(lamp => lamp.id === button.dataset.lamp);
+    if (!state.selectedFixture) return;
+    updateTelemetryAndMap();
+    showFixtureSettings({ focus: true, origin: button });
+  });
   const header = document.querySelector('.topbar');
   const headerObserver = new ResizeObserver(() => {
     document.documentElement.style.setProperty('--hud-header-height', header.getBoundingClientRect().height + 'px');
@@ -585,7 +614,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     mapSource.textContent = "Coordinate mode";
     mapContext.textContent = "Enter coordinates under Observing site to calculate observing conditions.";
   }
-  loading.hidden = mapReady;
+  if (mapReady) message.textContent = 'Loading map tiles…';
   document.getElementById("map-fallback-retry").addEventListener("click", () => location.reload());
   if (!mapReady) return;
 
@@ -601,12 +630,17 @@ document.addEventListener("DOMContentLoaded", async () => {
     });
     tileTimer = setTimeout(() => {
       if (allowFallback) chooseBasemap('streets');
-      else mapSource.textContent = 'Switch layers to reload map tiles.';
+      else {
+        loading.hidden = true;
+        mapSource.textContent = 'Switch layers to reload map tiles.';
+        showToast('Map tiles are unavailable. Try another layer.');
+      }
     }, 6000);
     setBasemap(id);
     if (loadedBasemaps.has(id) && mapInstance.isSourceLoaded(sourceFor(id))) markBasemapLoaded(id);
   }
   function markBasemapLoaded(id) {
+    loading.hidden = true;
     loadedBasemaps.add(id);
     clearTimeout(tileTimer);
     mapSource.textContent = { dark: 'Live map', streets: 'Street map', satellite: 'Satellite map' }[id];
@@ -942,8 +976,9 @@ function initBuildingPreviewPanel() {
       updateTelemetryAndMap();
     });
   }
-  panel.addEventListener('toggle', () => {
-    if (panel.open) updateTelemetryAndMap();
+  const diagnostics = document.getElementById('building-diagnostics');
+  diagnostics.addEventListener('toggle', () => {
+    if (diagnostics.open) updateTelemetryAndMap();
   });
 }
 
@@ -954,7 +989,7 @@ function renderBuildingExperiment(geometry, buildingTraces, openTraces) {
   const fixture = state.selectedFixture || state.city.fixtures[0];
   if (!fixture) {
     status.textContent = 'Place a lamp to assess nearby building geometry.';
-    target.textContent = '';
+    target.textContent = 'Place a lamp on the map to compare building effects.';
     return;
   }
   const index = state.city.fixtures.indexOf(fixture);
@@ -998,6 +1033,6 @@ function renderBuildingExperiment(geometry, buildingTraces, openTraces) {
         <tbody>${rowsHtml}</tbody>
       </table>
     </div>
-    ${nearby.length ? '' : '<p>No nearby building geometry is loaded; both columns therefore use the open-ground calculation.</p>'}
+    ${nearby.length ? '' : '<p>No nearby buildings are loaded. Both columns use open ground.</p>'}
     <p>Shadow fraction is the proportion of the ground disk in direct shadow. Upward visibility is estimated by sampling the geometry. Reflected illuminance includes one diffuse façade reflection of downward lamp emission.</p>`;
 }

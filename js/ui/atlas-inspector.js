@@ -53,6 +53,9 @@ export function initInspector(sheet, onChange) {
     panel.hidden = !open;
     panel.inert = !open;
     targets.hidden = open;
+    const predictions = document.getElementById('predictions');
+    if (open) panel.querySelector('.inspector-body').prepend(predictions);
+    else document.getElementById('site-results').prepend(predictions);
     trigger.setAttribute('aria-controls', open ? panel.id : targets.id);
     if (open) panel.scrollTop = 0;
     if (focus) {
