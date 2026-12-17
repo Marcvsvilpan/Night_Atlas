@@ -1,0 +1,3721 @@
+[
+  {
+    "manufacturer": "Signify",
+    "family": "DigiStreet",
+    "optic": "DM10",
+    "id": "910925863554",
+    "url": "https://api.microservices.signify.com/api/configurator/v2/getPhotometricAssets/ies?id=910925863554&locale=en_AA",
+    "member": "",
+    "cache": "910925863554.ies",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "6ec405bfc96f932b06dbf828bc1b64d198fce10b3a74d8617b0e4f5996b39ea4",
+    "metadata": {
+      "format": "IES Type C",
+      "name": "BGP760 LED10-4S/740 I DM10 DGR 32-48 S",
+      "test": "LVE1603230",
+      "watts": 6.8,
+      "planes": 145,
+      "verticalCount": 73,
+      "multiplier": 1.0,
+      "lampLumens": 1000.0,
+      "integratedLm": 900.007,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "Signify",
+    "family": "DigiStreet",
+    "optic": "DM11+DM50",
+    "id": "910925863555",
+    "url": "https://api.microservices.signify.com/api/configurator/v2/getPhotometricAssets/ies?id=910925863555&locale=en_AA",
+    "member": "",
+    "cache": "910925863555.ies",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "68c8c2779b609440afaf223c54aaa2cfcc85e5f8c6fcca3a2f8631535f262767",
+    "metadata": {
+      "format": "IES Type C",
+      "name": "BGP760 LED12-4S/830 II DM11 DGR D9 62 S",
+      "test": "LVM1636300",
+      "watts": 9.5,
+      "planes": 145,
+      "verticalCount": 73,
+      "multiplier": 1.0,
+      "lampLumens": 1200.0,
+      "integratedLm": 1092.018,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "Signify",
+    "family": "DigiStreet",
+    "optic": "DN10",
+    "id": "910925863556",
+    "url": "https://api.microservices.signify.com/api/configurator/v2/getPhotometricAssets/ies?id=910925863556&locale=en_AA",
+    "member": "",
+    "cache": "910925863556.ies",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "2fc072e95c58116bf7837e58fbc1570f3ea73a0c339fb3f2aa0fd98f8c9301cc",
+    "metadata": {
+      "format": "IES Type C",
+      "name": "BGP760 LED14-4S/740 I DN10 DGR 32-48 S",
+      "test": "LVM1633700",
+      "watts": 9.0,
+      "planes": 145,
+      "verticalCount": 73,
+      "multiplier": 1.0,
+      "lampLumens": 1400.0,
+      "integratedLm": 1274.058,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "Signify",
+    "family": "DigiStreet",
+    "optic": "DN11",
+    "id": "910925863557",
+    "url": "https://api.microservices.signify.com/api/configurator/v2/getPhotometricAssets/ies?id=910925863557&locale=en_AA",
+    "member": "",
+    "cache": "910925863557.ies",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "dfc85c5794781c2fe794ee5b83e08b818b2ab75a7e6fd819ebfe721452756679",
+    "metadata": {
+      "format": "IES Type C",
+      "name": "BGP760 LED16-4S/830 II DN11 DGR D11 62 S",
+      "test": "LVM1636400",
+      "watts": 11.8,
+      "planes": 145,
+      "verticalCount": 73,
+      "multiplier": 1.0,
+      "lampLumens": 1600.0,
+      "integratedLm": 1456.004,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "Signify",
+    "family": "DigiStreet",
+    "optic": "DM11+DM50",
+    "id": "910925863560",
+    "url": "https://api.microservices.signify.com/api/configurator/v2/getPhotometricAssets/ies?id=910925863560&locale=en_AA",
+    "member": "",
+    "cache": "910925863560.ies",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "70ce9f3cfd734593ae1ac464b7521092119d18f846ccdcd9393ca32ea8fd9dd2",
+    "metadata": {
+      "format": "IES Type C",
+      "name": "BGP760 LED22-4S/740 I DM50 DGR 32-48 S",
+      "test": "LVE1632310",
+      "watts": 13.8,
+      "planes": 145,
+      "verticalCount": 73,
+      "multiplier": 1.0,
+      "lampLumens": 2200.0,
+      "integratedLm": 2001.962,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "Signify",
+    "family": "DigiStreet",
+    "optic": "DW10",
+    "id": "910925863563",
+    "url": "https://api.microservices.signify.com/api/configurator/v2/getPhotometricAssets/ies?id=910925863563&locale=en_AA",
+    "member": "",
+    "cache": "910925863563.ies",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "c605d0182ba3b06e3d2a5ce3a19ecf8433d3c9135230851eb2cdf8532090f4ec",
+    "metadata": {
+      "format": "IES Type C",
+      "name": "BGP760 LED30-4S/830 II DW10 DGR 62 S",
+      "test": "LVE1607063",
+      "watts": 21.0,
+      "planes": 145,
+      "verticalCount": 73,
+      "multiplier": 1.0,
+      "lampLumens": 3000.0,
+      "integratedLm": 2729.978,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "Signify",
+    "family": "DigiStreet",
+    "optic": "DW50",
+    "id": "910925863566",
+    "url": "https://api.microservices.signify.com/api/configurator/v2/getPhotometricAssets/ies?id=910925863566&locale=en_AA",
+    "member": "",
+    "cache": "910925863566.ies",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "fbc9dd03a2e3e5b7766810b70a09a87ddf9dabf072a3190851f961935c99ea05",
+    "metadata": {
+      "format": "IES Type C",
+      "name": "BGP760 LED44-4S/740 I DW50 DGR 32-48 S",
+      "test": "LVM1641100",
+      "watts": 26.0,
+      "planes": 145,
+      "verticalCount": 73,
+      "multiplier": 1.0,
+      "lampLumens": 4400.0,
+      "integratedLm": 3783.862,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "Signify",
+    "family": "DigiStreet",
+    "optic": "DX70",
+    "id": "910925863567",
+    "url": "https://api.microservices.signify.com/api/configurator/v2/getPhotometricAssets/ies?id=910925863567&locale=en_AA",
+    "member": "",
+    "cache": "910925863567.ies",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "9329d00c0d8d42f2c2b48b72ba7d0bc5ea22e529a65282477a8c0fe4a9ed88b3",
+    "metadata": {
+      "format": "IES Type C",
+      "name": "BGP760 LED49-4S/740 II DX70 DGR 62 S",
+      "test": "EHV16B902B",
+      "watts": 29.5,
+      "planes": 145,
+      "verticalCount": 71,
+      "multiplier": 1.0,
+      "lampLumens": 4900.0,
+      "integratedLm": 4262.985,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "Signify",
+    "family": "ClearWay",
+    "optic": "DM11+DM50",
+    "id": "910925864583",
+    "url": "https://api.microservices.signify.com/api/configurator/v2/getPhotometricAssets/ies?id=910925864583&locale=en_AA",
+    "member": "",
+    "cache": "910925864583.ies",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "03c298879269acab73c5be731ea8c1e96f89101b1b24c7da0b29d4bbdea463eb",
+    "metadata": {
+      "format": "IES Type C",
+      "name": "BGP307 LED18-4S/740 I DM50  48/60S",
+      "test": "LVE163231I",
+      "watts": 11.0,
+      "planes": 73,
+      "verticalCount": 64,
+      "multiplier": 1.0,
+      "lampLumens": 1800.0,
+      "integratedLm": 1583.97,
+      "verticalSpanDeg": [
+        0.0,
+        90.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "Signify",
+    "family": "ClearWay",
+    "optic": "DM11+DM50",
+    "id": "910925864598",
+    "url": "https://api.microservices.signify.com/api/configurator/v2/getPhotometricAssets/ies?id=910925864598&locale=en_AA",
+    "member": "",
+    "cache": "910925864598.ies",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "fcbcfb9c4ade2c18c6ad0ec9ff71748862b6c2920c9b0b9a2c43684d29eefa66",
+    "metadata": {
+      "format": "IES Type C",
+      "name": "BGP307 LED35-4S/740 II DM50  48/60S",
+      "test": "LVE163231I",
+      "watts": 20.5,
+      "planes": 73,
+      "verticalCount": 64,
+      "multiplier": 1.0,
+      "lampLumens": 3500.0,
+      "integratedLm": 3079.941,
+      "verticalSpanDeg": [
+        0.0,
+        90.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "Signify",
+    "family": "ClearWay",
+    "optic": "DM11+DM50",
+    "id": "910925865134",
+    "url": "https://api.microservices.signify.com/api/configurator/v2/getPhotometricAssets/ies?id=910925865134&locale=en_AA",
+    "member": "",
+    "cache": "910925865134.ies",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "9e50aa3877bbdbf79a7eab1c873dfd68946cbe6674543cf9b5048e918cc6e859",
+    "metadata": {
+      "format": "IES Type C",
+      "name": "BGP307 LED120-4S/740 I DM50  DDF27 D18 4",
+      "test": "LVE163231I",
+      "watts": 69.0,
+      "planes": 73,
+      "verticalCount": 64,
+      "multiplier": 1.0,
+      "lampLumens": 12000.0,
+      "integratedLm": 10199.806,
+      "verticalSpanDeg": [
+        0.0,
+        90.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "Signify",
+    "family": "ClearWay",
+    "optic": "DM11+DM50",
+    "id": "910925865150",
+    "url": "https://api.microservices.signify.com/api/configurator/v2/getPhotometricAssets/ies?id=910925865150&locale=en_AA",
+    "member": "",
+    "cache": "910925865150.ies",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "d4769d84412ae2e2e72f6f505ff26bcf1cde4866b9d1f9d9f83ac146e0cd8987",
+    "metadata": {
+      "format": "IES Type C",
+      "name": "BGP307 LED18-4S/740 I DM11  48/76S",
+      "test": "LVM163630I",
+      "watts": 11.0,
+      "planes": 73,
+      "verticalCount": 64,
+      "multiplier": 1.0,
+      "lampLumens": 1800.0,
+      "integratedLm": 1566.028,
+      "verticalSpanDeg": [
+        0.0,
+        90.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "Signify",
+    "family": "ClearWay",
+    "optic": "DM11+DM50",
+    "id": "910925865384",
+    "url": "https://api.microservices.signify.com/api/configurator/v2/getPhotometricAssets/ies?id=910925865384&locale=en_AA",
+    "member": "",
+    "cache": "910925865384.ies",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "e6ea6e3c0b45149943034166c48a5a312dd1b4980b01335ed4120d5100a52fcc",
+    "metadata": {
+      "format": "IES Type C",
+      "name": "BGP307 LED18-4S/830 II DM11  CLO-DDF2 D1",
+      "test": "LVM163630I",
+      "watts": 13.2,
+      "planes": 73,
+      "verticalCount": 64,
+      "multiplier": 1.0,
+      "lampLumens": 1800.0,
+      "integratedLm": 1566.028,
+      "verticalSpanDeg": [
+        0.0,
+        90.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "Signify",
+    "family": "DigiStreet",
+    "optic": "DN11",
+    "id": "910925866220",
+    "url": "https://api.microservices.signify.com/api/configurator/v2/getPhotometricAssets/ies?id=910925866220&locale=en_AA",
+    "member": "",
+    "cache": "910925866220.ies",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "476150087444e2df2c306025052633a3a7490e2d353b9a62d07b53a5ab909344",
+    "metadata": {
+      "format": "IES Type C",
+      "name": "BGP762 LED120-4S/830 II DN11 DGR D11 76",
+      "test": "LVM16B6400",
+      "watts": 81.0,
+      "planes": 145,
+      "verticalCount": 73,
+      "multiplier": 1.0,
+      "lampLumens": 12000.0,
+      "integratedLm": 10800.029,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "Signify",
+    "family": "DigiStreet",
+    "optic": "DM70",
+    "id": "910925866221",
+    "url": "https://api.microservices.signify.com/api/configurator/v2/getPhotometricAssets/ies?id=910925866221&locale=en_AA",
+    "member": "",
+    "cache": "910925866221.ies",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "5c981a04e7a60c68a66c7523f9b68abf5b2d08a6820d02b534dbaa02918b7680",
+    "metadata": {
+      "format": "IES Type C",
+      "name": "BGP762 LED159-4S/830 II DM70 DGR DDF27 D",
+      "test": "EHV16B1031",
+      "watts": 106.0,
+      "planes": 145,
+      "verticalCount": 73,
+      "multiplier": 1.0,
+      "lampLumens": 16000.0,
+      "integratedLm": 13919.899,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "Signify",
+    "family": "DigiStreet",
+    "optic": "DS50",
+    "id": "910925866223",
+    "url": "https://api.microservices.signify.com/api/configurator/v2/getPhotometricAssets/ies?id=910925866223&locale=en_AA",
+    "member": "",
+    "cache": "910925866223.ies",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "25889c6e92a65afe32629c190f6dc92b0b223bfe1d81d7b4df980f12d24a4198",
+    "metadata": {
+      "format": "IES Type C",
+      "name": "BGP762 LED169-4S/740 I DS50 DGR 62 S",
+      "test": "LVE16B6100",
+      "watts": 98.0,
+      "planes": 145,
+      "verticalCount": 73,
+      "multiplier": 1.0,
+      "lampLumens": 17000.0,
+      "integratedLm": 14959.614,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "Signify",
+    "family": "DigiStreet",
+    "optic": "DN10",
+    "id": "910925866224",
+    "url": "https://api.microservices.signify.com/api/configurator/v2/getPhotometricAssets/ies?id=910925866224&locale=en_AA",
+    "member": "",
+    "cache": "910925866224.ies",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "d1246e6bd3240f8d85ce2b18d288d6840cd4c71fcb972cc4d3034395af946132",
+    "metadata": {
+      "format": "IES Type C",
+      "name": "BGP762 LED110-4S/740 I DN10 DGR 32-48 S",
+      "test": "LVM16B3700",
+      "watts": 61.0,
+      "planes": 145,
+      "verticalCount": 73,
+      "multiplier": 1.0,
+      "lampLumens": 11000.0,
+      "integratedLm": 10010.453,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "Signify",
+    "family": "DigiStreet",
+    "optic": "DX10",
+    "id": "910925866226",
+    "url": "https://api.microservices.signify.com/api/configurator/v2/getPhotometricAssets/ies?id=910925866226&locale=en_AA",
+    "member": "",
+    "cache": "910925866226.ies",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "6f9505826a71b56057309bb6ffb2eeb8c4ab0cbe66aae398c73433eb98878b62",
+    "metadata": {
+      "format": "IES Type C",
+      "name": "BGP762 LED180-4S/740 I DX10 DGR 32-48 S",
+      "test": "LVE16B0330",
+      "watts": 100.0,
+      "planes": 145,
+      "verticalCount": 76,
+      "multiplier": 1.0,
+      "lampLumens": 18000.0,
+      "integratedLm": 15479.705,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "Signify",
+    "family": "DigiStreet",
+    "optic": "DM11+DM50",
+    "id": "910925866228",
+    "url": "https://api.microservices.signify.com/api/configurator/v2/getPhotometricAssets/ies?id=910925866228&locale=en_AA",
+    "member": "",
+    "cache": "910925866228.ies",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "1272338061ea57ff4ea6507da8e4195579135637361eb1eff93c1e4c7a1ed7a1",
+    "metadata": {
+      "format": "IES Type C",
+      "name": "BGP762 LED139-4S/830 II DM11 DGR D9 62 S",
+      "test": "LVM16B6300",
+      "watts": 91.0,
+      "planes": 145,
+      "verticalCount": 73,
+      "multiplier": 1.0,
+      "lampLumens": 14000.0,
+      "integratedLm": 12740.223,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "Signify",
+    "family": "DigiStreet",
+    "optic": "DM11+DM50",
+    "id": "910925866231",
+    "url": "https://api.microservices.signify.com/api/configurator/v2/getPhotometricAssets/ies?id=910925866231&locale=en_AA",
+    "member": "",
+    "cache": "910925866231.ies",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "f5335fc8f84461da27919f961c08ad5782ab570c92c07536bf4c5202dbf22375",
+    "metadata": {
+      "format": "IES Type C",
+      "name": "BGP761 LED74-4S/740 I DM50 DGR 32-48 S",
+      "test": "LVE1632310",
+      "watts": 43.5,
+      "planes": 145,
+      "verticalCount": 73,
+      "multiplier": 1.0,
+      "lampLumens": 7400.0,
+      "integratedLm": 6659.873,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "Signify",
+    "family": "DigiStreet",
+    "optic": "DN10",
+    "id": "910925866234",
+    "url": "https://api.microservices.signify.com/api/configurator/v2/getPhotometricAssets/ies?id=910925866234&locale=en_AA",
+    "member": "",
+    "cache": "910925866234.ies",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "67c3b36f9d7a7735478a725199ac2ba65d0d917e514f53ac12815fb14c5dab86",
+    "metadata": {
+      "format": "IES Type C",
+      "name": "BGP761 LED55-4S/740 I DN10 DGR 32-48 S",
+      "test": "LVM1633700",
+      "watts": 31.5,
+      "planes": 145,
+      "verticalCount": 73,
+      "multiplier": 1.0,
+      "lampLumens": 5600.0,
+      "integratedLm": 5096.23,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "Signify",
+    "family": "DigiStreet",
+    "optic": "DS50",
+    "id": "910925866235",
+    "url": "https://api.microservices.signify.com/api/configurator/v2/getPhotometricAssets/ies?id=910925866235&locale=en_AA",
+    "member": "",
+    "cache": "910925866235.ies",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "42623b02e3ef98845ed7a4d27d1c72fba8f74b17483f51f1914e7398a89bf4e0",
+    "metadata": {
+      "format": "IES Type C",
+      "name": "BGP761 LED84-4S/740 I DS50 DGR 32-48 S",
+      "test": "LVE1606100",
+      "watts": 49.5,
+      "planes": 145,
+      "verticalCount": 73,
+      "multiplier": 1.0,
+      "lampLumens": 8400.0,
+      "integratedLm": 7391.809,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "Signify",
+    "family": "DigiStreet",
+    "optic": "DM11+DM50",
+    "id": "910925866238",
+    "url": "https://api.microservices.signify.com/api/configurator/v2/getPhotometricAssets/ies?id=910925866238&locale=en_AA",
+    "member": "",
+    "cache": "910925866238.ies",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "2d6d786f0918c8f9ef02eb79d58d2e805aaed0759cdda2626f4ee658bbf62701",
+    "metadata": {
+      "format": "IES Type C",
+      "name": "BGP761 LED50-4S/830 II DM11 DGR D9 62 S",
+      "test": "LVM1636300",
+      "watts": 34.0,
+      "planes": 145,
+      "verticalCount": 73,
+      "multiplier": 1.0,
+      "lampLumens": 5000.0,
+      "integratedLm": 4550.079,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "Signify",
+    "family": "DigiStreet",
+    "optic": "DM70",
+    "id": "910925866239",
+    "url": "https://api.microservices.signify.com/api/configurator/v2/getPhotometricAssets/ies?id=910925866239&locale=en_AA",
+    "member": "",
+    "cache": "910925866239.ies",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "ed32572a23fd01ce2db4c8f56bf518d4aee9fe291e64d6846a702f01ba42fafb",
+    "metadata": {
+      "format": "IES Type C",
+      "name": "BGP761 LED79-4S/830 II DM70 DGR DDF27 D1",
+      "test": "EHV16B1031",
+      "watts": 54.0,
+      "planes": 145,
+      "verticalCount": 73,
+      "multiplier": 1.0,
+      "lampLumens": 8000.0,
+      "integratedLm": 7039.949,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "Signify",
+    "family": "DigiStreet",
+    "optic": "DN11",
+    "id": "910925866240",
+    "url": "https://api.microservices.signify.com/api/configurator/v2/getPhotometricAssets/ies?id=910925866240&locale=en_AA",
+    "member": "",
+    "cache": "910925866240.ies",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "0b2bfda447b8cc2ecd9d8aa9059a5788dc419edfb1521d255b53f70ad070802f",
+    "metadata": {
+      "format": "IES Type C",
+      "name": "BGP761 LED59-4S/830 II DN11 DGR D11 62 S",
+      "test": "LVM1636400",
+      "watts": 41.0,
+      "planes": 145,
+      "verticalCount": 73,
+      "multiplier": 1.0,
+      "lampLumens": 6000.0,
+      "integratedLm": 5400.015,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "Signify",
+    "family": "DigiStreet",
+    "optic": "DM11+DM50",
+    "id": "910925866242",
+    "url": "https://api.microservices.signify.com/api/configurator/v2/getPhotometricAssets/ies?id=910925866242&locale=en_AA",
+    "member": "",
+    "cache": "910925866242.ies",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "6a37964c9afcf01cf98313ba07d1e01188eb5db5eada818deaa538064c65abaa",
+    "metadata": {
+      "format": "IES Type C",
+      "name": "BGP761 LED74-4S/740 I DM50 DGR P1-7-7 SR",
+      "test": "LVE1632310",
+      "watts": 43.5,
+      "planes": 145,
+      "verticalCount": 73,
+      "multiplier": 1.0,
+      "lampLumens": 7400.0,
+      "integratedLm": 6659.873,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "Signify",
+    "family": "DigiStreet",
+    "optic": "DX70",
+    "id": "910925866246",
+    "url": "https://api.microservices.signify.com/api/configurator/v2/getPhotometricAssets/ies?id=910925866246&locale=en_AA",
+    "member": "",
+    "cache": "910925866246.ies",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "bc59e129dc0158b42674452d8e628ab7256ce7c00301b26d8d996e6507af2892",
+    "metadata": {
+      "format": "IES Type C",
+      "name": "BGP762 LED210-4S/740 II DX70 DGR 76 S",
+      "test": "EHV16B902B",
+      "watts": 120.0,
+      "planes": 145,
+      "verticalCount": 71,
+      "multiplier": 1.0,
+      "lampLumens": 21000.0,
+      "integratedLm": 18059.938,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "Signify",
+    "family": "DigiStreet",
+    "optic": "DW10",
+    "id": "910925866247",
+    "url": "https://api.microservices.signify.com/api/configurator/v2/getPhotometricAssets/ies?id=910925866247&locale=en_AA",
+    "member": "",
+    "cache": "910925866247.ies",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "d547c3ba4a6d0f48c272df1db70e03dfea9b0f6b8a916588cd4b8644ceff0959",
+    "metadata": {
+      "format": "IES Type C",
+      "name": "BGP762 LED190-4S/740 II DW10 DGR 62 S",
+      "test": "LVE16B7063",
+      "watts": 106.0,
+      "planes": 145,
+      "verticalCount": 73,
+      "multiplier": 1.0,
+      "lampLumens": 19000.0,
+      "integratedLm": 17099.861,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "Signify",
+    "family": "DigiStreet",
+    "optic": "DX10",
+    "id": "910925866250",
+    "url": "https://api.microservices.signify.com/api/configurator/v2/getPhotometricAssets/ies?id=910925866250&locale=en_AA",
+    "member": "",
+    "cache": "910925866250.ies",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "d3192f31056605f57c8f11f08253a5db396cd5efee352888fc2d44cf2cd4d629",
+    "metadata": {
+      "format": "IES Type C",
+      "name": "BGP763 LED260-4S/740 I DX10 DGR 32-48 S",
+      "test": "LVE16B0330",
+      "watts": 150.0,
+      "planes": 145,
+      "verticalCount": 76,
+      "multiplier": 1.0,
+      "lampLumens": 26000.0,
+      "integratedLm": 22099.578,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "Signify",
+    "family": "DigiStreet",
+    "optic": "DW10",
+    "id": "910925866252",
+    "url": "https://api.microservices.signify.com/api/configurator/v2/getPhotometricAssets/ies?id=910925866252&locale=en_AA",
+    "member": "",
+    "cache": "910925866252.ies",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "bcf82309fefd35d868c419bb6335c8b2372d20d75ef3d62786a500afbf21582b",
+    "metadata": {
+      "format": "IES Type C",
+      "name": "BGP762 LED220-4S/740 II DW10 DGR 62 S",
+      "test": "LVE16B7063",
+      "watts": 126.0,
+      "planes": 145,
+      "verticalCount": 73,
+      "multiplier": 1.0,
+      "lampLumens": 22000.0,
+      "integratedLm": 19799.838,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "Signify",
+    "family": "DigiStreet",
+    "optic": "DM10",
+    "id": "910925866496",
+    "url": "https://api.microservices.signify.com/api/configurator/v2/getPhotometricAssets/ies?id=910925866496&locale=en_AA",
+    "member": "",
+    "cache": "910925866496.ies",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "31ef717626f5ba672789b5a21aea5eddfdbbbb2243362c8574c3f8b8bf1b35f7",
+    "metadata": {
+      "format": "IES Type C",
+      "name": "BGP761 LED84-4S/740 I DM10 DGR 62 S",
+      "test": "LVE1603230",
+      "watts": 49.5,
+      "planes": 145,
+      "verticalCount": 73,
+      "multiplier": 1.0,
+      "lampLumens": 8400.0,
+      "integratedLm": 7476.054,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "Signify",
+    "family": "DigiStreet",
+    "optic": "DM10",
+    "id": "910925866497",
+    "url": "https://api.microservices.signify.com/api/configurator/v2/getPhotometricAssets/ies?id=910925866497&locale=en_AA",
+    "member": "",
+    "cache": "910925866497.ies",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "0bc91e2db12c5c7eaf36e7ab1a098cdfb911d13f645e7d753872d320d075c8db",
+    "metadata": {
+      "format": "IES Type C",
+      "name": "BGP761 LED119-4S/740 I DM10 DGR 62 S",
+      "test": "LVE1603230",
+      "watts": 70.0,
+      "planes": 145,
+      "verticalCount": 73,
+      "multiplier": 1.0,
+      "lampLumens": 12000.0,
+      "integratedLm": 10680.077,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "Signify",
+    "family": "LumiStreet",
+    "optic": "DM11+DM50",
+    "id": "910925866617",
+    "url": "https://api.microservices.signify.com/api/configurator/v2/getPhotometricAssets/ies?id=910925866617&locale=en_AA",
+    "member": "",
+    "cache": "910925866617.ies",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "68ce8d217818a1e38b91de3e3efb016b7fb89ec44c471d69a463f2b62d412599",
+    "metadata": {
+      "format": "IES Type C",
+      "name": "BGP292 LED80-4S/740 II DM50 D9 STDE NA 4",
+      "test": "LVE165111C",
+      "watts": 47.0,
+      "planes": 145,
+      "verticalCount": 73,
+      "multiplier": 1.0,
+      "lampLumens": 8000.0,
+      "integratedLm": 6879.858,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "Signify",
+    "family": "LumiStreet",
+    "optic": "DM11+DM50",
+    "id": "910925866640",
+    "url": "https://api.microservices.signify.com/api/configurator/v2/getPhotometricAssets/ies?id=910925866640&locale=en_AA",
+    "member": "",
+    "cache": "910925866640.ies",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "b7bf1e42138d85b951ba153d21d5d9b9627e542543f884299ed33eee4d703d92",
+    "metadata": {
+      "format": "IES Type C",
+      "name": "BGP292 LED85-4S/740 II DM11 STDE NA 48/6",
+      "test": "LVP013110C",
+      "watts": 50.0,
+      "planes": 145,
+      "verticalCount": 73,
+      "multiplier": 1.0,
+      "lampLumens": 8600.0,
+      "integratedLm": 7568.147,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "Signify",
+    "family": "LumiStreet",
+    "optic": "DM11+DM50",
+    "id": "910925866667",
+    "url": "https://api.microservices.signify.com/api/configurator/v2/getPhotometricAssets/ies?id=910925866667&locale=en_AA",
+    "member": "",
+    "cache": "910925866667.ies",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "7b4474b482f6a048631cd42d77f24873364ed73298adc9d88d5dc1dc6866f5df",
+    "metadata": {
+      "format": "IES Type C",
+      "name": "BGP394 LED340-4S/740 II DM11 D9 48/60S P",
+      "test": "LVP013110C",
+      "watts": 186.0,
+      "planes": 145,
+      "verticalCount": 73,
+      "multiplier": 1.0,
+      "lampLumens": 34000.0,
+      "integratedLm": 29580.576,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "Signify",
+    "family": "LumiStreet",
+    "optic": "DX10",
+    "id": "910925866698",
+    "url": "https://api.microservices.signify.com/api/configurator/v2/getPhotometricAssets/ies?id=910925866698&locale=en_AA",
+    "member": "",
+    "cache": "910925866698.ies",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "eb13fe5556a753c050701e8f265afb532ed130e4d679e62ae6691479baa66608",
+    "metadata": {
+      "format": "IES Type C",
+      "name": "BGP292 LED49-4S/740 I DX10 7024 D9 STD N",
+      "test": "LVE16L101C",
+      "watts": 29.0,
+      "planes": 145,
+      "verticalCount": 73,
+      "multiplier": 1.0,
+      "lampLumens": 4900.0,
+      "integratedLm": 4115.908,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "Signify",
+    "family": "UniStreet",
+    "optic": "DM11+DM50",
+    "id": "910925866752",
+    "url": "https://api.microservices.signify.com/api/configurator/v2/getPhotometricAssets/ies?id=910925866752&locale=en_AA",
+    "member": "",
+    "cache": "910925866752.ies",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "8823618511e61907feeb5af5ffc375646a1a2c95181cb556842d6a3f26194cc3",
+    "metadata": {
+      "format": "IES Type C",
+      "name": "BGP282 LED80-4S/740 I DM11 D948/60S",
+      "test": "LVE165111C",
+      "watts": 47.0,
+      "planes": 145,
+      "verticalCount": 73,
+      "multiplier": 1.0,
+      "lampLumens": 8000.0,
+      "integratedLm": 6879.858,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "Signify",
+    "family": "ClearWay",
+    "optic": "DX10",
+    "id": "910925867801",
+    "url": "https://api.microservices.signify.com/api/configurator/v2/getPhotometricAssets/ies?id=910925867801&locale=en_AA",
+    "member": "",
+    "cache": "910925867801.ies",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "10656ebfa3182411ff3af20da69e65b5d72fdbf7fc6da47a56803b40b658d088",
+    "metadata": {
+      "format": "IES Type C",
+      "name": "BGP307 LED45-4S/740 II DX10  D11 H07RN-F",
+      "test": "LVE165033F",
+      "watts": 26.5,
+      "planes": 73,
+      "verticalCount": 64,
+      "multiplier": 1.0,
+      "lampLumens": 4500.0,
+      "integratedLm": 3779.938,
+      "verticalSpanDeg": [
+        0.0,
+        90.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "Signify",
+    "family": "DigiStreet",
+    "optic": "DW50",
+    "id": "910925867979",
+    "url": "https://api.microservices.signify.com/api/configurator/v2/getPhotometricAssets/ies?id=910925867979&locale=en_AA",
+    "member": "",
+    "cache": "910925867979.ies",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "8b1eac95ca38d506ee6e69dfc50a83c60039195e048612896473f3512f81c13d",
+    "metadata": {
+      "format": "IES Type C",
+      "name": "BGP760 LWCOLED60-4S/740 I DW50 BL1 DGR C",
+      "test": "LVM164110A",
+      "watts": 36.5,
+      "planes": 145,
+      "verticalCount": 73,
+      "multiplier": 1.0,
+      "lampLumens": 6000.0,
+      "integratedLm": 3599.852,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "Signify",
+    "family": "DigiStreet",
+    "optic": "DX10",
+    "id": "910925867984",
+    "url": "https://api.microservices.signify.com/api/configurator/v2/getPhotometricAssets/ies?id=910925867984&locale=en_AA",
+    "member": "",
+    "cache": "910925867984.ies",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "857d3d0132acb9b13ee358ac67bdfd533a7147ce89163b0ddcd8a74d4eb24dbd",
+    "metadata": {
+      "format": "IES Type C",
+      "name": "BGP763 LWCOLED360-4S/740 I DX10 DGR CLO",
+      "test": "LVE16B0330",
+      "watts": 210.0,
+      "planes": 145,
+      "verticalCount": 76,
+      "multiplier": 1.0,
+      "lampLumens": 36000.0,
+      "integratedLm": 30239.422,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "Signify",
+    "family": "DigiStreet",
+    "optic": "DW50",
+    "id": "910925867985",
+    "url": "https://api.microservices.signify.com/api/configurator/v2/getPhotometricAssets/ies?id=910925867985&locale=en_AA",
+    "member": "",
+    "cache": "910925867985.ies",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "06fb67d9c7338ff3da1c08c045a213c10cea8b8bb3c1993c4b128077604ac7fe",
+    "metadata": {
+      "format": "IES Type C",
+      "name": "BGP763 LWCOLED360-4S/740 I DW50 BL1 DGR",
+      "test": "LVM16B110A",
+      "watts": 210.0,
+      "planes": 145,
+      "verticalCount": 73,
+      "multiplier": 1.0,
+      "lampLumens": 36000.0,
+      "integratedLm": 21239.115,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "Signify",
+    "family": "LumiStreet+UniStreet",
+    "optic": "DM11+DM50",
+    "id": "910925868105",
+    "url": "https://api.microservices.signify.com/api/configurator/v2/getPhotometricAssets/ies?id=910925868105&locale=en_AA",
+    "member": "",
+    "cache": "910925868105.ies",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "2476cf4aebe2cd1c1da47b71e4b26ca018e49494b346de0f435e4618c8717e44",
+    "metadata": {
+      "format": "IES Type C",
+      "name": "BGP291 LED51-4S/730 II DM50 MSP STDE NA",
+      "test": "LVE165111C",
+      "watts": 32.5,
+      "planes": 145,
+      "verticalCount": 73,
+      "multiplier": 1.0,
+      "lampLumens": 5200.0,
+      "integratedLm": 4471.907,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "Signify",
+    "family": "UniStreet",
+    "optic": "DM11+DM50",
+    "id": "910925868107",
+    "url": "https://api.microservices.signify.com/api/configurator/v2/getPhotometricAssets/ies?id=910925868107&locale=en_AA",
+    "member": "",
+    "cache": "910925868107.ies",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "2a0aeff8eb1dc5cb77da6083c34409c873e990b02d8a3ffd8a0073915f35d096",
+    "metadata": {
+      "format": "IES Type C",
+      "name": "BGP292 LED100-4S/730 II DM50 MSP 48/60S",
+      "test": "LVE165111C",
+      "watts": 61.0,
+      "planes": 145,
+      "verticalCount": 73,
+      "multiplier": 1.0,
+      "lampLumens": 10000.0,
+      "integratedLm": 8499.823,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "Signify",
+    "family": "LumiStreet+UniStreet",
+    "optic": "DM11+DM50",
+    "id": "910925868108",
+    "url": "https://api.microservices.signify.com/api/configurator/v2/getPhotometricAssets/ies?id=910925868108&locale=en_AA",
+    "member": "",
+    "cache": "910925868108.ies",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "3f31c1f83de7d6b5cee8f0c55405124590ee2ca04f3d7dec81cf6af9ebf58e66",
+    "metadata": {
+      "format": "IES Type C",
+      "name": "BGP292 LED100-4S/730 II DM50 48/60S",
+      "test": "LVE165111C",
+      "watts": 61.0,
+      "planes": 145,
+      "verticalCount": 73,
+      "multiplier": 1.0,
+      "lampLumens": 10000.0,
+      "integratedLm": 8499.823,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "Signify",
+    "family": "UniStreet",
+    "optic": "DM11+DM50",
+    "id": "910925868798",
+    "url": "https://api.microservices.signify.com/api/configurator/v2/getPhotometricAssets/ies?id=910925868798&locale=en_AA",
+    "member": "",
+    "cache": "910925868798.ies",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "f2ef3b6788215ebf833dd56d46e570c2d650c59c26b6040167956250d84aa9ec",
+    "metadata": {
+      "format": "IES Type C",
+      "name": "BGP284 LED380-4S/730 I DM11 DDF27 D18 SR",
+      "test": "LVP013110C",
+      "watts": 225.0,
+      "planes": 145,
+      "verticalCount": 73,
+      "multiplier": 1.0,
+      "lampLumens": 38000.0,
+      "integratedLm": 32300.628,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "Signify",
+    "family": "LumiStreet",
+    "optic": "DM32",
+    "id": "910925868811",
+    "url": "https://api.microservices.signify.com/api/configurator/v2/getPhotometricAssets/ies?id=910925868811&locale=en_AA",
+    "member": "",
+    "cache": "910925868811.ies",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "6f826e4f7bfaff8756a16e585e35c9641e7aa506e3725d2e72b8afa8c2f925d4",
+    "metadata": {
+      "format": "IES Type C",
+      "name": "BGP291 LED64-4S/740 II DM32 MSP CLO-DDF2",
+      "test": "LVE170908C",
+      "watts": 39.0,
+      "planes": 145,
+      "verticalCount": 71,
+      "multiplier": 1.0,
+      "lampLumens": 6400.0,
+      "integratedLm": 5696.059,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "Signify",
+    "family": "LumiStreet",
+    "optic": "DM32",
+    "id": "910925868816",
+    "url": "https://api.microservices.signify.com/api/configurator/v2/getPhotometricAssets/ies?id=910925868816&locale=en_AA",
+    "member": "",
+    "cache": "910925868816.ies",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "5faba3e0829064c2316e1d024532624dc50caed4ba7d35d6b879769f1df7465a",
+    "metadata": {
+      "format": "IES Type C",
+      "name": "BGP293 LED160-4S/740 II DM32 MSP CLO-DDF",
+      "test": "LVE170908C",
+      "watts": 92.0,
+      "planes": 145,
+      "verticalCount": 71,
+      "multiplier": 1.0,
+      "lampLumens": 16000.0,
+      "integratedLm": 14240.147,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "Signify",
+    "family": "LumiStreet",
+    "optic": "DM32",
+    "id": "910925868818",
+    "url": "https://api.microservices.signify.com/api/configurator/v2/getPhotometricAssets/ies?id=910925868818&locale=en_AA",
+    "member": "",
+    "cache": "910925868818.ies",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "50cb32f9215308452b73a09694a35e7dbe3b046273f6d1a385f2f4f654c05c67",
+    "metadata": {
+      "format": "IES Type C",
+      "name": "BGP293 LED240-4S/740 II DM32 MSP CLO-DDF",
+      "test": "LVE170908C",
+      "watts": 138.0,
+      "planes": 145,
+      "verticalCount": 71,
+      "multiplier": 1.0,
+      "lampLumens": 24000.0,
+      "integratedLm": 20640.214,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "Signify",
+    "family": "ClearWay",
+    "optic": "DM12",
+    "id": "910925868893",
+    "url": "https://api.microservices.signify.com/api/configurator/v2/getPhotometricAssets/ies?id=910925868893&locale=en_AA",
+    "member": "",
+    "cache": "910925868893.ies",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "692a6b0be8756e8258df16c457484b78cd03f808871c328b4321589782aa4e81",
+    "metadata": {
+      "format": "IES Type C",
+      "name": "BGP307 LED99-4S/740 II DM12  CLO-DDF2 D1",
+      "test": "LVE169120I",
+      "watts": 56.0,
+      "planes": 73,
+      "verticalCount": 64,
+      "multiplier": 1.0,
+      "lampLumens": 10000.0,
+      "integratedLm": 8800.093,
+      "verticalSpanDeg": [
+        0.0,
+        90.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "Signify",
+    "family": "ClearWay",
+    "optic": "DM32",
+    "id": "910925868941",
+    "url": "https://api.microservices.signify.com/api/configurator/v2/getPhotometricAssets/ies?id=910925868941&locale=en_AA",
+    "member": "",
+    "cache": "910925868941.ies",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "bc5b942b72848d8249908cd9bb1ec22e65b55ea3a37dde66e6499a93b28adb54",
+    "metadata": {
+      "format": "IES Type C",
+      "name": "BGP307 LED120-4S/730 II DM32 7042 CLO-LS",
+      "test": "LVE170829I",
+      "watts": 75.0,
+      "planes": 145,
+      "verticalCount": 62,
+      "multiplier": 1.0,
+      "lampLumens": 12000.0,
+      "integratedLm": 10320.034,
+      "verticalSpanDeg": [
+        0.0,
+        90.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "Signify",
+    "family": "ClearWay",
+    "optic": "DM11+DM50",
+    "id": "910925868948",
+    "url": "https://api.microservices.signify.com/api/configurator/v2/getPhotometricAssets/ies?id=910925868948&locale=en_AA",
+    "member": "",
+    "cache": "910925868948.ies",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "91bc7e42522adb588e49f7e429417e4d137987c67908852e3dc0e208370eae55",
+    "metadata": {
+      "format": "IES Type C",
+      "name": "BGP307 LED45-4S/740 I DM11  CLO S05Z1Z1-",
+      "test": "LVM163630I",
+      "watts": 26.5,
+      "planes": 73,
+      "verticalCount": 64,
+      "multiplier": 1.0,
+      "lampLumens": 4500.0,
+      "integratedLm": 3915.068,
+      "verticalSpanDeg": [
+        0.0,
+        90.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "Thorn",
+    "family": "Isaro",
+    "optic": "A4",
+    "id": "TL_IS12L105A4722",
+    "url": "https://www.thornlighting.com/PDB/resources/LiTech/LDTzip/TL_Isaro.zip",
+    "member": "TL_ISARO/Basic (None)/CCT/722/A4/TL_IS12L105A4722.LDT",
+    "cache": "TL_Isaro.zip",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "f4b51b87a2067f2fb5e880a584a6efc107f67e607148829a2ca3499882b26b5d",
+    "metadata": {
+      "format": "LDT",
+      "name": "ISARO XS - 12 x Warm White 2200K LED CRI70 1050mA Gen3.8 - A4 Optic",
+      "test": "IS12L105A4722G38",
+      "watts": 40.6,
+      "planes": 72,
+      "verticalCount": 181,
+      "symmetry": 3,
+      "multiplier": 4.329,
+      "lampLumens": 4329.0,
+      "outputRatioPct": 100.0,
+      "integratedLm": 4328.878,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "Thorn",
+    "family": "Isaro",
+    "optic": "A5",
+    "id": "TL_IS12L105A5722",
+    "url": "https://www.thornlighting.com/PDB/resources/LiTech/LDTzip/TL_Isaro.zip",
+    "member": "TL_ISARO/Basic (None)/CCT/722/A5/TL_IS12L105A5722.LDT",
+    "cache": "TL_Isaro.zip",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "10ebf4ba67444d4448ec079e8fe29512dd6c238b1e975daef6e0c39e86996c1c",
+    "metadata": {
+      "format": "LDT",
+      "name": "ISARO XS - 12 x Warm White 2200K LED CRI70 1050mA Gen3.8 - A5 Optic",
+      "test": "IS12L105A5722G38",
+      "watts": 40.6,
+      "planes": 72,
+      "verticalCount": 181,
+      "symmetry": 3,
+      "multiplier": 4.163,
+      "lampLumens": 4163.0,
+      "outputRatioPct": 100.0,
+      "integratedLm": 4162.954,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "Thorn",
+    "family": "Isaro",
+    "optic": "A6",
+    "id": "TL_IS12L105A6722",
+    "url": "https://www.thornlighting.com/PDB/resources/LiTech/LDTzip/TL_Isaro.zip",
+    "member": "TL_ISARO/Basic (None)/CCT/722/A6/TL_IS12L105A6722.LDT",
+    "cache": "TL_Isaro.zip",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "4e67ffe87f2ed775d68d700bf30c02eb1541dd8ca1a564220e25cc81b8d7d85d",
+    "metadata": {
+      "format": "LDT",
+      "name": "ISARO XS - 12 x Warm White 2200K LED CRI70 1050mA Gen3.8 - A6 Optic",
+      "test": "IS12L105A6722G38",
+      "watts": 40.6,
+      "planes": 72,
+      "verticalCount": 181,
+      "symmetry": 3,
+      "multiplier": 4.232,
+      "lampLumens": 4232.0,
+      "outputRatioPct": 100.0,
+      "integratedLm": 4231.972,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "Thorn",
+    "family": "Isaro",
+    "optic": "ENR",
+    "id": "TL_IS12L105ENR722",
+    "url": "https://www.thornlighting.com/PDB/resources/LiTech/LDTzip/TL_Isaro.zip",
+    "member": "TL_ISARO/Basic (None)/CCT/722/ENR/TL_IS12L105ENR722.LDT",
+    "cache": "TL_Isaro.zip",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "be6002f9a20cc19ce1409d842c825896ac0d8f62f27aac68d4759dfea34dc9d6",
+    "metadata": {
+      "format": "LDT",
+      "name": "ISARO XS - 12 x Warm White 2200K LED CRI70 1050mA Gen3.8 - ENR Optic",
+      "test": "IS12L105ENR722G38",
+      "watts": 40.6,
+      "planes": 144,
+      "verticalCount": 73,
+      "symmetry": 3,
+      "multiplier": 4.163,
+      "lampLumens": 4163.0,
+      "outputRatioPct": 100.0,
+      "integratedLm": 4163.127,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "Thorn",
+    "family": "Isaro",
+    "optic": "ES",
+    "id": "TL_IS12L105ES722",
+    "url": "https://www.thornlighting.com/PDB/resources/LiTech/LDTzip/TL_Isaro.zip",
+    "member": "TL_ISARO/Basic (None)/CCT/722/ES/TL_IS12L105ES722.LDT",
+    "cache": "TL_Isaro.zip",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "68347ed747d527a3ad3442638f29abc15d59db4c5422e2989c3021737b56814f",
+    "metadata": {
+      "format": "LDT",
+      "name": "ISARO XS - 12 x Warm White 2200K LED CRI70 1050mA Gen3.8 - ES Optic",
+      "test": "IS12L105ES722G38",
+      "watts": 40.6,
+      "planes": 144,
+      "verticalCount": 73,
+      "symmetry": 3,
+      "multiplier": 4.022,
+      "lampLumens": 4022.0,
+      "outputRatioPct": 100.0,
+      "integratedLm": 4022.095,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "Thorn",
+    "family": "Isaro",
+    "optic": "EWC",
+    "id": "TL_IS12L105EWC722",
+    "url": "https://www.thornlighting.com/PDB/resources/LiTech/LDTzip/TL_Isaro.zip",
+    "member": "TL_ISARO/Basic (None)/CCT/722/EWC/TL_IS12L105EWC722.LDT",
+    "cache": "TL_Isaro.zip",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "6789d46f9ce3c655fcec656fe226204e6327a89bb414a15cdbd072f7063b71e9",
+    "metadata": {
+      "format": "LDT",
+      "name": "ISARO XS - 12 x Warm White 2200K LED CRI70 1050mA Gen3.8 - EWC Optic",
+      "test": "IS12L105EWC722G38",
+      "watts": 40.6,
+      "planes": 144,
+      "verticalCount": 73,
+      "symmetry": 3,
+      "multiplier": 4.027,
+      "lampLumens": 4027.0,
+      "outputRatioPct": 100.0,
+      "integratedLm": 4027.065,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "Thorn",
+    "family": "Isaro",
+    "optic": "EWR",
+    "id": "TL_IS12L105EWR722",
+    "url": "https://www.thornlighting.com/PDB/resources/LiTech/LDTzip/TL_Isaro.zip",
+    "member": "TL_ISARO/Basic (None)/CCT/722/EWR/TL_IS12L105EWR722.LDT",
+    "cache": "TL_Isaro.zip",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "d7af4d68c20b57b4b24daf643a2cf50891c5722fb83b749ea6f1029c0cc8ec37",
+    "metadata": {
+      "format": "LDT",
+      "name": "ISARO XS - 12 x Warm White 2200K LED CRI70 1050mA Gen3.8 - EWR Optic",
+      "test": "IS12L105EWR722G38",
+      "watts": 40.6,
+      "planes": 144,
+      "verticalCount": 73,
+      "symmetry": 3,
+      "multiplier": 4.08,
+      "lampLumens": 4080.0,
+      "outputRatioPct": 100.0,
+      "integratedLm": 4079.999,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "Thorn",
+    "family": "Isaro",
+    "optic": "EWS",
+    "id": "TL_IS12L105EWS722",
+    "url": "https://www.thornlighting.com/PDB/resources/LiTech/LDTzip/TL_Isaro.zip",
+    "member": "TL_ISARO/Basic (None)/CCT/722/EWS/TL_IS12L105EWS722.LDT",
+    "cache": "TL_Isaro.zip",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "9cf816d98e396ea445224b1336a84f89adfde738b5cf86047c37a79917dcc575",
+    "metadata": {
+      "format": "LDT",
+      "name": "ISARO XS - 12 x Warm White 2200K LED CRI70 1050mA Gen3.8 - EWS Optic",
+      "test": "IS12L105EWS722G38",
+      "watts": 40.6,
+      "planes": 144,
+      "verticalCount": 73,
+      "symmetry": 3,
+      "multiplier": 3.881,
+      "lampLumens": 3881.0,
+      "outputRatioPct": 100.0,
+      "integratedLm": 3881.08,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "Thorn",
+    "family": "Isaro",
+    "optic": "IVS",
+    "id": "TL_IS12L105IVS722",
+    "url": "https://www.thornlighting.com/PDB/resources/LiTech/LDTzip/TL_Isaro.zip",
+    "member": "TL_ISARO/Basic (None)/CCT/722/IVS/TL_IS12L105IVS722.LDT",
+    "cache": "TL_Isaro.zip",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "ff93b022c8108e5ed08f5080ca41bc73d4975b228a2675a82d1e68ecf5af50f9",
+    "metadata": {
+      "format": "LDT",
+      "name": "ISARO XS - 12 x Warm White 2200K LED CRI70 1050mA Gen3.8 - IVS Optic",
+      "test": "IS12L105IVS722G38",
+      "watts": 40.6,
+      "planes": 144,
+      "verticalCount": 73,
+      "symmetry": 0,
+      "multiplier": 4.178,
+      "lampLumens": 4178.0,
+      "outputRatioPct": 100.0,
+      "integratedLm": 4178.075,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "Thorn",
+    "family": "Isaro",
+    "optic": "MR",
+    "id": "TL_IS24L105MR722",
+    "url": "https://www.thornlighting.com/PDB/resources/LiTech/LDTzip/TL_Isaro.zip",
+    "member": "TL_ISARO/Basic (None)/CCT/722/MR/TL_IS24L105MR722.LDT",
+    "cache": "TL_Isaro.zip",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "ad9df5c1ac63756a7f7170b2ad0d7d27714492f5fabf21b6308a5b357d56c72e",
+    "metadata": {
+      "format": "LDT",
+      "name": "ISARO S - 24 x Warm White 2200K LED CRI70 1050mA Gen3.8 - MR Optic",
+      "test": "IS24L105MR722G38",
+      "watts": 78.7,
+      "planes": 144,
+      "verticalCount": 73,
+      "symmetry": 3,
+      "multiplier": 8.576,
+      "lampLumens": 8576.0,
+      "outputRatioPct": 100.0,
+      "integratedLm": 8575.275,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "Thorn",
+    "family": "Isaro",
+    "optic": "NR",
+    "id": "TL_IS12L105NR-LV722",
+    "url": "https://www.thornlighting.com/PDB/resources/LiTech/LDTzip/TL_Isaro.zip",
+    "member": "TL_ISARO/Basic (None)/CCT/722/NR/TL_IS12L105NR-LV722.LDT",
+    "cache": "TL_Isaro.zip",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "8b63a763f3a2109ee9981aa4f01acc2760d80d1d8f68a75acf8cce4ae6ec7838",
+    "metadata": {
+      "format": "LDT",
+      "name": "ISARO XS - 12 x Warm White 2200K LED CRI70 1050mA Gen3.8 - NR-LV Optic",
+      "test": "IS12L105NR-LV722G38",
+      "watts": 40.6,
+      "planes": 144,
+      "verticalCount": 73,
+      "symmetry": 3,
+      "multiplier": 3.949,
+      "lampLumens": 3949.0,
+      "outputRatioPct": 100.0,
+      "integratedLm": 3949.144,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "Thorn",
+    "family": "Isaro",
+    "optic": "NR2",
+    "id": "TL_IS12L105NR2722",
+    "url": "https://www.thornlighting.com/PDB/resources/LiTech/LDTzip/TL_Isaro.zip",
+    "member": "TL_ISARO/Basic (None)/CCT/722/NR2/TL_IS12L105NR2722.LDT",
+    "cache": "TL_Isaro.zip",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "6ffae69563ed774dae4325819edd8b7ec6b782c2b8465fd28bfe58c274dbfff5",
+    "metadata": {
+      "format": "LDT",
+      "name": "ISARO XS - 12 x Warm White 2200K LED CRI70 1050mA Gen3.8 - NR2 Optic",
+      "test": "IS12L105NR2722G38",
+      "watts": 40.6,
+      "planes": 144,
+      "verticalCount": 73,
+      "symmetry": 3,
+      "multiplier": 4.095,
+      "lampLumens": 4095.0,
+      "outputRatioPct": 100.0,
+      "integratedLm": 4095.095,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "Thorn",
+    "family": "Isaro",
+    "optic": "RC",
+    "id": "TL_IS12L105RC722",
+    "url": "https://www.thornlighting.com/PDB/resources/LiTech/LDTzip/TL_Isaro.zip",
+    "member": "TL_ISARO/Basic (None)/CCT/722/RC/TL_IS12L105RC722.LDT",
+    "cache": "TL_Isaro.zip",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "0ca33f57ad77b1baf6546a326334a3aa4337fc6b2f9b1744c60ad2cfebf68836",
+    "metadata": {
+      "format": "LDT",
+      "name": "ISARO XS - 12 x Warm White 2200K LED CRI70 1050mA Gen3.8 - RC Optic",
+      "test": "IS12L105RC722G38",
+      "watts": 40.6,
+      "planes": 144,
+      "verticalCount": 73,
+      "symmetry": 3,
+      "multiplier": 4.334,
+      "lampLumens": 4334.0,
+      "outputRatioPct": 100.0,
+      "integratedLm": 4334.207,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "Thorn",
+    "family": "Isaro",
+    "optic": "RWT",
+    "id": "TL_IS12L105RWT722",
+    "url": "https://www.thornlighting.com/PDB/resources/LiTech/LDTzip/TL_Isaro.zip",
+    "member": "TL_ISARO/Basic (None)/CCT/722/RWT/TL_IS12L105RWT722.LDT",
+    "cache": "TL_Isaro.zip",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "0c39c1e838ac5a74f022d94aecb5547609b1c798c0075963bebf11b010bded54",
+    "metadata": {
+      "format": "LDT",
+      "name": "ISARO XS - 12 x Warm White 2200K LED CRI70 1050mA Gen3.8 - RWT Optic",
+      "test": "IS12L105RWT722G38",
+      "watts": 40.6,
+      "planes": 144,
+      "verticalCount": 73,
+      "symmetry": 3,
+      "multiplier": 4.319,
+      "lampLumens": 4319.0,
+      "outputRatioPct": 100.0,
+      "integratedLm": 4319.104,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "Thorn",
+    "family": "Isaro",
+    "optic": "SC",
+    "id": "TL_IS12L105SC722",
+    "url": "https://www.thornlighting.com/PDB/resources/LiTech/LDTzip/TL_Isaro.zip",
+    "member": "TL_ISARO/Basic (None)/CCT/722/SC/TL_IS12L105SC722.LDT",
+    "cache": "TL_Isaro.zip",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "fdaf1d28a1274258c0369330cd1d8525620459653428dfe9f63ba4b10aa853a1",
+    "metadata": {
+      "format": "LDT",
+      "name": "ISARO XS - 12 x Warm White 2200K LED CRI70 1050mA Gen3.8 - SC Optic",
+      "test": "IS12L105SC722G38",
+      "watts": 40.6,
+      "planes": 144,
+      "verticalCount": 73,
+      "symmetry": 3,
+      "multiplier": 4.222,
+      "lampLumens": 4222.0,
+      "outputRatioPct": 100.0,
+      "integratedLm": 4222.16,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "Thorn",
+    "family": "Isaro",
+    "optic": "SES",
+    "id": "TL_IS12L105SES722",
+    "url": "https://www.thornlighting.com/PDB/resources/LiTech/LDTzip/TL_Isaro.zip",
+    "member": "TL_ISARO/Basic (None)/CCT/722/SES/TL_IS12L105SES722.LDT",
+    "cache": "TL_Isaro.zip",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "1dddb9186af44d071d4e01dd835df6e38c5908f0fab266f983f5158e95b9e5a2",
+    "metadata": {
+      "format": "LDT",
+      "name": "ISARO XS - 12 x Warm White 2200K LED CRI70 1050mA Gen3.8 - SES Optic",
+      "test": "IS12L105SES722G38",
+      "watts": 40.6,
+      "planes": 144,
+      "verticalCount": 73,
+      "symmetry": 3,
+      "multiplier": 3.861,
+      "lampLumens": 3861.0,
+      "outputRatioPct": 100.0,
+      "integratedLm": 3861.019,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "Thorn",
+    "family": "Isaro",
+    "optic": "SR",
+    "id": "TL_IS12L105SR722",
+    "url": "https://www.thornlighting.com/PDB/resources/LiTech/LDTzip/TL_Isaro.zip",
+    "member": "TL_ISARO/Basic (None)/CCT/722/SR/TL_IS12L105SR722.LDT",
+    "cache": "TL_Isaro.zip",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "0e3678ed8a821d61b6e13064ba786b7a90716a3e09f13cff5e62947b5c5a061a",
+    "metadata": {
+      "format": "LDT",
+      "name": "ISARO XS - 12 x Warm White 2200K LED CRI70 1050mA Gen3.8 - SR Optic",
+      "test": "IS12L105SR722G38",
+      "watts": 40.6,
+      "planes": 144,
+      "verticalCount": 73,
+      "symmetry": 3,
+      "multiplier": 4.007,
+      "lampLumens": 4007.0,
+      "outputRatioPct": 100.0,
+      "integratedLm": 4007.112,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "Thorn",
+    "family": "Isaro",
+    "optic": "TSR",
+    "id": "TL_IS12L105TSR722",
+    "url": "https://www.thornlighting.com/PDB/resources/LiTech/LDTzip/TL_Isaro.zip",
+    "member": "TL_ISARO/Basic (None)/CCT/722/TSR/TL_IS12L105TSR722.LDT",
+    "cache": "TL_Isaro.zip",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "22b0aaa20aeb0845b98f2e65a36966d50533a71b5d34d17952587f213f0dd30c",
+    "metadata": {
+      "format": "LDT",
+      "name": "ISARO XS - 12 x Warm White 2200K LED CRI70 1050mA Gen3.8 - TSR Optic",
+      "test": "IS12L105TSR722G38",
+      "watts": 40.6,
+      "planes": 144,
+      "verticalCount": 73,
+      "symmetry": 3,
+      "multiplier": 3.983,
+      "lampLumens": 3983.0,
+      "outputRatioPct": 100.0,
+      "integratedLm": 3982.986,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "Thorn",
+    "family": "Isaro",
+    "optic": "WR",
+    "id": "TL_IS12L105WR722",
+    "url": "https://www.thornlighting.com/PDB/resources/LiTech/LDTzip/TL_Isaro.zip",
+    "member": "TL_ISARO/Basic (None)/CCT/722/WR/TL_IS12L105WR722.LDT",
+    "cache": "TL_Isaro.zip",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "31fb9a7f707acb9ffd9749cb78d8e92466bbfc8be5597ed351dd37dbd491aa06",
+    "metadata": {
+      "format": "LDT",
+      "name": "ISARO XS - 12 x Warm White 2200K LED CRI70 1050mA Gen3.8 - WR Optic",
+      "test": "IS12L105WR722G38",
+      "watts": 40.6,
+      "planes": 144,
+      "verticalCount": 73,
+      "symmetry": 3,
+      "multiplier": 4.217,
+      "lampLumens": 4217.0,
+      "outputRatioPct": 100.0,
+      "integratedLm": 4217.101,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "Thorn",
+    "family": "Isaro",
+    "optic": "WS",
+    "id": "TL_IS12L105WS722",
+    "url": "https://www.thornlighting.com/PDB/resources/LiTech/LDTzip/TL_Isaro.zip",
+    "member": "TL_ISARO/Basic (None)/CCT/722/WS/TL_IS12L105WS722.LDT",
+    "cache": "TL_Isaro.zip",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "ba0b22f97fcb47c872b4e7b281ead01eef0bb0b6357e5f1f22691fe0b1726629",
+    "metadata": {
+      "format": "LDT",
+      "name": "ISARO XS - 12 x Warm White 2200K LED CRI70 1050mA Gen3.8 - WS Optic",
+      "test": "IS12L105WS722G38",
+      "watts": 40.6,
+      "planes": 144,
+      "verticalCount": 73,
+      "symmetry": 3,
+      "multiplier": 3.983,
+      "lampLumens": 3983.0,
+      "outputRatioPct": 100.0,
+      "integratedLm": 3982.984,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "Thorn",
+    "family": "Isaro",
+    "optic": "WSC",
+    "id": "TL_IS12L105WSC-LV722",
+    "url": "https://www.thornlighting.com/PDB/resources/LiTech/LDTzip/TL_Isaro.zip",
+    "member": "TL_ISARO/Basic (None)/CCT/722/WSC/TL_IS12L105WSC-LV722.LDT",
+    "cache": "TL_Isaro.zip",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "b442feaf4a2871a2588b98e6db469696bb7e0f04bd07c9e9591d225d9b1a00f1",
+    "metadata": {
+      "format": "LDT",
+      "name": "ISARO XS - 12 x Warm White 2200K LED CRI70 1050mA Gen3.8 - WSC-LV Optic",
+      "test": "IS12L105WSC-LV722G38",
+      "watts": 40.6,
+      "planes": 144,
+      "verticalCount": 73,
+      "symmetry": 3,
+      "multiplier": 3.895,
+      "lampLumens": 3895.0,
+      "outputRatioPct": 100.0,
+      "integratedLm": 3894.878,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "Thorn",
+    "family": "Isaro",
+    "optic": "ZC",
+    "id": "TL_IS12L105ZC722",
+    "url": "https://www.thornlighting.com/PDB/resources/LiTech/LDTzip/TL_Isaro.zip",
+    "member": "TL_ISARO/Basic (None)/CCT/722/ZC/TL_IS12L105ZC722.LDT",
+    "cache": "TL_Isaro.zip",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "0ebc9187634b839963e81bf02ff2bdd2b1abe2403c54f2bc89fd7fc738d3c246",
+    "metadata": {
+      "format": "LDT",
+      "name": "ISARO XS - 12 x Warm White 2200K LED CRI70 1050mA Gen3.8 - ZC Optic",
+      "test": "IS12L105ZC722G38",
+      "watts": 40.6,
+      "planes": 144,
+      "verticalCount": 73,
+      "symmetry": 3,
+      "multiplier": 4.368,
+      "lampLumens": 4368.0,
+      "outputRatioPct": 100.0,
+      "integratedLm": 4368.532,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "Thorn",
+    "family": "Urba",
+    "optic": "ENR",
+    "id": "TL_UAL48L35ENR722",
+    "url": "https://www.thornlighting.com/PDB/resources/LiTech/LDTzip/TL_Urba.zip",
+    "member": "TL_URBA/722/ENR/TL_UAL48L35ENR722.LDT",
+    "cache": "TL_Urba.zip",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "2cb061876d0fa559a5826b26bb77a6a8f557b58c8d8896efea7621395e06978a",
+    "metadata": {
+      "format": "LDT",
+      "name": "URBA L - 48 x Warm White 2200K LED CRI70 350mA Gen3.8 - ENR Optic",
+      "test": "UAL48L35ENR722G38",
+      "watts": 49.5,
+      "planes": 144,
+      "verticalCount": 73,
+      "symmetry": 3,
+      "multiplier": 6.408,
+      "lampLumens": 6408.0,
+      "outputRatioPct": 100.0,
+      "integratedLm": 6410.174,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "Thorn",
+    "family": "Urba",
+    "optic": "ES",
+    "id": "TL_UAL48L35ES722",
+    "url": "https://www.thornlighting.com/PDB/resources/LiTech/LDTzip/TL_Urba.zip",
+    "member": "TL_URBA/722/ES/TL_UAL48L35ES722.LDT",
+    "cache": "TL_Urba.zip",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "145af9da2f776deb3cdb2f4311f147eb4ebc34b4b31a71eb3e9169b4cdf3dc14",
+    "metadata": {
+      "format": "LDT",
+      "name": "URBA L - 48 x Warm White 2200K LED CRI70 350mA Gen3.8 - ES Optic",
+      "test": "UAL48L35ES722G38",
+      "watts": 49.5,
+      "planes": 144,
+      "verticalCount": 36,
+      "symmetry": 3,
+      "multiplier": 6.073,
+      "lampLumens": 6073.0,
+      "outputRatioPct": 100.0,
+      "integratedLm": 6075.69,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "Thorn",
+    "family": "Urba",
+    "optic": "EW2",
+    "id": "TL_UAL48L35EW2722",
+    "url": "https://www.thornlighting.com/PDB/resources/LiTech/LDTzip/TL_Urba.zip",
+    "member": "TL_URBA/722/EW2/TL_UAL48L35EW2722.LDT",
+    "cache": "TL_Urba.zip",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "9f732ce25edf41a0086065471650fb668c178185dd76fec6648039111aefc9d8",
+    "metadata": {
+      "format": "LDT",
+      "name": "URBA L - 48 x Warm White 2200K LED CRI70 350mA Gen3.8 - EW2 Optic",
+      "test": "UAL48L35EW2722G38",
+      "watts": 49.5,
+      "planes": 144,
+      "verticalCount": 36,
+      "symmetry": 3,
+      "multiplier": 6.17,
+      "lampLumens": 6170.0,
+      "outputRatioPct": 100.0,
+      "integratedLm": 6171.881,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "Thorn",
+    "family": "Urba",
+    "optic": "EWC",
+    "id": "TL_UAL48L35EWC722",
+    "url": "https://www.thornlighting.com/PDB/resources/LiTech/LDTzip/TL_Urba.zip",
+    "member": "TL_URBA/722/EWC/TL_UAL48L35EWC722.LDT",
+    "cache": "TL_Urba.zip",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "7a8f09eda6cf3b2ae0b6f11a318d534011a3c0fdf91f110bad08da47a6fcb74c",
+    "metadata": {
+      "format": "LDT",
+      "name": "URBA L - 48 x Warm White 2200K LED CRI70 350mA Gen3.8 - EWC Optic",
+      "test": "UAL48L35EWC722G38",
+      "watts": 49.5,
+      "planes": 144,
+      "verticalCount": 73,
+      "symmetry": 3,
+      "multiplier": 6.185,
+      "lampLumens": 6185.0,
+      "outputRatioPct": 100.0,
+      "integratedLm": 6184.566,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "Thorn",
+    "family": "Urba",
+    "optic": "EWR",
+    "id": "TL_UAL48L35EWR722",
+    "url": "https://www.thornlighting.com/PDB/resources/LiTech/LDTzip/TL_Urba.zip",
+    "member": "TL_URBA/722/EWR/TL_UAL48L35EWR722.LDT",
+    "cache": "TL_Urba.zip",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "e0f12046aac82afe5060ab55d42cead96918ccc193004e4efb3ee03f79e20a17",
+    "metadata": {
+      "format": "LDT",
+      "name": "URBA L - 48 x Warm White 2200K LED CRI70 350mA Gen3.8 - EWR Optic",
+      "test": "UAL48L35EWR722G38",
+      "watts": 49.5,
+      "planes": 144,
+      "verticalCount": 36,
+      "symmetry": 3,
+      "multiplier": 6.259,
+      "lampLumens": 6259.0,
+      "outputRatioPct": 100.0,
+      "integratedLm": 6258.23,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "Thorn",
+    "family": "Urba",
+    "optic": "EWS",
+    "id": "TL_UAL48L35EWS722",
+    "url": "https://www.thornlighting.com/PDB/resources/LiTech/LDTzip/TL_Urba.zip",
+    "member": "TL_URBA/722/EWS/TL_UAL48L35EWS722.LDT",
+    "cache": "TL_Urba.zip",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "e29972a6d6e33eba88aeb7d26490ca600c1d86b60a900eea87d49424a3c11212",
+    "metadata": {
+      "format": "LDT",
+      "name": "URBA L - 48 x Warm White 2200K LED CRI70 350mA Gen3.8 - EWS Optic",
+      "test": "UAL48L35EWS722G38",
+      "watts": 49.5,
+      "planes": 144,
+      "verticalCount": 73,
+      "symmetry": 3,
+      "multiplier": 5.961,
+      "lampLumens": 5961.0,
+      "outputRatioPct": 100.0,
+      "integratedLm": 5961.459,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "Thorn",
+    "family": "Urba",
+    "optic": "IVS",
+    "id": "TL_UAL48L35IVS722",
+    "url": "https://www.thornlighting.com/PDB/resources/LiTech/LDTzip/TL_Urba.zip",
+    "member": "TL_URBA/722/IVS/TL_UAL48L35IVS722.LDT",
+    "cache": "TL_Urba.zip",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "12b0eab88dc637f930f7a5de754cc8fa5c70704ac0b10e6b28a079c81fedb25e",
+    "metadata": {
+      "format": "LDT",
+      "name": "URBA L - 48 x Warm White 2200K LED CRI70 350mA Gen3.8 - IVS Optic",
+      "test": "UAL48L35IVS722G38",
+      "watts": 49.5,
+      "planes": 144,
+      "verticalCount": 73,
+      "symmetry": 0,
+      "multiplier": 6.334,
+      "lampLumens": 6334.0,
+      "outputRatioPct": 100.0,
+      "integratedLm": 6334.465,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "Thorn",
+    "family": "Urba",
+    "optic": "MR",
+    "id": "TL_UAL48L35MR722",
+    "url": "https://www.thornlighting.com/PDB/resources/LiTech/LDTzip/TL_Urba.zip",
+    "member": "TL_URBA/722/MR/TL_UAL48L35MR722.LDT",
+    "cache": "TL_Urba.zip",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "fa2c15c210868a9edd59ea356ab47b7dd0e0df5873bf2f14b4bf0231f9178dd4",
+    "metadata": {
+      "format": "LDT",
+      "name": "URBA L - 48 x Warm White 2200K LED CRI70 350mA Gen3.8 - MR Optic",
+      "test": "UAL48L35MR722G38",
+      "watts": 49.5,
+      "planes": 144,
+      "verticalCount": 73,
+      "symmetry": 3,
+      "multiplier": 6.371,
+      "lampLumens": 6371.0,
+      "outputRatioPct": 100.0,
+      "integratedLm": 6371.235,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "Thorn",
+    "family": "Urba",
+    "optic": "NR",
+    "id": "TL_UAL48L35NR-LV722",
+    "url": "https://www.thornlighting.com/PDB/resources/LiTech/LDTzip/TL_Urba.zip",
+    "member": "TL_URBA/722/NR/TL_UAL48L35NR-LV722.LDT",
+    "cache": "TL_Urba.zip",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "89ecd328f7335184e809f431bcd17de16c9823cb8cf47e61df45708355126fb8",
+    "metadata": {
+      "format": "LDT",
+      "name": "URBA L - 48 x Warm White 2200K LED CRI70 350mA Gen3.8 - NR-LV Optic",
+      "test": "UAL48L35NR-LV722G38",
+      "watts": 49.5,
+      "planes": 144,
+      "verticalCount": 73,
+      "symmetry": 3,
+      "multiplier": 6.073,
+      "lampLumens": 6073.0,
+      "outputRatioPct": 100.0,
+      "integratedLm": 6073.299,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "Thorn",
+    "family": "Urba",
+    "optic": "NR2",
+    "id": "TL_UAL48L35NR2722",
+    "url": "https://www.thornlighting.com/PDB/resources/LiTech/LDTzip/TL_Urba.zip",
+    "member": "TL_URBA/722/NR2/TL_UAL48L35NR2722.LDT",
+    "cache": "TL_Urba.zip",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "a0dc468a80b8debacb6a81c197ea58edd0c614c74e0209f74f5b9d4e399c9ae5",
+    "metadata": {
+      "format": "LDT",
+      "name": "URBA L - 48 x Warm White 2200K LED CRI70 350mA Gen3.8 - NR2 Optic",
+      "test": "UAL48L35NR2722G38",
+      "watts": 49.5,
+      "planes": 144,
+      "verticalCount": 73,
+      "symmetry": 3,
+      "multiplier": 6.259,
+      "lampLumens": 6259.0,
+      "outputRatioPct": 100.0,
+      "integratedLm": 6259.239,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "Thorn",
+    "family": "Urba",
+    "optic": "PR",
+    "id": "TL_UAS12L35PR722",
+    "url": "https://www.thornlighting.com/PDB/resources/LiTech/LDTzip/TL_Urba.zip",
+    "member": "TL_URBA/722/PR/TL_UAS12L35PR722.LDT",
+    "cache": "TL_Urba.zip",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "23869300bd52a9b4cd0554ea60f530e6942197422ac03baaf79a961714e9e15b",
+    "metadata": {
+      "format": "LDT",
+      "name": "URBA S - 12 x Warm White 2200K LED CRI70 350mA Gen3.8 - PR Optic",
+      "test": "UAS12L35PR722G38",
+      "watts": 13.9,
+      "planes": 144,
+      "verticalCount": 36,
+      "symmetry": 3,
+      "multiplier": 1.357,
+      "lampLumens": 1357.0,
+      "outputRatioPct": 100.0,
+      "integratedLm": 1357.244,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "Thorn",
+    "family": "Urba",
+    "optic": "RC",
+    "id": "TL_UAL48L35RC722",
+    "url": "https://www.thornlighting.com/PDB/resources/LiTech/LDTzip/TL_Urba.zip",
+    "member": "TL_URBA/722/RC/TL_UAL48L35RC722.LDT",
+    "cache": "TL_Urba.zip",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "ca844017fad9ab9e03fdbda137b99f806a1be6b285c22279cdf520f4075af85b",
+    "metadata": {
+      "format": "LDT",
+      "name": "URBA L - 48 x Warm White 2200K LED CRI70 350mA Gen3.8 - RC Optic",
+      "test": "UAL48L35RC722G38",
+      "watts": 49.5,
+      "planes": 144,
+      "verticalCount": 36,
+      "symmetry": 3,
+      "multiplier": 6.483,
+      "lampLumens": 6483.0,
+      "outputRatioPct": 100.0,
+      "integratedLm": 6482.496,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "Thorn",
+    "family": "Urba",
+    "optic": "RWT",
+    "id": "TL_UAL48L35RWT722",
+    "url": "https://www.thornlighting.com/PDB/resources/LiTech/LDTzip/TL_Urba.zip",
+    "member": "TL_URBA/722/RWT/TL_UAL48L35RWT722.LDT",
+    "cache": "TL_Urba.zip",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "16c6511002f469e85000ba68fabae07758e3bf998bb5060da582ac25244c0006",
+    "metadata": {
+      "format": "LDT",
+      "name": "URBA L - 48 x Warm White 2200K LED CRI70 350mA Gen3.8 - RWT Optic",
+      "test": "UAL48L35RWT722G38",
+      "watts": 49.5,
+      "planes": 144,
+      "verticalCount": 73,
+      "symmetry": 3,
+      "multiplier": 6.557,
+      "lampLumens": 6557.0,
+      "outputRatioPct": 100.0,
+      "integratedLm": 6558.375,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "Thorn",
+    "family": "Urba",
+    "optic": "SC",
+    "id": "TL_UAL48L35SC722",
+    "url": "https://www.thornlighting.com/PDB/resources/LiTech/LDTzip/TL_Urba.zip",
+    "member": "TL_URBA/722/SC/TL_UAL48L35SC722.LDT",
+    "cache": "TL_Urba.zip",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "b10a9a7e11e90159b111d7c66f6db8fbb0b2b4d85cee1438e8dfe433936d1845",
+    "metadata": {
+      "format": "LDT",
+      "name": "URBA L - 48 x Warm White 2200K LED CRI70 350mA Gen3.8 - SC Optic",
+      "test": "UAL48L35SC722G38",
+      "watts": 49.5,
+      "planes": 144,
+      "verticalCount": 36,
+      "symmetry": 3,
+      "multiplier": 6.483,
+      "lampLumens": 6483.0,
+      "outputRatioPct": 100.0,
+      "integratedLm": 6482.389,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "Thorn",
+    "family": "Urba",
+    "optic": "SES",
+    "id": "TL_UAL48L35SES722",
+    "url": "https://www.thornlighting.com/PDB/resources/LiTech/LDTzip/TL_Urba.zip",
+    "member": "TL_URBA/722/SES/TL_UAL48L35SES722.LDT",
+    "cache": "TL_Urba.zip",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "081ab97f4703cb3ac8f9113f166a88a6cbfc5727b3c40639c23ed00817558030",
+    "metadata": {
+      "format": "LDT",
+      "name": "URBA L - 48 x Warm White 2200K LED CRI70 350mA Gen3.8 - SES Optic",
+      "test": "UAL48L35SES722G38",
+      "watts": 49.5,
+      "planes": 144,
+      "verticalCount": 36,
+      "symmetry": 3,
+      "multiplier": 5.849,
+      "lampLumens": 5849.0,
+      "outputRatioPct": 98.8,
+      "integratedLm": 5778.311,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "Thorn",
+    "family": "Urba",
+    "optic": "TSR",
+    "id": "TL_UAL48L35TSR722",
+    "url": "https://www.thornlighting.com/PDB/resources/LiTech/LDTzip/TL_Urba.zip",
+    "member": "TL_URBA/722/TSR/TL_UAL48L35TSR722.LDT",
+    "cache": "TL_Urba.zip",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "20eddbaedbcf7b2b151379de927b589139c53de1e2869c55930c66b12097050d",
+    "metadata": {
+      "format": "LDT",
+      "name": "URBA L - 48 x Warm White 2200K LED CRI70 350mA Gen3.8 - TSR Optic",
+      "test": "UAL48L35TSR722G38",
+      "watts": 49.5,
+      "planes": 144,
+      "verticalCount": 73,
+      "symmetry": 3,
+      "multiplier": 5.998,
+      "lampLumens": 5998.0,
+      "outputRatioPct": 100.0,
+      "integratedLm": 5998.034,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "Thorn",
+    "family": "Urba",
+    "optic": "VS",
+    "id": "TL_UAL48L35VS722730",
+    "url": "https://www.thornlighting.com/PDB/resources/LiTech/LDTzip/TL_Urba.zip",
+    "member": "TL_URBA/722/VS/TL_UAL48L35VS722730.LDT",
+    "cache": "TL_Urba.zip",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "5a311dab8631fdcfb357674d4d988fe36bac7bd4ad31d3f0a9b9bfc4e591c68a",
+    "metadata": {
+      "format": "LDT",
+      "name": "URBA L - 48 x Visual Safety LED CRI70 350mA Gen3.8 - VS Optic",
+      "test": "UAL48L35VS722730G38",
+      "watts": 52.4,
+      "planes": 144,
+      "verticalCount": 36,
+      "symmetry": 3,
+      "multiplier": 6.971,
+      "lampLumens": 6971.0,
+      "outputRatioPct": 100.0,
+      "integratedLm": 6968.8,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "Thorn",
+    "family": "Urba",
+    "optic": "WR",
+    "id": "TL_UAL48L35WR722",
+    "url": "https://www.thornlighting.com/PDB/resources/LiTech/LDTzip/TL_Urba.zip",
+    "member": "TL_URBA/722/WR/TL_UAL48L35WR722.LDT",
+    "cache": "TL_Urba.zip",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "a2e5622ec4d685e42be4f857274959b36675c831c9475fdc93f9c9c1cf95f5f0",
+    "metadata": {
+      "format": "LDT",
+      "name": "URBA L - 48 x Warm White 2200K LED CRI70 350mA Gen3.8 - WR Optic",
+      "test": "UAL48L35WR722G38",
+      "watts": 49.5,
+      "planes": 144,
+      "verticalCount": 73,
+      "symmetry": 3,
+      "multiplier": 6.408,
+      "lampLumens": 6408.0,
+      "outputRatioPct": 100.0,
+      "integratedLm": 6408.356,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "Thorn",
+    "family": "Urba",
+    "optic": "WS",
+    "id": "TL_UAL48L35WS722",
+    "url": "https://www.thornlighting.com/PDB/resources/LiTech/LDTzip/TL_Urba.zip",
+    "member": "TL_URBA/722/WS/TL_UAL48L35WS722.LDT",
+    "cache": "TL_Urba.zip",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "cd582ca34702cba8643eb5c9b97f5e043397fcc8f52ddb019d5c4ae815f183fd",
+    "metadata": {
+      "format": "LDT",
+      "name": "URBA L - 48 x Warm White 2200K LED CRI70 350mA Gen3.8 - WS Optic",
+      "test": "UAL48L35WS722G38",
+      "watts": 49.5,
+      "planes": 144,
+      "verticalCount": 73,
+      "symmetry": 3,
+      "multiplier": 6.11,
+      "lampLumens": 6110.0,
+      "outputRatioPct": 100.0,
+      "integratedLm": 6109.497,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "Thorn",
+    "family": "Urba",
+    "optic": "WSC",
+    "id": "TL_UAL48L35WSC-LV722",
+    "url": "https://www.thornlighting.com/PDB/resources/LiTech/LDTzip/TL_Urba.zip",
+    "member": "TL_URBA/722/WSC/TL_UAL48L35WSC-LV722.LDT",
+    "cache": "TL_Urba.zip",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "bf543624b5b2a2cda138d646b1a6d91809c17fb2f26425cf65a45236910b6f26",
+    "metadata": {
+      "format": "LDT",
+      "name": "URBA L - 48 x Warm White 2200K LED CRI70 350mA Gen3.8 - WSC-LV Optic",
+      "test": "UAL48L35WSC-LV722G38",
+      "watts": 49.5,
+      "planes": 144,
+      "verticalCount": 73,
+      "symmetry": 3,
+      "multiplier": 5.961,
+      "lampLumens": 5961.0,
+      "outputRatioPct": 100.0,
+      "integratedLm": 5961.19,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "Thorn",
+    "family": "Urba",
+    "optic": "WT2",
+    "id": "TL_UAL48L35WT2722",
+    "url": "https://www.thornlighting.com/PDB/resources/LiTech/LDTzip/TL_Urba.zip",
+    "member": "TL_URBA/722/WT2/TL_UAL48L35WT2722.LDT",
+    "cache": "TL_Urba.zip",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "0cd92465d33d656e967edf1bad5a8fe90ad68acae5645e76bbc22f6d42d3ac86",
+    "metadata": {
+      "format": "LDT",
+      "name": "URBA L - 48 x Warm White 2200K LED CRI70 350mA Gen3.8 - WT2 Optic",
+      "test": "UAL48L35WT2722G38",
+      "watts": 49.5,
+      "planes": 144,
+      "verticalCount": 36,
+      "symmetry": 3,
+      "multiplier": 6.52,
+      "lampLumens": 6520.0,
+      "outputRatioPct": 100.0,
+      "integratedLm": 6519.673,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "Thorn",
+    "family": "Urba",
+    "optic": "VM",
+    "id": "TL_UAL48L35VM722740",
+    "url": "https://www.thornlighting.com/PDB/resources/LiTech/LDTzip/TL_Urba.zip",
+    "member": "TL_URBA/722740/VM/TL_UAL48L35VM722740.LDT",
+    "cache": "TL_Urba.zip",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "46453579c1a224188ca95d02c9eaa434a32a2a191223cf4ed69349879c468b01",
+    "metadata": {
+      "format": "LDT",
+      "name": "URBA L - 48 x NightTune LED CRI70 350mA Gen3.8 - VM Optic",
+      "test": "UAL48L35VM722740G38",
+      "watts": 52.4,
+      "planes": 144,
+      "verticalCount": 73,
+      "symmetry": 3,
+      "multiplier": 7.17,
+      "lampLumens": 7170.0,
+      "outputRatioPct": 100.0,
+      "integratedLm": 7170.289,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "Thorn",
+    "family": "Avenue",
+    "optic": "AESC",
+    "id": "AVENUE_12_350_722_AESC_GL_CL2",
+    "url": "https://www.thornlighting.com/PDB/resources/LiTech/LDTzip/TL_Avenue.zip",
+    "member": "MSU-MLE/GL (Glass)/AVENUE_12_350_722_AESC_GL_CL2.ldt",
+    "cache": "TL_Avenue.zip",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "56a9f518973a060f79143b97bd11f0896083344b003ce769059791f149a26a5c",
+    "metadata": {
+      "format": "LDT",
+      "name": "AVENUE 12 350 722 AESC GL CL2 § LUMIR Rating Instance Id 1684 v13 [Master VIVA v9, Sub-VIVA 2.4]",
+      "test": "AvNG_24L35-740_MSU_AESC",
+      "watts": 13.7,
+      "planes": 144,
+      "verticalCount": 73,
+      "symmetry": 4,
+      "multiplier": 1.72,
+      "lampLumens": 1720.0,
+      "outputRatioPct": 100.0,
+      "integratedLm": 1720.055,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "Thorn",
+    "family": "Avenue",
+    "optic": "ENR",
+    "id": "AVENUE_12_350_722_ENR_GL_CL2",
+    "url": "https://www.thornlighting.com/PDB/resources/LiTech/LDTzip/TL_Avenue.zip",
+    "member": "MSU-MLE/GL (Glass)/AVENUE_12_350_722_ENR_GL_CL2.ldt",
+    "cache": "TL_Avenue.zip",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "2dc67c661356fa716a5802307774860a8756221396c13a516f242dcd93cb567a",
+    "metadata": {
+      "format": "LDT",
+      "name": "AVENUE 12 350 722 ENR GL CL2 § LUMIR Rating Instance Id 1684 v13 [Master VIVA v9, Sub-VIVA 2.4]",
+      "test": "AvNG_24L35-722_MSU_ENR",
+      "watts": 13.7,
+      "planes": 144,
+      "verticalCount": 73,
+      "symmetry": 3,
+      "multiplier": 1.65,
+      "lampLumens": 1650.0,
+      "outputRatioPct": 100.0,
+      "integratedLm": 1650.06,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "Thorn",
+    "family": "Avenue",
+    "optic": "ES",
+    "id": "AVENUE_12_350_722_ES_GL_CL2",
+    "url": "https://www.thornlighting.com/PDB/resources/LiTech/LDTzip/TL_Avenue.zip",
+    "member": "MSU-MLE/GL (Glass)/AVENUE_12_350_722_ES_GL_CL2.ldt",
+    "cache": "TL_Avenue.zip",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "0c8e1f1f99b878af3c063be48ac51af37d512d6cb1393bfdee0f8734adc7c124",
+    "metadata": {
+      "format": "LDT",
+      "name": "AVENUE 12 350 722 ES GL CL2 § LUMIR Rating Instance Id 1684 v13 [Master VIVA v9, Sub-VIVA 2.4]",
+      "test": "AvNG_24L35-740_MSU_ES",
+      "watts": 13.7,
+      "planes": 144,
+      "verticalCount": 73,
+      "symmetry": 3,
+      "multiplier": 1.63,
+      "lampLumens": 1630.0,
+      "outputRatioPct": 100.0,
+      "integratedLm": 1630.077,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "Thorn",
+    "family": "Avenue",
+    "optic": "EW2",
+    "id": "AVENUE_12_350_722_EW2_GL_CL2",
+    "url": "https://www.thornlighting.com/PDB/resources/LiTech/LDTzip/TL_Avenue.zip",
+    "member": "MSU-MLE/GL (Glass)/AVENUE_12_350_722_EW2_GL_CL2.ldt",
+    "cache": "TL_Avenue.zip",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "2f904046fb15c4e9b308b9dd1f091cb5809f508cbece838b222d2a2726e7e30c",
+    "metadata": {
+      "format": "LDT",
+      "name": "AVENUE 12 350 722 EW2 GL CL2 § LUMIR Rating Instance Id 1684 v13 [Master VIVA v9, Sub-VIVA 2.4]",
+      "test": "AvNG_24L35-740_MSU_EW2",
+      "watts": 13.7,
+      "planes": 144,
+      "verticalCount": 73,
+      "symmetry": 3,
+      "multiplier": 1.63,
+      "lampLumens": 1630.0,
+      "outputRatioPct": 100.0,
+      "integratedLm": 1630.02,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "Thorn",
+    "family": "Avenue",
+    "optic": "EWC",
+    "id": "AVENUE_12_350_722_EWC_GL_CL2",
+    "url": "https://www.thornlighting.com/PDB/resources/LiTech/LDTzip/TL_Avenue.zip",
+    "member": "MSU-MLE/GL (Glass)/AVENUE_12_350_722_EWC_GL_CL2.ldt",
+    "cache": "TL_Avenue.zip",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "68fedc5be0cc48fe032a73e8e7648d7bc9ab2c90baa5a05f9089eb898fd8cb40",
+    "metadata": {
+      "format": "LDT",
+      "name": "AVENUE 12 350 722 EWC GL CL2 § LUMIR Rating Instance Id 1684 v13 [Master VIVA v9, Sub-VIVA 2.4]",
+      "test": "AvNG_24L35-740_MSU_EWSC",
+      "watts": 13.7,
+      "planes": 144,
+      "verticalCount": 73,
+      "symmetry": 3,
+      "multiplier": 1.65,
+      "lampLumens": 1650.0,
+      "outputRatioPct": 100.0,
+      "integratedLm": 1650.067,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "Thorn",
+    "family": "Avenue",
+    "optic": "EWR",
+    "id": "AVENUE_12_350_722_EWR_GL_CL2",
+    "url": "https://www.thornlighting.com/PDB/resources/LiTech/LDTzip/TL_Avenue.zip",
+    "member": "MSU-MLE/GL (Glass)/AVENUE_12_350_722_EWR_GL_CL2.ldt",
+    "cache": "TL_Avenue.zip",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "9610ae2934e9795aea05b09f62d38746f748f2da68f7ddce7f66e04fc6e5d014",
+    "metadata": {
+      "format": "LDT",
+      "name": "AVENUE 12 350 722 EWR GL CL2 § LUMIR Rating Instance Id 1684 v13 [Master VIVA v9, Sub-VIVA 2.4]",
+      "test": "AvNG_24L35-740_MSU_EWR",
+      "watts": 13.7,
+      "planes": 144,
+      "verticalCount": 73,
+      "symmetry": 3,
+      "multiplier": 1.65,
+      "lampLumens": 1650.0,
+      "outputRatioPct": 100.0,
+      "integratedLm": 1650.036,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "Thorn",
+    "family": "Avenue",
+    "optic": "EWS",
+    "id": "AVENUE_12_350_722_EWS_GL_CL2",
+    "url": "https://www.thornlighting.com/PDB/resources/LiTech/LDTzip/TL_Avenue.zip",
+    "member": "MSU-MLE/GL (Glass)/AVENUE_12_350_722_EWS_GL_CL2.ldt",
+    "cache": "TL_Avenue.zip",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "2188fed32077fa1d7fadab0d063623cb5b566ab35f2fd474925230e6cc3721ae",
+    "metadata": {
+      "format": "LDT",
+      "name": "AVENUE 12 350 722 EWS GL CL2 § LUMIR Rating Instance Id 1684 v13 [Master VIVA v9, Sub-VIVA 2.4]",
+      "test": "AvNG_24L35-740_MSU_EWS",
+      "watts": 13.7,
+      "planes": 144,
+      "verticalCount": 73,
+      "symmetry": 3,
+      "multiplier": 1.61,
+      "lampLumens": 1610.0,
+      "outputRatioPct": 100.0,
+      "integratedLm": 1610.067,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "Thorn",
+    "family": "Avenue",
+    "optic": "NR",
+    "id": "AVENUE_12_350_722_NR_GL_CL2",
+    "url": "https://www.thornlighting.com/PDB/resources/LiTech/LDTzip/TL_Avenue.zip",
+    "member": "MSU-MLE/GL (Glass)/AVENUE_12_350_722_NR_GL_CL2.ldt",
+    "cache": "TL_Avenue.zip",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "31982465bcc63befae366f2039f364b1c9441e14785b4773899e213256c8a641",
+    "metadata": {
+      "format": "LDT",
+      "name": "AVENUE 12 350 722 NR GL CL2 § LUMIR Rating Instance Id 1684 v13 [Master VIVA v9, Sub-VIVA 2.4]",
+      "test": "AvNG_24L35-722_MSU_NR2",
+      "watts": 13.7,
+      "planes": 144,
+      "verticalCount": 73,
+      "symmetry": 3,
+      "multiplier": 1.57,
+      "lampLumens": 1570.0,
+      "outputRatioPct": 100.0,
+      "integratedLm": 1570.052,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "Thorn",
+    "family": "Avenue",
+    "optic": "RC",
+    "id": "AVENUE_12_350_722_RC_GL_CL2",
+    "url": "https://www.thornlighting.com/PDB/resources/LiTech/LDTzip/TL_Avenue.zip",
+    "member": "MSU-MLE/GL (Glass)/AVENUE_12_350_722_RC_GL_CL2.ldt",
+    "cache": "TL_Avenue.zip",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "4f48c1ee80a1ad1f82d86579dd5a0c3435c39f719c8036d38397bc6b962f41ab",
+    "metadata": {
+      "format": "LDT",
+      "name": "AVENUE 12 350 722 RC GL CL2 § LUMIR Rating Instance Id 1684 v13 [Master VIVA v9, Sub-VIVA 2.4]",
+      "test": "AvNG_24L35-740_MSU_RC",
+      "watts": 13.7,
+      "planes": 144,
+      "verticalCount": 73,
+      "symmetry": 3,
+      "multiplier": 1.68,
+      "lampLumens": 1680.0,
+      "outputRatioPct": 100.0,
+      "integratedLm": 1680.096,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "Thorn",
+    "family": "Avenue",
+    "optic": "SC",
+    "id": "AVENUE_12_350_722_SC_GL_CL2",
+    "url": "https://www.thornlighting.com/PDB/resources/LiTech/LDTzip/TL_Avenue.zip",
+    "member": "MSU-MLE/GL (Glass)/AVENUE_12_350_722_SC_GL_CL2.ldt",
+    "cache": "TL_Avenue.zip",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "db3b49a4753a3430317aae19162390302d3cbcfb6ecde5713b1a6e27c72d951b",
+    "metadata": {
+      "format": "LDT",
+      "name": "AVENUE 12 350 722 SC GL CL2 § LUMIR Rating Instance Id 1684 v13 [Master VIVA v9, Sub-VIVA 2.4]",
+      "test": "AvNG_24L35-740_MSU_SC",
+      "watts": 13.7,
+      "planes": 144,
+      "verticalCount": 73,
+      "symmetry": 3,
+      "multiplier": 1.68,
+      "lampLumens": 1680.0,
+      "outputRatioPct": 100.0,
+      "integratedLm": 1680.088,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "Thorn",
+    "family": "Avenue",
+    "optic": "SES",
+    "id": "AVENUE_12_350_722_SES_GL_CL2",
+    "url": "https://www.thornlighting.com/PDB/resources/LiTech/LDTzip/TL_Avenue.zip",
+    "member": "MSU-MLE/GL (Glass)/AVENUE_12_350_722_SES_GL_CL2.ldt",
+    "cache": "TL_Avenue.zip",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "823c169b723e3ca48161b97c75908415889ea7318fac47e0e240f2bf93b1b5f8",
+    "metadata": {
+      "format": "LDT",
+      "name": "AVENUE 12 350 722 SES GL CL2 § LUMIR Rating Instance Id 1684 v13 [Master VIVA v9, Sub-VIVA 2.4]",
+      "test": "AvNG_24L35-722_MSU_SES",
+      "watts": 13.7,
+      "planes": 144,
+      "verticalCount": 73,
+      "symmetry": 3,
+      "multiplier": 1.57,
+      "lampLumens": 1570.0,
+      "outputRatioPct": 100.0,
+      "integratedLm": 1570.04,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "Thorn",
+    "family": "Avenue",
+    "optic": "WR",
+    "id": "AVENUE_12_350_722_WR_GL_CL2",
+    "url": "https://www.thornlighting.com/PDB/resources/LiTech/LDTzip/TL_Avenue.zip",
+    "member": "MSU-MLE/GL (Glass)/AVENUE_12_350_722_WR_GL_CL2.ldt",
+    "cache": "TL_Avenue.zip",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "bdc72bbb9ad1ecfd5a363c178b4f7df725fa4c408748a064ab5dea3681ae3e90",
+    "metadata": {
+      "format": "LDT",
+      "name": "AVENUE 12 350 722 WR GL CL2 § LUMIR Rating Instance Id 1684 v13 [Master VIVA v9, Sub-VIVA 2.4]",
+      "test": "AvNG_24L35-740_MSU_WR",
+      "watts": 13.7,
+      "planes": 144,
+      "verticalCount": 73,
+      "symmetry": 3,
+      "multiplier": 1.66,
+      "lampLumens": 1660.0,
+      "outputRatioPct": 100.0,
+      "integratedLm": 1660.065,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "Thorn",
+    "family": "Avenue",
+    "optic": "WSC",
+    "id": "AVENUE_12_350_722_WSC_GL_CL2",
+    "url": "https://www.thornlighting.com/PDB/resources/LiTech/LDTzip/TL_Avenue.zip",
+    "member": "MSU-MLE/GL (Glass)/AVENUE_12_350_722_WSC_GL_CL2.ldt",
+    "cache": "TL_Avenue.zip",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "b576e4026557f038bb89de159879ffb265e9615a2dda9039dcf0a8a0a1e76952",
+    "metadata": {
+      "format": "LDT",
+      "name": "AVENUE 12 350 722 WSC GL CL2 § LUMIR Rating Instance Id 1684 v13 [Master VIVA v9, Sub-VIVA 2.4]",
+      "test": "AvNG_24L35-722_MSU_WSC",
+      "watts": 13.7,
+      "planes": 144,
+      "verticalCount": 73,
+      "symmetry": 3,
+      "multiplier": 1.63,
+      "lampLumens": 1630.0,
+      "outputRatioPct": 100.0,
+      "integratedLm": 1630.025,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "Thorn",
+    "family": "Avenue",
+    "optic": "WS",
+    "id": "AVENUE_12_350_722_WS_GL_CL2",
+    "url": "https://www.thornlighting.com/PDB/resources/LiTech/LDTzip/TL_Avenue.zip",
+    "member": "MSU-MLE/GL (Glass)/AVENUE_12_350_722_WS_GL_CL2.ldt",
+    "cache": "TL_Avenue.zip",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "4f76db56bd29e9f6535dd298809ccbcb5cf053130c766bdaf9c0257435dd2b3e",
+    "metadata": {
+      "format": "LDT",
+      "name": "AVENUE 12 350 722 WS GL CL2 § LUMIR Rating Instance Id 1684 v13 [Master VIVA v9, Sub-VIVA 2.4]",
+      "test": "AvNG_24L35-740_MSU_WS2",
+      "watts": 13.7,
+      "planes": 144,
+      "verticalCount": 73,
+      "symmetry": 3,
+      "multiplier": 1.64,
+      "lampLumens": 1640.0,
+      "outputRatioPct": 100.0,
+      "integratedLm": 1640.041,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "Thorn",
+    "family": "Avenue",
+    "optic": "CST",
+    "id": "AVENUE_18_1050_722_CST_GL_CL2",
+    "url": "https://www.thornlighting.com/PDB/resources/LiTech/LDTzip/TL_Avenue.zip",
+    "member": "MSU-MLE/GL (Glass)/AVENUE_18_1050_722_CST_GL_CL2.ldt",
+    "cache": "TL_Avenue.zip",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "d6b1550cbe9bb591052fba36fabc46f9f5deb313358ec95ba4a24964769f4211",
+    "metadata": {
+      "format": "LDT",
+      "name": "AVENUE 18 1050 722 CST GL CL2 § LUMIR Rating Instance Id 1684 v13 [Master VIVA v9, Sub-VIVA 2.4]",
+      "test": "AvNG_18L35-740_CST_MLE-GL",
+      "watts": 59.7,
+      "planes": 144,
+      "verticalCount": 73,
+      "symmetry": 3,
+      "multiplier": 6.42,
+      "lampLumens": 6420.0,
+      "outputRatioPct": 100.0,
+      "integratedLm": 6420.323,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "Thorn",
+    "family": "Avenue",
+    "optic": "RSC",
+    "id": "AVENUE_18_1050_722_RSC_GL_CL2",
+    "url": "https://www.thornlighting.com/PDB/resources/LiTech/LDTzip/TL_Avenue.zip",
+    "member": "MSU-MLE/GL (Glass)/AVENUE_18_1050_722_RSC_GL_CL2.ldt",
+    "cache": "TL_Avenue.zip",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "154673139e568faa0c26a7f6b8c8a4c9b3412a4757ab607bbc138aada41c42c1",
+    "metadata": {
+      "format": "LDT",
+      "name": "AVENUE 18 1050 722 RSC GL CL2 § LUMIR Rating Instance Id 1684 v13 [Master VIVA v9, Sub-VIVA 2.4]",
+      "test": "AvNG_18L35-740_RSC_MLE-GLB",
+      "watts": 59.7,
+      "planes": 144,
+      "verticalCount": 73,
+      "symmetry": 4,
+      "multiplier": 6.48,
+      "lampLumens": 6480.0,
+      "outputRatioPct": 100.0,
+      "integratedLm": 6479.975,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "Thorn",
+    "family": "Avenue",
+    "optic": "RS",
+    "id": "AVENUE_18_1050_722_RS_GL_CL2",
+    "url": "https://www.thornlighting.com/PDB/resources/LiTech/LDTzip/TL_Avenue.zip",
+    "member": "MSU-MLE/GL (Glass)/AVENUE_18_1050_722_RS_GL_CL2.ldt",
+    "cache": "TL_Avenue.zip",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "9fcfd0ebeed1ac99e8c1f421e5a64801a677d526bc6eea590958765d804269ab",
+    "metadata": {
+      "format": "LDT",
+      "name": "AVENUE 18 1050 722 RS GL CL2 § LUMIR Rating Instance Id 1684 v13 [Master VIVA v9, Sub-VIVA 2.4]",
+      "test": "AvNG_18L35-740_RS_MLE-GL",
+      "watts": 59.7,
+      "planes": 144,
+      "verticalCount": 73,
+      "symmetry": 4,
+      "multiplier": 5.73,
+      "lampLumens": 5730.0,
+      "outputRatioPct": 100.0,
+      "integratedLm": 5729.933,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "Thorn",
+    "family": "Avenue",
+    "optic": "WST",
+    "id": "AVENUE_18_1050_722_WST_GL_CL2",
+    "url": "https://www.thornlighting.com/PDB/resources/LiTech/LDTzip/TL_Avenue.zip",
+    "member": "MSU-MLE/GL (Glass)/AVENUE_18_1050_722_WST_GL_CL2.ldt",
+    "cache": "TL_Avenue.zip",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "b3d9dc90f602a796b0be28cab04812fe85eaa0ec3955a1a1050075feb8e54295",
+    "metadata": {
+      "format": "LDT",
+      "name": "AVENUE 18 1050 722 WST GL CL2 § LUMIR Rating Instance Id 1684 v13 [Master VIVA v9, Sub-VIVA 2.4]",
+      "test": "AvNG_18L35-740_WST_MLE-GL",
+      "watts": 59.7,
+      "planes": 144,
+      "verticalCount": 73,
+      "symmetry": 3,
+      "multiplier": 6.23,
+      "lampLumens": 6230.0,
+      "outputRatioPct": 100.0,
+      "integratedLm": 6230.24,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "Thorn",
+    "family": "PlurioD",
+    "optic": "RS",
+    "id": "TL_PLD18L105RS722",
+    "url": "https://www.thornlighting.com/PDB/resources/LiTech/LDTzip/TL_PlurioD.zip",
+    "member": "TL_PlurioD/CCT/722/RS/TL_PLD18L105RS722.ldt",
+    "cache": "TL_PlurioD.zip",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "5ee8ecf2082b5c8f8f89770da8ddd314d83c7b6fb9a6afc78c8966f31a4b78fa",
+    "metadata": {
+      "format": "LDT",
+      "name": "Plurio Direct - 18 x Warm White 2200K LED CRI70 1050mA Gen3.7 - RS Optic",
+      "test": "PLD18L105RS722G37",
+      "watts": 59.6,
+      "planes": 144,
+      "verticalCount": 72,
+      "symmetry": 0,
+      "multiplier": 5.471,
+      "lampLumens": 5471.0,
+      "outputRatioPct": 100.0,
+      "integratedLm": 5470.057,
+      "verticalSpanDeg": [
+        1.25,
+        178.75
+      ]
+    }
+  },
+  {
+    "manufacturer": "Thorn",
+    "family": "PlurioD",
+    "optic": "WST",
+    "id": "TL_PLD18L105WST722",
+    "url": "https://www.thornlighting.com/PDB/resources/LiTech/LDTzip/TL_PlurioD.zip",
+    "member": "TL_PlurioD/CCT/722/WST/TL_PLD18L105WST722.ldt",
+    "cache": "TL_PlurioD.zip",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "b4f183457a79778878c22265c60fcfff7f0d22c79974d325f19f8bcf2366012f",
+    "metadata": {
+      "format": "LDT",
+      "name": "Plurio Direct - 18 x Warm White 2200K LED CRI70 1050mA Gen3.7 - WST Optic",
+      "test": "PLD18L105WST722G37",
+      "watts": 59.6,
+      "planes": 144,
+      "verticalCount": 72,
+      "symmetry": 3,
+      "multiplier": 5.122,
+      "lampLumens": 5122.0,
+      "outputRatioPct": 100.0,
+      "integratedLm": 5121.245,
+      "verticalSpanDeg": [
+        1.25,
+        178.75
+      ]
+    }
+  },
+  {
+    "manufacturer": "BEGA",
+    "family": "Pole top",
+    "optic": "77165",
+    "id": "77165",
+    "url": "https://bega-cencloud.s3.us-east-2.amazonaws.com/userfiles/files/77165_BEGA_IES.zip",
+    "member": "77165_BEGA_IES/77165.ies",
+    "cache": "bega/77165.zip",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "59c4c1837d6c25e6152cf38dd243e656d8e559a26d5bc7cc77183638756b8eb1",
+    "metadata": {
+      "format": "IES Type C",
+      "name": "77 165 K4",
+      "test": "",
+      "watts": 36.0,
+      "planes": 145,
+      "verticalCount": 73,
+      "multiplier": 1.0,
+      "lampLumens": -1.0,
+      "integratedLm": 3326.366,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "BEGA",
+    "family": "Pole top",
+    "optic": "84102",
+    "id": "84102",
+    "url": "https://bega-cencloud.s3.us-east-2.amazonaws.com/userfiles/files/84102_BEGA_IES.zip",
+    "member": "84102K27_BEGA_IES.IES",
+    "cache": "bega/84102.zip",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "543c8e8f82b01c9c6cb23ff204ff865c73ac47565bb9e2a07cfc6b635a3d7b94",
+    "metadata": {
+      "format": "IES Type C",
+      "name": "84102 K27",
+      "test": "",
+      "watts": 54.0,
+      "planes": 145,
+      "verticalCount": 73,
+      "multiplier": 0.98,
+      "lampLumens": -1.0,
+      "integratedLm": 6264.677,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "BEGA",
+    "family": "Pole top",
+    "optic": "84481",
+    "id": "84481",
+    "url": "https://bega-cencloud.s3.us-east-2.amazonaws.com/userfiles/files/84481_BEGA_IES.zip",
+    "member": "84481K27_BEGA_IES.ies",
+    "cache": "bega/84481.zip",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "7bb9bd71647545d780e6234de03baba8e5bc1c578029261264bb2888bc017a83",
+    "metadata": {
+      "format": "IES Type C",
+      "name": "84481K27",
+      "test": "",
+      "watts": 28.0,
+      "planes": 1,
+      "verticalCount": 73,
+      "multiplier": 0.92,
+      "lampLumens": -1.0,
+      "integratedLm": 3312.611,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "BEGA",
+    "family": "Pole top",
+    "optic": "84482",
+    "id": "84482",
+    "url": "https://bega-cencloud.s3.us-east-2.amazonaws.com/userfiles/files/84482_BEGA_IES.zip",
+    "member": "84482K27_BEGA_IES.ies",
+    "cache": "bega/84482.zip",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "81b4cdeb2f2ba4c428bd5af049d92424f5fd0c0370ce092f967a90fb666f3604",
+    "metadata": {
+      "format": "IES Type C",
+      "name": "84482K27",
+      "test": "",
+      "watts": 28.0,
+      "planes": 145,
+      "verticalCount": 73,
+      "multiplier": 1.0,
+      "lampLumens": -1.0,
+      "integratedLm": 2768.981,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "BEGA",
+    "family": "Pole top",
+    "optic": "85195",
+    "id": "85195",
+    "url": "https://bega-cencloud.s3.us-east-2.amazonaws.com/userfiles/files/85195_BEGA_IES.zip",
+    "member": "85195K27_BEGA_IES.ies",
+    "cache": "bega/85195.zip",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "1ae68239c0e3fc0670bede980e52618f0b5046df537f36c81fa3fc2cc6ac5507",
+    "metadata": {
+      "format": "IES Type C",
+      "name": "85195 K27",
+      "test": "",
+      "watts": 44.0,
+      "planes": 1,
+      "verticalCount": 73,
+      "multiplier": 0.939,
+      "lampLumens": -1.0,
+      "integratedLm": 3374.307,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "BEGA",
+    "family": "Pole top",
+    "optic": "85198",
+    "id": "85198",
+    "url": "https://bega-cencloud.s3.us-east-2.amazonaws.com/userfiles/files/85198_BEGA_IES.zip",
+    "member": "85198K27_BEGA_IES.ies",
+    "cache": "bega/85198.zip",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "ebfb5a88f53c9d0feb04858cb514338e0bfcbd6cc1b12a0dc470acf7f3723d73",
+    "metadata": {
+      "format": "IES Type C",
+      "name": "85198 K27",
+      "test": "",
+      "watts": 44.0,
+      "planes": 145,
+      "verticalCount": 73,
+      "multiplier": 1.0,
+      "lampLumens": -1.0,
+      "integratedLm": 3366.954,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "iGuzzini",
+    "family": "Pole optics",
+    "optic": "918d",
+    "id": "918d_l83o",
+    "url": "https://www.iguzzini.com/globalassets/shared-product-media/9/1/8/918d_l83o.ies",
+    "member": "",
+    "cache": "ig/918d_l83o.ies",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "607f7146402df5119ff3defa013afe00f8a1f5f9c28f8269f974f004ab40eb2a",
+    "metadata": {
+      "format": "IES Type C",
+      "name": "Billboard: Pole system – STW optics – Neutral White – Midnight preset / ZHAGA up/down – CRI70",
+      "test": "SG420000.RV0",
+      "watts": 40.4,
+      "planes": 73,
+      "verticalCount": 181,
+      "multiplier": 1.0,
+      "lampLumens": -1.0,
+      "integratedLm": 6279.935,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "iGuzzini",
+    "family": "Pole optics",
+    "optic": "bs81",
+    "id": "bs81_1780",
+    "url": "https://www.iguzzini.com/globalassets/shared-product-media/b/s/8/bs81_1780.ies",
+    "member": "",
+    "cache": "ig/bs81_1780.ies",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "54e957ba8a9f226d668cbcb0edaca77dfbb0b06008d29613aab956ca72a939ea",
+    "metadata": {
+      "format": "IES Type C",
+      "name": "Street: Optical assembly with electromagnetic control gear Bi-Power 100W/150W HST-CE - H.P. sodium vapour lamp HST 150W E40 2000 K",
+      "test": "BG85NEW1.780",
+      "watts": 177.0,
+      "planes": 37,
+      "verticalCount": 181,
+      "multiplier": 1.0,
+      "lampLumens": 18000.0,
+      "integratedLm": 13205.115,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "iGuzzini",
+    "family": "Pole optics",
+    "optic": "e821",
+    "id": "e821_c36r",
+    "url": "https://www.iguzzini.com/globalassets/shared-product-media/e/8/2/e821_c36r.ies",
+    "member": "",
+    "cache": "ig/e821_c36r.ies",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "fd7136cadf63aa85c669de94980f42081a488a832b9a29657ca444aa1032eb6f",
+    "metadata": {
+      "format": "IES Type C",
+      "name": "Twilight: Pole-mounted system street optic. - 31W 2630lm - 3000K",
+      "test": "E8200000.RV2",
+      "watts": 31.0,
+      "planes": 73,
+      "verticalCount": 181,
+      "multiplier": 1.0,
+      "lampLumens": -1.0,
+      "integratedLm": 2629.992,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "iGuzzini",
+    "family": "Pole optics",
+    "optic": "eq23",
+    "id": "eq23_c39l",
+    "url": "https://www.iguzzini.com/globalassets/shared-product-media/e/q/2/eq23_c39l.ies",
+    "member": "",
+    "cache": "ig/eq23_c39l.ies",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "b7449f2b76644421003aa5a8035d58a09b943267cfc9aa5e3737148b8298053e",
+    "metadata": {
+      "format": "IES Type C",
+      "name": "Street: Pole-mounted system – ST1 optic - Warm White - ø46-60-76mm - 37.9W 5730lm - 3000K",
+      "test": "EQ330000.RV0",
+      "watts": 37.9,
+      "planes": 73,
+      "verticalCount": 181,
+      "multiplier": 1.0,
+      "lampLumens": -1.0,
+      "integratedLm": 5729.864,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "iGuzzini",
+    "family": "Pole optics",
+    "optic": "eq32",
+    "id": "eq32_c51l",
+    "url": "https://www.iguzzini.com/globalassets/shared-product-media/e/q/3/eq32_c51l.ies",
+    "member": "",
+    "cache": "ig/eq32_c51l.ies",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "1de5b472dd637e891800a57089f64486cfb3ec25502db4254985d44a8daec962",
+    "metadata": {
+      "format": "IES Type C",
+      "name": "Street: Pole-mounted system – ST1 optic - Neutral White - ø46-60-76mm - 27.1W 4520lm - 4000K",
+      "test": "EQ330000.RV0",
+      "watts": 27.1,
+      "planes": 73,
+      "verticalCount": 181,
+      "multiplier": 1.0,
+      "lampLumens": -1.0,
+      "integratedLm": 4519.892,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "iGuzzini",
+    "family": "Pole optics",
+    "optic": "eq60",
+    "id": "eq60_c23n",
+    "url": "https://www.iguzzini.com/globalassets/shared-product-media/e/q/6/eq60_c23n.ies",
+    "member": "",
+    "cache": "ig/eq60_c23n.ies",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "2e74729ff7f9491b153be03971ff7c2a135830faa2bd907d647a0ff8cc62b618",
+    "metadata": {
+      "format": "IES Type C",
+      "name": "Street: Pole-mounted system – A60 optic - Neutral White - ø46-60-76mm - 87.6W 13270lm - 4000K",
+      "test": "EQ590000.RV0",
+      "watts": 87.6,
+      "planes": 73,
+      "verticalCount": 181,
+      "multiplier": 1.0,
+      "lampLumens": -1.0,
+      "integratedLm": 13270.044,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "iGuzzini",
+    "family": "Pole optics",
+    "optic": "ew23",
+    "id": "ew23_x431_c37q",
+    "url": "https://www.iguzzini.com/globalassets/shared-product-media/e/w/2/ew23_x431_c37q.ies",
+    "member": "",
+    "cache": "ig/ew23_x431_c37q.ies",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "ef8188de2062bdb27f6096f3a3a0c1b5a64d2bfb5ec34c363c7de81cd95bdc99",
+    "metadata": {
+      "format": "IES Type C",
+      "name": "Street: Pole-mounted system – ST1 optic - Neutral White - ø46-60-76mm - 14.8W 2410lm - 4000K - Adapter required for installation on pole - To be ordered together with optic assembly - from Ø42 to Ø60mm",
+      "test": "EQ190000.RV0",
+      "watts": 14.8,
+      "planes": 73,
+      "verticalCount": 181,
+      "multiplier": 1.0,
+      "lampLumens": -1.0,
+      "integratedLm": 2409.941,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "iGuzzini",
+    "family": "Pole optics",
+    "optic": "n402",
+    "id": "n402_d34r",
+    "url": "https://www.iguzzini.com/globalassets/shared-product-media/n/4/0/n402_d34r.ies",
+    "member": "",
+    "cache": "ig/n402_d34r.ies",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "45a5b70c185b9064c7f8c9a20b41df76763ed47a5508f70f89986eeed6f60313",
+    "metadata": {
+      "format": "IES Type C",
+      "name": "Street: Pole-mounted system - ST1 optic - Warm White - integrated DALI - Ø 42-76mm - 31.8W 3870lm - 2200K",
+      "test": "21330000.RV0",
+      "watts": 31.8,
+      "planes": 73,
+      "verticalCount": 181,
+      "multiplier": 1.0,
+      "lampLumens": -1.0,
+      "integratedLm": 3869.903,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "iGuzzini",
+    "family": "Pole optics",
+    "optic": "n410",
+    "id": "n410_d42r",
+    "url": "https://www.iguzzini.com/globalassets/shared-product-media/n/4/1/n410_d42r.ies",
+    "member": "",
+    "cache": "ig/n410_d42r.ies",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "2f22b1616f26999c29ff9e418cfd730c4bb7d1aec6be97fee56a1b5ebe396396",
+    "metadata": {
+      "format": "IES Type C",
+      "name": "Street: Pole-mounted system - ST1.5 optic - Neutral White - integrated DALI - Ø 42-76mm - 29.7W 4310lm - 4000K",
+      "test": "N4100000.RV0",
+      "watts": 29.7,
+      "planes": 73,
+      "verticalCount": 181,
+      "multiplier": 1.0,
+      "lampLumens": -1.0,
+      "integratedLm": 4309.953,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "iGuzzini",
+    "family": "Pole optics",
+    "optic": "s753",
+    "id": "s753_e79v",
+    "url": "https://www.iguzzini.com/globalassets/shared-product-media/s/7/5/s753_e79v.ies",
+    "member": "",
+    "cache": "ig/s753_e79v.ies",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "b2344268d4e732e534042e8e367b62f3c04f9ba042f3eb6fc6b324379d11c425",
+    "metadata": {
+      "format": "IES Type C",
+      "name": "Street: Pole-mounted system - STZl optic - Neutral White - Ø 46-76mm - 66.6W 9870lm - 5700K",
+      "test": "S7510000.RV0",
+      "watts": 66.6,
+      "planes": 73,
+      "verticalCount": 181,
+      "multiplier": 1.0,
+      "lampLumens": -1.0,
+      "integratedLm": 9869.889,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "iGuzzini",
+    "family": "Pole optics",
+    "optic": "s768",
+    "id": "s768_e94v",
+    "url": "https://www.iguzzini.com/globalassets/shared-product-media/s/7/6/s768_e94v.ies",
+    "member": "",
+    "cache": "ig/s768_e94v.ies",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "9a80418a369c556a7f04aa4c135f81c5d68e6c2ea8f88b8b609b9d1c357b8769",
+    "metadata": {
+      "format": "IES Type C",
+      "name": "Street: Pole-mounted system - STZR optic - Neutral White - Ø 46-76mm - Zhaga Up - 126W 19830lm - 4000K",
+      "test": "S7640000.RV0",
+      "watts": 126.0,
+      "planes": 73,
+      "verticalCount": 181,
+      "multiplier": 1.0,
+      "lampLumens": -1.0,
+      "integratedLm": 19829.765,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  },
+  {
+    "manufacturer": "iGuzzini",
+    "family": "Pole optics",
+    "optic": "uh43",
+    "id": "uh43_e83h",
+    "url": "https://www.iguzzini.com/globalassets/shared-product-media/u/h/4/uh43_e83h.ies",
+    "member": "",
+    "cache": "ig/uh43_e83h.ies",
+    "acquired": "2026-12-18",
+    "redistribution": "Unconfirmed. Original file excluded.",
+    "sha256": "125e01cf031939fc06ac6dca7703348dd5bce1a0f912355fc0ac90cc57138f07",
+    "metadata": {
+      "format": "IES Type C",
+      "name": "Street: Pole-mounted system – ST1.5 optic - Warm White - ø46-60-76mm - 49.5W 6760lm - 3000K",
+      "test": "UH440000.RV0",
+      "watts": 49.5,
+      "planes": 73,
+      "verticalCount": 181,
+      "multiplier": 1.0,
+      "lampLumens": -1.0,
+      "integratedLm": 6759.925,
+      "verticalSpanDeg": [
+        0.0,
+        180.0
+      ]
+    }
+  }
+]

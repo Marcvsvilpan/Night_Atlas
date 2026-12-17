@@ -1,3 +1,4 @@
+import { directionEnu } from './scene-geometry.js';
 import { MESSIER_TARGETS } from './messier-catalogue.js';
 import { effectiveDim } from './lamp-output.js';
 import { Equator, Observer, Horizon, Spherical, VectorFromSphere, RotateVector, Rotation_EQJ_EQD, SphereFromVector } from '../vendor/astronomy-engine.js';
@@ -45,22 +46,24 @@ export function targetDirection(result, target) {
   return { altitudeDeg: hz.altitude, azimuthDeg: hz.azimuth, airmass: airmass(hz.altitude), moonSeparationDeg: Math.acos(Math.max(-1, Math.min(1, cos))) / rad };
 }
 
+// Preserve the original flat projection and multiplication order for replay.
+const rad = Math.PI / 180;
+export const legacySkyPosition = (item, site, height) => [(((item.lon - site.longitudeDeg + 540) % 360) - 180) * 111195 * Math.cos(site.latitudeDeg * rad), (item.lat - site.latitudeDeg) * 111195, height];
+
 // Direct upward point sources at ground level; homogeneous 8 km slab at 555 nm.
 // Logarithmic Gauss quadrature along the target sightline. No surface transport.
 export function directionalGlow(fixtures, site, altitudeDeg, azimuthDeg, { dim = 1, opticalDepth = .05, subdivisions = 256 } = {}) {
   if (![site.latitudeDeg, site.longitudeDeg, altitudeDeg, azimuthDeg, dim, opticalDepth].every(Number.isFinite) || Math.abs(site.latitudeDeg) > 90 || Math.abs(site.longitudeDeg) > 180 || altitudeDeg > 90 || dim < 0 || dim > 1 || opticalDepth < 0 || opticalDepth > .3 || !Number.isInteger(subdivisions) || subdivisions < 16) throw new Error('Invalid sky model inputs');
   if (altitudeDeg < 10) return { radianceWm2sr: null, reason: 'The target is below the 10° altitude limit of the sky model.' };
-  const rad = Math.PI / 180, el = altitudeDeg * rad, az = azimuthDeg * rad;
-  const view = [Math.cos(el) * Math.sin(az), Math.cos(el) * Math.cos(az), Math.sin(el)];
+  const view = directionEnu(azimuthDeg, altitudeDeg);
   const beta = opticalDepth / 8000, step = Math.log1p(8000 / view[2]) / subdivisions;
   let radianceWm2sr = 0;
   for (const f of fixtures) {
     if (![f.lon, f.lat, f.wattage, f.efficacyLmW, f.ufr].every(Number.isFinite) || f.wattage < 0 || f.efficacyLmW < 0 || f.ufr < 0 || f.ufr > 1) throw new Error('Invalid fixture inputs');
     const output = effectiveDim(f, dim);
     if (output === 0 || f.wattage * f.efficacyLmW === 0) continue;
-    const x = (((f.lon - site.longitudeDeg + 540) % 360) - 180) * 111195 * Math.cos(site.latitudeDeg * rad), y = (f.lat - site.latitudeDeg) * 111195;
     const intensity = f.wattage * f.efficacyLmW * f.ufr * output / (2 * Math.PI * 683);
-    radianceWm2sr += scatter(view, beta, step, subdivisions, [x, y, 0], () => intensity);
+    radianceWm2sr += scatter(view, beta, step, subdivisions, legacySkyPosition(f, site, 0), () => intensity);
   }
   return { radianceWm2sr, reason: fixtures.length ? null : 'Place lamps to estimate their contribution to sky radiance.' };
 }

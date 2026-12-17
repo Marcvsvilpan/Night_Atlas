@@ -5,7 +5,7 @@ import { GEOMETRY_VERSION, targetObstruction, toEnu } from './scene-geometry.js'
 import { visualTargets } from './visual-targets.js';
 import { validateTelescope } from './telescope.js';
 import { surfaceGlow, validateSurfaces, MOUNTED_SKY } from './surface-sky.js';
-import { effectiveDim } from './lamp-output.js';
+import { emittedLumens } from './lamp-output.js';
 import { METRES_PER_DEGREE_LAT, metresPerDegreeLon } from './atlas-utils.js';
 import { directionalGlow, observingGeometry, planningScore, TARGETS } from './observing-model.js';
 import { directHorizontalLuxAt, resolvePhotometry, SYNTHETIC_DOWN_EXPONENT } from './ground-photometry.js';
@@ -52,29 +52,35 @@ export function compareInstallation(installation, site, target, opticalDepth) {
     pathsWm2sr: Object.fromEntries(Object.keys(paths[0]).map(k => [k, difference(paths[0][k], paths[1][k])])),
     skyWm2sr: difference(...sky), skyReasons: reasons, targetDirection: target ? { altitudeDeg: target.altitudeDeg, azimuthDeg: target.azimuthDeg } : null };
 }
+function groundIlluminance(fixtures, dim, receiver, geometry, mounted) {
+  if (!receiver || !fixtures.length) return null;
+  const groundPoint = f => toEnu(f.lon, f.lat, geometry.frame.originHeightM, geometry.frame);
+  const anchor = mounted ? groundPoint(receiver) : null;
+  const receiverHeightM = mounted ? receiver.z_ground ?? 0 : 0;
+  let lux = 0;
+  for (const fixture of fixtures) {
+    const f = resolvePhotometry(fixture);
+    const downwardLm = emittedLumens(f, dim) * (1 - f.ufr);
+    if (!downwardLm) continue;
+    const point = mounted ? groundPoint(f) : null;
+    const east = mounted ? point[0]-anchor[0] : (((f.lon - receiver.lon + 540) % 360) - 180) * metresPerDegreeLon(receiver.lat);
+    const north = mounted ? point[1]-anchor[1] : (f.lat - receiver.lat) * METRES_PER_DEGREE_LAT;
+    const radiusM = Math.hypot(east, north);
+    const lampHeightM = (mounted ? f.z_ground ?? 0 : 0) + f.heightM;
+    if (radiusM === 0 && lampHeightM === receiverHeightM) return null;
+    lux += directHorizontalLuxAt({radiusM, lampHeightM, receiverHeightM, downwardLm,
+      exponent:f.downExponent ?? SYNTHETIC_DOWN_EXPONENT});
+  }
+  return lux;
+}
+
 export function sceneResults(scene, site, target, opticalDepth, receiver = scene.fixtures[0]) {
   const { fixtures, dim } = scene;
   const geometry = geometryForScene(scene, site);
   const surfaces = scene.geometry ? geometry.rectangles : scene.surfaces;
   const obstruction = target ? targetObstruction(geometry, site, target.altitudeDeg, target.azimuthDeg) : null;
   const mounted = scene.skyModel === MOUNTED_SKY;
-  const groundPoint = f => toEnu(f.lon, f.lat, geometry.frame.originHeightM, geometry.frame);
-  const anchor = mounted && receiver ? groundPoint(receiver) : null;
-  let lux = 0;
-  if (receiver) for (const fixture of fixtures) {
-    const f = resolvePhotometry(fixture);
-    const point = mounted ? groundPoint(f) : null;
-    const east = mounted ? point[0]-anchor[0] : (((f.lon - receiver.lon + 540) % 360) - 180) * metresPerDegreeLon(receiver.lat);
-    const north = mounted ? point[1]-anchor[1] : (f.lat - receiver.lat) * METRES_PER_DEGREE_LAT;
-    const radiusM = Math.hypot(east, north);
-    const lampHeightM = (mounted ? f.z_ground ?? 0 : 0) + f.heightM;
-    const receiverHeightM = mounted ? receiver.z_ground ?? 0 : 0;
-    const downwardLm = f.wattage * f.efficacyLmW * effectiveDim(f, dim) * (1 - f.ufr);
-    if (!downwardLm) continue;
-    if (radiusM === 0 && lampHeightM === receiverHeightM) { lux = null; break; }
-    lux += directHorizontalLuxAt({radiusM, lampHeightM, receiverHeightM, downwardLm,
-      exponent:f.downExponent ?? SYNTHETIC_DOWN_EXPONENT});
-  }
+  const groundLux = groundIlluminance(fixtures, dim, receiver, geometry, mounted);
   const options = { dim, opticalDepth, transportVersion:scene.skyModel, sceneGeometry: scene.geometry || mounted ? geometry : undefined };
   let glow = { reason: 'Choose a supported UTC date.' };
   if (target) {
@@ -82,7 +88,7 @@ export function sceneResults(scene, site, target, opticalDepth, receiver = scene
       : directionalGlow(fixtures, site, target.altitudeDeg, target.azimuthDeg, options);
   }
   const skyWm2sr = glow.reason ? null : glow.radianceWm2sr;
-  return { obstruction, skyWm2sr, groundLux: receiver && fixtures.length ? lux : null, reason: glow.reason,
+  return { obstruction, skyWm2sr, groundLux, reason: glow.reason,
     pathsWm2sr: glow.paths ?? { direct: skyWm2sr, ground: glow.reason ? null : 0, facade: glow.reason ? null : 0 },
     historicalDirectWm2sr: glow.referenceWm2sr ?? skyWm2sr };
 }

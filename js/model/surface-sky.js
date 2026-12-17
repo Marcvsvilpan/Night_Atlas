@@ -1,14 +1,12 @@
 import { resolvePhotometry, SYNTHETIC_DOWN_EXPONENT } from './ground-photometry.js';
 import { rectanglePatch, skyGeometry, lampInSkyGeometry, geometryForScene } from './scene-geometry-adapters.js';
-import { toEnu, observerPosition, intersectRay, intersectSegment } from './scene-geometry.js';
-import { directionalGlow, scatter } from './observing-model.js';
-import { effectiveDim } from './lamp-output.js';
+import { directionEnu, toEnu, observerPosition, intersectRay, intersectSegment } from './scene-geometry.js';
+import { directionalGlow, legacySkyPosition, scatter } from './observing-model.js';
+import { emittedLumens } from './lamp-output.js';
 
 export const MOUNTED_SKY = 'surface-glow/3-mounted';
-const rad = Math.PI / 180;
 const dot = (a, b) => a[0]*b[0] + a[1]*b[1] + a[2]*b[2];
 const offset = (a, b) => a.map((v, i) => v - b[i]);
-const local = (item, site, height) => [(((item.lon - site.longitudeDeg + 540) % 360) - 180) * 111195 * Math.cos(site.latitudeDeg * rad), (item.lat - site.latitudeDeg) * 111195, height];
 
 export function validateSurfaces(surfaces) {
   if (!Array.isArray(surfaces) || surfaces.length > 32) throw new Error('Expected up to 32 surface rectangles.');
@@ -55,17 +53,16 @@ export function surfaceGlow(fixtures, site, altitudeDeg, azimuthDeg, surfaces, o
   const shared = options.sceneGeometry ? skyGeometry(options.sceneGeometry, site) : null;
   if (shared?.buildings.some(b => b.heightM === null)) return { radianceWm2sr: null, reason: 'Add a height for every building in the scene.' };
   const buildingBlocked = (origin, delta) => shared && intersectSegment(shared, origin, origin.map((v, i) => v + delta[i]));
+  const origin = shared ? observerPosition(options.sceneGeometry, site) : null;
   const patches = surfaces.map(p => {
     const patch = rectanglePatch(p, site);
     if (shared) {
-      const origin = observerPosition(options.sceneGeometry, site);
       const position = toEnu(p.lon, p.lat, 0, options.sceneGeometry.frame);
       patch.center = [position[0] - origin[0], position[1] - origin[1], patch.center[2] - options.sceneGeometry.frame.originHeightM - origin[2]];
     }
     return patch;
   });
-  const el = altitudeDeg*rad, az = azimuthDeg*rad;
-  const view = [Math.cos(el)*Math.sin(az), Math.cos(el)*Math.cos(az), Math.sin(el)];
+  const view = directionEnu(azimuthDeg, altitudeDeg);
   const beta = opticalDepth / 8000;
   const walls = fieldGeometry ? patches : patches.filter(p => p.kind === 'facade');
   // Once the sightline enters an opaque surface, all more distant samples are hidden.
@@ -88,11 +85,11 @@ export function surfaceGlow(fixtures, site, altitudeDeg, azimuthDeg, surfaces, o
   let emittedW = 0, interceptedW = 0, reflectedW = 0;
   for (const fixture of fixtures) {
     const f = resolvePhotometry(fixture);
-    const power = f.wattage * f.efficacyLmW * effectiveDim(f, dim) / 683;
+    const power = emittedLumens(f, dim) / 683;
     if (!power) continue;
     emittedW += power;
     const previousInterceptedW = interceptedW;
-    const lamp = shared ? lampInSkyGeometry(f, site, options.sceneGeometry) : local(f, site, f.heightM);
+    const lamp = shared ? lampInSkyGeometry(f, site, options.sceneGeometry) : legacySkyPosition(f, site, f.heightM);
     const exponent = f.downExponent ?? SYNTHETIC_DOWN_EXPONENT;
     const up = power*f.ufr/(2*Math.PI), down = power*(1-f.ufr)*(exponent+1)/(2*Math.PI);
     if (mounted) {

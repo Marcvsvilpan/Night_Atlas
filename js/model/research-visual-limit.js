@@ -49,8 +49,9 @@ function stellarLimit({ geometry, observing, lampResult }, requireMoonlessNight)
   const lampRadianceWm2sr = hasLampRadiance ? lampResult.skyWm2sr : 0;
   const ratio = 1 + 683 * (lampRadianceWm2sr + regionalRadianceWm2sr) / backgroundCdm2;
   const extinctionMag = 2.5 * Math.LOG10E * tau * (airmass(geometry.target.altitudeDeg) - airmass(90));
-  const magnitude = 6.5 + gain - 1.25 * Math.log10(ratio) - extinctionMag;
-  return { ...base, status: 'hypothetical', magnitude, wavelengthNm: 555, lampRadianceWm2sr, regionalRadianceWm2sr, modeledSkyMagArcsec2: 21.7 - 2.5 * Math.log10(ratio), extinctionMag, equipmentGainMag: gain };
+  const skyPenaltyMag = 2.5 * Math.log10(ratio);
+  const magnitude = 6.5 + gain - skyPenaltyMag / 2 - extinctionMag;
+  return { ...base, status: 'hypothetical', magnitude, wavelengthNm: 555, lampRadianceWm2sr, regionalRadianceWm2sr, modeledSkyMagArcsec2: 21.7 - skyPenaltyMag, extinctionMag, equipmentGainMag: gain };
 }
 
 // A magnitude comparison is a hypothetical point-source criterion, not a

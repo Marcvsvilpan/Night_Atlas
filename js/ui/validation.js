@@ -1,4 +1,4 @@
-// One paired observation per session and quantity. Calibration rows never enter the scores.
+// Average repeats at a station first, then weight sessions equally. Calibration stays separate.
 const fields = ['session_id', 'environment', 'role', 'unit', 'distance_m', 'predicted', 'measured',
   'sigma', 'buildings', 'vegetation', 'surrounding_lighting'];
 const quantities = new Map([['lx', 'Ground illuminance (lx)'], ['mag/arcsec²', 'Sky brightness (mag/arcsec²)']]);
@@ -22,7 +22,7 @@ export function parseValidation(text) {
   if (new Set(header).size !== header.length || fields.slice(0, 7).some(key => !header.includes(key))) {
     throw new Error('Use the column names from the CSV template.');
   }
-  const sessions = new Map(), pairs = new Set(), rows = [];
+  const sessions = new Map(), pairs = new Set(), stations = new Map(), rows = [];
   for (const [index, line] of lines.entries()) {
     if (!line.trim()) continue;
     const fail = message => { throw new Error('Line ' + (index + 2) + '. ' + message); };
@@ -35,12 +35,9 @@ export function parseValidation(text) {
     if (!id || !environments.includes(row.environment)) fail('Enter a session ID and urban or park.');
     if (!['calibration', 'validation'].includes(row.role)) fail('Use calibration or validation.');
     if (!quantities.has(row.unit)) fail('Use lx or mag/arcsec².');
-    const group = row.role + '/' + row.environment;
-    if (sessions.has(id) && sessions.get(id) !== group) fail('Keep each session in one environment and one dataset.');
+    const group = row.environment;
+    if (sessions.has(id) && sessions.get(id) !== group) fail('Keep each session in one environment.');
     sessions.set(id, group);
-    const key = JSON.stringify([id, row.unit]);
-    if (pairs.has(key)) fail('Use one independent summary per session and quantity.');
-    pairs.add(key);
     for (const field of ['distance_m', 'predicted', 'measured', 'sigma']) {
       if (field === 'sigma' && !row.sigma) { row.sigma = null; continue; }
       const value = Number(row[field]);
@@ -50,6 +47,17 @@ export function parseValidation(text) {
       }
       row[field] = value;
     }
+    row.position_id ||= String(row.distance_m);
+    row.repeat ||= '1';
+    const station = JSON.stringify([id, row.unit, row.position_id]);
+    const key = JSON.stringify([station, row.repeat]);
+    if (pairs.has(key)) fail('Duplicate station and repeat. Add position_id for different bearings or repeat for repeated readings.');
+    pairs.add(key);
+    const signature = JSON.stringify([row.role, row.distance_m, row.predicted]);
+    if (stations.has(station) && stations.get(station) !== signature) {
+      fail('Use one role, distance and frozen prediction per station.');
+    }
+    stations.set(station, signature);
     row.error = row.predicted - row.measured;
     rows.push(row);
   }
@@ -60,9 +68,18 @@ export function parseValidation(text) {
 export function compare(rows, unit) {
   return environments.map(environment => {
     const sample = rows.filter(r => r.role === 'validation' && r.unit === unit && r.environment === environment);
-    const n = sample.length;
-    const mean = fn => sample.reduce((sum, r) => sum + fn(r.error) / n, 0);
-    const sorted = sample.map(r => r.error).sort((a, b) => a - b);
+    const sessions = new Map();
+    for (const row of sample) {
+      if (!sessions.has(row.session_id)) sessions.set(row.session_id, new Map());
+      const stations = sessions.get(row.session_id);
+      if (!stations.has(row.position_id)) stations.set(row.position_id, []);
+      stations.get(row.position_id).push(row.error);
+    }
+    const average = xs => xs.reduce((a,b) => a + b / xs.length, 0);
+    const values = Array.from(sessions.values(), stations => Array.from(stations.values(), average));
+    const n = values.length;
+    const mean = fn => average(values.map(group => average(group.map(fn))));
+    const sorted = values.map(average).sort((a,b) => a-b);
     const quantile = p => {
       const i = (n - 1) * p, lo = Math.floor(i);
       return sorted[lo] + (i - lo) * (sorted[Math.ceil(i)] - sorted[lo]);
@@ -142,7 +159,36 @@ function plot(sample, distance, unit) {
   return fig;
 }
 
+function initComparison() {
+  const sample=document.getElementById('path-sample');
+  if (!sample) return;
+  const radius=document.getElementById('path-radius');
+  const chart=document.getElementById('path-plot');
+  function render() {
+    const data=JSON.parse(sample.value)[radius.value];
+    const head=node('div');
+    head.append(node('span','Gap'),node('span','Matched'),node('span','Averaged'));
+    chart.replaceChildren(head);
+    for(const [gap,a,b] of data) {
+      const row=node('div');
+      row.append(node('span',gap+' m'));
+      for(const value of [a,b]) {
+        const cell=node('span',value.toFixed(2)+'%');
+        const bar=node('i');
+        bar.style.width=(100*value/110)+'%';
+        cell.append(bar);
+        row.append(cell);
+      }
+      chart.append(row);
+    }
+    document.getElementById('path-svg').href='research/v1/comparison-'+radius.value+'.svg';
+  }
+  radius.onchange=sample.onchange=render;
+  render();
+}
+
 export function initValidation() {
+  initComparison();
   const get = name => document.getElementById('validation-' + name);
   const input = get('file'), output = get('output'), select = get('unit'), status = get('status');
   const clear = document.getElementById('clear-validation');
@@ -168,8 +214,8 @@ export function initValidation() {
     const details = node('details');
     details.className = 'field-guide';
     details.append(node('summary', 'Paired readings and measurement uncertainty'),
-      table(['Session', 'Environment', 'Distance (m)', 'Predicted', 'Measured', 'Error', 'σ', ...fields.slice(8).map(label)],
-        sample.map(r => [r.session_id, label(r.environment), ...[r.distance_m,r.predicted,r.measured,r.error,r.sigma].map(fmt),
+      table(['Session', 'Station', 'Repeat', 'Environment', 'Distance (m)', 'Predicted', 'Measured', 'Error', 'σ', ...fields.slice(8).map(label)],
+        sample.map(r => [r.session_id, r.position_id, r.repeat, label(r.environment), ...[r.distance_m,r.predicted,r.measured,r.error,r.sigma].map(fmt),
           ...fields.slice(8).map(k => r[k] || '—')]), 'Paired readings'));
     const key = node('p');
     key.className = 'plot-key';
@@ -178,7 +224,7 @@ export function initValidation() {
     results.replaceChildren(node('h3', 'Validation errors (' + unit + ')'),
       table(['Metric', 'Urban', 'Park'], [['Sessions', ...groups.map(g => g.n)],
         ...metrics.map((name, i) => [name, ...groups.map(g => fmt(g.scores?.[i]))])], 'Error statistics'),
-      node('p', 'Error equals predicted minus measured. Bias is the mean error. Quartiles describe the spread of errors.' +
+      node('p', 'Error equals predicted minus measured. Bias is the mean error. Repeats are averaged by station. Sessions receive equal weight. Quartiles describe session biases.' +
         (unit === 'lx' ? '' : ' Positive errors indicate a darker prediction.')),
       key, plots, details);
   }

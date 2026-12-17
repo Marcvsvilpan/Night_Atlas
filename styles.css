@@ -1073,6 +1073,15 @@ button:disabled, .btn:disabled, #observing-panel .btn:disabled { opacity:.55; co
 .maths-index { display: inline-block; min-width: 2ch; margin-right: .75rem; color: var(--text-primary); font-variant-numeric: tabular-nums; font-weight: 600; }
 .maths-contents .maths-index { margin-right: 0; }
 .maths-equation-row { display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; gap: .75rem; scroll-margin-top: 6rem; }
+#view-methods .maths-guide { margin: 0; line-height: 1.55; }
+#view-methods .maths-guide strong { margin-right: .4em; white-space: nowrap; }
+#view-methods details.maths-equation-row { display: block; border-top: 1px solid var(--divider); }
+#view-methods details.maths-equation-row > summary { position: relative; padding: .8rem 1.5rem .3rem 0; }
+#view-methods details.maths-equation-row > summary::after { content: '+'; position: absolute; top: .7rem; right: .15rem; font-size: 1.2rem; }
+#view-methods details.maths-equation-row[open] > summary::after { content: '−'; }
+#view-methods details.maths-equation-row .equation-index { display: block; text-align: center; }
+#view-methods .maths-equation-row:target { border-inline-start: 2px solid currentColor; padding-inline-start: .8rem; }
+#view-methods .maths-start a { text-decoration: underline; text-underline-offset: .15em; }
 #view-methods .maths-equation-row .method-equation { min-width: 0; font-size: 1.15rem; }
 #view-methods math { font-size: 1.15em; }
 .equation-index { color: var(--text-primary); font-size: 1rem; font-variant-numeric: tabular-nums; white-space: nowrap; padding: .5rem; }
@@ -2126,6 +2135,8 @@ a:active, input:active, select:active, textarea:active, .file-action:active {
 /* Shared field workspace and standalone research page. */
 .benchmarks .research-header h1 { font-size:clamp(1.75rem,4vw,2.875rem); letter-spacing:-.03em; line-height:1.14; }
 .benchmarks .research-deck { max-width:67ch; font-size:1.0625rem; }
+.benchmarks .research-byline { margin-block:.75rem 1rem; color:var(--secondary); font-size:.9375rem; }
+.benchmarks .research-byline a { color:var(--ink); text-underline-offset:.18em; }
 .field-work { border-block:1px solid var(--line); padding:1.5rem 0 1rem; }
 .field-work h2, .benchmarks .model-checks h2 { margin-top:0; }
 .field-work p { margin:.625rem 0; font-size:.9375rem; }
@@ -2173,3 +2184,21 @@ a:active, input:active, select:active, textarea:active, .file-action:active {
   #lamp-inspector .predictions dl { margin:8px 0; gap:6px; }
   .validation-table :is(th,td) { padding:.625rem .425rem; }
 }
+
+/* Directional study in both research views. */
+.benchmarks :is(h1,h2,figcaption) { text-wrap:balance; }
+.benchmarks p { text-wrap:pretty; }
+.benchmarks .study-part { padding:1.75rem 0 1.25rem; }
+.benchmarks .study-part + .study-part { border-top:1px solid var(--line); }
+.benchmarks .study-part > h2 { margin-top:0; }
+.benchmarks .path-chart { margin:1.5rem 0; padding-block:1.25rem; border-block:1px solid var(--line); }
+.benchmarks .path-chart figcaption { font-size:1.0625rem; color:var(--ink); font-weight:500; }
+.path-controls { display:flex; flex-wrap:wrap; gap:.625rem 1rem; margin-block:1.25rem; }
+.path-controls label { display:grid; gap:.375rem; font-size:.875rem; color:var(--secondary); min-width:0; }
+.path-controls select { color:var(--ink); background:var(--control); border:1px solid var(--line-strong); min-height:44px; border-radius:8px; padding:6px; font:inherit; max-width:100%; min-width:0; }
+.path-plot { font-variant-numeric:tabular-nums; font-size:.9375rem; }
+.path-plot > div { display:grid; grid-template-columns:3rem 1fr 1fr; gap:clamp(.5rem,3vw,2rem); padding:.375rem 0; }
+.path-plot > div:first-child,.benchmarks .path-chart p { font-size:.875rem; color:var(--secondary); }
+.path-plot i { display:block; height:5px; background:var(--accent); margin-top:4px; }
+.path-plot span:last-child i { background:var(--secondary); }
+.benchmarks .path-chart p { margin:.875rem 0 0; }

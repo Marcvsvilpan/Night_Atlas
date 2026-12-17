@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="760" viewBox="0 0 920 760" font-family="Helvetica,Arial,sans-serif" fill="#192d3d">
+<title>Directional or averaged calibration, 5 m references</title>
+<rect width="100%" height="100%" fill="white"/>
+<text x="32" y="40" text-anchor="start" font-weight="600" font-size="24">Calibration at 5 m · direct horizontal illuminance</text>
+<text x="32" y="69" text-anchor="start" font-weight="400" font-size="16">Mean absolute error as a percentage of mean target lux. Each optical group has equal weight.</text>
+<text x="32" y="102" text-anchor="start" font-weight="400" font-size="16">●  Matched path                     □  Arithmetic mean (dashed)</text>
+<text x="76" y="150" text-anchor="start" font-weight="600" font-size="17">Signify · development (12 groups)</text>
+<path d="M76 372.0h334" stroke="#d4dfe8"/>
+<text x="66" y="377.0" text-anchor="end" font-weight="400" font-size="13">0% </text>
+<path d="M76 340.3333333333333h334" stroke="#d4dfe8"/>
+<text x="66" y="345.3333333333333" text-anchor="end" font-weight="400" font-size="13">20% </text>
+<path d="M76 308.6666666666667h334" stroke="#d4dfe8"/>
+<text x="66" y="313.6666666666667" text-anchor="end" font-weight="400" font-size="13">40% </text>
+<path d="M76 277.0h334" stroke="#d4dfe8"/>
+<text x="66" y="282.0" text-anchor="end" font-weight="400" font-size="13">60% </text>
+<path d="M76 245.33333333333331h334" stroke="#d4dfe8"/>
+<text x="66" y="250.33333333333331" text-anchor="end" font-weight="400" font-size="13">80% </text>
+<path d="M76 213.66666666666666h334" stroke="#d4dfe8"/>
+<text x="66" y="218.66666666666666" text-anchor="end" font-weight="400" font-size="13">100% </text>
+<path d="M76 182.0h334" stroke="#d4dfe8"/>
+<text x="66" y="187.0" text-anchor="end" font-weight="400" font-size="13">120% </text>
+<rect x="72.0" y="243.14" width="8" height="8" stroke="#69727b" stroke-width="2" fill="white"/>
+<rect x="155.5" y="274.09" width="8" height="8" stroke="#69727b" stroke-width="2" fill="white"/>
+<rect x="239.0" y="294.52" width="8" height="8" stroke="#69727b" stroke-width="2" fill="white"/>
+<rect x="322.5" y="309.34" width="8" height="8" stroke="#69727b" stroke-width="2" fill="white"/>
+<rect x="406.0" y="318.92" width="8" height="8" stroke="#69727b" stroke-width="2" fill="white"/>
+<polyline points="76.0,247.14 159.5,278.09 243.0,298.52 326.5,313.34 410.0,322.92" fill="none" stroke="#69727b" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="76.0" y="394" text-anchor="middle" font-weight="400" font-size="14">4</text>
+<circle cx="76.0" cy="293.28" r="4.3" fill="#006999"/>
+<text x="159.5" y="394" text-anchor="middle" font-weight="400" font-size="14">6</text>
+<circle cx="159.5" cy="306.05" r="4.3" fill="#006999"/>
+<text x="243.0" y="394" text-anchor="middle" font-weight="400" font-size="14">8</text>
+<circle cx="243.0" cy="318.53" r="4.3" fill="#006999"/>
+<text x="326.5" y="394" text-anchor="middle" font-weight="400" font-size="14">10</text>
+<circle cx="326.5" cy="328.70" r="4.3" fill="#006999"/>
+<text x="410.0" y="394" text-anchor="middle" font-weight="400" font-size="14">12</text>
+<circle cx="410.0" cy="335.28" r="4.3" fill="#006999"/>
+<polyline points="76.0,293.28 159.5,306.05 243.0,318.53 326.5,328.70 410.0,335.28" fill="none" stroke="#006999" stroke-width="2" />
+<text x="526" y="150" text-anchor="start" font-weight="600" font-size="17">Thorn · development (30 groups)</text>
+<path d="M526 372.0h334" stroke="#d4dfe8"/>
+<text x="516" y="377.0" text-anchor="end" font-weight="400" font-size="13">0% </text>
+<path d="M526 340.3333333333333h334" stroke="#d4dfe8"/>
+<text x="516" y="345.3333333333333" text-anchor="end" font-weight="400" font-size="13">20% </text>
+<path d="M526 308.6666666666667h334" stroke="#d4dfe8"/>
+<text x="516" y="313.6666666666667" text-anchor="end" font-weight="400" font-size="13">40% </text>
+<path d="M526 277.0h334" stroke="#d4dfe8"/>
+<text x="516" y="282.0" text-anchor="end" font-weight="400" font-size="13">60% </text>
+<path d="M526 245.33333333333331h334" stroke="#d4dfe8"/>
+<text x="516" y="250.33333333333331" text-anchor="end" font-weight="400" font-size="13">80% </text>
+<path d="M526 213.66666666666666h334" stroke="#d4dfe8"/>
+<text x="516" y="218.66666666666666" text-anchor="end" font-weight="400" font-size="13">100% </text>
+<path d="M526 182.0h334" stroke="#d4dfe8"/>
+<text x="516" y="187.0" text-anchor="end" font-weight="400" font-size="13">120% </text>
+<rect x="522.0" y="216.40" width="8" height="8" stroke="#69727b" stroke-width="2" fill="white"/>
+<rect x="605.5" y="280.22" width="8" height="8" stroke="#69727b" stroke-width="2" fill="white"/>
+<rect x="689.0" y="300.69" width="8" height="8" stroke="#69727b" stroke-width="2" fill="white"/>
+<rect x="772.5" y="310.89" width="8" height="8" stroke="#69727b" stroke-width="2" fill="white"/>
+<rect x="856.0" y="317.22" width="8" height="8" stroke="#69727b" stroke-width="2" fill="white"/>
+<polyline points="526.0,220.40 609.5,284.22 693.0,304.69 776.5,314.89 860.0,321.22" fill="none" stroke="#69727b" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="526.0" y="394" text-anchor="middle" font-weight="400" font-size="14">4</text>
+<circle cx="526.0" cy="261.32" r="4.3" fill="#006999"/>
+<text x="609.5" y="394" text-anchor="middle" font-weight="400" font-size="14">6</text>
+<circle cx="609.5" cy="318.01" r="4.3" fill="#006999"/>
+<text x="693.0" y="394" text-anchor="middle" font-weight="400" font-size="14">8</text>
+<circle cx="693.0" cy="332.99" r="4.3" fill="#006999"/>
+<text x="776.5" y="394" text-anchor="middle" font-weight="400" font-size="14">10</text>
+<circle cx="776.5" cy="338.96" r="4.3" fill="#006999"/>
+<text x="860.0" y="394" text-anchor="middle" font-weight="400" font-size="14">12</text>
+<circle cx="860.0" cy="341.90" r="4.3" fill="#006999"/>
+<polyline points="526.0,261.32 609.5,318.01 693.0,332.99 776.5,338.96 860.0,341.90" fill="none" stroke="#006999" stroke-width="2" />
+<text x="76" y="440" text-anchor="start" font-weight="600" font-size="17">BEGA · development (6 groups)</text>
+<path d="M76 662.0h334" stroke="#d4dfe8"/>
+<text x="66" y="667.0" text-anchor="end" font-weight="400" font-size="13">0% </text>
+<path d="M76 630.3333333333334h334" stroke="#d4dfe8"/>
+<text x="66" y="635.3333333333334" text-anchor="end" font-weight="400" font-size="13">20% </text>
+<path d="M76 598.6666666666666h334" stroke="#d4dfe8"/>
+<text x="66" y="603.6666666666666" text-anchor="end" font-weight="400" font-size="13">40% </text>
+<path d="M76 567.0h334" stroke="#d4dfe8"/>
+<text x="66" y="572.0" text-anchor="end" font-weight="400" font-size="13">60% </text>
+<path d="M76 535.3333333333334h334" stroke="#d4dfe8"/>
+<text x="66" y="540.3333333333334" text-anchor="end" font-weight="400" font-size="13">80% </text>
+<path d="M76 503.66666666666663h334" stroke="#d4dfe8"/>
+<text x="66" y="508.66666666666663" text-anchor="end" font-weight="400" font-size="13">100% </text>
+<path d="M76 472.0h334" stroke="#d4dfe8"/>
+<text x="66" y="477.0" text-anchor="end" font-weight="400" font-size="13">120% </text>
+<rect x="72.0" y="588.63" width="8" height="8" stroke="#69727b" stroke-width="2" fill="white"/>
+<rect x="155.5" y="612.19" width="8" height="8" stroke="#69727b" stroke-width="2" fill="white"/>
+<rect x="239.0" y="616.53" width="8" height="8" stroke="#69727b" stroke-width="2" fill="white"/>
+<rect x="322.5" y="612.57" width="8" height="8" stroke="#69727b" stroke-width="2" fill="white"/>
+<rect x="406.0" y="607.82" width="8" height="8" stroke="#69727b" stroke-width="2" fill="white"/>
+<polyline points="76.0,592.63 159.5,616.19 243.0,620.53 326.5,616.57 410.0,611.82" fill="none" stroke="#69727b" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="76.0" y="684" text-anchor="middle" font-weight="400" font-size="14">4</text>
+<circle cx="76.0" cy="614.52" r="4.3" fill="#006999"/>
+<text x="159.5" y="684" text-anchor="middle" font-weight="400" font-size="14">6</text>
+<circle cx="159.5" cy="633.64" r="4.3" fill="#006999"/>
+<text x="243.0" y="684" text-anchor="middle" font-weight="400" font-size="14">8</text>
+<circle cx="243.0" cy="633.48" r="4.3" fill="#006999"/>
+<text x="326.5" y="684" text-anchor="middle" font-weight="400" font-size="14">10</text>
+<circle cx="326.5" cy="626.45" r="4.3" fill="#006999"/>
+<text x="410.0" y="684" text-anchor="middle" font-weight="400" font-size="14">12</text>
+<circle cx="410.0" cy="617.40" r="4.3" fill="#006999"/>
+<polyline points="76.0,614.52 159.5,633.64 243.0,633.48 326.5,626.45 410.0,617.40" fill="none" stroke="#006999" stroke-width="2" />
+<text x="526" y="440" text-anchor="start" font-weight="600" font-size="17">iGuzzini · final (8 groups)</text>
+<path d="M526 662.0h334" stroke="#d4dfe8"/>
+<text x="516" y="667.0" text-anchor="end" font-weight="400" font-size="13">0% </text>
+<path d="M526 630.3333333333334h334" stroke="#d4dfe8"/>
+<text x="516" y="635.3333333333334" text-anchor="end" font-weight="400" font-size="13">20% </text>
+<path d="M526 598.6666666666666h334" stroke="#d4dfe8"/>
+<text x="516" y="603.6666666666666" text-anchor="end" font-weight="400" font-size="13">40% </text>
+<path d="M526 567.0h334" stroke="#d4dfe8"/>
+<text x="516" y="572.0" text-anchor="end" font-weight="400" font-size="13">60% </text>
+<path d="M526 535.3333333333334h334" stroke="#d4dfe8"/>
+<text x="516" y="540.3333333333334" text-anchor="end" font-weight="400" font-size="13">80% </text>
+<path d="M526 503.66666666666663h334" stroke="#d4dfe8"/>
+<text x="516" y="508.66666666666663" text-anchor="end" font-weight="400" font-size="13">100% </text>
+<path d="M526 472.0h334" stroke="#d4dfe8"/>
+<text x="516" y="477.0" text-anchor="end" font-weight="400" font-size="13">120% </text>
+<rect x="522.0" y="489.79" width="8" height="8" stroke="#69727b" stroke-width="2" fill="white"/>
+<rect x="605.5" y="559.93" width="8" height="8" stroke="#69727b" stroke-width="2" fill="white"/>
+<rect x="689.0" y="584.85" width="8" height="8" stroke="#69727b" stroke-width="2" fill="white"/>
+<rect x="772.5" y="599.21" width="8" height="8" stroke="#69727b" stroke-width="2" fill="white"/>
+<rect x="856.0" y="607.41" width="8" height="8" stroke="#69727b" stroke-width="2" fill="white"/>
+<polyline points="526.0,493.79 609.5,563.93 693.0,588.85 776.5,603.21 860.0,611.41" fill="none" stroke="#69727b" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="526.0" y="684" text-anchor="middle" font-weight="400" font-size="14">4</text>
+<circle cx="526.0" cy="539.29" r="4.3" fill="#006999"/>
+<text x="609.5" y="684" text-anchor="middle" font-weight="400" font-size="14">6</text>
+<circle cx="609.5" cy="598.89" r="4.3" fill="#006999"/>
+<text x="693.0" y="684" text-anchor="middle" font-weight="400" font-size="14">8</text>
+<circle cx="693.0" cy="616.18" r="4.3" fill="#006999"/>
+<text x="776.5" y="684" text-anchor="middle" font-weight="400" font-size="14">10</text>
+<circle cx="776.5" cy="626.93" r="4.3" fill="#006999"/>
+<text x="860.0" y="684" text-anchor="middle" font-weight="400" font-size="14">12</text>
+<circle cx="860.0" cy="632.61" r="4.3" fill="#006999"/>
+<polyline points="526.0,539.29 609.5,598.89 693.0,616.18 776.5,626.93 860.0,632.61" fill="none" stroke="#006999" stroke-width="2" />
+<text x="460" y="714" text-anchor="middle" font-weight="400" font-size="17">Lamp-to-meter vertical gap (m)</text>
+<text x="460" y="744" text-anchor="middle" font-weight="400" font-size="13">Simulated targets at 8 and 12 m · 144 dependent origins per file · Separate Thorn family test in the CSV</text>
+</svg>

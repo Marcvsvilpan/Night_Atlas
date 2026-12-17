@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Research — Night Atlas</title>
+  <meta name="author" content="Mark Vilpan">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body class="research-document">
@@ -12,21 +13,63 @@
   <article class="container-narrow research-paper benchmarks">
     <header class="research-header">
       <p class="section-label">Night Atlas · Research</p>
-      <h1 id="research-title" tabindex="-1">How accurately can Night Atlas predict artificial light pollution in urban and park environments?</h1>
-      <p class="research-deck">Independent field validation is pending. Compare ground illuminance and sky brightness across sites, distances and lighting conditions.</p>
+      <h1 id="research-title" tabindex="-1">Where should you measure light around a streetlamp?</h1>
+      <p class="research-byline"><a href="https://github.com/Marcvsvilpan">Mark Vilpan</a> · Sole project contributor</p>
+      <p class="research-deck">Two paths can receive very different amounts of light at the same distance. Does keeping their readings separate improve predictions farther along each path?</p>
+      <p><strong>Numerical checks passed.</strong> Independent field accuracy remains untested.</p>
     </header>
+    <section class="study-part">
+      <h2>Physical model</h2>
+      <p>For a level meter, direct illuminance in lux is <strong>E = I h / R³</strong>. The lamp’s intensity I in candela depends on direction. The vertical gap h and slant distance R are in metres. A calibration reading estimates intensity along one ray. Transferring it farther along the path assumes that intensity stays constant.</p>
+    <nav class="research-links" aria-label="Research tools">
+      <a href="index.html#methods">Methods and equations</a>
+      <a href="index.html#maths-calculator">Advanced analysis</a>
+    </nav>
+    </section>
+    <section class="study-part">
+      <h2>Computational experiments</h2>
+      <p>We compared predictions at 8 and 12 m using 133 manufacturer files in 58 optical groups. We reserved iGuzzini and the Thorn PlurioD family for separate checks. Each group carries equal weight within a sample.</p>
+      <figure class="path-chart">
+        <figcaption>Mean absolute error relative to mean target lux</figcaption>
+        <div class="path-controls">
+          <label>Sample<select id="path-sample"><option value="{&quot;5&quot;:[[4,49.72,78.86],[6,41.65,59.31],[8,33.77,46.41],[10,27.35,37.05],[12,23.19,31]],&quot;9&quot;:[[4,15.47,63.27],[6,13.96,47.54],[8,13.11,37.6],[10,11.92,30.63],[12,10.26,25.82]]}">Signify · development (12 groups)</option><option value="{&quot;5&quot;:[[4,69.9,95.75],[6,34.1,55.44],[8,24.64,42.51],[10,20.87,36.07],[12,19.01,32.07]],&quot;9&quot;:[[4,24.21,66.01],[6,15.72,48.21],[8,10.29,37.47],[10,7.88,31.72],[12,6.95,28.01]]}">Thorn · development (30 groups)</option><option value="{&quot;5&quot;:[[4,36.89,49.42],[6,28.83,38.7],[8,25.74,33.34],[10,23.9,28.99],[12,23.44,27.2]],&quot;9&quot;:[[4,12.67,27.55],[6,16.03,29.4],[8,11.33,23.29],[10,7.56,18.79],[12,7.84,17.64]]}">Thorn · family (2 groups)</option><option value="{&quot;5&quot;:[[4,29.99,43.81],[6,17.91,28.93],[8,18.01,26.19],[10,22.45,28.69],[12,28.17,31.69]],&quot;9&quot;:[[4,14.22,33.7],[6,6.96,25.17],[8,6.14,21.82],[10,6.32,19.55],[12,6.4,18.04]]}">BEGA · development (6 groups)</option><option value="{&quot;5&quot;:[[4,77.5,106.24],[6,39.86,61.94],[8,28.94,46.2],[10,22.15,37.13],[12,18.56,31.95]],&quot;9&quot;:[[4,29.21,73.2],[6,17.72,52.73],[8,12.79,40.8],[10,9.75,33.16],[12,8.2,28.54]]}">iGuzzini · final (8 groups)</option></select></label>
+          <label>Calibration radius<select id="path-radius"><option value="5">5 m</option><option value="9">9 m</option></select></label>
+        </div>
+        <div class="path-plot" id="path-plot" aria-live="polite"></div>
+        <p>Each row gives the vertical gap. Lower error is better. The two paths are perpendicular.</p>
+      </figure>
+      <p>Matching lowered average error in each sample, but it sometimes lost. At a 6 m gap and 5 m calibration radius, one Thorn Avenue optic gave 37.39% error with matching and 32.64% with averaging.</p>
+      <nav class="research-links" aria-label="Simulation downloads">
+        <a href="research/v1/manufacturers.csv" download>Results by sample</a>
+        <a href="research/v1/optics.csv" download>Optical groups</a>
+        <a href="research/v1/uncertainty.csv" download>Uncertainty runs</a>
+        <a id="path-svg" href="research/v1/comparison-5.svg" download>Vector figure</a>
+      </nav>
+    <details class="research-fold" id="calibration-study">
+      <summary>Study · Where should you measure light around a streetlamp?</summary>
+      <h2>Choosing a distance and a direction</h2>
+      <p>18 December 2026 · Simulation using 51 manufacturer files grouped into 12 optical blocks</p>
+      <p>We used four evenly spaced readings to predict direct ground illumination at 8 and 12 m. Moving the readings from 5 to 9 m reduced mean normalized absolute error from 45.53% to 32.86%. With just one reading, the same move increased average error. These results still need testing at real lamps.</p>
+      <div class="paper-actions">
+        <a class="benchmark-download" href="docs/research/2026-12-18-calibration/paper.pdf" target="_blank" rel="noopener">Read the paper (PDF)</a>
+        <a href="output/Night-Atlas-Calibration-Study.zip" download>Paper, data and code (ZIP)</a>
+      </div>
+    </details>
+    </section>
     <section class="field-work" aria-labelledby="field-title">
-      <h2 id="field-title">Field validation</h2>
-      <p>Compare saved predictions with independent measurements. Files stay in this browser.</p>
+      <h2 id="field-title">Independent field validation</h2>
+      <p>No independent two-path results have been collected. Use the field kit to freeze predictions before measuring targets. Import paired predictions and measurements here for descriptive checks. Files stay in this browser.</p>
       <div class="field-actions">
+        <a href="research/v1/FIELD.md" download>Field instructions</a>
+        <a href="docs/research/2026-12-18-calibration/averaging/field/readings.csv" download>Blank triplet sheet</a>
         <label class="benchmark-download file-action">Open CSV<input id="validation-file" type="file" accept=".csv,text/csv" aria-describedby="validation-status"></label>
-        <a href="docs/field/validation.csv" download>Download template</a>
+        <a href="research/v1/validation.csv" download>Download template</a>
         <button id="clear-validation" type="button" class="btn" hidden>Clear data</button>
       </div>
       <details class="field-guide">
         <summary>Measurement and file requirements</summary>
-        <p>Use a consistent instrument, orientation and procedure. Match predictions and readings at the same time and position. Record horizontal distance to the chosen lamp in metres. Keep separate sessions for calibration and validation.</p>
-        <p>Use one row per independent session and quantity. Enter urban or park, calibration or validation, and lx or mag/arcsec². Supply numerical predictions and measurements in the same unit. Optional columns record measurement uncertainty (one standard deviation), buildings, vegetation and surrounding lighting.</p>
+        <p>Use a consistent instrument, orientation and procedure. Match predictions and readings at the same time and position. Record horizontal distance to the chosen lamp in metres. Keep calibration and evaluation stations separate.</p>
+        <p>Use a distinct position_id for each station and a repeat number for each reading. Repeat rows must share the same prediction. Each session has equal weight. Enter urban or park, calibration or validation, and lx or mag/arcsec². Supply numerical predictions and measurements in the same unit. Optional columns record measurement uncertainty (one standard deviation), buildings, vegetation and surrounding lighting.</p>
         <p>For direct lux, isolate the same lamps and subtract background light. Sky comparisons require independently supplied predictions with matching background, spectral response and viewing direction. The map reports lamp radiance in W m⁻² sr⁻¹, which cannot be compared directly with total sky brightness in mag/arcsec².</p>
       </details>
       <p id="validation-status" role="status"></p>
@@ -35,15 +78,20 @@
         <div id="validation-results"></div>
       </div>
     </section>
-    <nav class="research-links" aria-label="Research tools">
-      <a href="index.html#methods">Methods and equations</a>
-      <a href="index.html#maths-calculator">Advanced analysis</a>
-    </nav>
+    <section class="study-part">
+      <h2>Limitations and reproducibility</h2>
+      <p>These simulations reuse angles and related optics. The files are a convenience sample. They cannot establish accuracy at an installed lamp, total sky brightness or which stars a person can see.</p>
+      <p>Run <code>npm run research:all</code> to check the saved studies and regenerate the comparisons in memory. The archive includes the derived data, source inventory, field tools and methods.</p>
+      <div class="research-links">
+        <a href="output/Night-Atlas-Research-v1.zip" download>Research package (ZIP)</a>
+        <a href="research/v1/inventory.json" download>Source inventory</a>
+        <a href="research/v1/METHODOLOGY.md" download>Methodology</a>
+      </div>
     <details class="research-fold" id="verification">
       <summary>Numerical verification</summary>
     <section class="model-checks">
       <h2>Testing the light model</h2>
-      <p class="section-label">Numerical checks <time datetime="2026-12-15T11:29:56.030Z">2026-12-15 UTC</time></p>
+      <p class="section-label">Numerical checks <time datetime="2026-12-17T12:05:27.989Z">2026-12-17 UTC</time></p>
       <p class="research-deck">How closely do the planner’s calculations match known solutions? We tested ground illumination, building shadows and the light that reaches the sky.</p>
       <dl class="benchmark-summary">
         <div><dt>Groups passed</dt><dd>11 / 11</dd></div>
@@ -58,11 +106,11 @@
       <tbody>
         <tr>
           <th scope="row"><details><summary>Direct receiver photometry</summary><p>Closed-form cosine-power point-source illuminance, 13,416 downward lm. Error expressed as a relative difference.</p></details></th>
-          <td data-label="Cases">72</td><td data-label="Max. error">9.142 × 10<sup>−14</sup>%</td><td data-label="Tolerance">1.000 × 10<sup>−10</sup>%</td>
+          <td data-label="Cases">72</td><td data-label="Max. error">7.618 × 10<sup>−14</sup>%</td><td data-label="Tolerance">1.000 × 10<sup>−10</sup>%</td>
         </tr>
         <tr>
           <th scope="row"><details><summary>Public preview point illuminance</summary><p>Closed-form reference evaluated independently of the production helper. Error expressed as a relative difference.</p></details></th>
-          <td data-label="Cases">36</td><td data-label="Max. error">5.243 × 10<sup>−14</sup>%</td><td data-label="Tolerance">1.000 × 10<sup>−10</sup>%</td>
+          <td data-label="Cases">36</td><td data-label="Max. error">5.891 × 10<sup>−14</sup>%</td><td data-label="Tolerance">1.000 × 10<sup>−10</sup>%</td>
         </tr>
         <tr>
           <th scope="row"><details><summary>Disk mean illuminance</summary><p>Exact open-disk flux integral, wall reference subtracts a 200,000-bin independent radial integral of the circular segment. Error expressed as a relative difference.</p></details></th>
@@ -120,6 +168,7 @@
         <a href="output/Night-Atlas-Paper-and-Analysis.zip" download>Paper, data and code (ZIP)</a>
       </div>
     </details>
+    </section>
   </article>
 </main>
 <script type="module">

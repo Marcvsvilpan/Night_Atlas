@@ -1,13 +1,13 @@
 {
   "schema": "night-atlas-benchmarks/1",
-  "generatedAt": "2026-12-15T11:29:56.030Z",
-  "runtime": "v20.3.1",
+  "generatedAt": "2026-12-17T12:05:27.989Z",
+  "runtime": "v24.24.0",
   "checks": [
     {
       "name": "Direct receiver photometry",
       "n": 72,
       "metric": "relativeError",
-      "worst": 9.141665529261319e-16,
+      "worst": 7.618054607717765e-16,
       "tolerance": 1e-12,
       "units": "relative",
       "passed": true,
@@ -145,8 +145,8 @@
           "receiverHeightM": 0,
           "exponent": 1.7,
           "actual": 14.412753336515859,
-          "expected": 14.412753336515859,
-          "relativeError": 0
+          "expected": 14.41275333651586,
+          "relativeError": 1.232489586080481e-16
         },
         {
           "radiusM": 0,
@@ -307,8 +307,8 @@
           "receiverHeightM": 0,
           "exponent": 1.7,
           "actual": 12.498962010838289,
-          "expected": 12.498962010838289,
-          "relativeError": 0
+          "expected": 12.49896201083829,
+          "relativeError": 1.4212034870254897e-16
         },
         {
           "radiusM": 5,
@@ -397,8 +397,8 @@
           "receiverHeightM": 0,
           "exponent": 0,
           "actual": 1.7090556225330427,
-          "expected": 1.7090556225330429,
-          "relativeError": 1.299223980761564e-16
+          "expected": 1.7090556225330424,
+          "relativeError": 1.2992239807615646e-16
         },
         {
           "radiusM": 20,
@@ -424,8 +424,8 @@
           "receiverHeightM": 1,
           "exponent": 0,
           "actual": 1.570983811340243,
-          "expected": 1.5709838113402432,
-          "relativeError": 1.4134111588050028e-16
+          "expected": 1.570983811340243,
+          "relativeError": 0
         },
         {
           "radiusM": 20,
@@ -469,8 +469,8 @@
           "receiverHeightM": 0,
           "exponent": 1.7,
           "actual": 2.8270042686846693,
-          "expected": 2.82700426868467,
-          "relativeError": 3.141765399998391e-16
+          "expected": 2.8270042686846706,
+          "relativeError": 4.712648099997586e-16
         },
         {
           "radiusM": 20,
@@ -532,8 +532,8 @@
           "receiverHeightM": 1,
           "exponent": 0,
           "actual": 0.00639703021596449,
-          "expected": 0.006397030215964489,
-          "relativeError": 1.3558818837900866e-16
+          "expected": 0.00639703021596449,
+          "relativeError": 0
         },
         {
           "radiusM": 100,
@@ -550,8 +550,8 @@
           "receiverHeightM": 1,
           "exponent": 1.7,
           "actual": 0.00004447502628275631,
-          "expected": 0.00004447502628275627,
-          "relativeError": 9.141665529261319e-16
+          "expected": 0.000044475026282756276,
+          "relativeError": 7.618054607717765e-16
         },
         {
           "radiusM": 100,
@@ -631,8 +631,8 @@
           "receiverHeightM": 0,
           "exponent": 1.7,
           "actual": 0.006816470920761289,
-          "expected": 0.006816470920761287,
-          "relativeError": 2.5448996939065167e-16
+          "expected": 0.006816470920761288,
+          "relativeError": 1.272449846953258e-16
         },
         {
           "radiusM": 100,
@@ -667,7 +667,7 @@
       "name": "Public preview point illuminance",
       "n": 36,
       "metric": "relativeError",
-      "worst": 5.243153756248784e-16,
+      "worst": 5.890810124996983e-16,
       "tolerance": 1e-12,
       "units": "relative",
       "passed": true,
@@ -726,24 +726,24 @@
           "h": 20,
           "dim": 0.1,
           "actual": 1.4412753336515858,
-          "expected": 1.441275333651586,
-          "relativeError": 1.5406119826006013e-16
+          "expected": 1.4412753336515862,
+          "relativeError": 3.081223965201202e-16
         },
         {
           "r": 0,
           "h": 20,
           "dim": 0.5,
           "actual": 7.2063766682579296,
-          "expected": 7.2063766682579296,
-          "relativeError": 0
+          "expected": 7.20637666825793,
+          "relativeError": 1.232489586080481e-16
         },
         {
           "r": 0,
           "h": 20,
           "dim": 1,
           "actual": 14.412753336515859,
-          "expected": 14.412753336515859,
-          "relativeError": 0
+          "expected": 14.41275333651586,
+          "relativeError": 1.232489586080481e-16
         },
         {
           "r": 5,
@@ -798,24 +798,24 @@
           "h": 20,
           "dim": 0.1,
           "actual": 1.2498962010838288,
-          "expected": 1.249896201083829,
-          "relativeError": 1.7765043587818622e-16
+          "expected": 1.2498962010838293,
+          "relativeError": 3.5530087175637235e-16
         },
         {
           "r": 5,
           "h": 20,
           "dim": 0.5,
           "actual": 6.2494810054191445,
-          "expected": 6.2494810054191445,
-          "relativeError": 0
+          "expected": 6.249481005419145,
+          "relativeError": 1.4212034870254897e-16
         },
         {
           "r": 5,
           "h": 20,
           "dim": 1,
           "actual": 12.498962010838289,
-          "expected": 12.498962010838289,
-          "relativeError": 0
+          "expected": 12.49896201083829,
+          "relativeError": 1.4212034870254897e-16
         },
         {
           "r": 20,
@@ -870,24 +870,24 @@
           "h": 20,
           "dim": 0.1,
           "actual": 0.2827004268684669,
-          "expected": 0.282700426868467,
-          "relativeError": 3.927206749997989e-16
+          "expected": 0.2827004268684671,
+          "relativeError": 5.890810124996983e-16
         },
         {
           "r": 20,
           "h": 20,
           "dim": 0.5,
           "actual": 1.4135021343423346,
-          "expected": 1.413502134342335,
-          "relativeError": 3.141765399998391e-16
+          "expected": 1.4135021343423353,
+          "relativeError": 4.712648099997586e-16
         },
         {
           "r": 20,
           "h": 20,
           "dim": 1,
           "actual": 2.8270042686846693,
-          "expected": 2.82700426868467,
-          "relativeError": 3.141765399998391e-16
+          "expected": 2.8270042686846706,
+          "relativeError": 4.712648099997586e-16
         },
         {
           "r": 100,
@@ -942,24 +942,24 @@
           "h": 20,
           "dim": 0.1,
           "actual": 0.0006816470920761289,
-          "expected": 0.0006816470920761288,
-          "relativeError": 1.5905623086915726e-16
+          "expected": 0.0006816470920761289,
+          "relativeError": 0
         },
         {
           "r": 100,
           "h": 20,
           "dim": 0.5,
           "actual": 0.0034082354603806445,
-          "expected": 0.0034082354603806437,
-          "relativeError": 2.5448996939065167e-16
+          "expected": 0.003408235460380644,
+          "relativeError": 1.272449846953258e-16
         },
         {
           "r": 100,
           "h": 20,
           "dim": 1,
           "actual": 0.006816470920761289,
-          "expected": 0.006816470920761287,
-          "relativeError": 2.5448996939065167e-16
+          "expected": 0.006816470920761288,
+          "relativeError": 1.272449846953258e-16
         }
       ]
     },
@@ -1034,7 +1034,7 @@
           "expected": 7.217267723995649e-9,
           "relativeError": 3.4561044879359375e-12,
           "relativeRefinement": 3.4463625253600604e-12,
-          "referenceRefinement": 1.5701751445770965e-14
+          "referenceRefinement": 1.5357917472505906e-14
         },
         {
           "distanceM": 100,
@@ -1086,10 +1086,10 @@
           "opticalDepth": 0.05,
           "actual": 4.4895554309735744e-10,
           "refined": 4.489555430442327e-10,
-          "expected": 4.4895554304404616e-10,
-          "relativeError": 1.187451058732769e-10,
+          "expected": 4.4895554304404606e-10,
+          "relativeError": 1.1874533618021528e-10,
           "relativeRefinement": 1.1832963215646286e-10,
-          "referenceRefinement": 1.957608975887768e-15
+          "referenceRefinement": 2.1879159142275058e-15
         },
         {
           "distanceM": 10000,
@@ -1145,7 +1145,7 @@
           "expected": 7.217267723995649e-9,
           "relativeError": 3.4561044879359375e-12,
           "relativeRefinement": 3.4463625253600604e-12,
-          "referenceRefinement": 1.5701751445770965e-14
+          "referenceRefinement": 1.5357917472505906e-14
         },
         {
           "distanceM": 100,
@@ -1197,10 +1197,10 @@
           "opticalDepth": 0.05,
           "actual": 4.4895554309735744e-10,
           "refined": 4.489555430442327e-10,
-          "expected": 4.4895554304404616e-10,
-          "relativeError": 1.187451058732769e-10,
+          "expected": 4.4895554304404606e-10,
+          "relativeError": 1.1874533618021528e-10,
           "relativeRefinement": 1.1832963215646286e-10,
-          "referenceRefinement": 1.957608975887768e-15
+          "referenceRefinement": 2.1879159142275058e-15
         },
         {
           "distanceM": 10000,
@@ -1256,7 +1256,7 @@
           "expected": 7.217267723995649e-9,
           "relativeError": 3.4561044879359375e-12,
           "relativeRefinement": 3.4463625253600604e-12,
-          "referenceRefinement": 1.5701751445770965e-14
+          "referenceRefinement": 1.5357917472505906e-14
         },
         {
           "distanceM": 100,
@@ -1308,10 +1308,10 @@
           "opticalDepth": 0.05,
           "actual": 4.4895554309735744e-10,
           "refined": 4.489555430442327e-10,
-          "expected": 4.4895554304404616e-10,
-          "relativeError": 1.187451058732769e-10,
+          "expected": 4.4895554304404606e-10,
+          "relativeError": 1.1874533618021528e-10,
           "relativeRefinement": 1.1832963215646286e-10,
-          "referenceRefinement": 1.957608975887768e-15
+          "referenceRefinement": 2.1879159142275058e-15
         },
         {
           "distanceM": 10000,
@@ -1695,7 +1695,7 @@
       "name": "Surface intercepted power",
       "n": 1,
       "metric": "relativeError",
-      "worst": 0.00016200611505898265,
+      "worst": 0.0001620061150593941,
       "tolerance": 0.001,
       "units": "relative",
       "passed": true,
@@ -1703,8 +1703,8 @@
       "cases": [
         {
           "actual": 4.318774946927684,
-          "expected": 4.318075392308844,
-          "relativeError": 0.00016200611505898265
+          "expected": 4.318075392308843,
+          "relativeError": 0.0001620061150593941
         }
       ]
     }
@@ -1717,20 +1717,20 @@
     "js/model/building-light-transport.js": "4f0e541a6b5871e4f8407e411f8bf9a90c8ba037895fa45e37ed06c589649d52",
     "js/model/field-statistics.js": "b1a1dec9e7abdf11f7d2b48178302e6b38edd02c6625bf8eeed10fff7be1f25a",
     "js/model/ground-photometry.js": "89b3d6f58423d448f6840e9358e52a74d40ac5c3f68b055c811f77425d3d0a41",
-    "js/model/installation.js": "121cae7306d02cb5c2b454317ad9957a9f80bdd455b0e5593c5fbe269f3ead17",
-    "js/model/lamp-output.js": "7c969f42bb19b7bce2da5a12258b3c677df20c78bd2b13a198c16e4c50668dc0",
+    "js/model/installation.js": "9a312aafb650bb735c997f68d8e7201c0ef7a66bf9d0ec614715dded09645328",
+    "js/model/lamp-output.js": "c0782a5c78b982465a072207016d00d34f303456c8a971f14efea7b1fc88dccf",
     "js/model/messier-catalogue.js": "54add79f70913152ebe8961b420f3d6e646d52e7f2929fbc14f1460f2e142762",
     "js/model/observation-astronomy.js": "295d691eb51bddff8f2246868cfe082ea8c3bbd3629bb00c1a9525b594a90654",
     "js/model/observer-illuminance.js": "ad684f6168613538b748294f4ea29693b2217cc41f5d878ae35a3efbba847098",
-    "js/model/observing-model.js": "09158d11792c813f2186a9bea930759cfc4e07e4c1b79575e8d1ff841d6d097b",
+    "js/model/observing-model.js": "226afa194590d323436b82b1fb66ba770d36a0deffd05e3d207f520a173adf32",
     "js/model/observing-opportunity.js": "86139106e50614ae38282fe254ea829dd2fa43c0f72825a29d86ad4bed04c331",
-    "js/model/research-visual-limit.js": "db01d0689f6455b5b9cbc5416de415347fe8182fa44ebaa66e54bff376d0d756",
+    "js/model/research-visual-limit.js": "425a671a374500cd6fd54d5cd0de037c3af50d6780bda7361d4229e22daaef0e",
     "js/model/satellite-class.js": "e13a918f65b8d6b96f900354c93e7515d4ac95c431776c9d358ace3902255cbd",
     "js/model/scene-geometry-adapters.js": "6b6f66acc803e465b04e0d1214a200cd2b4c1d2fddc5ebb5c477f8c2f0983cfd",
     "js/model/scene-geometry.js": "2aa37a80d58933432fb94bedaf399048ced2d1b1ceeae1de2aa98452cc9d05d4",
     "js/model/stellar-detection.mjs": "de0325544fae4bc811444270b2d9a0f5118fecd378e00d733d133d771cd028fb",
     "js/model/study-geometry.js": "9aaac7d9582726bd3befbb4c22af991caf7446364624c32edc6e69aebffb05ad",
-    "js/model/surface-sky.js": "ed22a3e3e86b2d60720c95d07bee0bbb8029fe8bef9e5f9898fe1c5dda007689",
+    "js/model/surface-sky.js": "1d045e11f716b4eaf38a213b1328db72edd80ae7e243627c6cb21bf3f0e62cf6",
     "js/model/telescope.js": "c7aef16c8b57c1c942f42660e7c48b8793609ac907989267c17bf06c15c2f666",
     "js/model/total-sky-background.js": "2d3df31792e365e3bbc367d3b538201bc3f05ed9df6f4331182165ce099372f1",
     "js/model/transport-spectrum.js": "75e2d93d1d5ffbd2fbda63f3bd5a52223875d8094e0e16efaf867ac5d7845e9f",
