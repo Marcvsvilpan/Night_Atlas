@@ -1,8 +1,7 @@
 # Building transport and background accounting / 1
 
 This additive numerical API reuses [shared geometry](SCENE-GEOMETRY.md) and the
-existing [surface kernel](OBSERVING-MAP.md). Pre-existing application files and
-archive records are unchanged. It is not wired into the public UI or its legacy
+existing [surface kernel](OBSERVING-MAP.md). It is not wired into the public UI or its legacy
 installation serializer. Run the new regression separately:
 
     node tests/model/test_building_transport.mjs

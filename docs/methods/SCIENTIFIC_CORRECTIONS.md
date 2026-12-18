@@ -2,7 +2,7 @@
 
 ## Historical Moscow report
 
-The Russian-language DOCX is preserved as a historical record. It describes a winter 2022–23 comparison of five district polygons and a qualitative park-edge to interior pattern. Its reported district means and hotspot values are withdrawn from the current project's quantitative findings until the underlying observations can be reproduced. The document gives no georeferenced line or sampling intervals for a reproducible transect. [Historical report](../../archive/Вильпан%20Марк.docx)
+The earlier Moscow study describes a winter 2022–23 comparison of five district polygons and a qualitative park-edge to interior pattern. Its reported district means and hotspot values are withdrawn from the current project's quantitative findings until the underlying observations can be reproduced. The document gives no georeferenced line or sampling intervals for a reproducible transect.
 
 | Location in the report | Correction |
 | --- | --- |

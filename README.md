@@ -57,7 +57,7 @@ The [v1 research package](research/v1/README.md) compares six calibration strate
 
 The [calibration study](docs/research/2026-12-18-calibration/README.md) tests where to sample direct illuminance around one streetlamp. In a simulation using 51 manufacturer files grouped into 12 optical blocks, four evenly spaced readings at 9 m gave less average error than twelve at 5 m for targets at 8 and 12 m. With a single reading the move to 9 m increased average error. Read the [four-page paper](docs/research/2026-12-18-calibration/paper.pdf) or run `npm run research:calibration` offline to reproduce the experiment. Field validation remains open.
 
-The preceding project, *Using satellite imagery to analyse light pollution in Moscow*, combined VIIRS nighttime imagery with district boundaries in QGIS to examine urban radiance patterns and differences between park edges and interiors. Night Atlas develops this regional approach through models of individual lighting configurations and astronomical observing conditions. The [earlier report](archive/Вильпан%20Марк.docx) provides historical context; its district statistics are excluded from calibration and validation because supporting imagery and processing records are incomplete.
+The preceding project, *Using satellite imagery to analyse light pollution in Moscow*, combined VIIRS nighttime imagery with district boundaries in QGIS to examine urban radiance patterns and differences between park edges and interiors. Night Atlas develops this regional approach through models of individual lighting configurations and astronomical observing conditions. The [methodological review](docs/methods/SCIENTIFIC_CORRECTIONS.md) explains why incomplete imagery and processing records rule out using the district statistics for calibration or validation.
 
 The sky calculation represents direct upward lamp emission, one diffuse reflection from saved ground or facade surfaces, and single scattering in a homogeneous atmosphere. It uses a monochromatic approximation. Ground illuminance is reported in lux and sky radiance in W m⁻² sr⁻¹. Visual estimates combine the modeled lamp contribution, atmospheric extinction and an assumed natural background. The mathematical reference specifies these assumptions and their parameter values. Planning conditions are reported individually. Map buildings provide preview context, while reproducible calculations use saved scene geometry.
 
@@ -100,7 +100,6 @@ Run commands from the repository root. Both `npm run dev` and the production bui
     docs/                   Methods, examples, protocols and audit ledgers
     research/v1/            Reproducible calibration study and field tools
     output/                 Research downloads used by the build
-    archive/                Historical workflows and research snapshots
     dist/                   Generated production output (gitignored)
 
 Place new tests in the relevant subdirectory under `tests/` and name them `test_*.mjs`. The test runner discovers them automatically.

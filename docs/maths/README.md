@@ -10,7 +10,7 @@ The final section, `## Research analysis models`, includes an interactive calcul
 
 npm run maths:check is offline and included in npm test. It checks exact generated output, source existence, coverage of js/model and js/research modules and SHA-256 source-review fingerprints. After code changes, review the mathematics, update REFERENCE.md, then run npm run maths:reviewed. This also generates js/research/revision.js for replay. Hashes flag changes for review. They cannot establish mathematical equivalence.
 
-Archive and vendor internals are indexed rather than fully transcribed. Dated snapshots remain untouched. The public Maths panel is generated from REFERENCE.md, with native MathML and no runtime CDN dependency.
+The public Maths panel is generated from REFERENCE.md, with native MathML and no runtime CDN dependency.
 
 After synchronization, compile the complete reference with Tectonic using `tectonic -X compile --untrusted docs/maths/latex/main.tex`. The first run may need to download TeX packages. The current reference was checked with Tectonic on 18 December 2026.
 

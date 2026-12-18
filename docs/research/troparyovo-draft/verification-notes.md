@@ -12,7 +12,7 @@ The manuscript contains the nine requested academic sections, principal equation
 
 Consensus tools were unavailable in the session inventory. The Life Science Research research router and NCBI Entrez skill were consulted. The supplied Entrez script was used to attempt a PubMed search for the Falchi paper. The request returned a network name-resolution error and no publication records. The network-enabled retry was not executed: automatic approval review failed with HTTP 422 and a response-format error. This was a review-service failure, not a determination that the request was unsafe. No alternate route was used to bypass that review.
 
-The [existing project literature review](../../../archive/research/2026-12-03/LITERATURE.md) reports earlier publication checks. Those reports are local supporting material, not live verification by this drafting session. No new database results or full-text readings are claimed.
+This draft relied on publication checks recorded in an earlier literature review. No new database results or full-text readings are claimed.
 
 | Paper | Evidence available for this draft | Remaining check |
 | --- | --- | --- |

@@ -24,7 +24,7 @@ The public object list now connects the sky estimate to the target using target-
 
 ## Retired labels
 
-Read-only extraction of archive/Вильпан Марк.docx, section 2.3, with textutil found:
+Section 2.3 of the [earlier Moscow study](../methods/SCIENTIFIC_CORRECTIONS.md) described these classes.
 
 | Satellite radiance, nW cm^-2 sr^-1 | Retired label and claim |
 | --- | --- |
@@ -33,7 +33,7 @@ Read-only extraction of archive/Вильпан Марк.docx, section 2.3, with 
 | 15–50 | Класс 3 (Высокий): strong glow, newspaper text readable |
 | > 50 | Класс 4 (Экстремальный): dazzling brightness, complete night-vision disorientation |
 
-These claims do not establish telescope visibility and must not map to opportunity statuses. Historical ranges do not specify shared-edge ownership. Retain satellite measurements only as contextual radiance with units and provenance. Historical district statistics remain withdrawn. The archive was not edited. The former visual UI's fixed 6.5 mag limit and instrument gains are retired from the public classification path.
+These claims do not establish telescope visibility and must not map to opportunity statuses. Historical ranges do not specify shared-edge ownership. Retain satellite measurements only as contextual radiance with units and provenance. Historical district statistics remain withdrawn. The former visual UI's fixed 6.5 mag limit and instrument gains are retired from the public classification path.
 
 ## Validation requirements
 

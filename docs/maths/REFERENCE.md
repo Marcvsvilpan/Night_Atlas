@@ -517,9 +517,9 @@ A_{\rm sky}=900\pi AB,\quad \mu_{\rm mean}=m+2.5\log_{10}A_{\rm sky}\\
 \end{gathered}
 $$
 
-## Verification and archive boundary
+## Numerical verification
 
-Sources: tests/model/test_replay.mjs, tests/model/test_building_transport.mjs, tests/model/test_surface_sky.mjs, archive/INDEX.md, archive/SCIENTIFIC_CORRECTIONS.md.
+Sources: tests/model/test_replay.mjs, tests/model/test_building_transport.mjs, tests/model/test_surface_sky.mjs.
 
 Numerical convergence assesses computational stability but does not establish empirical accuracy.
 

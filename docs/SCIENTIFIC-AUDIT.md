@@ -1,6 +1,6 @@
 # Scientific audit and scope
 
-This audit is a starting point for the data-correctness research stage. It records what the public app currently computes, which claims are supported by tests, and which parts should be retained only as compatibility or archive material. Numerical convergence is not empirical validation. Any future accuracy claim requires traceable field measurements, calibrated instruments, documented spectra and uncertainty budgets.
+This audit is a starting point for the data-correctness research stage. It records what the public app currently computes, which claims are supported by tests, and which parts should be retained only as compatibility features. Numerical convergence is not empirical validation. Any future accuracy claim requires traceable field measurements, calibrated instruments, documented spectra and uncertainty budgets.
 
 ## Retain in the public model
 
@@ -18,9 +18,8 @@ This audit is a starting point for the data-correctness research stage. It recor
 - Camera SNR, telescope optics, satellite VIIRS bins and total-background aggregation are supporting research/validation utilities. They are not interchangeable with the lamp radiance result and should not be presented as measured correctness.
 - The map, satellite imagery and QGIS overlay provide spatial context only. VIIRS bins do not calibrate the directional 555 nm model.
 
-## Surplus or archive-only candidates
+## Scope of supporting features
 
-- `archive/` code, old datasets and historical reports are not public-app dependencies. Keep them immutable for provenance and replay; do not add new public features on top of them.
 - `js/model/stellar-detection.mjs`, `telescope.js`, `total-sky-background.js` and `satellite-class.js` are not required to compute the public lamp comparison. Retain them only while their tests, import compatibility or research protocol references remain active.
 - The public regional-background editor feeds only the hypothetical stellar heuristic. It does not improve lamp-radiance correctness and should be removed from the primary observing workflow once a replacement research data-import contract exists.
 - Historical Moscow district classifications and any unsupported “measured” defaults must stay withdrawn.

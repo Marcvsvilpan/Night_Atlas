@@ -8,7 +8,7 @@ The request was the attached `Pasted text.txt`. The manuscript revised is `docs/
 
 Reviewed base HEAD: `6c04028b59e646e4fc8b04194ecf1574e4aae63f`, package 2.7.0. The tree was already heavily modified, with untracked active models and existing deletions. [input-manifest.json](input-manifest.json) identifies the relevant reviewed inputs before this work; [output-manifest.json](output-manifest.json) identifies the delivered implementation. No commit was created and no historical bundle was overwritten. Vendored Astronomy Engine 2.1.19 was preserved.
 
-Read active observing/field/geometry/transport documentation; field comparison, replay/export/validation, lamp-output, sky/surface, ground and explicit-receiver numerical code; relevant regression tests; the draft and verification notes; archive evidence status and field guide; candidate observations JSON; and the archived field workbook/CSV forms. The historical Russian DOCX was located but not newly read; no new verification of its contents or satellite processing is claimed. No live external installation or real Troparyovo site was visited.
+Read active observing/field/geometry/transport documentation; field comparison, replay/export/validation, lamp-output, sky/surface, ground and explicit-receiver numerical code; relevant regression tests; the draft and verification notes; earlier evidence status and field guide; candidate observations JSON; and the original field workbook/CSV forms. The historical Russian DOCX was located but not newly read; no new verification of its contents or satellite processing is claimed. No live external installation or real Troparyovo site was visited.
 
 ## Evidence inventory
 
@@ -18,17 +18,17 @@ Read active observing/field/geometry/transport documentation; field comparison, 
 | `docs/examples/synthetic-session.json`, new `synthetic-bracket.json` | Synthetic observations and workflow demonstration | Invented readings/references; explicitly excluded from empirical evidence |
 | `tests/fixtures/installation-v1.json` | Compatibility inputs and numerical predictions | Regression fixture, not field evidence |
 | `docs/benchmarks/transport-v1/synthetic-scene.json` | Experimental model input | Synthetic 555 nm setup with independent lux receiver geometry |
-| Four archive `measurement-{cli,final}-{sky,wall}/observations.json` files | Synthetic measurement-processing fixtures | Each declares `dataKind: synthetic`; calibration descriptions say no real instrument/certificate |
-| `archive/sample_data/astronomy/observations.json` | Synthetic context records | Not sky measurements |
-| `archive/field_observations/{instruments,sessions,lamp-readings,sky-readings,directional-lamps}.csv` | Blank collection templates | No filled instrument/session/reading records |
+| Four earlier `measurement-{cli,final}-{sky,wall}/observations.json` files | Synthetic measurement-processing fixtures | Each declares `dataKind: synthetic`; calibration descriptions say no real instrument/certificate |
+| Earlier sample astronomy observations | Synthetic context records | Not sky measurements |
+| Earlier instrument, session, lamp, sky and directional CSV forms | Blank collection templates | No filled instrument/session/reading records |
 | `setup.csv`, `stations.csv`, `instructions.csv` | Proposed metadata/instructions | Blank values and preassigned station labels, not survey measurements |
 | `Night_Atlas_Field_Observations.xlsx` | Blank collection workbook | Read-only typed inspection of seven sheets: Instructions, Setup, Instruments, Stations, Sessions, Lamp readings, Sky readings. No completed measurement/calibration records |
-| `archive/research/2026-12-03/EVIDENCE-STATUS.md` and saved numerical bundles | Prior model/reproduction evidence | Explicitly synthetic/unvalidated; preserved, not reclassified as measurements |
+| December 3 evidence summary and numerical results | Prior model/reproduction evidence | Synthetic results excluded from field measurements |
 | Troparyovo, “11.29,” 150 mm telescope, binoculars in prior draft | Inherited proposed context/equipment descriptions | Availability/specifications and actual usage unverified; no linked visual observation log |
 | Telescope/binocular visibility notes | Supporting visual observation, if supplied | No actual completed logs found; cannot measure radiance error |
 | Source spectra, calibration certificates, raw field images, lamp-operation records | Required independent measurements/input evidence | Not found in inspected records; equipment access and physical state control unresolved |
 
-File searches covered active and archive paths for measurement/observation/calibration/log candidates and RAW/FITS/DNG/CR2/NEF extensions. This is evidence of what was available to the audit, not proof that the investigator owns no other data. Catalog CSVs are astronomical model inputs, not local radiance observations. No dataset was suitable for empirical error analysis.
+File searches covered current and earlier project files for measurement/observation/calibration/log candidates and RAW/FITS/DNG/CR2/NEF extensions. This is evidence of what was available to the audit, not proof that the investigator owns no other data. Catalog CSVs are astronomical model inputs, not local radiance observations. No dataset was suitable for empirical error analysis.
 
 ## Resolved findings
 
