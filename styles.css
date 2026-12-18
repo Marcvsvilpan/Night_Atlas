@@ -2136,7 +2136,7 @@ a:active, input:active, select:active, textarea:active, .file-action:active {
 .benchmarks .research-header h1 { font-size:clamp(1.75rem,4vw,2.875rem); letter-spacing:-.03em; line-height:1.14; }
 .benchmarks .research-deck { max-width:67ch; font-size:1.0625rem; }
 .benchmarks .research-byline { margin-block:.75rem 1rem; color:var(--secondary); font-size:.9375rem; }
-.benchmarks .research-byline a { color:var(--ink); text-underline-offset:.18em; }
+.benchmarks .validation-header { display:block; white-space:normal; overflow-wrap:anywhere; user-select:all; }
 .field-work { border-block:1px solid var(--line); padding:1.5rem 0 1rem; }
 .field-work h2, .benchmarks .model-checks h2 { margin-top:0; }
 .field-work p { margin:.625rem 0; font-size:.9375rem; }

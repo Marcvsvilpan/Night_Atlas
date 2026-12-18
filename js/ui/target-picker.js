@@ -48,12 +48,7 @@ export function initTargetPicker(panel) {
   const note = document.createElement('p');
   note.className = 'observer-caption';
   note.textContent = 'Lower magnitudes mean brighter objects. For galaxies and clusters, the light spreads over a larger area. ';
-  const source = document.createElement('a');
-  source.href = 'https://messier.lamost.org/seds/seds.org/messier/en/dataMag.html';
-  source.textContent = 'SEDS magnitude table';
-  source.target = '_blank';
-  source.rel = 'noopener noreferrer';
-  note.append(source);
+  note.append('Supplemental magnitudes come from the SEDS magnitude table.');
   const selected = document.createElement('p');
   selected.id = 'selected-object-magnitude';
   selected.className = 'observer-caption';

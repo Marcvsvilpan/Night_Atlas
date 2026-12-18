@@ -181,7 +181,6 @@ function initComparison() {
       }
       chart.append(row);
     }
-    document.getElementById('path-svg').href='research/v1/comparison-'+radius.value+'.svg';
   }
   radius.onchange=sample.onchange=render;
   render();

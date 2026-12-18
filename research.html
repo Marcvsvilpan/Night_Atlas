@@ -14,7 +14,7 @@
     <header class="research-header">
       <p class="section-label">Night Atlas · Research</p>
       <h1 id="research-title" tabindex="-1">Where should you measure light around a streetlamp?</h1>
-      <p class="research-byline"><a href="https://github.com/Marcvsvilpan">Mark Vilpan</a> · Sole project contributor</p>
+      <p class="research-byline">Mark Vilpan · Sole project contributor</p>
       <p class="research-deck">Two paths can receive very different amounts of light at the same distance. Does keeping their readings separate improve predictions farther along each path?</p>
       <p><strong>Numerical checks passed.</strong> Independent field accuracy remains untested.</p>
     </header>
@@ -39,36 +39,25 @@
         <p>Each row gives the vertical gap. Lower error is better. The two paths are perpendicular.</p>
       </figure>
       <p>Matching lowered average error in each sample, but it sometimes lost. At a 6 m gap and 5 m calibration radius, one Thorn Avenue optic gave 37.39% error with matching and 32.64% with averaging.</p>
-      <nav class="research-links" aria-label="Simulation downloads">
-        <a href="research/v1/manufacturers.csv" download>Results by sample</a>
-        <a href="research/v1/optics.csv" download>Optical groups</a>
-        <a href="research/v1/uncertainty.csv" download>Uncertainty runs</a>
-        <a id="path-svg" href="research/v1/comparison-5.svg" download>Vector figure</a>
-      </nav>
     <details class="research-fold" id="calibration-study">
       <summary>Study · Where should you measure light around a streetlamp?</summary>
       <h2>Choosing a distance and a direction</h2>
       <p>18 December 2026 · Simulation using 51 manufacturer files grouped into 12 optical blocks</p>
       <p>We used four evenly spaced readings to predict direct ground illumination at 8 and 12 m. Moving the readings from 5 to 9 m reduced mean normalized absolute error from 45.53% to 32.86%. With just one reading, the same move increased average error. These results still need testing at real lamps.</p>
-      <div class="paper-actions">
-        <a class="benchmark-download" href="docs/research/2026-12-18-calibration/paper.pdf" target="_blank" rel="noopener">Read the paper (PDF)</a>
-        <a href="output/Night-Atlas-Calibration-Study.zip" download>Paper, data and code (ZIP)</a>
-      </div>
     </details>
     </section>
     <section class="field-work" aria-labelledby="field-title">
       <h2 id="field-title">Independent field validation</h2>
-      <p>No independent two-path results have been collected. Use the field kit to freeze predictions before measuring targets. Import paired predictions and measurements here for descriptive checks. Files stay in this browser.</p>
+      <p>No independent two-path results have been collected. Save predictions before measuring the target positions. Import paired predictions and measurements here for descriptive checks. Files stay in this browser.</p>
       <div class="field-actions">
-        <a href="research/v1/FIELD.md" download>Field instructions</a>
-        <a href="docs/research/2026-12-18-calibration/averaging/field/readings.csv" download>Blank triplet sheet</a>
         <label class="benchmark-download file-action">Open CSV<input id="validation-file" type="file" accept=".csv,text/csv" aria-describedby="validation-status"></label>
-        <a href="research/v1/validation.csv" download>Download template</a>
         <button id="clear-validation" type="button" class="btn" hidden>Clear data</button>
       </div>
       <details class="field-guide">
         <summary>Measurement and file requirements</summary>
         <p>Use a consistent instrument, orientation and procedure. Match predictions and readings at the same time and position. Record horizontal distance to the chosen lamp in metres. Keep calibration and evaluation stations separate.</p>
+        <p>Use this header for a comma-separated file.</p>
+        <code class="validation-header">session_id,environment,role,unit,distance_m,predicted,measured,sigma,buildings,vegetation,surrounding_lighting,position_id,repeat</code>
         <p>Use a distinct position_id for each station and a repeat number for each reading. Repeat rows must share the same prediction. Each session has equal weight. Enter urban or park, calibration or validation, and lx or mag/arcsec². Supply numerical predictions and measurements in the same unit. Optional columns record measurement uncertainty (one standard deviation), buildings, vegetation and surrounding lighting.</p>
         <p>For direct lux, isolate the same lamps and subtract background light. Sky comparisons require independently supplied predictions with matching background, spectral response and viewing direction. The map reports lamp radiance in W m⁻² sr⁻¹, which cannot be compared directly with total sky brightness in mag/arcsec².</p>
       </details>
@@ -81,12 +70,7 @@
     <section class="study-part">
       <h2>Limitations and reproducibility</h2>
       <p>These simulations reuse angles and related optics. The files are a convenience sample. They cannot establish accuracy at an installed lamp, total sky brightness or which stars a person can see.</p>
-      <p>Run <code>npm run research:all</code> to check the saved studies and regenerate the comparisons in memory. The archive includes the derived data, source inventory, field tools and methods.</p>
-      <div class="research-links">
-        <a href="output/Night-Atlas-Research-v1.zip" download>Research package (ZIP)</a>
-        <a href="research/v1/inventory.json" download>Source inventory</a>
-        <a href="research/v1/METHODOLOGY.md" download>Methodology</a>
-      </div>
+      <p>Run <code>npm run research:all</code> to check the saved studies and regenerate the comparisons in memory. The project includes the derived data, source inventory, field tools and methods.</p>
     <details class="research-fold" id="verification">
       <summary>Numerical verification</summary>
     <section class="model-checks">
@@ -155,18 +139,13 @@
     <p>For 12 mounted lamp cases, starting the upward-light integral at lamp height reduced the largest numerical difference from 1.099% to 0.0005891%. Both versions used identical lamp positions. These errors measure agreement with a separate calculation under the same physical assumptions.</p>
     <p>These tests establish numerical agreement for the cases shown. Real sites also depend on lamp output, local obstructions and background light. The planner estimates the contribution of the lamps you place. When we applied default lamp settings to two historical sites, the predicted ground light differed substantially from the reported readings. The original lighting scenes could not be reconstructed. Use these estimates to compare lighting scenarios. Measuring sky brightness at a site requires field calibration.</p>
     <h2>Reproduce the checks</h2>
-    <p>Run <code>npm run research:check</code> from the project directory. The download includes case inputs, reference values, errors and source file hashes.</p>
-    <a class="benchmark-download" href="benchmarks.json" download>Download benchmark data <span>JSON</span></a>
+    <p>Run <code>npm run research:check</code> from the project directory. The checks compare case inputs, reference values, errors and source file hashes.</p>
     </details>
     <details class="research-fold" id="previous-study">
       <summary>Previous study · Streetlight calibration</summary>
       <h2>When does calibration direction matter for streetlight illuminance?</h2>
       <p>Mark Vilpan · 16 December 2026</p>
-      <div class="paper-actions">
-        <a class="benchmark-download" href="paper.html" target="_blank" rel="noopener">Read the paper</a>
-        <a href="output/pdf/Night-Atlas-Directional-Calibration.pdf" download>Download PDF</a>
-        <a href="output/Night-Atlas-Paper-and-Analysis.zip" download>Paper, data and code (ZIP)</a>
-      </div>
+      <a class="benchmark-download" href="paper.html">Read the paper</a>
     </details>
     </section>
   </article>
