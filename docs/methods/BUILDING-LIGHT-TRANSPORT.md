@@ -5,7 +5,7 @@ existing [surface kernel](OBSERVING-MAP.md). Pre-existing application files and
 archive records are unchanged. It is not wired into the public UI or its legacy
 installation serializer. Run the new regression separately:
 
-    node tests/test_building_transport.mjs
+    node tests/model/test_building_transport.mjs
     npm test
     npm run test:astronomy
 

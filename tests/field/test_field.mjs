@@ -11,7 +11,7 @@ try {
   const path = join(dir,'sessions.json');
   function run() {
     writeFileSync(path,JSON.stringify(data));
-    return JSON.parse(execFileSync(process.execPath,['scripts/field-comparison.mjs',path]));
+    return JSON.parse(execFileSync(process.execPath,['scripts/field/field-comparison.mjs',path]));
   }
   const ok = run();
   assert.equal(ok.dataKind,'synthetic');
@@ -28,7 +28,7 @@ try {
   console.log('Synthetic evaluation: 1 eligible pair; incompatible spectrum: ' + incompatible.excluded[0].reason);
   data.sessions.push({...data.sessions[0],role:'tuning'});
   writeFileSync(path,JSON.stringify(data));
-  assert.notEqual(spawnSync(process.execPath,['scripts/field-comparison.mjs',path]).status,0);
+  assert.notEqual(spawnSync(process.execPath,['scripts/field/field-comparison.mjs',path]).status,0);
   data.sessions.pop();
   data.scenario = resolve('docs/examples/synthetic-reflection.json');
   data.scenarioSha256 = createHash('sha256').update(readFileSync(data.scenario)).digest('hex');
@@ -37,7 +37,7 @@ try {
   const observed = pair.baseline.radiance;
   pair.baseline.radiance = null;
   writeFileSync(path, JSON.stringify(data));
-  const frozen = JSON.parse(execFileSync(process.execPath, ['scripts/field-comparison.mjs', path, '--freeze']));
+  const frozen = JSON.parse(execFileSync(process.execPath, ['scripts/field/field-comparison.mjs', path, '--freeze']));
   assert.deepEqual(frozen.excluded, []);
   data.frozenPredictions = frozen.frozenPredictions;
   pair.baseline.radiance = observed;
@@ -68,10 +68,10 @@ try {
   alternativeExposure.radiance = -1e-10; // Signed calibrated estimates must be retained.
   assert.deepEqual(run().excluded, []);
   writeFileSync(path, JSON.stringify(data));
-  data.frozenPredictions = JSON.parse(execFileSync(process.execPath, ['scripts/field-comparison.mjs', path, '--freeze'])).frozenPredictions;
+  data.frozenPredictions = JSON.parse(execFileSync(process.execPath, ['scripts/field/field-comparison.mjs', path, '--freeze'])).frozenPredictions;
   after.startUtc = '2026-12-06T01:05:00Z'; after.endUtc = '2026-12-06T01:05:20Z';
   assert.match(run().excluded[0].reason, /Frozen predictions/);
   data.sessions[0].pairs = [];
   writeFileSync(path, JSON.stringify(data));
-  assert.notEqual(spawnSync(process.execPath,['scripts/field-comparison.mjs',path]).status,0);
+  assert.notEqual(spawnSync(process.execPath,['scripts/field/field-comparison.mjs',path]).status,0);
 } finally { rmSync(dir,{recursive:true}); }

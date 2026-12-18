@@ -31,8 +31,8 @@
     "js/model/visual-limiting-magnitude.js": "be9ca76e89c8eda86abf469ead0536a6b2bca01eababdfa6593568f429839944",
     "js/model/visual-targets.js": "aca1e592d21c2affad569bf437ff49ac7d8770d1ec93eb96de4ed536204f8474",
     "js/vendor/astronomy-engine.js": "068f1445ed0c636c94818fe6d20d7d125120e605e0bab9fc4675c3d531be5ad7",
-    "scripts/research-accuracy-report.mjs": "d7d17a6a9989510aabaaf3ce943c399210c21cbb18ab43b29757898fcb884279",
-    "scripts/research-accuracy.mjs": "d52cfae5d02982af31db0aec223e8bf4ab7edc2e822343326f04bf0b6a271e47"
+    "scripts/research/research-accuracy-report.mjs": "d7d17a6a9989510aabaaf3ce943c399210c21cbb18ab43b29757898fcb884279",
+    "scripts/research/research-accuracy.mjs": "f7b5b52d282b4112e36dba125d289ef937aeaff23cb167c7c771f6fa0ca894a0"
   },
   "errorConvention": "prediction minus reference; pair change A minus B",
   "field": [

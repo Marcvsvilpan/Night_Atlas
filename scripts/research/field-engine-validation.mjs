@@ -1,10 +1,10 @@
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 import {createHash} from 'node:crypto';
-import {directHorizontalLuxAt} from '../js/model/ground-photometry.js';
-import {receiverBinIlluminance} from '../js/model/observer-illuminance.js';
-import {lampIntensityWsr} from '../js/model/building-light-transport.js';
-import {surfaceGlow} from '../js/model/surface-sky.js';
-import {emptyGeometry,toEnu} from '../js/model/scene-geometry.js';
+import {directHorizontalLuxAt} from '../../js/model/ground-photometry.js';
+import {receiverBinIlluminance} from '../../js/model/observer-illuminance.js';
+import {lampIntensityWsr} from '../../js/model/building-light-transport.js';
+import {surfaceGlow} from '../../js/model/surface-sky.js';
+import {emptyGeometry,toEnu} from '../../js/model/scene-geometry.js';
 const sourcePath='docs/field/observations/2026-11-troparyovo-leninsky/record.md';
 const source=readFileSync(sourcePath,'utf8');
 const sha=s=>createHash('sha256').update(s).digest('hex');
@@ -81,7 +81,7 @@ const summaries=['Troparyovo','Leninsky'].map(site=>{
  const pairs=[0,2,4].map(i=>{const dp=rows[i+1].predictedLx-rows[i].predictedLx,dy=rows[i+1].measuredLx-rows[i].measuredLx;return {id:rows[i].pair,predictedChangeLx:dp,measuredChangeLx:dy,errorLx:dp-dy};});
  return {site,observable:rows[0].observable,...metrics(rows),pairs,changeMetrics:metrics(pairs),sensitivity:assumptions.sensitivity.outputFactors.map(outputFactor=>({outputFactor,...metrics(rows.map(r=>({errorLx:r.predictedLx*outputFactor-r.measuredLx})))}))};
 });
-const files=[sourcePath,'scripts/field-engine-validation.mjs','js/ui/app.js','js/model/installation.js','js/model/ground-photometry.js','js/model/observer-illuminance.js','js/model/building-light-transport.js','js/model/surface-sky.js','js/model/observing-model.js','js/model/scene-geometry.js','js/model/scene-geometry-adapters.js','js/model/atlas-utils.js','js/model/lamp-output.js'];
+const files=[sourcePath,'scripts/research/field-engine-validation.mjs','js/ui/app.js','js/model/installation.js','js/model/ground-photometry.js','js/model/observer-illuminance.js','js/model/building-light-transport.js','js/model/surface-sky.js','js/model/observing-model.js','js/model/scene-geometry.js','js/model/scene-geometry-adapters.js','js/model/atlas-utils.js','js/model/lamp-output.js'];
 const result={schema:'night-atlas-field-engine/1',createdAt:new Date().toISOString(),reference:'Field readings accepted as reference observations.',sourceHashes:Object.fromEntries(files.map(p=>[p,sha(readFileSync(p))])),assumptions,cases,predictions,summaries,limitations:['These are conditional predictions using default lamp photometry, not recovered field scene files.','Tree shielding and additional luminaires have no quantitative input geometry.','Leninsky predicted total includes direct light and modeled ground reflection only; omitted surrounding light remains part of the measurement residual.','Total-sky error cannot be calculated without compatible spectral and independently specified background inputs.','Field records and historical prediction columns remain unchanged.']};
 const path=directory+'/conditional-results.json';
 if(process.argv.includes('--check')) {const saved=JSON.parse(readFileSync(path));delete saved.createdAt;const comparable={...result};delete comparable.createdAt;if(JSON.stringify(saved)!==JSON.stringify(comparable))throw new Error('Stale conditional field results');}

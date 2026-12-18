@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
-import { classifyOpportunity } from '../js/model/observing-opportunity.js';
-import { stellarSnr } from '../js/model/stellar-detection.mjs';
+import { classifyOpportunity } from '../../js/model/observing-opportunity.js';
+import { stellarSnr } from '../../js/model/stellar-detection.mjs';
 const base = { altitudeDeg: 40, obstruction: { status: 'unobstructed' },
   prediction: { value: 5, units: 'SNR', modelVersion: 'synthetic-stellar/1' },
   criterion: { threshold: 5, margin: 0.5, units: 'SNR', basis: 'Synthetic equipment criterion' } };

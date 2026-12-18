@@ -21,7 +21,7 @@ try {
   const runs = settings.map(numerical => {
     const file = join(directory, 'session.json');
     writeFileSync(file, JSON.stringify({ ...input, numerical }));
-    const result = JSON.parse(execFileSync(process.execPath, [resolve('scripts/field-comparison.mjs'), file, '--freeze'], { maxBuffer: 20 * 1024 * 1024 }));
+    const result = JSON.parse(execFileSync(process.execPath, [resolve('scripts/field/field-comparison.mjs'), file, '--freeze'], { maxBuffer: 20 * 1024 * 1024 }));
     if (result.excluded.length || !result.frozenPredictions.length) throw new Error('Convergence input excluded: ' + JSON.stringify(result.excluded));
     return { numerical, predictions: result.frozenPredictions.map(p => ({ session:p.session, pair:p.pair,
       baseline:p.baseline, alternative:p.alternative,

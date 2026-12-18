@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
-import { mapCenter, summarizeGeoJson, wrapLongitude, formatNumber } from '../js/model/atlas-utils.js';
-import { luxColor, sampleLuxDots } from '../js/ui/lux-palette.js';
+import { mapCenter, summarizeGeoJson, wrapLongitude, formatNumber } from '../../js/model/atlas-utils.js';
+import { luxColor, sampleLuxDots } from '../../js/ui/lux-palette.js';
 
 assert.deepEqual(mapCenter(181, 90), [-179, 85]);
 assert.deepEqual(mapCenter(-181, -90), [179, -85]);

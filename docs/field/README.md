@@ -36,7 +36,7 @@ For B–A–B midpoint times t1<t2<t3, w=(t3−t2)/(t3−t1), and weights are (�
 From the repository root, using Node 20+:
 
 ```sh
-node scripts/field-convergence.mjs docs/examples/synthetic-bracket.json > /tmp/night-atlas-synthetic-convergence.json
+node scripts/field/field-convergence.mjs docs/examples/synthetic-bracket.json > /tmp/night-atlas-synthetic-convergence.json
 ```
 
 For real pilot metadata, replace the path with the pilot file and use a fresh output path. This command does not need calibrated Y values. It independently refines LOS intervals, surface cells and angular rings/sectors at ×2 and ×4, then all settings at ×2. It reports changes in state radiances and contrasts; no automatic empirical pass is assigned. For settings already near the implementation caps, reduce the starting settings or perform a documented manual refinement; exceeding a cap fails explicitly.
@@ -48,13 +48,13 @@ Use the protocol's b_num ≤0.1 min(u_design, ε) budget and check successive di
 After actual exposure metadata are known, but while calibrated evaluation readings are blinded:
 
 ```sh
-node scripts/field-comparison.mjs /absolute/study/session.json --freeze > /absolute/study/frozen.json
+node scripts/field/field-comparison.mjs /absolute/study/session.json --freeze > /absolute/study/frozen.json
 ```
 
 Check `excluded` and verify that every intended contrast has a `frozenPredictions` row. Archive the file with timestamp, source manifest, protocol and scenario checksums in an external record. A local hash cannot establish blinding. Copy it to `measured.json` in the same directory; fill calibrated signed radiance, standard uncertainty, covariance and observation references. Do not edit fixed exposure metadata, roles, scene, protocol or numerical settings after unblinding. Prediction timing need not coincide with the app's target-grid UTC for steady fixed horizontal measurements.
 
 ```sh
-node scripts/field-comparison.mjs /absolute/study/measured.json > /absolute/study/results.json
+node scripts/field/field-comparison.mjs /absolute/study/measured.json > /absolute/study/results.json
 ```
 
 The CLI checks scene digest, model versions, frozen metadata and predictions, nonoverlap and compatibility. It rejects removal of frozen observation inventory; it lists per-contrast exclusions even when the process succeeds. Preserve these exclusions and any original attempted records. Local files cannot enforce honest disclosure or authenticate calibration.

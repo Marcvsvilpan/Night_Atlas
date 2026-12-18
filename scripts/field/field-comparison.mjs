@@ -1,10 +1,10 @@
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { dirname, resolve } from 'node:path';
-import { compareInstallation, modelsFor, readProject, replay } from '../js/model/installation.js';
-import { instant } from '../js/model/observation-astronomy.js';
-import { surfaceGlow } from '../js/model/surface-sky.js';
-import { contrastWeights, contrastUncertainty, summarizeSessions } from '../js/model/field-statistics.js';
+import { compareInstallation, modelsFor, readProject, replay } from '../../js/model/installation.js';
+import { instant } from '../../js/model/observation-astronomy.js';
+import { surfaceGlow } from '../../js/model/surface-sky.js';
+import { contrastWeights, contrastUncertainty, summarizeSessions } from '../../js/model/field-statistics.js';
 
 const read = path => JSON.parse(readFileSync(path, 'utf8'));
 function requireMatch(condition, message) {

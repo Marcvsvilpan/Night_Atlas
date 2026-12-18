@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { readProject, replay, exportProject, exampleInstallation } from '../js/model/installation.js';
-import { surfaceGlow } from '../js/model/surface-sky.js';
-import { satelliteClass, satelliteClasses, missingClass } from '../js/model/satellite-class.js';
+import { readProject, replay, exportProject, exampleInstallation } from '../../js/model/installation.js';
+import { surfaceGlow } from '../../js/model/surface-sky.js';
+import { satelliteClass, satelliteClasses, missingClass } from '../../js/model/satellite-class.js';
 
-const project = JSON.parse(readFileSync(new URL('../docs/examples/synthetic-reflection.json', import.meta.url)));
+const project = JSON.parse(readFileSync(new URL('../../docs/examples/synthetic-reflection.json', import.meta.url)));
 const state = readProject(project), { installation, observing } = state;
 assert.deepEqual(replay(readProject(exportProject(state))), project.results);
 const { altitudeDeg, azimuthDeg } = project.results.targetDirection;

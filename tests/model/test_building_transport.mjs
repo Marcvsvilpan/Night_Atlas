@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
 import { writeFileSync } from 'node:fs';
-import { emptyGeometry } from '../js/model/scene-geometry.js';
-import { buildingLightTransport as run, lampIntensityWsr, exportTransportScene, readTransportScene } from '../js/model/building-light-transport.js';
-import { LEGACY_555 } from '../js/model/transport-spectrum.js';
-import { totalSkyBackground, REQUIRED_BACKGROUNDS } from '../js/model/total-sky-background.js';
+import { emptyGeometry } from '../../js/model/scene-geometry.js';
+import { buildingLightTransport as run, lampIntensityWsr, exportTransportScene, readTransportScene } from '../../js/model/building-light-transport.js';
+import { LEGACY_555 } from '../../js/model/transport-spectrum.js';
+import { totalSkyBackground, REQUIRED_BACKGROUNDS } from '../../js/model/total-sky-background.js';
 const clone = structuredClone;
 const close = (a, b, relative = 1e-10, absolute = 1e-16) => assert.ok(Math.abs(a - b) <= absolute + relative * Math.abs(b), a + ' != ' + b);
 const site = { longitudeDeg: 0, latitudeDeg: 0, z_ground: 0, h_observer: 0 };
@@ -64,7 +64,7 @@ assert.equal(totalSkyBackground(baseline, external, 'synthetic-context').status,
 delete external.regional.provenance.includesLocalSources;
 assert.equal(totalSkyBackground(baseline, external, 'synthetic-context').status, 'unassessed');
 console.log(JSON.stringify({ baseline: baseline.radianceWm2sr, refined: fine.radianceWm2sr, relativeRefinement: Math.abs(baseline.radianceWm2sr / fine.radianceWm2sr - 1), budget, upperW, lowerW }, null, 2));
-if (process.argv.includes('--save-fixture')) writeFileSync(new URL('../docs/benchmarks/transport-v1/synthetic-scene.json', import.meta.url), exportTransportScene(scene));// Multibin energy and photopic normalization; same gray optics as delta mode.
+if (process.argv.includes('--save-fixture')) writeFileSync(new URL('../../docs/benchmarks/transport-v1/synthetic-scene.json', import.meta.url), exportTransportScene(scene));// Multibin energy and photopic normalization; same gray optics as delta mode.
 const multi = clone(spectral);
 multi.band = { ...multi.band, wavelengthsNm: [450,555,650], photopic: [.1,1,.2], transmission: [1,1,1], opticalDepth: [.05,.05,.05], singleScatteringAlbedo: [1,1,1] };
 multi.fixtures[0].spectrum.fractions = [.2,.5,.3];

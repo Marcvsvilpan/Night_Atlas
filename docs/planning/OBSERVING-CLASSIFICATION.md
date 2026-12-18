@@ -37,7 +37,7 @@ These claims do not establish telescope visibility and must not map to opportuni
 
 ## Validation requirements
 
-Synthetic regression fixtures in tests/test_opportunity.mjs use altitude 40°, threshold SNR 5, margin 0.5, and synthetic provenance. No random seed is needed. Boundary comparisons are exact; fixtures establish deterministic logic, not physical accuracy. Run npm test and npm run test:astronomy.
+Synthetic regression fixtures in tests/astronomy/test_opportunity.mjs use altitude 40°, threshold SNR 5, margin 0.5, and synthetic provenance. No random seed is needed. Boundary comparisons are exact; fixtures establish deterministic logic, not physical accuracy. Run npm test and npm run test:astronomy.
 
 Before empirical claims, collect matched equipment/passband/aperture/exposure, total sky background, source flux, image quality, geometry and time, detection decision protocol, and held-out detections/non-detections. Validate completeness and false positives separately across object regimes. Record selection effects, systematic errors and provenance for interval construction; never reinterpret parameter sensitivity as calibrated uncertainty. Visual and extended-object regimes require their own evidence. No universal magnitude cutoff is authorized by this contract.
 

@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-const rendered = JSON.parse(readFileSync(new URL('../docs/maths/equations-mathml.json', import.meta.url), 'utf8')).equations;
+const rendered = JSON.parse(readFileSync(new URL('../../docs/maths/equations-mathml.json', import.meta.url), 'utf8')).equations;
 // Static MathML: no CDN, client-side compiler, fonts or JavaScript required.
 function renderEquation(source) {
   if (!rendered[source]) throw new Error('Equation changed: regenerate MathML with npm run maths:render');

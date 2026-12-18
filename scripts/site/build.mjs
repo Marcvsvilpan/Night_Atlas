@@ -1,3 +1,4 @@
+import { sourceFile, webFiles } from './paths.mjs';
 import { readFile, writeFile, mkdir, rm, copyFile } from 'node:fs/promises';
 import path from 'node:path';
 import { gzipSync, brotliCompressSync } from 'node:zlib';
@@ -8,7 +9,7 @@ const out = path.resolve(process.argv[3] ?? 'dist');
 if (out === root || root.startsWith(out + path.sep)) throw new Error('Output must not contain the source');
 await rm(out, { recursive: true, force: true });
 await mkdir(out, { recursive: true });
-const files = new Set(['LICENSE', 'THIRD_PARTY_NOTICES.md', 'docs/catalogues/README.md', 'index.html', 'styles.css', 'research.html', 'observations.html', 'defense.html',
+const files = new Set([...webFiles, 'LICENSE', 'THIRD_PARTY_NOTICES.md', 'docs/catalogues/README.md',
   'docs/research/2026-12-11-numerical-accuracy/results.json',
   'docs/research/2026-12-11-field-engine/REPORT.md',
   'docs/research/2026-12-11-field-engine/conditional-results.json',
@@ -25,10 +26,11 @@ async function visit(file) {
 await visit('js/ui/app.js');
 const report = [];
 for (const file of [...files].sort()) {
-  const data = await readFile(path.join(root, file));
+  const source = path.join(root, sourceFile(file));
+  const data = await readFile(source);
   const destination = path.join(out, file);
   await mkdir(path.dirname(destination), { recursive: true });
-  await copyFile(path.join(root, file), destination);
+  await copyFile(source, destination);
   const gzip = gzipSync(data, { level: 9 }), brotli = brotliCompressSync(data);
   await writeFile(destination + '.gz', gzip);
   await writeFile(destination + '.br', brotli);

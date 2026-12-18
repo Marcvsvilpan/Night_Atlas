@@ -69,7 +69,7 @@
   "archive/scripts/verify-local-research.mjs": "c06906be87b981af07093c8aef2ec245c543afb9b97f17851e222f29ae4ab15a",
   "archive/scripts/verify-next-event.mjs": "4868081cb846480071f319c8846452f0989e8ae35b10c3530295f36ce3881c76",
   "archive/scripts/verify-research-bundle.mjs": "3156bba7070aa82682640688e24b9a23c872ad72a5cb7231fd776c865658e294",
-  "docs/field/README.md": "44fcb18f56a038bba4dc07d9cc936ff7369cca895b1413a526baf86ed9380a53",
+  "docs/field/README.md": "c8d89b3de0a9469cb9d84e2d6cc9400b7dd37eb926f9868fb30056a25794d4fd",
   "js/model/atlas-facade-reflection.js": "08c29405a22fe1a5326d346ae9c1f8dfa31313860f63630d75e389b2bbe78aac",
   "js/model/atlas-preview-physics.js": "c823095c9674bf0e63e7f29f3a499045b67ee19ca04b3bfc013ec7a4b32a03fa",
   "js/model/atlas-utils.js": "f618b2f162e046990f6485e1ea5c9d0a6e0b92d7ac9d9a404bc5534ead052358",
@@ -98,10 +98,10 @@
   "js/ui/observing-map.js": "de1ab3ad2dd867fa02400c292a583dbceb1a186c387fdba28bdadd8d8fde7742",
   "js/vendor/README.md": "d721817c9b0c74b5d4b54024b9eb576b2282365464adcce72da8620a9068ee6f",
   "js/vendor/astronomy-engine.js": "068f1445ed0c636c94818fe6d20d7d125120e605e0bab9fc4675c3d531be5ad7",
-  "scripts/field-comparison.mjs": "5391170c8dea9f69a5eab1df702532d249eb2ba11f45ad1fae656dd016435066",
-  "scripts/field-convergence.mjs": "ede628586000e05f44a1dfc9083a271de7454bd3ee196c0ea4d155bbfa4f0abe",
-  "tests/test_building_transport.mjs": "ef9c47107931d19a52b221e3104c319f4eda27bd6ef18f0a70daecf00b8966a2",
-  "tests/test_field_statistics.mjs": "9953f55ce050b7fedbda48eaada8f8bd16af529097cd90756e9c6edb5f04ce7a",
-  "tests/test_replay.mjs": "956be73bd24835a55464c1dcc266174ae718937c55c403c2b415f78d18992ed9",
-  "tests/test_surface_sky.mjs": "c647ee859b5770d77cd0f0bf560a40d884fa76a13bc5e3aea12f76e0362f2d36"
+  "scripts/field/field-comparison.mjs": "780c5d6032097e74baa9cd2eccce068a6a043a82e45cba39f623e6507603d0f9",
+  "scripts/field/field-convergence.mjs": "a8646cf373d020d24257dfab6fbb6a0895ed2e19a126c4549077f331608abf87",
+  "tests/field/test_field_statistics.mjs": "5274d1452ae896c4e2f648bc846b2473bad83e99c4ffde8d2e0c8e0ab769dd3c",
+  "tests/model/test_building_transport.mjs": "5a26bbd6cf9db066d2020a16a54d003c08416659eb673d12de33053d3126b5e5",
+  "tests/model/test_replay.mjs": "25aa4a7cdbac0e550a8443c37baed272070abec50e0684fe582686b3293f939b",
+  "tests/model/test_surface_sky.mjs": "6e80dbbc2bcae84d37c6d2868640027484b5f033c11637adef4a0e0f3f5b6b23"
 }

@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict';
 import { performance } from 'node:perf_hooks';
-import { previewFixture } from '../js/model/atlas-preview-physics.js';
-import { previewGeometry } from '../js/model/scene-geometry-adapters.js';
-import { intersectSegment } from '../js/model/scene-geometry.js';
-import { sampleLuxDots } from '../js/ui/lux-palette.js';
-import { fixture, syntheticWall } from './fixtures/building-case.mjs';
+import { previewFixture } from '../../js/model/atlas-preview-physics.js';
+import { previewGeometry } from '../../js/model/scene-geometry-adapters.js';
+import { intersectSegment } from '../../js/model/scene-geometry.js';
+import { sampleLuxDots } from '../../js/ui/lux-palette.js';
+import { fixture, syntheticWall } from '../fixtures/building-case.mjs';
 
 // Synthetic scene: 500 distant footprints, identical to the stall reproduction.
 const buildings = Array.from({ length: 500 }, (_, i) => {

@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { readProject, replay, exportProject, duplicateBaseline, exportScene, readScene, replayScene } from '../js/model/installation.js';
-import { planningScore, directionalGlow } from '../js/model/observing-model.js';
+import { readProject, replay, exportProject, duplicateBaseline, exportScene, readScene, replayScene } from '../../js/model/installation.js';
+import { planningScore, directionalGlow } from '../../js/model/observing-model.js';
 
-const v1 = JSON.parse(readFileSync(new URL('./fixtures/installation-v1.json', import.meta.url)));
+const v1 = JSON.parse(readFileSync(new URL('../fixtures/installation-v1.json', import.meta.url)));
 const state = readProject(v1), result = replay(state);
 assert.equal(result.geometry.timestampUtc, v1.expected.utc);
 let maxRelative = 0, maxAngle = 0;

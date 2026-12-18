@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { stellarSnr, limitingSourceRate, compareBackgrounds } from '../js/model/stellar-detection.mjs';
+import { stellarSnr, limitingSourceRate, compareBackgrounds } from '../../js/model/stellar-detection.mjs';
 
 function near(actual, expected, tolerance = 1e-10) {
   assert.ok(Math.abs(actual - expected) <= tolerance, `${actual} != ${expected}`);
@@ -31,7 +31,7 @@ assert.throws(() => stellarSnr(2, { ...detector, backgroundPixels: 0 }), RangeEr
 assert.throws(() => compareBackgrounds({ referenceSkyRate: 0, comparisonSkyRate: 40, referenceExposureS: 60 }), RangeError);
 console.log('Stellar detection: analytical limits, inversion, background estimation, scaling, and validation passed.');
 
-const { visualLimitingMagnitude } = await import('../js/model/visual-limiting-magnitude.js');
+const { visualLimitingMagnitude } = await import('../../js/model/visual-limiting-magnitude.js');
 const calibration = { referenceMagnitude: 6, referenceSky: 21, currentSky: 21, referenceAltitude: 60, referenceDepth: .05, equipment: '["eye",null]', source: 'Synthetic calibration' };
 const context = { altitudeDeg: 60, sunAltitudeDeg: -25, opticalDepth: .05, equipment: calibration.equipment, obstruction: { status: 'unobstructed' } };
 assert.equal(visualLimitingMagnitude(calibration, context).magnitude, 6);
@@ -41,7 +41,7 @@ for (const changed of [{ altitudeDeg: 9 }, { sunAltitudeDeg: -10 }, { equipment:
 assert.throws(() => visualLimitingMagnitude({ ...calibration, currentSky: NaN }, context));
 console.log('Visual calibration: reference identity, background/extinction response and domain gates passed.');
 
-const { researchVisualLimit } = await import('../js/model/research-visual-limit.js');
+const { researchVisualLimit } = await import('../../js/model/research-visual-limit.js');
 const researchInput = { geometry: { target: { altitudeDeg: 90 }, sun: { altitudeDeg: -25 }, moon: { altitudeDeg: -5 } }, observing: { opticalDepth: .05, visualInstrument: 'eye' }, lampResult: { skyWm2sr: 0, obstruction: { status: 'unobstructed' } } };
 assert.equal(researchVisualLimit(researchInput).magnitude, 6.5);
 const researchBrighter = researchVisualLimit({ ...researchInput, lampResult: { ...researchInput.lampResult, skyWm2sr: 1e-6 } });
@@ -57,8 +57,8 @@ assert.equal(researchVisualLimit({ ...researchInput, geometry: { ...researchInpu
 assert.equal(researchVisualLimit({ ...researchInput, lampResult: { ...researchInput.lampResult, skyWm2sr: null } }).magnitude, null);
 console.log('Research visual limit: synthetic dark reference, lamp response, aperture scaling and unavailable cases passed.');
 
-const { targetVisibility } = await import('../js/model/research-visual-limit.js');
-const { TARGETS } = await import('../js/model/observing-model.js');
+const { targetVisibility } = await import('../../js/model/research-visual-limit.js');
+const { TARGETS } = await import('../../js/model/observing-model.js');
 const assess = (targetId, input = researchInput) => targetVisibility({ targetId, target: TARGETS[targetId],
   geometry: input.geometry, lampResult: input.lampResult, limit: researchVisualLimit(input) });
 assert.equal(assess('polaris').status, 'visible');

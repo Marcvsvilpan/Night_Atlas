@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
-import { computeLightSpreadRadiusM, previewGroundIlluminanceAt, previewFixture } from "../js/model/atlas-preview-physics.js";
-import { fixture as originFixture, syntheticWall } from "./fixtures/building-case.mjs";
+import { computeLightSpreadRadiusM, previewGroundIlluminanceAt, previewFixture } from "../../js/model/atlas-preview-physics.js";
+import { fixture as originFixture, syntheticWall } from "../fixtures/building-case.mjs";
 
 // 9. Height-based light spread & building ray-casting test
 const rShort = computeLightSpreadRadiusM(5, 0.01);

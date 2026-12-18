@@ -58,19 +58,25 @@ The first replays a synthetic lighting comparison; the second reports paired-exp
 
 ## Project structure
 
-    index.html, styles.css   Main application and styles
-    research.html           Research summary
-    observations.html       Reported observation tables
-    defense.html            Presentation notes
+Run commands from the repository root. Both `npm run dev` and the production build serve the files in [web/](web/) at the site root, so links such as `/research.html` keep working.
+
+    web/                    HTML pages, stylesheets
     js/ui/                  Map, controls and result rendering
     js/model/               Scientific calculations and catalogues
     js/vendor/              Vendored dependencies and notices
     data/catalogues/        Original catalogue inputs
-    scripts/                Local server, build, checks and numerical CLIs
-    tests/                  Regression tests and synthetic fixtures
+    scripts/site/           Development server and production build
+    scripts/checks/         Syntax checks and test discovery
+    scripts/field/          Field comparisons and convergence checks
+    scripts/maths/          Equation rendering and synchronization
+    scripts/research/       Study replay and numerical assessments
+    tests/                  Astronomy, field, model, research and UI tests
+    tests/fixtures/         Shared synthetic test inputs
     docs/                   Methods, examples, protocols and audit ledgers
     archive/                Historical workflows and research snapshots
     dist/                   Generated production output (gitignored)
+
+Place new tests in the relevant subdirectory under `tests/` and name them `test_*.mjs`. The test runner discovers them automatically.
 
 Historical snapshots intentionally retain their own manifests and reports; they are excluded from the active build and test suite. [Performance Ledger](docs/PERFORMANCE-LEDGER.md) · [Documentation & Hygiene Ledger](docs/DOCUMENTATION-HYGIENE-LEDGER.md) · [License](LICENSE) · [Citation metadata](CITATION.cff).
 

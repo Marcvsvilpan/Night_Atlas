@@ -4,7 +4,7 @@
   "reference": "Field readings accepted as reference observations.",
   "sourceHashes": {
     "docs/field/observations/2026-11-troparyovo-leninsky/record.md": "d3fb7c362b2f80ce6b720d2875d42ddb4ffb2fcc33063ca86efa8439df32dad1",
-    "scripts/field-engine-validation.mjs": "b177c8bdc1ac354c0e3629f8a96774e2cedacd449a1504390bee22de0a00d896",
+    "scripts/research/field-engine-validation.mjs": "80903639fe0a9e716855f61f9197b45f173b8ff9955c396f6e16656045c9fb01",
     "js/ui/app.js": "e2c6996f69479d7060832cff2f055dc4438914e9304c27aa098fe658ce9b59d0",
     "js/model/installation.js": "1ad6a1a7f27f8c52edda6354ca5e9bdc6f257640e7c07d66e48cd55f864fb5dd",
     "js/model/ground-photometry.js": "ca54c9fe1b1d548dcce525cd7b5e2fbbab2b70ceadd1ce8dd4aeacded756ca39",

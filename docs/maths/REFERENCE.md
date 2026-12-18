@@ -250,7 +250,7 @@ $$
 
 ## Field integration and paired statistics
 
-Sources: scripts/field-comparison.mjs, js/model/field-statistics.js, scripts/field-convergence.mjs, tests/test_field_statistics.mjs, docs/field/README.md.
+Sources: scripts/field/field-comparison.mjs, js/model/field-statistics.js, scripts/field/field-convergence.mjs, tests/field/test_field_statistics.mjs, docs/field/README.md.
 
 The default field cone has 4 rings and 16 sectors; field-comparison/2 permits refinement of both counts. The equations describe the default simple-pair calculation and equally weighted descriptive pair means. Primary results are averaged within each independent session, then equally across sessions. Pilot observations, tuning and evaluation are analyzed separately.
 
@@ -290,7 +290,7 @@ $$
 
 ## Verification and archive boundary
 
-Sources: tests/test_replay.mjs, tests/test_building_transport.mjs, tests/test_surface_sky.mjs, archive/INDEX.md, archive/SCIENTIFIC_CORRECTIONS.md.
+Sources: tests/model/test_replay.mjs, tests/model/test_building_transport.mjs, tests/model/test_surface_sky.mjs, archive/INDEX.md, archive/SCIENTIFIC_CORRECTIONS.md.
 
 Numerical convergence assesses computational stability but does not establish empirical accuracy.
 

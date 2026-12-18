@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
-import { contrastWeights, contrastUncertainty, summarizeSessions } from '../js/model/field-statistics.js';
-import { surfaceGlow } from '../js/model/surface-sky.js';
+import { contrastWeights, contrastUncertainty, summarizeSessions } from '../../js/model/field-statistics.js';
+import { surfaceGlow } from '../../js/model/surface-sky.js';
 import { readFileSync } from 'node:fs';
-import { readProject, exportProject } from '../js/model/installation.js';
-import { directHorizontalLuxAt } from '../js/model/ground-photometry.js';
+import { readProject, exportProject } from '../../js/model/installation.js';
+import { directHorizontalLuxAt } from '../../js/model/ground-photometry.js';
 const close = (a, b, tolerance = 1e-12) => assert.ok(Math.abs(a - b) <= tolerance, `${a} != ${b}`);
 const exposures = [0, 2, 8].map((t, i) => ({ state: i === 1 ? 'alternative' : 'baseline',
   startUtc: new Date(t * 1000).toISOString(), endUtc: new Date((t + 1) * 1000).toISOString() }));

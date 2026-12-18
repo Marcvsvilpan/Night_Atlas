@@ -2,15 +2,15 @@ import { readFileSync, writeFileSync, mkdirSync, readdirSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { resolve } from "node:path";
-import { directHorizontalLuxAt } from "../js/model/ground-photometry.js";
-import { previewFixture, previewGroundIlluminanceAt } from "../js/model/atlas-preview-physics.js";
-import { directionalGlow, airmass, planningScore } from "../js/model/observing-model.js";
-import { screenObservation } from "../js/model/observation-astronomy.js";
-import { buildingLightTransport, readTransportScene } from "../js/model/building-light-transport.js";
-import { Observer, Horizon } from "../js/vendor/astronomy-engine.js";
+import { directHorizontalLuxAt } from "../../js/model/ground-photometry.js";
+import { previewFixture, previewGroundIlluminanceAt } from "../../js/model/atlas-preview-physics.js";
+import { directionalGlow, airmass, planningScore } from "../../js/model/observing-model.js";
+import { screenObservation } from "../../js/model/observation-astronomy.js";
+import { buildingLightTransport, readTransportScene } from "../../js/model/building-light-transport.js";
+import { Observer, Horizon } from "../../js/vendor/astronomy-engine.js";
 import { renderAccuracyReport } from "./research-accuracy-report.mjs";
 
-const root = fileURLToPath(new URL("../", import.meta.url));
+const root = fileURLToPath(new URL("../../", import.meta.url));
 const read = p => readFileSync(resolve(root, p), "utf8");
 const out = "docs/research/2026-12-11-numerical-accuracy";
 const sourcePath = "docs/field/observations/2026-11-troparyovo-leninsky/record.md";
@@ -127,7 +127,7 @@ for(const [site,latitudeDeg,longitudeDeg,date] of [["Troparyovo",55.6525,37.464,
   });
 }
 const walk=dir=>readdirSync(resolve(root,dir),{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(dir+"/"+e.name):[dir+"/"+e.name]);
-const inputs=[sourcePath,scenePath,"scripts/research-accuracy.mjs","scripts/research-accuracy-report.mjs","js/vendor/astronomy-engine.js",...walk("js/model").filter(p=>/\.(m?js)$/.test(p))].sort();
+const inputs=[sourcePath,scenePath,"scripts/research/research-accuracy.mjs","scripts/research/research-accuracy-report.mjs","js/vendor/astronomy-engine.js",...walk("js/model").filter(p=>/\.(m?js)$/.test(p))].sort();
 const result={schema:"night-atlas-numerical-accuracy/1",generatedAt:new Date().toISOString(),runtime:process.version,sourceHashes:Object.fromEntries(inputs.map(p=>[p,sha(read(p))])),errorConvention:"prediction minus reference; pair change A minus B",field,checks,geometry,allNumericalChecksPassed:checks.every(c=>c.passed)};
 mkdirSync(resolve(root,out),{recursive:true});
 if(process.argv.includes("--check")) {

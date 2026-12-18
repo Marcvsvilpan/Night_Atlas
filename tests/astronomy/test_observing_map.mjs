@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
-import { observingGeometry, directionalGlow, airmass, TARGETS } from '../js/model/observing-model.js';
-import { instant, screenObservation, screenObservations } from '../js/model/observation-astronomy.js';
+import { observingGeometry, directionalGlow, airmass, TARGETS } from '../../js/model/observing-model.js';
+import { instant, screenObservation, screenObservations } from '../../js/model/observation-astronomy.js';
 const site={latitudeDeg:55.862,longitudeDeg:37.765,elevationM:0};
 const g=observingGeometry(site,'2026-12-06T20:00:00Z',TARGETS.polaris);
 assert.ok(Math.abs(g.target.altitudeDeg-site.latitudeDeg)<1,'Polaris near latitude');
@@ -46,8 +46,8 @@ console.log('Observing map: geometry, limits, linearity and quadrature passed');
 
 
 // Moving planets use the same topocentric geometric convention as Sun/Moon.
-const { Equator, Horizon, Observer } = await import('../js/vendor/astronomy-engine.js');
-const { readProject, exportProject, replay } = await import('../js/model/installation.js');
+const { Equator, Horizon, Observer } = await import('../../js/vendor/astronomy-engine.js');
+const { readProject, exportProject, replay } = await import('../../js/model/installation.js');
 const { readFileSync } = await import('node:fs');
 const planets = Object.entries(TARGETS).filter(([, target]) => target.kind === 'planet');
 assert.equal(planets.length, 7);
@@ -62,7 +62,7 @@ for (const [id, target] of planets) {
   assert.ok(actual.moonSeparationDeg >= 0 && actual.moonSeparationDeg <= 180);
   const later = observingGeometry(site, '2027-01-09T20:00:00Z', target).target;
   assert.ok(Math.abs(actual.altitudeDeg - later.altitudeDeg) > 1e-4, id + ' changes with time');
-  const state = readProject(JSON.parse(readFileSync(new URL('./fixtures/installation-v1.json', import.meta.url))));
+  const state = readProject(JSON.parse(readFileSync(new URL('../fixtures/installation-v1.json', import.meta.url))));
   state.observing.target = id;
   const saved = exportProject(state);
   const loaded = readProject(JSON.parse(JSON.stringify(saved)));
@@ -76,7 +76,7 @@ assert.deepEqual(messier.map(([, object]) => object.messierNumber), Array.from({
 for (const [id, object] of messier) {
   const position = observingGeometry(site, '2026-12-09T20:00:00Z', object).target;
   assert.ok(Number.isFinite(position.altitudeDeg) && Number.isFinite(position.azimuthDeg), id);
-  const state = readProject(JSON.parse(readFileSync(new URL('./fixtures/installation-v1.json', import.meta.url))));
+  const state = readProject(JSON.parse(readFileSync(new URL('../fixtures/installation-v1.json', import.meta.url))));
   state.observing.target = id;
   const saved = exportProject(state);
   const loaded = readProject(JSON.parse(JSON.stringify(saved)));

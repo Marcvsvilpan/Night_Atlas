@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { emptyGeometry, validateGeometry, intersectRay, intersectSegment, targetObstruction, skylineProfile, toEnu } from '../js/model/scene-geometry.js';
-import { geometryForScene, previewGeometry } from '../js/model/scene-geometry-adapters.js';
-import { readScene, exportScene, replayScene } from '../js/model/installation.js';
-import { surfaceGlow } from '../js/model/surface-sky.js';
+import { emptyGeometry, validateGeometry, intersectRay, intersectSegment, targetObstruction, skylineProfile, toEnu } from '../../js/model/scene-geometry.js';
+import { geometryForScene, previewGeometry } from '../../js/model/scene-geometry-adapters.js';
+import { readScene, exportScene, replayScene } from '../../js/model/installation.js';
+import { surfaceGlow } from '../../js/model/surface-sky.js';
 const site = { longitudeDeg: 0, latitudeDeg: 0, z_ground: 0, h_observer: 2 };
 const g = emptyGeometry(site);
 g.buildings = [{ id: 'synthetic-box', footprint: [[-5,10],[5,10],[5,20],[-5,20]], baseM: 0, heightM: 12,
@@ -37,7 +37,7 @@ assert.throws(() => validateGeometry({ ...g, version: 'future' }));
 assert.equal(previewGeometry([{ ring: [[0,0],[.001,0],[.001,.001]] }],{lon:0,lat:0}).buildings[0].heightM,null);
 close(toEnu(0,0,0,g.frame)[0],0);
 assert.ok(toEnu(.001,0,0,g.frame)[0] > 111);
-const legacy = JSON.parse(readFileSync(new URL('./fixtures/installation-v1.json',import.meta.url)));
+const legacy = JSON.parse(readFileSync(new URL('../fixtures/installation-v1.json',import.meta.url)));
 const state = readScene(legacy);
 const original = exportScene(state);
 assert.deepEqual(replayScene(readScene(original)),original.results);

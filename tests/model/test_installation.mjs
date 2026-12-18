@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
-import { telescopeOptics, defaultTelescope } from '../js/model/telescope.js';
-import { compareInstallation, duplicateBaseline, exampleInstallation, exportProject, readProject, replay } from '../js/model/installation.js';
-import { previewGroundIlluminanceAt } from '../js/model/atlas-preview-physics.js';
+import { telescopeOptics, defaultTelescope } from '../../js/model/telescope.js';
+import { compareInstallation, duplicateBaseline, exampleInstallation, exportProject, readProject, replay } from '../../js/model/installation.js';
+import { previewGroundIlluminanceAt } from '../../js/model/atlas-preview-physics.js';
 
 const installation = exampleInstallation();
 const observing = { latitudeDeg: 55.862, longitudeDeg: 37.765, elevationM: 0, target: 'polaris',
