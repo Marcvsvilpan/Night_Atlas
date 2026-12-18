@@ -1,15 +1,11 @@
 import { previewGeometry } from './scene-geometry-adapters.js';
 import { intersectSegment, intersectRay } from './scene-geometry.js';
 import { effectiveDim } from './lamp-output.js';
-// Bounded, deterministic single-bounce preview for the interactive map.
 import { METRES_PER_DEGREE_LAT, metresPerDegreeLon } from './atlas-utils.js';
 import { facadeGroundTransport } from './atlas-facade-reflection.js';
 import { distanceToSegment } from './study-geometry.js';
-import { circularGroundLux, radians, SYNTHETIC_DOWN_EXPONENT } from './ground-photometry.js';
+import { circularGroundLux, resolvePhotometry, radians, SYNTHETIC_DOWN_EXPONENT } from './ground-photometry.js';
 
-// Empirical preview extent: the bounding radius grows from 62° to 75° off nadir
-// as the upward fraction rises. It bounds the averaging disk for the
-// sampled statistics and is not a physical cutoff.
 export function computeLightSpreadRadiusM(heightM = 10, ufr = 0.14) {
   const h = Math.max(1, Number(heightM) || 10);
   const clampedUfr = Math.max(0, Math.min(1, Number(ufr) || 0));
@@ -49,6 +45,7 @@ export function previewFixture(
   { groundRadiusM, azimuths = GROUND_GRID.azimuths, rings = GROUND_GRID.rings,
     summaryAzimuths = SUMMARY_AZIMUTHS } = {}
 ) {
+  fixture = resolvePhotometry(fixture);
   activeDim = effectiveDim(fixture, activeDim);
   const lon0 = fixture.lon;
   const lat0 = fixture.lat;
@@ -65,8 +62,6 @@ export function previewFixture(
   const searchRadiusM = Math.max(radiusM * 1.6, 85);
 
   const sharedGeometry = previewGeometry(buildings, fixture);
-  // Only footprints overlapping the disk can block its ground segments.
-  // Retain the full geometry for upward rays and queries outside the disk.
   const groundGeometry = { ...sharedGeometry, buildings: sharedGeometry.buildings.filter(b => {
     const xs = b.footprint.map(p => p[0]), ys = b.footprint.map(p => p[1]);
     return Math.min(...xs) <= radiusM && Math.max(...xs) >= -radiusM &&
@@ -81,7 +76,6 @@ export function previewFixture(
     if (bH <= 0.5) continue;
     const ring = b.footprint;
     if (!Array.isArray(ring) || ring.length < 3) continue;
-    // Cached map geometry carries a bounding box; skip far buildings in constant time.
     if (b.box) {
       const [west, south, east, north] = b.box;
       const gapX = Math.max((west - lon0) * mPerLon, 0, (lon0 - east) * mPerLon);
@@ -107,21 +101,15 @@ export function previewFixture(
     }
   }
 
-  // One line-of-sight rule for the statistics, the map dots, and the benchmark:
-  // a wall at distance d along the ray to a ground point at radius r occludes it
-  // when the lamp-to-ground ray is no higher than the wall top at the wall.
   const occludes = (distanceM, radius, heightM) => distanceM < radius && h * (1 - distanceM / radius) <= heightM;
   const localSegments = segments.filter(([ax, ay, bx, by]) => distanceToSegment(ax, ay, bx, by) < radiusM);
-  // Exact point test in local east/north metres from the fixture.
   const blockedPoint = (x, y) => Boolean(intersectSegment(
     Math.abs(x) <= radiusM && Math.abs(y) <= radiusM ? groundGeometry : sharedGeometry,
     [0, 0, h], [x, y, 0]));
-  // A footprint radius keeps rendered dots from bleeding through a wall edge.
   const shadowedAt = (x, y, footprintM = 0) => blockedPoint(x, y) ||
     (footprintM > 0 && [[footprintM, 0], [-footprintM, 0], [0, footprintM], [0, -footprintM]]
       .some(([dx, dy]) => blockedPoint(x + dx, y + dy)));
 
-  // 48 preview rays show ground and facade hits.
   const numPerim = 48;
   const rayHits = [];
   for (let i = 0; i < numPerim; i++) {
@@ -148,13 +136,10 @@ export function previewFixture(
     rayHits.push({ lon, lat, z: hitWall ? bestZ : 0.25, hitWall });
   }
 
-  // Ground cells have geographic coordinates and lux values, never pixel radii.
   const nAz = azimuths, nRings = rings;
   const groundCells = [];
   let peakGroundLux = 0;
   const position = (radius, angle) => [lon0 + Math.cos(angle) * radius / mPerLon, lat0 + Math.sin(angle) * radius / mPerLat, 0.05];
-  // Each ring shares three azimuths with the rest of its sector. Intersect
-  // those azimuths once and reuse their wall distances at every radius.
   const wallsAt = (angle, candidates = localSegments, limit = radiusM) => {
     const dx = Math.cos(angle), dy = Math.sin(angle);
     const walls = [];
@@ -165,10 +150,7 @@ export function previewFixture(
     return walls;
   };
   const blocked = (radius, walls) => walls.some(([distanceM, heightM]) => occludes(distanceM, radius, heightM));
-  // Integrate the complete radial shadow intervals for each sampled azimuth.
-  // Overlapping shadows are merged so neither their area nor blocked light is counted twice.
   const exponent = downExponent + 1;
-  // Downward flux at radii beyond r, as a fraction of the downward hemisphere.
   const radialTailFraction = r => (h / Math.hypot(h, r)) ** exponent;
   let shadowedRadialArea = 0;
   let blockedFluxFraction = 0;
@@ -204,9 +186,8 @@ export function previewFixture(
   const directMeanLux = diskArea > 0 ? downwardFlux * visibleFluxFraction / diskArea : 0;
   const shadowedFraction = diskArea > 0 ? Math.min(1, shadowedRadialArea / (summaryAzimuths * radiusM ** 2)) : 0;
 
-  const radialLux = Array.from({ length: nRings }, (_, ri) =>
-    previewGroundIlluminanceAt((radiusM * ri / nRings + radiusM * (ri + 1) / nRings) / 2,
-      h, wattage, efficacy, activeDim, ufr, downExponent));
+  const directLuxAt = radius => circularGroundLux(radius, h, downwardFlux, downExponent);
+  const radialLux = Array.from({ length: nRings }, (_, ri) => directLuxAt(radiusM * (ri + .5) / nRings));
   let startWalls = wallsAt(0);
   for (let ai = 0; ai < nAz; ai++) {
     const a0 = ai * 2 * Math.PI / nAz, a1 = (ai + 1) * 2 * Math.PI / nAz;
@@ -215,7 +196,6 @@ export function previewFixture(
     for (let ri = 0; ri < nRings; ri++) {
       const r0 = radiusM * ri / nRings, r1 = radiusM * (ri + 1) / nRings;
       const radius = (r0 + r1) / 2;
-      // Conservative cell coverage prevents interpolation from smearing through walls.
       const occluded = blocked(radius, middleWalls) || blocked(r1, startWalls) || blocked(r1, endWalls);
       const lux = (occluded ? 0 : radialLux[ri]) + reflection.cells[ai * nRings + ri];
       peakGroundLux = Math.max(peakGroundLux, lux);
@@ -229,7 +209,6 @@ export function previewFixture(
     startWalls = endWalls;
   }
 
-  // Geometric upward visibility from the lamp, weighted by elevation band samples.
   const elevDegs = [15, 40, 70];
   let directEscWeight = 0;
   let totalHemWeight = 0;
@@ -255,6 +234,7 @@ export function previewFixture(
     rayHits,
     groundCells,
     shadowedAt,
+    directLuxAt,
     directMeanLux,
     reflectedMeanLux: reflection.budget.reflectedDiskLm / diskArea,
     meanGroundLux: directMeanLux + reflection.budget.reflectedDiskLm / diskArea,

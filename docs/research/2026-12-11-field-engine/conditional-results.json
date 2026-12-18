@@ -1,21 +1,21 @@
 {
   "schema": "night-atlas-field-engine/1",
-  "createdAt": "2026-12-12T01:03:40.921Z",
+  "createdAt": "2026-12-18T07:26:40.241Z",
   "reference": "Field readings accepted as reference observations.",
   "sourceHashes": {
     "docs/field/observations/2026-11-troparyovo-leninsky/record.md": "d3fb7c362b2f80ce6b720d2875d42ddb4ffb2fcc33063ca86efa8439df32dad1",
-    "scripts/research/field-engine-validation.mjs": "80903639fe0a9e716855f61f9197b45f173b8ff9955c396f6e16656045c9fb01",
-    "js/ui/app.js": "e2c6996f69479d7060832cff2f055dc4438914e9304c27aa098fe658ce9b59d0",
-    "js/model/installation.js": "1ad6a1a7f27f8c52edda6354ca5e9bdc6f257640e7c07d66e48cd55f864fb5dd",
-    "js/model/ground-photometry.js": "ca54c9fe1b1d548dcce525cd7b5e2fbbab2b70ceadd1ce8dd4aeacded756ca39",
-    "js/model/observer-illuminance.js": "7fb81485921fb1b528a5a6bc09c1dc92ec5fb68f2dab11f25c40c7ce69fa8faf",
-    "js/model/building-light-transport.js": "788f8604714586a189d399e2f4b9129db1a0f7fe65c4734004c7ff0fc68f74b2",
-    "js/model/surface-sky.js": "c6cd91a51824930c6b61e6a37ff59e89b79536434087a911d2a2c0d2410477e6",
-    "js/model/observing-model.js": "dad160a91c70fc7442bbbe714c2e2125fb186fab19b6390f4472ab724fdcd807",
-    "js/model/scene-geometry.js": "41b21f32a1e34b4c6d30c27488393286d4c45bea36124887a6c52fb24dbb75dc",
-    "js/model/scene-geometry-adapters.js": "b8e2a46b9238c0cb95181147acc47694959a8e97004f841a2749f55f9ddd0171",
-    "js/model/atlas-utils.js": "f618b2f162e046990f6485e1ea5c9d0a6e0b92d7ac9d9a404bc5534ead052358",
-    "js/model/lamp-output.js": "7c969f42bb19b7bce2da5a12258b3c677df20c78bd2b13a198c16e4c50668dc0"
+    "scripts/research/field-engine-validation.mjs": "7b01f4a37427c817aa3eddeb7b3f00599dcd668302fd393c531b60fb17867162",
+    "js/ui/app.js": "4aad621c571fb8c64286129001514fca1d1274b1ed1dc3b9f28b5ca3f1ec6328",
+    "js/model/installation.js": "476118476e212d4560dafb0b4f4e142d42ed8a14de9c8a458882081b7a7f235c",
+    "js/model/ground-photometry.js": "f0a28685b74cb3040cc233348cd38d0f8ba76f6df0781102378e295f067a8067",
+    "js/model/observer-illuminance.js": "05a2d1fec462c2b823b8e0abd815b72b3c82bb416b9c51da35eab02769546c10",
+    "js/model/building-light-transport.js": "4f0e541a6b5871e4f8407e411f8bf9a90c8ba037895fa45e37ed06c589649d52",
+    "js/model/surface-sky.js": "49407f4ae793908ccf400e84dfda83d67e4d487349a546dd53ea4d72c36cdb12",
+    "js/model/observing-model.js": "b445bc8bc9ced66d468b9dbf48d152230dee73f2150bac24ae533f0c9f781bcc",
+    "js/model/scene-geometry.js": "2aa37a80d58933432fb94bedaf399048ced2d1b1ceeae1de2aa98452cc9d05d4",
+    "js/model/scene-geometry-adapters.js": "5fdf339c732bfaa45c7d2d84db0e1a9d5459f17a4a775b342caf85122b651d4c",
+    "js/model/atlas-utils.js": "f8d9be24f3d8206e65f161b2352a87bb58269007efc6b780243d0e02b8f010a7",
+    "js/model/lamp-output.js": "1391d6392578bc51d2b0b6e68a906452f00fce6cf23bfcec24bce81ab07d5a59"
   },
   "assumptions": {
     "authorization": "User authorized documented Night Atlas defaults on 11 December 2026; predictions are conditional.",
@@ -597,7 +597,7 @@
         }
       ],
       "sky": {
-        "lampRadianceWm2sr": 1.3099114975395395e-7,
+        "lampRadianceWm2sr": 1.3099114975395392e-7,
         "measuredTotalWm2sr": 0.0000015,
         "predictedTotalWm2sr": null,
         "totalErrorWm2sr": null,
@@ -621,20 +621,20 @@
             "cells": 16,
             "subdivisions": 1024,
             "lampRadianceWm2sr": 1.309911451831031e-7,
-            "directWm2sr": 9.376711362215821e-8,
-            "groundWm2sr": 3.722403156094487e-8
+            "directWm2sr": 9.376711362215823e-8,
+            "groundWm2sr": 3.7224031560944866e-8
           },
           {
             "cells": 16,
             "subdivisions": 2048,
-            "lampRadianceWm2sr": 1.3099114975395395e-7,
-            "directWm2sr": 9.376711819300727e-8,
-            "groundWm2sr": 3.722403156094669e-8
+            "lampRadianceWm2sr": 1.3099114975395392e-7,
+            "directWm2sr": 9.376711819300724e-8,
+            "groundWm2sr": 3.7224031560946686e-8
           }
         ],
-        "relativeSurfaceAndPathRefinement": 0.0022987420450751544,
+        "relativeSurfaceAndPathRefinement": 0.002298742045075357,
         "relativeSurfaceRefinement": 0.00007283346966272284,
-        "relativePathRefinement": 3.4894348690014803e-8,
+        "relativePathRefinement": 3.489434848794177e-8,
         "convergenceTolerance": 0.005,
         "converged": true
       },
@@ -745,7 +745,7 @@
             "subdivisions": 512,
             "lampRadianceWm2sr": 5.173822831919683e-8,
             "directWm2sr": 4.450432042796647e-8,
-            "groundWm2sr": 7.233907891230362e-9
+            "groundWm2sr": 7.233907891230361e-9
           },
           {
             "cells": 16,
@@ -875,7 +875,7 @@
             "subdivisions": 512,
             "lampRadianceWm2sr": 2.505698477704031e-7,
             "directWm2sr": 1.934164614827212e-7,
-            "groundWm2sr": 5.715338628768193e-8
+            "groundWm2sr": 5.7153386287681916e-8
           },
           {
             "cells": 16,
@@ -1135,7 +1135,7 @@
             "subdivisions": 512,
             "lampRadianceWm2sr": 1.6395863590017637e-7,
             "directWm2sr": 1.0559962621431818e-7,
-            "groundWm2sr": 5.835900968585819e-8
+            "groundWm2sr": 5.835900968585818e-8
           },
           {
             "cells": 16,
@@ -2241,6 +2241,192 @@
           "maxAbsoluteErrorLx": 59.18358247191436
         }
       ]
+    }
+  ],
+  "transfers": [
+    {
+      "site": "Troparyovo",
+      "calibration": [
+        "E01",
+        "E03",
+        "E05"
+      ],
+      "directReference": {
+        "radiusM": 5,
+        "separationM": 7,
+        "lux": 8.2
+      },
+      "testRadiusM": 20,
+      "defaultLamp": {
+        "rows": [
+          {
+            "id": "E02",
+            "predictedLx": 0.6453461924849347,
+            "measuredLx": 0.7,
+            "errorLx": -0.05465380751506521
+          },
+          {
+            "id": "E04",
+            "predictedLx": 0.6453461924849347,
+            "measuredLx": 0.6,
+            "errorLx": 0.045346192484934766
+          },
+          {
+            "id": "E06",
+            "predictedLx": 0.6453461924849347,
+            "measuredLx": 0.6,
+            "errorLx": 0.045346192484934766
+          }
+        ],
+        "biasLx": 0.01201285915160144,
+        "maeLx": 0.04844873082831158,
+        "rmseLx": 0.04864700409293912,
+        "maxAbsoluteErrorLx": 0.05465380751506521
+      },
+      "scaledCosine": {
+        "rows": [
+          {
+            "id": "E02",
+            "predictedLx": 0.1185030402172492,
+            "measuredLx": 0.7,
+            "errorLx": -0.5814969597827507
+          },
+          {
+            "id": "E04",
+            "predictedLx": 0.1185030402172492,
+            "measuredLx": 0.6,
+            "errorLx": -0.48149695978275076
+          },
+          {
+            "id": "E06",
+            "predictedLx": 0.1185030402172492,
+            "measuredLx": 0.6,
+            "errorLx": -0.48149695978275076
+          }
+        ],
+        "biasLx": -0.5148302931160841,
+        "maeLx": 0.5148302931160841,
+        "rmseLx": 0.5169839967854085,
+        "maxAbsoluteErrorLx": 0.5814969597827507
+      },
+      "uniform": {
+        "rows": [
+          {
+            "id": "E02",
+            "predictedLx": 0.5486456250869567,
+            "measuredLx": 0.7,
+            "errorLx": -0.15135437491304327
+          },
+          {
+            "id": "E04",
+            "predictedLx": 0.5486456250869567,
+            "measuredLx": 0.6,
+            "errorLx": -0.05135437491304329
+          },
+          {
+            "id": "E06",
+            "predictedLx": 0.5486456250869567,
+            "measuredLx": 0.6,
+            "errorLx": -0.05135437491304329
+          }
+        ],
+        "biasLx": -0.08468770824637661,
+        "maeLx": 0.08468770824637661,
+        "rmseLx": 0.09692383685268359,
+        "maxAbsoluteErrorLx": 0.15135437491304327
+      }
+    },
+    {
+      "site": "Troparyovo",
+      "calibration": [
+        "E02",
+        "E04",
+        "E06"
+      ],
+      "directReference": {
+        "radiusM": 20,
+        "separationM": 7,
+        "lux": 0.6333333333333333
+      },
+      "testRadiusM": 5,
+      "defaultLamp": {
+        "rows": [
+          {
+            "id": "E01",
+            "predictedLx": 44.65572164794291,
+            "measuredLx": 8.2,
+            "errorLx": 36.45572164794291
+          },
+          {
+            "id": "E03",
+            "predictedLx": 44.65572164794291,
+            "measuredLx": 8.2,
+            "errorLx": 36.45572164794291
+          },
+          {
+            "id": "E05",
+            "predictedLx": 44.65572164794291,
+            "measuredLx": 8.2,
+            "errorLx": 36.45572164794291
+          }
+        ],
+        "biasLx": 36.45572164794291,
+        "maeLx": 36.45572164794291,
+        "rmseLx": 36.45572164794291,
+        "maxAbsoluteErrorLx": 36.45572164794291
+      },
+      "scaledCosine": {
+        "rows": [
+          {
+            "id": "E01",
+            "predictedLx": 43.824473395893484,
+            "measuredLx": 8.2,
+            "errorLx": 35.62447339589349
+          },
+          {
+            "id": "E03",
+            "predictedLx": 43.824473395893484,
+            "measuredLx": 8.2,
+            "errorLx": 35.62447339589349
+          },
+          {
+            "id": "E05",
+            "predictedLx": 43.824473395893484,
+            "measuredLx": 8.2,
+            "errorLx": 35.62447339589349
+          }
+        ],
+        "biasLx": 35.62447339589349,
+        "maeLx": 35.62447339589349,
+        "rmseLx": 35.62447339589349,
+        "maxAbsoluteErrorLx": 35.62447339589349
+      },
+      "uniform": {
+        "rows": [
+          {
+            "id": "E01",
+            "predictedLx": 9.465733609942166,
+            "measuredLx": 8.2,
+            "errorLx": 1.265733609942167
+          },
+          {
+            "id": "E03",
+            "predictedLx": 9.465733609942166,
+            "measuredLx": 8.2,
+            "errorLx": 1.265733609942167
+          },
+          {
+            "id": "E05",
+            "predictedLx": 9.465733609942166,
+            "measuredLx": 8.2,
+            "errorLx": 1.265733609942167
+          }
+        ],
+        "biasLx": 1.265733609942167,
+        "maeLx": 1.265733609942167,
+        "rmseLx": 1.265733609942167,
+        "maxAbsoluteErrorLx": 1.265733609942167
+      }
     }
   ],
   "limitations": [

@@ -1,5 +1,4 @@
 export const OPPORTUNITY_VERSION = 'observing-opportunity/1';
-// Higher-is-better metrics; threshold and margin must be explicitly declared.
 export function classifyOpportunity({ altitudeDeg, obstruction, prediction, criterion,
   missingInputs = [], unsupportedReason = null, inputQualityFlags = [] } = {}) {
   const metric = prediction?.value, range = prediction?.range;

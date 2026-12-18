@@ -25,3 +25,11 @@ jobs:
       - run: npm run lint
       - run: npm test
       - run: npm run build
+      - uses: actions/setup-python@v5
+        if: matrix.node == 24
+        with:
+          python-version: '3.11'
+      - if: matrix.node == 24
+        run: |
+          python3 -m pip install -r research/v1/requirements.txt
+          npm run research:all

@@ -66,7 +66,6 @@ for (const d of [100,1250,30000]) for (const [el,az] of [[10,0],[45,90],[90,180]
 assert.ok(worst < .005);
 console.log('9 quadrature cases, worst relative 256/1024 deviation ' + worst.toExponential(3) + ' (≤0.005)');
 
-// A legacy import opens exactly the saved active state. New exports carry one list.
 for (const active of ['baseline', 'alternative']) {
   const sceneState = readScene({ ...v1, active });
   const exported = exportScene(sceneState);
@@ -82,7 +81,6 @@ for (const active of ['baseline', 'alternative']) {
   assert.throws(() => readScene(exported));
 }
 
-// Visual calibration survives single-scene export and is recomputed, not trusted.
 const visualState = {
   scene: structuredClone(state.installation.baseline),
   observing: { ...state.observing, visualInstrument: 'eye', visualCalibration: {

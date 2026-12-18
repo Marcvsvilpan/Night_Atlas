@@ -1,9 +1,11 @@
 import { TARGETS } from '../model/observing-model.js';
-import { visualTargets } from '../model/visual-targets.js';
+import { planningPhotometry } from '../model/research-visual-limit.js';
 
-export function targetMagnitudeLabel(id) {
-  const magnitude = TARGETS[id].kind === 'messier' ? TARGETS[id].magnitudeV : visualTargets[id]?.magnitude;
-  return Number.isFinite(magnitude) ? 'V mag ' + magnitude.toFixed(2) : 'V magnitude unavailable';
+export function targetMagnitudeLabel(id, timestamp) {
+  const { magnitude, source } = planningPhotometry(id, TARGETS[id], timestamp);
+  if (!Number.isFinite(magnitude)) return TARGETS[id].kind === 'planet' ? 'Planet · varies with date' : 'Coordinates only';
+  const precision = source === 'SEDS' || id === 'polaris' ? 1 : 2;
+  return 'Mag ' + magnitude.toFixed(precision) + ' · ' + source;
 }
 
 const normalize = text => text.toLowerCase().replace(/messier\s*/g, 'm').replace(/\b(m|ngc|ic)\s*0*(\d+)/g, '$1$2').trim();
@@ -22,7 +24,6 @@ export function initTargetPicker(panel) {
   const select = panel.querySelector('#observing-target');
   const menu = panel.querySelector('#object-menu');
   const body = menu.querySelector('.object-menu-body');
-  // Preserve every saved ID, including the original named aliases.
   for (const [id, target] of Object.entries(TARGETS)) select.append(new Option(target.name, id));
   select.value = 'polaris';
   select.hidden = true;
@@ -45,7 +46,8 @@ export function initTargetPicker(panel) {
   results.className = 'target-search-results';
   const note = document.createElement('p');
   note.className = 'observer-caption';
-  note.textContent = 'OpenNGC V magnitudes describe integrated object brightness. They do not specify surface brightness or predict visual detection.';
+  note.textContent = 'Lower magnitudes mean brighter objects. For galaxies and clusters, the light spreads over a larger area. ';
+  note.append('Supplemental magnitudes come from the SEDS magnitude table.');
   const selected = document.createElement('p');
   selected.id = 'selected-object-magnitude';
   selected.className = 'observer-caption';
@@ -71,7 +73,7 @@ export function initTargetPicker(panel) {
       });
       return button;
     }));
-    count.textContent = matches.length ? matches.length + ' objects' : 'No matching objects. Search by Messier number or common name.';
+    count.textContent = matches.length ? matches.length + (matches.length === 1 ? ' object' : ' objects') : 'No matching objects. Search by Messier number or common name.';
   }
   input.addEventListener('input', render);
   input.addEventListener('keydown', event => {
@@ -87,5 +89,5 @@ export function initTargetPicker(panel) {
   menu.addEventListener('toggle', () => {
     if (menu.open) { input.value = ''; render(); input.focus({ preventScroll: true }); }
   });
-  return { sync() { selected.textContent = targetMagnitudeLabel(select.value); } };
+  return { sync(timestamp) { selected.textContent = targetMagnitudeLabel(select.value, timestamp); } };
 }

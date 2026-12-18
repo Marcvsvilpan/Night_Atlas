@@ -1,14 +1,14 @@
+import { terrain, labels, nightLayerIds } from './night-style.js';
+import { icon } from './icons.js';
 import { satelliteClass } from "../model/satellite-class.js";
-import { effectiveDim } from '../model/lamp-output.js';
-// MapLibre GL JS + deck.gl + NASA GIBS VIIRS
 
 import { previewGeometry } from "../model/scene-geometry-adapters.js";
 import { sampleLuxDots } from "./lux-palette.js";
-import { previewGroundIlluminanceAt } from "../model/atlas-preview-physics.js";
 import { METRES_PER_DEGREE_LAT, metresPerDegreeLon, mapCenter } from "../model/atlas-utils.js";
 
 let map = null;
 let deckOverlay = null;
+let selectedLampMarker;
 let currentGeoJson = null;
 let buildingModelVisible = true;
 let buildingViewPitch = 40;
@@ -18,21 +18,14 @@ let tiltButton;
 function syncTiltControl() {
   const angled = map.getPitch() > 0.1;
   tiltButton.setAttribute("aria-pressed", String(angled));
+  const next = angled ? "2D" : "3D";
+  if (tiltButton.textContent !== next) tiltButton.textContent = next;
   tiltButton.disabled = !buildingModelVisible;
   tiltButton.title = !buildingModelVisible ? "Angled view requires 3D buildings" :
     angled ? "Switch to overhead view" : "Switch to angled view";
 }
 
 const BASEMAP_SOURCES = {
-  dark: {
-    type: "raster",
-    tiles: [
-      "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}"
-    ],
-    tileSize: 256,
-    maxzoom: 16,
-    attribution: "Tiles © Esri — Dark Gray Canvas"
-  },
   streets: {
     type: "raster",
     tiles: ["https://tile.openstreetmap.org/{z}/{x}/{y}.png"],
@@ -68,16 +61,18 @@ export function initMap(containerId, city, onError) {
     pitch: 0,
     bearing: city.bearing,
     antialias: true,
+    attributionControl: false,
     style: {
       version: 8,
+      glyphs: "https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf",
       sources: {
-        dark: BASEMAP_SOURCES.dark,
+        openmap: { type: "vector", url: "https://tiles.openfreemap.org/planet" },
         streets: BASEMAP_SOURCES.streets,
         satellite: BASEMAP_SOURCES.satellite,
         viirs: BASEMAP_SOURCES.viirs
       },
       layers: [
-        { id: "layer-dark", type: "raster", source: "dark", layout: { visibility: "none" } },
+        ...terrain,
         { id: "layer-streets", type: "raster", source: "streets", layout: { visibility: "none" } },
         { id: "layer-satellite", type: "raster", source: "satellite", layout: { visibility: "none" } },
         {
@@ -86,38 +81,44 @@ export function initMap(containerId, city, onError) {
           source: "viirs",
           layout: { visibility: "none" },
           paint: { "raster-opacity": 0.48 }
-        }
+        },
+        {
+          id: "3d-buildings", source: "openmap", "source-layer": "building",
+          type: "fill-extrusion", minzoom: 13,
+          paint: {
+            "fill-extrusion-color": "#424751",
+            "fill-extrusion-height": ["coalesce", ["get", "render_height"], ["get", "height"], 0],
+            "fill-extrusion-base": ["coalesce", ["get", "render_min_height"], 0],
+            "fill-extrusion-opacity": 0.78
+          }
+        },
+        ...labels
       ]
     }
   });
-
   map.on("error", onError);
-  // Let the raster map become interactive independently of the building tile service.
-  map.once("style.load", () => {
-    map.addSource("openmap", { type: "vector", url: "https://tiles.openfreemap.org/planet" });
-    map.addLayer({
-      id: "3d-buildings",
-      source: "openmap",
-      "source-layer": "building",
-      type: "fill-extrusion",
-      minzoom: 13,
-      paint: {
-        "fill-extrusion-color": "#1c212b",
-        "fill-extrusion-height": ["coalesce", ["get", "render_height"], ["get", "height"], 0],
-        "fill-extrusion-base": ["coalesce", ["get", "render_min_height"], 0],
-        "fill-extrusion-opacity": 0.78
-      }
-    });
-  });
-  map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), "bottom-right");
+  map.addControl(new maplibregl.AttributionControl({ compact: true }), "bottom-right");
+  map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), "top-right");
+  map.addControl(new maplibregl.ScaleControl({ maxWidth: 96, unit: "metric" }), "bottom-left");
   const zoomGroup = map.getContainer().querySelector(".maplibregl-ctrl-zoom-in").parentElement;
+  for (const [control, symbol] of [["zoom-in", "plus"], ["zoom-out", "minus"], ["compass", "compass"]]) {
+    const button = zoomGroup.querySelector(".maplibregl-ctrl-" + control);
+    button.querySelector("span").innerHTML = icon(symbol);
+  }
+  const locate = document.createElement('button');
+  locate.type = 'button';
+  locate.title = 'Center on observing site';
+  locate.setAttribute('aria-label', locate.title);
+  locate.innerHTML = icon('locate');
+  locate.addEventListener('click', () => document.getElementById('map-container').dispatchEvent(new Event('recenter')));
+  zoomGroup.prepend(locate);
   tiltButton = document.createElement("button");
   tiltButton.type = "button";
   tiltButton.className = "map-tilt-toggle";
   tiltButton.setAttribute("aria-label", "Angled map view");
-  tiltButton.textContent = "Tilt";
+
   tiltButton.addEventListener("click", () => {
-    map.jumpTo({ pitch: map.getPitch() > 0.1 ? 0 : buildingViewPitch });
+    map.easeTo({ pitch: map.getPitch() > 0.1 ? 0 : buildingViewPitch, duration: 420 });
   });
   zoomGroup.append(tiltButton);
   map.on("pitch", syncTiltControl);
@@ -128,6 +129,8 @@ export function initMap(containerId, city, onError) {
 }
 
 export function disposeMap() {
+  selectedLampMarker?.remove();
+  selectedLampMarker = null;
   map?.remove();
   map = deckOverlay = tiltButton = currentGeoJson = null;
   buildingModelVisible = true;
@@ -145,8 +148,11 @@ export function initSimulationOverlay() {
 }
 
 export function setBasemap(mode) {
-  if (!map?.getLayer("layer-dark")) return;
-  ["dark", "streets", "satellite"].forEach((id) => {
+  if (!map?.getLayer("land")) return;
+  for (const id of nightLayerIds) {
+    map.setLayoutProperty(id, "visibility", mode === 'dark' ? 'visible' : 'none');
+  }
+  ["streets", "satellite"].forEach((id) => {
     map.setLayoutProperty(`layer-${id}`, "visibility", id === mode ? "visible" : "none");
   });
 }
@@ -156,20 +162,30 @@ export function toggleViirsOverlay(enabled) {
   map.setLayoutProperty("layer-viirs", "visibility", enabled ? "visible" : "none");
 }
 
+export function focusMap(center, options = {}) {
+  if (!map) return;
+  const sheet = document.getElementById('observing-panel');
+  const panel = sheet.getBoundingClientRect();
+  const height = parseFloat(sheet.style.getPropertyValue('--target-height')) || panel.height;
+  const compact = matchMedia('(max-width: 760px)').matches;
+  const timeline = document.getElementById('time-strip');
+  const bottomInset = timeline.offsetHeight ? innerHeight - timeline.getBoundingClientRect().top : height + 70;
+  const offset = compact ? [0, -Math.min(bottomInset, innerHeight * 0.6) / 2] : [panel.right / 2, -35];
+  map.easeTo({ center, offset, duration: 480, ...options });
+}
+
 export function moveToCity(city) {
   if (!map) return;
-  // Cached walls belong to the previous location. Keep only what the new tiles load.
   const center = mapCenter(...city.center);
   if (!center) return;
   buildingCache.clear();
   buildingViewPitch = city.pitch || 40;
   const camera = {
-    center,
     zoom: Number.isFinite(city.zoom) ? Math.min(map.getMaxZoom(), Math.max(map.getMinZoom(), city.zoom)) : 13.8,
     pitch: buildingModelVisible ? buildingViewPitch : 0,
     bearing: city.bearing ?? 0
   };
-  map.jumpTo(camera);
+  focusMap(center, camera);
 }
 
 export function setBuildingModelView(showBuildings) {
@@ -182,13 +198,16 @@ export function setBuildingModelView(showBuildings) {
   }
   buildingModelVisible = showBuildings;
   syncBuildingOpacity();
-  map.jumpTo({ pitch: showBuildings ? buildingViewPitch : 0 }, { buildingViewSwitch: true });
-  if (!showBuildings) map.setMaxPitch(0);
+  if (!showBuildings) {
+    map.once('moveend', () => {
+      if (map && !buildingModelVisible) map.setMaxPitch(0);
+    });
+  }
+  map.easeTo({ pitch: showBuildings ? buildingViewPitch : 0, duration: 380 }, { buildingViewSwitch: true });
   syncTiltControl();
 }
 
 function syncBuildingOpacity() {
-  // Keep the source in use so geometry can still load in the open-space view.
   if (map.getLayer("3d-buildings")) {
     map.setPaintProperty("3d-buildings", "fill-extrusion-opacity", buildingModelVisible ? 0.78 : 0);
   }
@@ -230,7 +249,6 @@ export function captureBuildingGeometry() {
           const key = JSON.stringify([heightM, ring]);
           if (!buildingCache.has(key)) {
             const building = { id: "tile-" + nextBuildingId++, heightM, ring, box: ringExtent(ring) };
-            // Tile clipping can produce degenerate rings. Keep them out of the strict scene solver.
             try {
               const center = mapCenter(...ring[0]);
               if (!center) continue;
@@ -243,23 +261,20 @@ export function captureBuildingGeometry() {
       }
       ready = map.isSourceLoaded("openmap");
     } catch {
-      // Source can be unavailable during style initialization.
     }
   }
-  // Retain walls when the camera crops them out at close zoom.
   while (buildingCache.size > 20000) buildingCache.delete(buildingCache.keys().next().value);
   return { buildings: [...buildingCache.values()], current, ready, zoomedOut };
 }
 
 const groundDotCache = new WeakMap();
 
-function groundLightLayer(fixture, trace, dim) {
+function groundLightLayer(fixture, trace) {
   const { lon, lat } = fixture;
   const metresPerLon = metresPerDegreeLon(lat);
   let data = groundDotCache.get(trace);
   if (!data) data = sampleLuxDots(trace.groundRadiusM, (radius, x, y, dotRadiusM) => {
-    const direct = trace.shadowedAt(x, y, dotRadiusM) ? 0 : previewGroundIlluminanceAt(radius,
-      fixture.heightM, fixture.wattage, fixture.efficacyLmW, dim, fixture.ufr, fixture.downExponent);
+    const direct = trace.shadowedAt(x, y, dotRadiusM) ? 0 : trace.directLuxAt(radius);
     return direct + (trace.reflectedLuxAt?.(x, y) ?? 0);
   });
   groundDotCache.set(trace, data);
@@ -276,8 +291,23 @@ function groundLightLayer(fixture, trace, dim) {
 }
 
 export function updateSimulationLayers({
-  city, traces, onSelectFixture, onSelectPolygon, selectedFixtureId = null, simulationVisible = true, activeDim = 1
+  city, traces, onSelectFixture, onSelectPolygon, selectedFixtureId = null, simulationVisible = true
 }) {
+  const selected = city.fixtures.find(f => f.id === selectedFixtureId);
+  if (!selected) {
+    selectedLampMarker?.remove();
+    selectedLampMarker = null;
+  } else if (map) {
+    if (!selectedLampMarker) {
+      const ring = document.createElement('span');
+      ring.className = 'lamp-selection';
+      ring.setAttribute('aria-hidden', 'true');
+      selectedLampMarker = new maplibregl.Marker({ element: ring })
+        .setLngLat([selected.lon, selected.lat]).addTo(map);
+    } else {
+      selectedLampMarker.setLngLat([selected.lon, selected.lat]);
+    }
+  }
   if (!deckOverlay) return;
   const layers = [];
 
@@ -289,7 +319,7 @@ export function updateSimulationLayers({
       const h = Math.max(1, f.heightM || 10);
       const { cct } = f;
       const trace = traces[index];
-      if (simulationVisible && trace?.groundCells.length) layers.push(groundLightLayer(f, trace, effectiveDim(f, activeDim)));
+      if (simulationVisible && trace?.groundCells.length) layers.push(groundLightLayer(f, trace));
       lightPoles.push({
         source: [f.lon, f.lat, 0],
         target: [f.lon, f.lat, h],

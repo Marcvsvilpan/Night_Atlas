@@ -1,10 +1,9 @@
-// Camera presets for the Atlas location menu.
 export const CITY_PRESETS = {
   mit: {
     id: "mit",
     name: "MIT · Great Dome, Building 10",
     center: [-71.0921, 42.3598],
-    zoom: 16.5,
+    zoom: 15.4,
     pitch: 40,
     bearing: 0,
   },

@@ -1,7 +1,6 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 
-// Render the numerical supplement from the exact calculation results.
 export function renderAccuracyReport(result, root, out, checkOnly) {
   const fmt=x=>x===0?"0":Math.abs(x)<.0001?x.toExponential(3):x.toFixed(6);
   const table=(headers,rows)=>({headers,rows});
@@ -33,7 +32,6 @@ export function renderAccuracyReport(result, root, out, checkOnly) {
   const esc=s=>String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll(String.fromCharCode(34),"&quot;");
   const markdown=blocks.map(b=>b.h?"#".repeat(b.h)+" "+b.text:b.p?b.p:"| "+b.headers.join(" | ")+" |\n| "+b.headers.map(()=>"---").join(" | ")+" |\n"+b.rows.map(r=>"| "+r.join(" | ")+" |").join("\n")).join("\n\n");
   const html=blocks.map(b=>b.h?"<h"+b.h+">"+esc(b.text)+"</h"+b.h+">":b.p?"<p>"+esc(b.p)+"</p>":'<div class="research-table" tabindex="0" role="region" aria-label="'+esc(b.headers.join(", "))+'"><table><thead><tr>'+b.headers.map(h=>'<th scope="col">'+esc(h)+"</th>").join("")+"</tr></thead><tbody>"+b.rows.map(r=>"<tr>"+r.map(c=>"<td>"+esc(c)+"</td>").join("")+"</tr>").join("")+"</tbody></table></div>").join("\n");
-  // The numerical supplement is generated independently of the edited paper.
   const files=[
     [out+"/REPORT.md","# Numerical accuracy assessment\n\n"+markdown+"\n\n[Full numerical results and source hashes](results.json). [Conditional field calculations](../2026-12-11-field-engine/REPORT.md).\n"]
   ];

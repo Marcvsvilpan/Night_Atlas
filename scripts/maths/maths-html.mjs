@@ -1,47 +1,168 @@
 import { readFileSync } from 'node:fs';
 const rendered = JSON.parse(readFileSync(new URL('../../docs/maths/equations-mathml.json', import.meta.url), 'utf8')).equations;
-// Static MathML: no CDN, client-side compiler, fonts or JavaScript required.
 function renderEquation(source) {
   if (!rendered[source]) throw new Error('Equation changed: regenerate MathML with npm run maths:render');
   return rendered[source];
 }
+export const analysisHeading = '## Research analysis models';
+
+export function citedProse(text, escape, link) {
+  let result = '', offset = 0;
+  for (const match of text.matchAll(/\[([^\]]+)\]\((https:\/\/[a-zA-Z0-9./_?=-]+)\)/g)) {
+    result += escape(text.slice(offset, match.index)) + link(escape(match[1]), match[2]);
+    offset = match.index + match[0].length;
+  }
+  return result + escape(text.slice(offset));
+}
+export const guideLine = /^\*\*(Core|Model|Detail|Legacy) \((\d+)\)\*\* (.+)$/;
+const captions = {
+  1: 'Lamp output at 555 nm',
+  2: 'Upward and downward intensity',
+  3: 'Direct illuminance',
+  4: 'Default beam profile',
+  5: 'Prediction from one reading',
+  6: 'Calibrated luminous flux',
+  7: 'Earth-centred coordinates',
+  8: 'Local east, north and up',
+  9: 'Map projection',
+  10: 'Footprint area',
+  11: 'Nearest point on a segment',
+  12: 'Sightline direction',
+  13: 'Ray intersections',
+  14: 'Wall boundaries',
+  15: 'Skyline clearance',
+  16: 'Coordinates at observing date',
+  17: 'Moon separation',
+  18: 'Air mass and transmission',
+  19: 'Darkness and transmission thresholds',
+  20: 'Moon criteria and planning score',
+  21: 'Scattering phase functions',
+  22: 'Atmospheric coefficients',
+  23: 'Scattered radiance',
+  24: 'Integration limits',
+  25: 'Logarithmic sampling',
+  26: 'Quadrature weights',
+  27: 'Surface grid',
+  28: 'Intercepted and reflected power',
+  29: 'Diffuse intensity',
+  30: 'Power balance',
+  31: 'Spectral normalization',
+  32: 'Illuminance at the receiver',
+  33: 'Total sky background',
+  34: 'Preview radius',
+  35: 'Blocked light',
+  36: 'Mean direct illuminance',
+  37: 'Shadow area',
+  38: 'Mean reflected illuminance',
+  39: 'Wall sample heights',
+  40: 'Diffuse directions',
+  41: 'Reflected flux and sky exposure',
+  42: 'Magnification and exit pupil',
+  43: 'Signal and noise variance',
+  44: 'Signal-to-noise ratio and detection limit',
+  45: 'Exposure and limiting magnitude',
+  46: 'Unfavourable',
+  47: 'Borderline',
+  48: 'Favourable',
+  49: 'Change from baseline',
+  50: 'Minutes since noon UTC',
+  51: 'Instrument field of view',
+  52: 'Paired exposures',
+  53: 'Uncertainty of a difference',
+  54: 'Paired prediction errors',
+  55: 'Legacy extinction correction',
+  56: 'Legacy sky brightness',
+  57: 'Legacy stellar limit',
+  58: 'Mean surface brightness',
+  59: 'Numerical convergence',
+  60: 'Limit from a reference star',
+  61: 'Effective aperture and gain',
+  62: 'Sky brightness ratio',
+  63: 'Estimated limiting magnitude',
+  64: 'Visibility margin',
+  65: 'Random input draws',
+  66: 'Sample percentiles',
+  67: 'Median, spread and 95% interval',
+  68: 'Sensitivity indices',
+  69: 'Variance estimates',
+  70: 'Directional intensity',
+  71: 'Integrated luminous flux',
+  72: 'Spectral intensity',
+  73: 'Photopic and scotopic illuminance',
+  74: 'Detected electrons',
+  75: 'Extinction by altitude',
+  76: 'Wavelength scaling',
+  77: 'Optical depth and transmission',
+  78: 'Skyline angle',
+  79: 'Transmission through vegetation',
+  80: 'Radiative transfer',
+  81: 'Surface radiosity',
+  82: 'View factor reciprocity',
+  83: 'Equal solid angles',
+  84: 'Mean radiance and horizontal irradiance',
+  85: 'Bias and mean absolute error',
+  86: 'RMSE and residual uncertainty',
+  87: 'Interval coverage',
+  88: 'Lamp strength estimation',
+  89: 'Minimum sky radiance',
+  90: 'Constraint violations',
+  91: 'Numerical tolerances'
+};
+
 export function referenceHtml(reference) {
   const escape = s => s.replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
   const slug = s => 'maths-' + s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-$/, '');
-  const headings = [...reference.matchAll(/^## (.+)$/gm)].map(m => m[1]);
-  let html = '';
-  html += '<nav class="maths-contents" aria-label="Mathematical reference contents"><ol>' + headings.map((h, i) => '<li><a href="#' + slug(h) + '"><span class="maths-index">' + (i + 1) + '</span>' + escape(h) + '</a></li>').join('') + '</ol></nav>\n';
-  const notes = [];
-  let heading = 'General', equation = null, section = false, count = 0, sectionCount = 0;
+  const contents = [];
+  let html = '', analysis = false, topic = 0, sectionCount = 0, count = 0;
+  let guide, equation = null;
   for (const line of reference.split('\n')) {
     if (line === '$$') {
       if (equation === null) equation = [];
       else {
         const source = equation.join('\n');
-        html += '<div class="maths-equation-row" id="equation-' + (count + 1) + '"><div class="method-equation" tabindex="0" role="region" aria-label="Equation ' + (++count) + '">' + renderEquation(source) + '</div><a class="equation-index" href="#equation-' + count + '" aria-label="Equation ' + count + '"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>(</mo><mn>' + count + '</mn><mo>)</mo></mrow><annotation encoding="application/x-tex">(' + count + ')</annotation></semantics></math></a></div>\n';
+        if (!guide) throw new Error('Missing assessment for equation ' + (count + 1));
+        const [, tier, number] = guide;
+        if (number !== String(++count)) throw new Error('Out of order equation assessment ' + number);
+        if (!captions[count]) throw new Error('Missing web caption for equation ' + number);
+        const folded = tier === 'Detail' || tier === 'Legacy';
+        const tag = folded ? 'details' : 'div';
+        const caption = folded ? 'summary' : 'p';
+        const id = 'equation-' + number;
+        html += '<' + tag + ' class="maths-equation-row" id="' + id + '">' +
+          '<' + caption + ' class="maths-guide"><a class="equation-index" href="#' + id + '" aria-label="Link to equation ' + number + '">(' + number + ')</a> ' +
+          escape(captions[count]) + '</' + caption + '>' +
+          '<div class="method-equation" tabindex="0" role="region" aria-label="Equation ' + number + '">' + renderEquation(source) + '</div></' + tag + '>\n';
+        guide = null;
         equation = null;
       }
     } else if (equation !== null) equation.push(line);
-    else if (line.startsWith('## ')) {
-      if (section) html += '</section>\n';
-      heading = line.slice(3);
-      html += '<section class="report-section" aria-labelledby="' + slug(heading) + '"><h2 id="' + slug(heading) + '">' + '<span class="maths-index">' + (++sectionCount) + '</span>' + escape(heading) + ' <a class="maths-note-link" href="#maths-note-' + sectionCount + '" aria-label="Notes for ' + escape(heading) + '">(*)</a></h2>\n';
-      section = true;
-    } else if (/^Sources?: /.test(line)) {
-      // Implementation provenance stays in the maintained reference, not the page.
-    } else if (line && !line.startsWith('# ') && !line.startsWith('Canonical source:')) notes.push({ heading, sectionCount, text: line });
+    else if (guideLine.test(line)) {
+      if (guide) throw new Error('Duplicate equation assessment');
+      guide = line.match(guideLine);
+    } else if (guide && line.trim()) throw new Error('Expected equation after assessment');
+    else if (line.startsWith('## ') || line.startsWith('### ')) {
+      const subtopic = line.startsWith('### ');
+      if (subtopic && !analysis) throw new Error('Unexpected research topic outside analysis section');
+      const heading = line.slice(subtopic ? 4 : 3);
+      const id = slug(heading);
+      const number = subtopic ? sectionCount + '.' + (++topic) : ++sectionCount;
+      const title = '<span class="maths-index">' + number + '</span>' + escape(heading);
+      contents.push('<li><a href="#' + id + '">' + title + '</a></li>');
+      if (subtopic) {
+        html += '<h3 id="' + id + '">' + title + '</h3>\n';
+      } else {
+        if (sectionCount > 1) html += '</section>\n';
+        analysis = line === analysisHeading;
+        html += '<section class="report-section' + (analysis ? ' maths-analysis' : '') + '" aria-labelledby="' + id + '"><h2 id="' + id + '">' + title + '</h2>\n';
+        if (analysis) html += readFileSync(new URL('../../docs/maths/calculator.html', import.meta.url), 'utf8');
+      }
+    }
   }
+  if (guide) throw new Error('Unused equation assessment');
   if (equation !== null) throw new Error('Unclosed equation');
-  if (section) html += '</section>\n';
-  html += '<section class="maths-notes" aria-labelledby="maths-notes-title"><h2 id="maths-notes-title">Notes</h2>\n';
-  const noteCounts = new Map();
-  for (const note of notes) {
-    const occurrence = (noteCounts.get(note.sectionCount) ?? 0) + 1;
-    noteCounts.set(note.sectionCount, occurrence);
-    const noteId = 'maths-note-' + note.sectionCount + (occurrence > 1 ? '-' + occurrence : '');
-    html += '<p id="' + noteId + '"><span class="maths-note-marker">(*)</span> <a href="#' + (note.sectionCount ? slug(note.heading) : 'methods-title') + '">' + (note.sectionCount || 'General') + '</a> ' + escape(note.text) + '</p>\n';
-  }
-  html += '</section>\n';
-  return html;
+  if (count !== Object.keys(captions).length) throw new Error('Check web captions against the numbered equations');
+  return '<nav class="maths-contents" aria-label="Mathematical reference">' +
+    '<details><summary>Contents</summary><ol>' + contents.join('') + '</ol></details>' +
+    '<a id="maths-open" href="#maths-calculator">Try the equations</a></nav>\n' +
+    html + '</section>\n';
 }
-

@@ -1,0 +1,189 @@
+{
+  "scene": {
+    "skyModel": "surface-glow/3-mounted",
+    "dim": 1,
+    "kind": "surveyed",
+    "source": "LP-TRP-04, November 29 Table 3b. Direct reference mean at 5 m. Geometry reconstructed from local offsets.",
+    "unknowns": "Reference output state assumed stable. Electrical inputs, upward fraction and colour are defaults. Trees, surrounding lamps and surfaces omitted. Ground comparison only.",
+    "fixtures": [
+      {
+        "id": "LP-TRP-04",
+        "lon": 37.464,
+        "lat": 55.6525,
+        "heightM": 8,
+        "wattage": 120,
+        "efficacyLmW": 130,
+        "ufr": 0.14,
+        "dim": 1,
+        "cct": 4000,
+        "enabled": true,
+        "directReference": {
+          "radiusM": 5,
+          "separationM": 7,
+          "lux": 8.2
+        }
+      }
+    ],
+    "surfaces": []
+  },
+  "observing": {
+    "latitudeDeg": 55.6525,
+    "longitudeDeg": 37.46431770516161,
+    "z_ground": 0,
+    "h_observer": 1,
+    "elevationM": 0,
+    "target": "pleiades",
+    "date": "2026-11-29",
+    "minute": 310,
+    "opticalDepth": 0.22
+  },
+  "measuredBackgrounds": {
+    "confirmed": false,
+    "inputs": {
+      "reference": "",
+      "comparison": "",
+      "referenceSkyRate": "",
+      "comparisonSkyRate": "",
+      "referenceExposureS": "",
+      "comparisonExposureS": ""
+    }
+  },
+  "type": "night-atlas-scene",
+  "version": 2,
+  "utc": "2026-11-29T17:10:00.000Z",
+  "models": {
+    "sky": "surface-glow/3-mounted",
+    "ground": "direct-reference/1",
+    "geometry": "Astronomy Engine 2.1.19",
+    "score": "planning/1"
+  },
+  "settings": {
+    "wavelengthNm": 555,
+    "slabHeightM": 8000,
+    "subdivisions": 256,
+    "quadrature": "two-node Gauss, shifted log distance for direct light",
+    "surfaceCellsPerSide": 4
+  },
+  "units": {
+    "lampOutput": "lm",
+    "groundLux": "lx",
+    "skyWm2sr": "W m⁻² sr⁻¹",
+    "measuredBackgroundRate": "electrons/s/pixel"
+  },
+  "methods": "docs/methods/OBSERVING-MAP.md",
+  "results": {
+    "obstruction": {
+      "status": "unobstructed",
+      "blockerId": null,
+      "hitPoint": null,
+      "clearanceElevationDeg": 40.032121362543776
+    },
+    "skyWm2sr": 4.36036521858419e-8,
+    "groundLux": 0.5486456250977043,
+    "contributions": [
+      {
+        "id": "LP-TRP-04",
+        "horizontalDistanceM": 19.999999999853404,
+        "groundLux": 0.5486456250977043,
+        "skyWm2sr": 4.36036521858419e-8,
+        "skyFraction": 1
+      }
+    ],
+    "reason": null,
+    "pathsWm2sr": {
+      "direct": 4.36036521858419e-8,
+      "ground": 0,
+      "facade": 0
+    },
+    "historicalDirectWm2sr": 6.173208704200328e-8,
+    "geometry": {
+      "latitudeDeg": 55.6525,
+      "longitudeDeg": 37.46431770516161,
+      "z_ground": 0,
+      "h_observer": 1,
+      "elevationM": 0,
+      "target": {
+        "altitudeDeg": 40.032121362543776,
+        "azimuthDeg": 106.28354322253918,
+        "airmass": 1.5523739064739528,
+        "moonSeparationDeg": 78.12202398866877
+      },
+      "date": "2026-11-29",
+      "minute": 310,
+      "opticalDepth": 0.22,
+      "timestamp": "2026-11-29T17:10:00.000Z",
+      "timestampUtc": "2026-11-29T17:10:00.000Z",
+      "sun": {
+        "altitudeDeg": -33.281060657752505,
+        "azimuthDeg": 280.45437963826816
+      },
+      "moon": {
+        "altitudeDeg": -10.636787011351615,
+        "azimuthDeg": 41.83275351456482
+      },
+      "moonIlluminatedFraction": 0.6696481052649836,
+      "geometryStatus": "passes-geometry",
+      "fieldEligibility": "requires-controls-review"
+    },
+    "score": {
+      "version": "planning/1",
+      "count": 2,
+      "summary": "2 of 3 conditions met",
+      "conditions": [
+        {
+          "label": "Sun altitude ≤ −18°",
+          "value": "-33.28°",
+          "passed": true
+        },
+        {
+          "label": "Transmission ≥ 0.80",
+          "value": "0.711",
+          "passed": false
+        },
+        {
+          "label": "Moon below horizon or separation ≥ 60°",
+          "value": "-10.64° altitude, 78.12° separation",
+          "passed": true
+        }
+      ]
+    },
+    "researchVisualLimit": {
+      "modelVersion": "research-visual-limit/5",
+      "units": "V mag",
+      "magnitude": 6.300689943040832,
+      "assumptions": {
+        "darkSkyMagArcsec2": 21.7,
+        "nakedEyeZenithMagnitude": 6.5,
+        "pupilMm": 7,
+        "throughput": 1,
+        "unmodeledRegionalRadianceWm2sr": 0,
+        "backgroundExponent": 0.5,
+        "empiricalError": null,
+        "instrument": "eye",
+        "effectiveApertureMm": 7,
+        "magnification": 1,
+        "equipmentModel": "Ideal collecting-area gain; no binocular summation or magnification contrast benefit."
+      },
+      "status": "hypothetical",
+      "wavelengthNm": 555,
+      "lampRadianceWm2sr": 4.36036521858419e-8,
+      "regionalRadianceWm2sr": 0,
+      "modeledSkyMagArcsec2": 21.56539970794607,
+      "extinctionMag": 0.13200991093220332,
+      "equipmentGainMag": 0
+    },
+    "targetVisibility": {
+      "modelVersion": "target-visibility/1",
+      "status": "uncertain",
+      "label": "Visibility uncertain · extended object",
+      "magnitudeV": 1.6,
+      "marginMag": 4.700689943040832,
+      "criterionMarginMag": 0.5,
+      "meanSurfaceBrightnessMagArcsec2": null,
+      "empiricalAccuracy": "unassessed",
+      "limitingMagnitude": 6.300689943040832,
+      "predictionModelVersion": "research-visual-limit/5",
+      "reason": "Catalogue V 1.60 versus modeled stellar limit 6.30. Integrated object magnitude does not establish visual detection. Assessment requires an extended-object model of angular size, brightness profile and visual contrast."
+    }
+  }
+}

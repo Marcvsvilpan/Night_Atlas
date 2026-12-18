@@ -3,7 +3,6 @@ import { rectanglePatch } from './scene-geometry-adapters.js';
 const sub = (a, b) => a.map((v, i) => v - b[i]);
 const dot = (a, b) => a.reduce((s, v, i) => s + v * b[i], 0);
 const norm = a => Math.hypot(...a);
-// Uses the same saved rectangle convention as surface-sky, and shared solids.
 export function receiverBinIlluminance(geometry, lamps, surfaces, receiver, beta, photopic, cells, intensityAt) {
   const patches = surfaces.map(p => {
     const patch = rectanglePatch(p, { longitudeDeg: geometry.frame.longitudeDeg, latitudeDeg: geometry.frame.latitudeDeg });
@@ -28,7 +27,7 @@ export function receiverBinIlluminance(geometry, lamps, surfaces, receiver, beta
   let directLux = 0, reflectedLux = 0;
   for (const lamp of lamps) {
     if (!lamp.powerW) continue;
-    const intensity = d => intensityAt(lamp.powerW, lamp.ufr, d);
+    const intensity = d => intensityAt(lamp.powerW, lamp.ufr, d, lamp.downExponent);
     directLux += 683 * photopic * irradiance(lamp.position, intensity);
     for (const patch of patches) for (let i = 0; i < cells; i++) for (let j = 0; j < cells; j++) {
       const point = patch.center.map((v, axis) => v + ((i + .5) / cells - .5) * patch.widthM * patch.across[axis] + ((j + .5) / cells - .5) * patch.lengthM * patch.along[axis]);

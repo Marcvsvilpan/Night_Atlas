@@ -1,7 +1,5 @@
 import { buildingIntersector } from './study-geometry.js';
 
-// Equal-flux directions over the lower half of a vertical wall's Lambertian
-// lobe. The other half leaves upward and cannot reach ground in one bounce.
 const lobes = Array.from({ length: 64 }, (_, i) => {
   const normal = Math.sqrt((i + 0.5) / 64);
   const tangent = Math.sqrt(1 - normal * normal);
@@ -21,8 +19,6 @@ export function facadeGroundTransport(solids, radialBins, sectors, radiusM) {
     const p = [x + nx * 1e-6, y + ny * 1e-6, z];
     budget.reflectedUpwardLm += reflectedLm / 2;
     const packetLm = reflectedLm / (2 * lobes.length);
-    // Rotate the stratification about the wall normal between source samples.
-    // Folding over the horizontal plane retains the conditional downward PDF.
     for (const [n, tangent, vertical] of lobes) {
       const t = tangent * offset.cos - vertical * offset.sin;
       const dz = -Math.abs(tangent * offset.sin + vertical * offset.cos);
@@ -30,7 +26,6 @@ export function facadeGroundTransport(solids, radialBins, sectors, radiusM) {
       const distance = -z / dz;
       const gx = p[0] + distance * d[0], gy = p[1] + distance * d[1];
       const j = Math.floor(Math.hypot(gx, gy) * radialBins / radiusM);
-      // Classify by ground intercept first. Outside-disk directions are untraced.
       if (!(j < radialBins)) {
         budget.reflectedOutsideDiskLm += packetLm;
         continue;
@@ -41,7 +36,6 @@ export function facadeGroundTransport(solids, radialBins, sectors, radiusM) {
       }
       const angle = (Math.atan2(gy, gx) + 2 * Math.PI) % (2 * Math.PI);
       const sector = Math.floor(angle * sectors / (2 * Math.PI));
-      // dPhi = Phi_ref * cosWall / pi * dOmega, with dOmega = cosGround * dArea / R^2.
       cells[sector * radialBins + j] += packetLm / area(j);
       budget.reflectedDiskLm += packetLm;
     }
@@ -49,8 +43,6 @@ export function facadeGroundTransport(solids, radialBins, sectors, radiusM) {
   function intercept(s, dx, dy, height, startTail, endTail, exponent, sectorLm, sampleIndex) {
     const lm = sectorLm * (startTail - endTail);
     budget.interceptedLm += lm;
-    // Midpoints in cumulative source flux integrate the incident packet weight
-    // exactly; their positions and outgoing directions are finite quadratures.
     for (let j = 0; j < heightSamples; j++) {
       const mu = (endTail + (j + 0.5) * (startTail - endTail) / heightSamples) ** (1 / exponent);
       const horizontal = Math.sqrt(1 - mu * mu);

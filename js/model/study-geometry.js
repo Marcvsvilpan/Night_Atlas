@@ -44,9 +44,6 @@ export function polygonAreaInCell(rings, bounds) {
   return clippedRingArea(rings[0], bounds) - rings.slice(1).reduce((sum, ring) => sum + clippedRingArea(ring, bounds), 0);
 }
 
-// Vertical decomposition includes holes and disconnected clipped pieces.
-// Split at vertices and clipping-edge crossings: strip boundaries are linear.
-// Midpoint weights integrate constant fields exactly, with samples inside the mask.
 export function polygonQuadrature(rings, bounds, samples) {
   const [west, south, east, north] = bounds;
   const edges = rings.flatMap(ring => ring.map((a, i) => [a, ring[(i + 1) % ring.length]]));
@@ -203,9 +200,6 @@ export function distanceToLine(x, y, line) {
   return distance;
 }
 
-// Solid overlap preflight. Two buildings that share footprint area and height
-// interval would be solved as coincident surfaces, so every entry point rejects
-// them the same way instead of double-counting reflections.
 const OVERLAP_EPS = 1e-8;
 
 function solidEdges(rings) {
@@ -227,8 +221,6 @@ function verticalIntervals(segments, x) {
 }
 
 function solidsOverlap(a, b, west, east) {
-  // Between successive vertices or edge crossings the vertical interval order
-  // cannot change. A midpoint in each slab detects every positive-area overlap.
   const breaks = [west, east];
   for (const [[x]] of [...a, ...b]) if (x > west && x < east) breaks.push(x);
   for (const [[ax, ay], [bx, by]] of a) {

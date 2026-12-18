@@ -1,66 +1,77 @@
 import { createSpring } from './spring.js';
 
-// Desktop visibility and focus are owned by the inspector.
-export function initAtlasSheet(sheet, dismiss) {
-  const handle = sheet.querySelector('.sheet-handle');
-  const mobile = matchMedia('(max-width: 760px)');
-  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  const spring = createSpring(value => { sheet.style.translate = '0 ' + value + 'px'; });
-  let drag;
-  let suppressClick = false;
+export function nearestStop(stops, height, speed) {
+  const projected = height + speed * 0.18;
+  return stops.reduce((best, value, index) =>
+    Math.abs(value - projected) < Math.abs(stops[best] - projected) ? index : best, 0);
+}
 
-  function release() {
-    const pointerId = drag?.pointerId;
-    drag = undefined;
-    sheet.classList.remove('sheet-dragging');
-    if (pointerId !== undefined && handle.hasPointerCapture(pointerId)) handle.releasePointerCapture(pointerId);
+export function initAtlasSheet(sheet, onChange) {
+  const mobile = matchMedia('(max-width: 760px)');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const handle = sheet.querySelector('.sheet-handle');
+  const toggle = document.getElementById('sky-panel-toggle');
+  const spring = createSpring(height => { sheet.style.height = height + 'px'; });
+  let stops, drag, suppressClick, level;
+  function set(next, immediate = false, speed = 0) {
+    level = !mobile.matches && next === 1 ? 2 : next;
+    sheet.dataset.level = level;
+    sheet.style.setProperty('--target-height', stops[level] + 'px');
+    toggle.setAttribute('aria-expanded', String(level > 0));
+    toggle.title = level ? 'Collapse planner' : 'Expand planner';
+    toggle.setAttribute('aria-label', toggle.title);
+    handle.setAttribute('aria-label', ['Show predictions', 'Expand planner', 'Collapse planner'][level]);
+    onChange(level);
+    if (immediate || reduced.matches) spring.set(stops[level]);
+    else spring.to(stops[level], speed);
   }
-  function reset() {
-    release();
-    if (reducedMotion.matches || !mobile.matches) spring.set(0);
-    else spring.to(0);
+  function measure(reset = false) {
+    const css = getComputedStyle(sheet);
+    const small = parseFloat(css.getPropertyValue('--peek-height'));
+    const available = parseFloat(css.maxHeight) || innerHeight - (mobile.matches ? 84 : 32);
+    const large = Math.max(small, available);
+    stops = [small, Math.min(large, Math.max(small + 72, innerHeight * 0.52)), large];
+    if (reset) set(mobile.matches ? 0 : 2, true);
+    else {
+      sheet.style.setProperty('--target-height', stops[level] + 'px');
+      spring.set(stops[level]);
+    }
   }
-  handle.addEventListener('pointerdown', event => {
+  function cycle() { set(level === 2 ? 0 : level + 1); }
+  toggle.addEventListener('click', () => set(level ? 0 : 2));
+  handle.addEventListener('click', event => {
+    if (!suppressClick || !event.detail) cycle();
     suppressClick = false;
-    if (!mobile.matches || reducedMotion.matches || !event.isPrimary || event.button !== 0) return;
-    drag = {
-      pointerId: event.pointerId, startY: event.clientY, startOffset: spring.pause(),
-      height: sheet.offsetHeight, samples: [{ y: event.clientY, time: event.timeStamp }]
-    };
+  });
+  handle.addEventListener('pointerdown', event => {
+    if (!event.isPrimary || event.button !== 0 || !mobile.matches) return;
+    suppressClick = false;
+    drag = { id: event.pointerId, y: event.clientY, height: spring.pause(), samples: [event] };
     handle.setPointerCapture(event.pointerId);
-    sheet.classList.add('sheet-dragging');
   });
   handle.addEventListener('pointermove', event => {
-    if (drag?.pointerId !== event.pointerId) return;
-    const delta = event.clientY - drag.startY;
-    if (Math.abs(delta) >= 8) suppressClick = true;
-    const offset = drag.startOffset + delta;
-    // Track downward movement exactly; soften the upper boundary.
-    spring.set(offset >= 0 ? offset : offset / (1 + Math.abs(offset) / 48));
-    drag.samples.push({ y: event.clientY, time: event.timeStamp });
-    drag.samples = drag.samples.filter(sample => event.timeStamp - sample.time <= 100);
+    if (event.pointerId !== drag?.id) return;
+    const dy = drag.y - event.clientY;
+    if (Math.abs(dy) > 5) suppressClick = true;
+    const height = drag.height + dy;
+    const limit = Math.max(stops[0], Math.min(stops[2], height));
+    spring.set(limit + (height - limit) / (1 + Math.abs(height - limit) / 38));
+    drag.samples.push(event);
+    drag.samples = drag.samples.filter(sample => event.timeStamp - sample.timeStamp < 100);
   });
   function finish(event) {
-    if (drag?.pointerId !== event.pointerId) return;
-    const first = drag.samples[0];
-    const last = drag.samples.at(-1);
-    const elapsed = last.time - first.time;
-    const velocity = event.type === 'pointerup' && event.timeStamp - last.time < 100 && elapsed > 0
-      ? (last.y - first.y) / elapsed * 1000 : 0;
-    const shouldDismiss = event.type === 'pointerup' && suppressClick &&
-      spring.value + velocity * 0.18 > Math.min(drag.height * 0.3, 96);
-    release();
-    spring.to(shouldDismiss ? Math.max(0, spring.value) + 32 : 0, velocity);
-    if (shouldDismiss) dismiss();
+    if (event.pointerId !== drag?.id) return;
+    const first = drag.samples[0], last = drag.samples.at(-1);
+    const elapsed = last.timeStamp - first.timeStamp;
+    const speed = elapsed && event.timeStamp - last.timeStamp < 100 ? (first.clientY - last.clientY) * 1000 / elapsed : 0;
+    drag = null;
+    if (event.type === 'pointerup' && suppressClick) set(nearestStop(stops, spring.value, speed), false, speed);
+    else set(level);
   }
-  handle.addEventListener('pointerup', finish);
-  handle.addEventListener('pointercancel', finish);
-  handle.addEventListener('lostpointercapture', finish);
-  handle.addEventListener('click', event => {
-    if (!suppressClick || event.detail === 0) dismiss();
-    suppressClick = false;
-  });
-  mobile.addEventListener('change', reset);
-  reducedMotion.addEventListener('change', reset);
-  return reset;
+  for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) handle.addEventListener(type, finish);
+  window.addEventListener('resize', () => measure());
+  mobile.addEventListener('change', () => measure(true));
+  reduced.addEventListener('change', () => measure());
+  measure(true);
+  return { set, get level() { return level; }, get height() { return stops[level]; }, get mobile() { return mobile.matches; } };
 }

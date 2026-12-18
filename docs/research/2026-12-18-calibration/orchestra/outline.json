@@ -1,0 +1,206 @@
+{
+    "plotting_plan": [
+        {
+            "figure_id": "fig_budget_radius",
+            "title": "The preferred calibration radius changes with the number of readings",
+            "plot_type": "plot",
+            "data_source": "both",
+            "objective": "Line chart with markers at 1, 2, 3, 4, 6 and 12 readings. Compare regular 5 m, regular 9 m and the held-out choice of radius and gaps. Separate the marker for each adaptive choice where it coincides with a fixed design. Label the one-reading reversal and the four-reading contrast. Use a linear percentage axis for block-averaged normalized MAE. Connect only tested budgets and make no claim about intermediate budgets.",
+            "aspect_ratio": "16:9"
+        },
+        {
+            "figure_id": "fig_four_reading_blocks",
+            "title": "All twelve optical blocks improve at four readings, by different amounts",
+            "plot_type": "plot",
+            "data_source": "experimental_log.md",
+            "objective": "Paired horizontal dot plot using byBlock.base and byBlock.heldOut, sorted by held-out error. All folds selected four equal gaps at 9 m. Label both endpoints, the combined DM11+DM50 block and the small improvement in DM32. Retain the high residuals for DN10 and DN11. Each row represents a dependent product group, not a street or a field trial.",
+            "aspect_ratio": "4:3"
+        }
+    ],
+    "intro_related_work_plan": {
+        "introduction_strategy": {
+            "hook_hypothesis": "Even a precise direct illuminance reading constrains a single direction. A fixed number of readings forces a choice of where to sample around a lamp.",
+            "problem_gap_hypothesis": "For this one-manufacturer sample and fixed 8 m and 12 m target rings, does improving angular spacing suffice, or does the radius matter differently at different budgets?",
+            "search_directions": [
+                "Check Medina et al. (2013) for fixture and position effects in field comparisons with software.",
+                "Check the CIE photometric distance law and Jacobs et al. (2015) for limits on the point-source approximation.",
+                "Check CIE 140:2019 and Dubnicka et al. (2019) for the scope of linear interpolation and angular resolution."
+            ]
+        },
+        "related_work_strategy": {
+            "overview": "Use the targeted evidence review to position two methodological precedents. Neither provides a matched performance baseline. Restrict citations to checked sources through December 2026.",
+            "subsections": [
+                {
+                    "subsection_title": "Road illuminance reconstruction",
+                    "methodology_cluster": "Sparse grid reconstruction and calibration",
+                    "sota_investigation_mission": "Use the checked evidence on Yao et al. and Ogando-Mart\u00ednez et al. to distinguish multi-lamp road models from the one-source exercise.",
+                    "limitation_hypothesis": "The grid geometry, sources and measured endpoints preclude a numerical ranking across studies.",
+                    "limitation_search_queries": [
+                        "Yao 2018 nine points illuminance reconstruction measured roads",
+                        "Ogando-Mart\u00ednez 2020 calibration maintenance pavement lighting grid"
+                    ],
+                    "bridge_to_our_method": "Keep the predicted quantity and target positions fixed as the sampling budget changes."
+                },
+                {
+                    "subsection_title": "Selecting placements and testing transfer",
+                    "methodology_cluster": "Sensor placement and blocked evaluation",
+                    "sota_investigation_mission": "Use Manohar et al. for placement precedent and Roberts et al. for evaluation under dependence. Avoid attributing the gap optimizer to either source.",
+                    "limitation_hypothesis": "Repeated or scaled profiles can reappear in training when individual products or rotations are split at random.",
+                    "limitation_search_queries": [
+                        "Manohar sparse sensor placement reconstruction",
+                        "Roberts cross-validation dependence blocks"
+                    ],
+                    "bridge_to_our_method": "Hold out whole optical blocks and evaluate the selected design at the same cost as regular placements."
+                }
+            ]
+        }
+    },
+    "section_plan": [
+        {
+            "section_title": "Abstract",
+            "subsections": [
+                {
+                    "subsection_title": "Summary",
+                    "content_bullets": [
+                        "Report the source of the simulated reference, 51 files in 12 optical blocks, a 7 m vertical gap and horizontal targets at 8 and 12 m.",
+                        "With four readings all folds selected 9 m and 90 degree spacing. Mean normalized absolute error fell from 45.53% to 32.86% versus equal spacing at 5 m.",
+                        "With one reading, selecting a radius increased error from 64.11% to 67.03%. State that the radius comparison is exploratory and has no independent field validation."
+                    ],
+                    "citation_hints": []
+                }
+            ]
+        },
+        {
+            "section_title": "Question and prior work",
+            "subsections": [
+                {
+                    "subsection_title": "What one reading constrains",
+                    "content_bullets": [
+                        "Use the two earlier single-bearing sessions only as motivation. Distinguish a known target direction from reconstructing a whole ring.",
+                        "Frame the question around placement at equal reading count. Introduce the risk that angular variation remains even when source strength is calibrated."
+                    ],
+                    "citation_hints": [
+                        "Medina et al. (2013), doi:10.3141/2384-07"
+                    ]
+                },
+                {
+                    "subsection_title": "How the comparison differs from earlier studies",
+                    "content_bullets": [
+                        "Explain the prior nine-point reconstruction and separate calibration of maintenance and pavement factors. Acknowledge earlier sparse sensor placement research without claiming priority."
+                    ],
+                    "citation_hints": [
+                        "Yao et al. (2018), doi:10.3390/app8091646",
+                        "Ogando-Mart\u00ednez et al. (2020), doi:10.3390/infrastructures5010002",
+                        "Manohar et al. (2018), doi:10.1109/MCS.2018.2810460"
+                    ]
+                }
+            ]
+        },
+        {
+            "section_title": "Profiles and optical model",
+            "subsections": [
+                {
+                    "subsection_title": "Catalogue coverage and grouping",
+                    "content_bullets": [
+                        "Use the log to trace five catalogue pages to 70 sampled IDs, 15 unavailable downloads, four ambiguous archives and 51 retained files with 27 test identifiers.",
+                        "Define connected blocks by matching distribution code, matching test ID or RMS distance below 0.02 between normalized 5 m patterns. Explain transitive linkage and averaging within each of 12 blocks before weighting blocks equally."
+                    ],
+                    "citation_hints": [
+                        "Derived catalogue inputs, SHA-256 2aed178d97e4a3578c060e8f296fe1e9551a8f230c0b7533f2da4b2c7e154ed4",
+                        "Roberts et al. (2017), doi:10.1111/ecog.02881"
+                    ]
+                },
+                {
+                    "subsection_title": "Computational reference",
+                    "content_bullets": [
+                        "Give the direct point-source equation in idea.md with candela, metres and lux. Specify zero tilt, 7 m vertical gap and 72 angular directions at 5 degree intervals on each target ring.",
+                        "Separate angular interpolation of catalogue values from the reconstruction based on simulated readings. Explain why the two target radii remain excluded from the calibration choices."
+                    ],
+                    "citation_hints": [
+                        "CIE S 017:2020, term 17-25-104",
+                        "CIE 140:2019, doi:10.25039/TR.140.2019",
+                        "Jacobs et al. (2015), section 9, NIST record 918711"
+                    ]
+                }
+            ]
+        },
+        {
+            "section_title": "Measurement designs and error",
+            "subsections": [
+                {
+                    "subsection_title": "Cost and reconstruction",
+                    "content_bullets": [
+                        "Define normalized MAE as 100 times the mean absolute lux error over all 144 targets divided by the product's mean target lux. Give absolute MAE alongside it. State the averaging order and dependence of rotations.",
+                        "Compare matching and crossing a pair of perpendicular references as a diagnostic, then interpolate around the full ring at each fixed budget. State the reference-to-target slant-distance ratio and exponents 3 and 4.7. Specify the fitted-scale comparator from the reproducibility materials.",
+                        "For a fixed radius compare regular, random and selected subsets of twelve candidate bearings. Derive why a half-open gap has an additive cost depending on its length after averaging over rotations. Give the dynamic program with total gap length twelve and k positive integer gaps."
+                    ],
+                    "citation_hints": [
+                        "Peyr\u00e9, course notes on optimal transport, section 1.1",
+                        "Study methods and experimental log for the normalized loss, gap recurrence and within-study comparators"
+                    ]
+                },
+                {
+                    "subsection_title": "Selection and sensitivity",
+                    "content_bullets": [
+                        "Explain that the radius sweep followed the 5 m analysis. For each held-out block select a radius from 3, 5, 7, 9, 10, 11, 13 and 15 m and gaps using the remaining blocks. Keep these scores separate from fixed-radius curves.",
+                        "For the two regular radii describe 4096 paired draws, seed 180726. Distinguish one shared gain within \u00b15% from per-position perturbations of \u00b10.1 lx, \u00b10.25 m and \u00b15 degrees. State the uniform assumptions and report differences in percentage points."
+                    ],
+                    "citation_hints": [
+                        "Roberts et al. (2017), doi:10.1111/ecog.02881",
+                        "JCGM 101:2008, doi:10.59161/JCGM101-2008"
+                    ]
+                }
+            ]
+        },
+        {
+            "section_title": "Results",
+            "subsections": [
+                {
+                    "subsection_title": "The one-reading failure and the four-reading improvement",
+                    "content_bullets": [
+                        "Lead with the budget curves. Selection improved only 3 of 12 blocks with one reading, increasing the mean by 2.92 points. The fixed 9 m score of 67.31% is a different statistic from the selected 67.03%.",
+                        "With four readings the 9 m regular design reduced error by 12.68 percentage points and mean absolute error from 3.83 to 2.72 lx. Both target radii improved on average. Show all blocks, including DM32 with only about one point of improvement and DN11 with 59.69% residual error.",
+                        "At 5 m the selected angular design matched regular spacing in average error at every tested budget. With four readings the random subset gave 49.01%, cosine transfer 53.90% and the fitted alternative 46.51%."
+                    ],
+                    "citation_hints": [
+                        "Experimental log, baseline, radius, fixedNine and byBlock"
+                    ]
+                },
+                {
+                    "subsection_title": "Direction and uncertainty",
+                    "content_bullets": [
+                        "Explain that matching bearings improved 11 block averages over crossing but lost in 7.73% of weighted pairs. The 37.91% matching result requires directional access and cannot be interpreted as one reading for the full map.",
+                        "For four regular readings the paired 9 m minus 5 m change averaged \u221212.30 points with 5th and 95th percentiles \u221226.76 and \u22120.51. At one reading the change averaged +3.71 points. Present these as conditional simulation outcomes."
+                    ],
+                    "citation_hints": [
+                        "Experimental log, direction and pairedNoise"
+                    ]
+                }
+            ]
+        },
+        {
+            "section_title": "Limits and field test",
+            "subsections": [
+                {
+                    "subsection_title": "Scope",
+                    "content_bullets": [
+                        "Discuss missing files, related optics from one manufacturer, discrete radius and gap grids, ideal point geometry and the proximity of the 9 m ring to the 8 m targets. Avoid a universal optimum, guaranteed reading count, star visibility or total sky brightness claim."
+                    ],
+                    "citation_hints": [
+                        "Dubnicka et al. (2019), CIE proceedings x046-PO167, conclusions"
+                    ]
+                },
+                {
+                    "subsection_title": "A test that could disagree",
+                    "content_bullets": [
+                        "Propose freezing equal-cost 5 m and 9 m designs before inspecting independent 8 m and 12 m targets at new lamps. Include the one-reading comparison. Record geometry and obstacles, isolate direct illuminance and report outcomes by lamp.",
+                        "Make clear that no such observations were collected here."
+                    ],
+                    "citation_hints": [
+                        "EN 13201-4:2015, public excerpt, section on detector placement"
+                    ]
+                }
+            ]
+        }
+    ]
+}

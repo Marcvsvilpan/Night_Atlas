@@ -23,7 +23,6 @@ export function visualLimitingMagnitude(input, { altitudeDeg, sunAltitudeDeg, op
   if (!(altitudeDeg >= 10 && altitudeDeg <= 90)) return { ...base, reason: 'Target must be at least 10° above the horizon.' };
   if (!(sunAltitudeDeg <= -18)) return { ...base, reason: 'This estimate requires astronomical darkness.' };
   if (!Number.isFinite(opticalDepth) || opticalDepth < 0 || opticalDepth > .3) return { ...base, reason: 'Unsupported optical depth.' };
-  // Assumed square-root background threshold, NOT a validated human-vision law.
   const extinction = 2.5 * Math.LOG10E * (opticalDepth * airmass(altitudeDeg) - input.referenceDepth * airmass(input.referenceAltitude));
   const magnitude = input.referenceMagnitude + .5 * (input.currentSky - input.referenceSky) - extinction;
   return { ...base, status: 'estimated', magnitude, reason: 'Calibrated stellar approximation; unchanged eyesight, adaptation and equipment. Not a galaxy or planet visibility test.' };

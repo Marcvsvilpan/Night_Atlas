@@ -1,0 +1,59 @@
+{
+  "site_id": "",
+  "lamp_id": "",
+  "session_id": "",
+  "phase": "pilot",
+  "meter_model": "",
+  "meter_serial": "",
+  "meter_specification": "",
+  "calibration_record": "",
+  "screen_and_drift_checks": "",
+  "conditions": "",
+  "lamp_elevation_m": null,
+  "azimuth_deg": {
+    "A": null,
+    "B": null
+  },
+  "perpendicular_tolerance_deg": null,
+  "max_open_drift_lx": null,
+  "min_valid_repeats": 3,
+  "stations": {
+    "A05": {
+      "actual_radius_m": null,
+      "meter_elevation_m": null
+    },
+    "B05": {
+      "actual_radius_m": null,
+      "meter_elevation_m": null
+    },
+    "A08": {
+      "actual_radius_m": null,
+      "meter_elevation_m": null
+    },
+    "B08": {
+      "actual_radius_m": null,
+      "meter_elevation_m": null
+    },
+    "A12": {
+      "actual_radius_m": null,
+      "meter_elevation_m": null
+    },
+    "B12": {
+      "actual_radius_m": null,
+      "meter_elevation_m": null
+    }
+  },
+  "dataset_version": "",
+  "fixture_orientation_deg": null,
+  "fixture_tilt_deg": null,
+  "orientation_notes": "",
+  "uncertainty_source": "",
+  "standard_uncertainties": {
+    "raw_lx": null,
+    "background_lx": null,
+    "gain_fraction": null,
+    "horizontal_m": null,
+    "lamp_height_m": null,
+    "meter_height_m": null
+  }
+}

@@ -1,20 +1,18 @@
 import { sourceFile, webFiles } from './paths.mjs';
+import { paperFiles } from './paper.mjs';
 import { readFile, writeFile, mkdir, rm, copyFile } from 'node:fs/promises';
 import path from 'node:path';
 import { gzipSync, brotliCompressSync } from 'node:zlib';
 
-// Native ESM deployment: no runtime dependency or source transformation.
 const root = path.resolve(process.argv[2] ?? '.');
 const out = path.resolve(process.argv[3] ?? 'dist');
 if (out === root || root.startsWith(out + path.sep)) throw new Error('Output must not contain the source');
 await rm(out, { recursive: true, force: true });
 await mkdir(out, { recursive: true });
-const files = new Set([...webFiles, 'LICENSE', 'THIRD_PARTY_NOTICES.md', 'docs/catalogues/README.md',
-  'docs/research/2026-12-11-numerical-accuracy/results.json',
-  'docs/research/2026-12-11-field-engine/REPORT.md',
-  'docs/research/2026-12-11-field-engine/conditional-results.json',
-  'docs/research/2026-12-11-numerical-accuracy/REPORT.md', 'docs/methods/SCIENTIFIC_CORRECTIONS.md',
-  'archive/Вильпан Марк.docx', 'js/vendor/maplibre/maplibre-gl.css', 'js/vendor/maplibre/LICENSE.txt', 'js/vendor/README.md']);
+const files = new Set([...webFiles, ...paperFiles, 'output/Night-Atlas-Research-v1.zip',
+  'docs/research/2026-12-18-calibration/averaging/field/readings.csv',
+  ...['validation.csv','manufacturers.csv','optics.csv','uncertainty.csv','inventory.json','METHODOLOGY.md','FIELD.md','comparison-5.svg','comparison-9.svg'].map(name=>'research/v1/'+name), 'LICENSE', 'THIRD_PARTY_NOTICES.md', 'docs/catalogues/README.md', 'docs/ANALYSIS.md', 'docs/field/validation.csv',
+  'data/catalogues/openngc_messier.csv', 'js/vendor/maplibre/maplibre-gl.css', 'js/vendor/maplibre/maplibre-gl.js', 'js/vendor/maplibre/LICENSE.txt', 'js/vendor/README.md']);
 async function visit(file) {
   if (files.has(file)) return;
   files.add(file);
@@ -24,6 +22,7 @@ async function visit(file) {
   }
 }
 await visit('js/ui/app.js');
+await visit('js/research/worker.js');
 const report = [];
 for (const file of [...files].sort()) {
   const source = path.join(root, sourceFile(file));

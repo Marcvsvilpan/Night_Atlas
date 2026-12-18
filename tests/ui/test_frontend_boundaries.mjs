@@ -22,3 +22,22 @@ assert.equal(sampleLuxDots(-1, () => 2).length, 0);
 assert.equal(formatNumber(NaN), 'Unavailable');
 assert.equal(formatNumber(undefined), 'Unavailable');
 console.log('Frontend boundaries: coordinates, antimeridian GeoJSON, empty results and non-finite radiance values passed.');
+
+import { nearestStop } from '../../js/ui/atlas-sheet.js';
+import { lampDragPosition } from '../../js/ui/lamp-drag.js';
+import { terrain, labels, nightLayerIds } from '../../js/ui/night-style.js';
+
+const heights = [152, 416, 716];
+assert.equal(nearestStop(heights, 160, 0), 0);
+assert.equal(nearestStop(heights, 380, 0), 1);
+assert.equal(nearestStop(heights, 400, 1200), 2);
+assert.equal(nearestStop(heights, 400, -1200), 0);
+const grab = { x: 100, y: 200 }, base = { x: 105, y: 195 };
+assert.equal(lampDragPosition(grab, base, grab, false), null);
+assert.equal(lampDragPosition(grab, base, { x: 102, y: 197 }, false), null);
+assert.deepEqual(lampDragPosition(grab, base, { x: 112, y: 220 }, false), [117, 215]);
+assert.deepEqual(lampDragPosition(grab, base, grab, true), [105, 195]);
+assert.equal(new Set(nightLayerIds).size, nightLayerIds.length);
+assert.ok(labels.every(layer => layer.type === 'symbol' && layer.source === 'openmap'));
+assert.ok(terrain.some(layer => layer['source-layer'] === 'building'));
+assert.ok(!nightLayerIds.includes('3d-buildings'), 'The lighting preview stays independent of the basemap');

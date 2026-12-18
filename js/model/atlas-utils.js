@@ -37,7 +37,7 @@ export function summarizeGeoJson(geojson) {
       case 'Polygon': return polygon(g.coordinates);
       case 'MultiPolygon': return list(g.coordinates, 0, polygon);
       case 'GeometryCollection': return list(g.geometries, 0, geometry);
-      default: throw new Error('Unknown GeoJSON geometry');
+      default: throw new Error('Use a supported GeoJSON geometry type.');
     }
   }
   for (const feature of geojson.features) {

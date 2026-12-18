@@ -6,7 +6,6 @@ import { intersectSegment } from '../../js/model/scene-geometry.js';
 import { sampleLuxDots } from '../../js/ui/lux-palette.js';
 import { fixture, syntheticWall } from '../fixtures/building-case.mjs';
 
-// Synthetic scene: 500 distant footprints, identical to the stall reproduction.
 const buildings = Array.from({ length: 500 }, (_, i) => {
   const x = .01 + (i % 25) * .001, y = .01 + Math.floor(i / 25) * .001;
   return { heightM: 12, ring: [[x,y],[x+.0001,y],[x+.0001,y+.0001],[x,y+.0001],[x,y]] };
@@ -20,8 +19,6 @@ const dotsMs = performance.now() - dotsStart;
 assert.equal(dots.length, 1215);
 assert.equal(trace.upwardVisibility, 1);
 
-// Exact boolean agreement with the full geometry, including footprint edges,
-// outside-preview queries and an enclosing building with no nearby vertices.
 const enclosing = { heightM: 20, ring: [[-.01,-.01],[.01,-.01],[.01,.01],[-.01,.01],[-.01,-.01]] };
 for (const scene of [buildings, [...syntheticWall(), ...buildings], [enclosing]]) {
   const preview = previewFixture(fixture, scene);

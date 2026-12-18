@@ -1,4 +1,3 @@
-// Class intervals from Vilpan's Moscow report. The printed ranges overlap at 15.
 export const satelliteClasses = [
   { label: 'Low (Низкий)', range: '<5', color: [52, 145, 121, 185] },
   { label: 'Medium (Средний)', range: '5–<15', color: [232, 190, 75, 185] },

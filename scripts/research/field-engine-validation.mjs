@@ -1,6 +1,6 @@
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 import {createHash} from 'node:crypto';
-import {directHorizontalLuxAt} from '../../js/model/ground-photometry.js';
+import {directHorizontalLuxAt,resolvePhotometry} from '../../js/model/ground-photometry.js';
 import {receiverBinIlluminance} from '../../js/model/observer-illuminance.js';
 import {lampIntensityWsr} from '../../js/model/building-light-transport.js';
 import {surfaceGlow} from '../../js/model/surface-sky.js';
@@ -48,14 +48,11 @@ for(const c of cases) {
  frame.rectangles=surfaces;
  const receiver={positionM:c.scene.receiverLocalM,normal:[0,0,1]};
  const powerLamp={...lamp,position:[0,0,8],powerW:15600/683};
- // Ground module uses the geometric photometric convention without atmospheric path attenuation.
  const directLux=directHorizontalLuxAt({radiusM:c.radiusM,lampHeightM:8,receiverHeightM:1,downwardLm:13416});
  const total=receiverBinIlluminance(frame,[powerLamp],surfaces,receiver,0,1,16,lampIntensityWsr);
  if(Math.abs(total.directLux/directLux-1)>1e-12)throw new Error('Ground modules disagree');
- // An upward-facing horizontal sensor cannot receive light directly from the ground below it.
  const predictedLx=c.site==='Troparyovo'?directLux:total.directLux+total.reflectedLux;
  const predictedWithExtinction=receiverBinIlluminance(frame,[powerLamp],surfaces,receiver,.22/8000,1,16,lampIntensityWsr);
- // Invert east displacement at equal latitude to keep the recorded local geometry exact.
  const n=6378137/Math.sqrt(1-6.69437999014e-3*Math.sin(c.latitudeDeg*Math.PI/180)**2);
  const lon=c.longitudeDeg+Math.asin(c.radiusM/(n*Math.cos(c.latitudeDeg*Math.PI/180)))*180/Math.PI;
  const observing={latitudeDeg:c.latitudeDeg,longitudeDeg:lon,z_ground:0,h_observer:1};
@@ -81,20 +78,50 @@ const summaries=['Troparyovo','Leninsky'].map(site=>{
  const pairs=[0,2,4].map(i=>{const dp=rows[i+1].predictedLx-rows[i].predictedLx,dy=rows[i+1].measuredLx-rows[i].measuredLx;return {id:rows[i].pair,predictedChangeLx:dp,measuredChangeLx:dy,errorLx:dp-dy};});
  return {site,observable:rows[0].observable,...metrics(rows),pairs,changeMetrics:metrics(pairs),sensitivity:assumptions.sensitivity.outputFactors.map(outputFactor=>({outputFactor,...metrics(rows.map(r=>({errorLx:r.predictedLx*outputFactor-r.measuredLx})))}))};
 });
+const directCases=cases.filter(c=>c.ground.observable==='direct illuminance');
+const transfers=[5,20].map(radiusM=>{
+ const train=directCases.filter(c=>c.radiusM===radiusM);
+ const test=directCases.filter(c=>c.radiusM!==radiusM);
+ const separationM=train[0].lampHeightM-train[0].receiverHeightM;
+ const directReference={radiusM,separationM,lux:average(train.map(c=>c.ground.measured))};
+ const f=resolvePhotometry({...assumptions.lamp,directReference});
+ const downwardLm=f.wattage*f.efficacyLmW*(1-f.ufr);
+ const predict=(c,flux,exponent)=>directHorizontalLuxAt({radiusM:c.radiusM,lampHeightM:c.lampHeightM,
+   receiverHeightM:c.receiverHeightM,downwardLm:flux,exponent});
+ const nominal=c=>predict(c,assumptions.lamp.downwardLm,assumptions.lamp.downExponent);
+ const scale=directReference.lux/nominal(train[0]);
+ const score=prediction=>{
+   const rows=test.map(c=>{
+     const predictedLx=prediction(c);
+     return {id:c.id,predictedLx,measuredLx:c.ground.measured,errorLx:predictedLx-c.ground.measured};
+   });
+   return {rows,...metrics(rows)};
+ };
+ return {site:train[0].site,calibration:train.map(c=>c.id),directReference,testRadiusM:test[0].radiusM,
+   defaultLamp:score(nominal),scaledCosine:score(c=>scale*nominal(c)),
+   uniform:score(c=>predict(c,downwardLm,f.downExponent))};
+});
 const files=[sourcePath,'scripts/research/field-engine-validation.mjs','js/ui/app.js','js/model/installation.js','js/model/ground-photometry.js','js/model/observer-illuminance.js','js/model/building-light-transport.js','js/model/surface-sky.js','js/model/observing-model.js','js/model/scene-geometry.js','js/model/scene-geometry-adapters.js','js/model/atlas-utils.js','js/model/lamp-output.js'];
-const result={schema:'night-atlas-field-engine/1',createdAt:new Date().toISOString(),reference:'Field readings accepted as reference observations.',sourceHashes:Object.fromEntries(files.map(p=>[p,sha(readFileSync(p))])),assumptions,cases,predictions,summaries,limitations:['These are conditional predictions using default lamp photometry, not recovered field scene files.','Tree shielding and additional luminaires have no quantitative input geometry.','Leninsky predicted total includes direct light and modeled ground reflection only; omitted surrounding light remains part of the measurement residual.','Total-sky error cannot be calculated without compatible spectral and independently specified background inputs.','Field records and historical prediction columns remain unchanged.']};
+const result={schema:'night-atlas-field-engine/1',createdAt:new Date().toISOString(),reference:'Field readings accepted as reference observations.',sourceHashes:Object.fromEntries(files.map(p=>[p,sha(readFileSync(p))])),assumptions,cases,predictions,summaries,transfers,limitations:['These are conditional predictions using default lamp photometry, not recovered field scene files.','Tree shielding and additional luminaires have no quantitative input geometry.','Leninsky predicted total includes direct light and modeled ground reflection only; omitted surrounding light remains part of the measurement residual.','Total-sky error cannot be calculated without compatible spectral and independently specified background inputs.','Field records and historical prediction columns remain unchanged.']};
 const path=directory+'/conditional-results.json';
 if(process.argv.includes('--check')) {const saved=JSON.parse(readFileSync(path));delete saved.createdAt;const comparable={...result};delete comparable.createdAt;if(JSON.stringify(saved)!==JSON.stringify(comparable))throw new Error('Stale conditional field results');}
 else {mkdirSync(directory,{recursive:true});writeFileSync(path,JSON.stringify(result,null,2)+'\n');}
 const report = [
  '# Conditional field comparison',
- 'These predictions execute the current production model against the existing observation records. Lamp output and missing scene properties use the documented assumptions in [conditional-results.json](conditional-results.json); they are not measured field inputs. No parameters were fitted to the readings.',
+ 'These predictions execute the current production model against the existing observation records. Lamp output and missing scene properties use the documented assumptions in [conditional-results.json](conditional-results.json); they are not measured field inputs. The first table uses the original assumptions without fitting. A separate comparison below uses one station for calibration.',
  '| Site | Endpoint | Bias (lx) | MAE (lx) | RMSE (lx) | Station-change MAE (lx) |',
  '| --- | --- | --- | --- | --- | --- |',
  ...summaries.map(s=>`| ${s.site} | ${s.observable} | ${s.biasLx.toFixed(3)} | ${s.maeLx.toFixed(3)} | ${s.rmseLx.toFixed(3)} | ${s.changeMetrics.maeLx.toFixed(3)} |`),
  '',
  'These errors do not demonstrate close agreement under the assumed inputs. They cannot isolate model error from incorrect lamp assumptions, missing light sources or unrecorded shielding. Historical table predictions are not fresh predictions from this run.',
  'Sky radiance remains unvalidated: the modeled local-lamp contribution at 555 nm and the measured total sky radiance over 500–600 nm are different observables. No total-sky accuracy percentage is calculated.',
+ '## Direct light at a second distance',
+ 'At Troparyovo we used the mean of three displayed readings at one distance to estimate lamp intensity. We then tested the prediction against the three readings at the other distance. We repeated this with the stations reversed. The scaled cosine model keeps the original exponent of 1.7. Uniform intensity sets the exponent to zero. Both calibrated models assume the same lamp output throughout.',
+ '| Reference (m) | Test (m) | Test mean (lx) | Uniform prediction (lx) | Default MAE (lx) | Scaled cosine MAE (lx) | Uniform MAE (lx) |',
+ '| --- | --- | --- | --- | --- | --- | --- |',
+ ...transfers.map(t=>'| '+[t.directReference.radiusM,t.testRadiusM,...[average(t.uniform.rows.map(r=>r.measuredLx)),t.uniform.rows[0].predictedLx,t.defaultLamp.maeLx,t.scaledCosine.maeLx,t.uniform.maeLx].map(x=>x.toFixed(3))].join(' | ')+' |'),
+ '',
+ 'These are retrospective comparisons at one lamp on one night. Both distances were visible during model development. Readings were rounded upward to 0.1 lx and the farther location had tree cover. The default model is closer at 20 m. Treat the simplified model as a conditional estimate and check it at a new site. Leninsky reports total light, so it cannot calibrate the direct component.',
  '## Assumptions and remaining evidence',
  ...result.limitations.map(s=>'- '+s),
  '',

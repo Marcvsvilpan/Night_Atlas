@@ -1,14 +1,24 @@
 # Observing map
 
-The public case study asks “How much can changes to a specific park-edge lighting installation improve conditions at a nearby astronomical observing site?” The initial Losiny Ostrov map contains two hypothetical 120 W lamps at 130 lm/W, 10 m mounting height and 0.14 upward fraction. The map edits a single set of lamps. Neither this location nor the lamps have been surveyed. No observing equipment or measurements have been secured.
+The map starts with no lamps. A new lamp defaults to 120 W, 130 lm/W, 10 m mounting height and an upward fraction of 0.14. Replace these assumptions with local measurements when available.
 
-The selected scene uses one site, target, instant and atmosphere. The ground model sums each lamp’s open-space horizontal illuminance at the geographic position of the first fixture, using the preview’s synthetic downward cosine-power exponent 1.7. Local offsets use 111320 m per degree and longitude scaled by the cosine of the receiver latitude. This single point can show a local tradeoff. It does not characterize area coverage or standards compliance. The separate map preview can additionally use approximate building footprints and one diffuse facade bounce. Direct glare has no numerical model here.
+The planner sums direct open-space horizontal illuminance at the observer. New scenes use local east and north offsets and the elevation difference between the lamp and the observer, including any saved observer height. Legacy paired comparisons retain the common ground point beneath the first baseline lamp. The separate preview includes approximate shadows and one diffuse facade bounce. The point readout cannot establish area coverage or standards compliance.
+
+### A direct reading for one lamp
+
+Use a background-subtracted horizontal reading attributable to this lamp at full output. Enter lux, horizontal offset and vertical lamp-to-meter separation. The optional fixture field `directReference` stores these as `lux`, `radiusM` and `separationM`. The model assumes uniform lower-hemisphere intensity and infers candela from lux times squared distance divided by the incidence cosine. Downward lumens equal candela times 2π. Upward lumens keep the original nominal value. This changes reflected light and the effective upward fraction. Dimming scales both components. A single reading cannot characterize directional optics. The [retrospective comparison](../research/2026-12-11-field-engine/REPORT.md) tests both station directions.
+
+### Mounted lamps
+
+New scenes record `skyModel` as `surface-glow/3-mounted`. They use observer-relative geometry and start the direct upward integral at the lamp-height crossing. The source distance at that crossing sets the logarithmic scale. The [numerical benchmark](../research/2026-12-11-numerical-accuracy/REPORT.md) compares with Simpson integration in metres. Earlier exports retain their original sky method.
 
 The ground preview integrates downward lamp flux in 384 azimuth sectors. Within each intercepted radial interval it traces eight equal-flux samples to their first building surface. Each illuminated vertical facade reflects a fraction ρ of the incident lumens. Half of that Lambertian emission points upward. The preview distributes the other half across 64 deterministic directions per sample and divides the lumens reaching each ground cell by its area. The one-bounce budget distinguishes direct flux inside and outside the disk, first-hit absorption, upward reflection, reflected directions aimed outside the disk, and in-disk reflected paths that are blocked or reach ground. Upward and outside-disk reflected paths terminate at classification.
 
 A deterministic regression uses a 10 m lamp (120 W, 130 lm/W, full output, upward fraction 0.14), a 30 m high wall at 5 m with ρ = 0.4, and a 3 m ground disk. The default ground preview yields 64.26 reflected lm against 63.51 lm from separate wall and ground area integration (4% test tolerance). Complete downward budgets close within 1e-8 lm in the synthetic regression scenes. The sampling uses no random seed. These checks characterize numerical behavior for those scenes. Field accuracy remains unverified.
 
 Legacy paired version 2 projects retain stable lamp IDs and positions, rated power and efficacy, a per-lamp output fraction and switch, and configuration-wide dimming. Effective lumens equal watts × lm/W × lamp fraction × configuration fraction while switched on, and zero otherwise. All calculations use that output once. A configured off lamp retains its specifications. With a supported pointing, an all-off configuration returns zero. An empty fixture list has unavailable sky radiance. The signed change is alternative minus baseline. Relative changes require a positive baseline.
+
+Select a lamp to see its horizontal distance from the observer, direct illuminance and sky radiance toward the target. Each lamp’s sky contribution includes its upward emission and any modeled surface reflections scattered into the sightline. Each share divides that contribution by the sum from all lamps. Shares exclude natural and regional backgrounds and are omitted when the sum is zero or unavailable. Single-scene results store these values by lamp ID in `contributions`, with `skyFraction` expressed as a fraction of one.
 
 The public map exports one fixture list and one all-lamps output fraction in a night-atlas-scene file. Importing an older paired project selects its saved active state. The CLI can replay either format. Export records the selected UTC instant, model versions, numerical settings, units and configuration provenance. Reload validates the inputs and recomputes. Version 1 imports assign full per-lamp output and preserve the configuration factor. Camera background observations and session identifiers occupy separate fields.
 
@@ -56,8 +66,8 @@ The beam is a declared fixed horizontal instrument direction. Time-weighted
 B–A–B/A–B–A contrasts propagate within-contrast covariance; primary summaries
 weight independent sessions equally. Neither field accuracy nor broadband spectral
 compatibility follows from these corrections. The separate `directHorizontalLuxAt`
-helper uses actual lamp minus receiver height; the public tile remains a direct-only
-calculation at the first lamp's ground position. See the
+helper uses actual lamp minus receiver height. The planner reports direct
+horizontal illuminance at the observer. See the
 [revised manuscript](../research/troparyovo-draft/research-draft.md).
 
 ## Verification

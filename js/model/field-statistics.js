@@ -1,4 +1,3 @@
-// Measurement contrasts only. No model-dependent correction or error-based filtering.
 export function contrastWeights(exposures) {
   if (exposures.length === 2 && new Set(exposures.map(e => e.state)).size === 2) {
     return exposures.map(e => e.state === 'alternative' ? 1 : -1);
@@ -21,7 +20,6 @@ export function contrastUncertainty(weights, uncertainties, correlations) {
     const r = correlations[i][j];
     if (!Number.isFinite(r) || Math.abs(r) > 1 || (i === j && r !== 1) || Math.abs(r - correlations[j][i]) > 1e-12) throw new Error('Invalid symmetric correlation matrix');
   }
-  // LDL factorization permits semidefinite covariance (including shared calibration).
   const lower = Array.from({ length: n }, () => Array(n).fill(0)), diagonal = [];
   for (let i = 0; i < n; i++) {
     for (let j = 0; j < i; j++) {

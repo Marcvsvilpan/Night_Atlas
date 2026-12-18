@@ -2,7 +2,6 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { sourceFile, webFiles } from '../../scripts/site/paths.mjs';
 
-// New site entry points must be available in development and in the build.
 const entries = readdirSync('web').filter(name => /\.(html|css|json)$/.test(name));
 assert.deepEqual([...webFiles].sort(), entries.sort());
 for (const name of webFiles) {

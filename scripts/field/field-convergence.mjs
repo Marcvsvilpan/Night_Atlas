@@ -3,8 +3,6 @@ import { dirname, resolve, join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { execFileSync } from 'node:child_process';
 
-// Independent changes to LOS, surface and instrument angular quadrature, followed
-// by a joint refinement. Values are differences, not certified truncation bounds.
 const directory = mkdtempSync(join(tmpdir(), 'night-atlas-convergence-'));
 try {
   const source = resolve(process.argv[2]);

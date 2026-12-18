@@ -55,7 +55,6 @@ for (const mutate of [p => { delete p.installation.baseline.fixtures[0].ufr; },
 }
 console.log('Installation comparison, isolated configurations, support limits and project round-trip passed');
 
-// The atmosphere slider accepts the full supported optical-depth interval.
 for (const opticalDepth of [0, 0.073, 0.15, 0.3]) {
   const varied = { ...state, observing: { ...state.observing, opticalDepth } };
   const saved = exportProject(varied);

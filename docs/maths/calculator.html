@@ -1,0 +1,60 @@
+<details id="maths-calculator" class="lab">
+  <summary>Try the equations</summary>
+  <p>Use your map scene or a synthetic example. Edits here leave the map unchanged.</p>
+  <div class="lab-layout">
+    <div class="lab-inputs">
+      <h3>Inputs</h3>
+      <div class="lab-actions">
+        <button id="lab-current" class="btn">Use map scene</button>
+        <button id="lab-demo" class="btn">Try example</button>
+        <label class="btn file-action">Import JSON<input id="lab-import" type="file" accept=".json"></label>
+      </div>
+      <p id="lab-source"></p>
+      <label>Calculation<select id="lab-mode">
+        <option value="transport">All-sky light and detector</option>
+        <option value="uncertainty">Uncertainty and sensitivity</option>
+        <option value="optimize">Compare lighting designs</option>
+        <option value="field">Calibration and field validation</option>
+        <option value="benchmark">Numerical checks</option>
+      </select></label>
+      <p id="lab-help"></p>
+      <nav id="lab-equations" aria-label="Equations for this calculation"></nav>
+      <div class="lab-pair" id="lab-sampling" hidden>
+        <label>Draws<input type="number" id="lab-n" min="2" max="100000"></label>
+        <label>Random seed<input type="number" id="lab-seed" min="0" max="4294967295"></label>
+      </div>
+      <details><summary>Light and atmosphere</summary>
+        <label>Lamp<select id="lab-lamp"></select></label>
+        <div class="lab-pair">
+          <label>Yaw (°)<input type="number" id="lab-yaw" step="any"></label>
+          <label>Tilt (°)<input type="number" id="lab-tilt" step="any"></label>
+        </div>
+        <label class="btn file-action">Load IES or LDT<input type="file" id="lab-ies" accept=".ies,.ldt"></label>
+        <p id="lab-photometry"></p>
+        <label class="btn file-action">Load spectrum CSV<input type="file" id="lab-spectrum" accept=".csv"></label>
+        <p>Use columns nm, weight, filter, qe. Weights are radiant energy per bin. This replaces the shared spectrum.</p>
+        <div class="lab-pair">
+          <label>Rayleigh depth<input id="lab-rayleigh" type="number" min="0" max="1" step="any"></label>
+          <label>Aerosol depth<input id="lab-aerosol" type="number" min="0" max="1" step="any"></label>
+          <label>Path steps<input id="lab-steps" type="number" min="1" max="4096"></label>
+          <label>Orders<input id="lab-orders" type="number" min="1" max="20"></label>
+        </div>
+      </details>
+      <details><summary>Advanced study JSON</summary>
+        <p>Edit receiver positions, terrain, canopy, ranges, constraints or measurements. Apply edits before running.</p>
+        <textarea aria-label="Study JSON" id="lab-json" spellcheck="false" rows="14"></textarea>
+        <button class="btn" id="lab-apply">Apply edits</button>
+      </details>
+      <div class="lab-actions">
+        <button class="btn" id="lab-run">Calculate</button>
+        <button class="btn" id="lab-download">Export study</button>
+      </div>
+      <p id="lab-status" role="status"></p>
+    </div>
+    <div class="lab-results">
+      <h3 id="lab-heading">Results</h3>
+      <div id="lab-out"></div>
+      <details id="lab-raw" hidden><summary>Full numerical results</summary><pre></pre></details>
+    </div>
+  </div>
+</details>

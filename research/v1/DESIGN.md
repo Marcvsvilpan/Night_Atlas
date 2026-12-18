@@ -1,0 +1,7 @@
+# Frozen evaluation choices for v1
+
+The original 51 Signify profiles remain development data. Use the first eligible file in lexical order per range and optic in the four Thorn LDT archives, one IES per accessible BEGA product, and outdoor pole or street optics from the reviewed iGuzzini product pages. Exclude uplights. Reserve iGuzzini for final evaluation and Thorn PlurioD for a separate family check. Remove whole related groups from development if any member is reserved. Use no outcome-trained hyperparameters.
+
+Compare two-path predictions at 5 and 9 m references for 8 and 12 m targets. Use the five requested gaps. Primary endpoint is mean absolute error divided by mean target illuminance per file, averaged within optical groups then equally over groups in a manufacturer, separated by split. Reference strategy is the arithmetic mean. Use the matched, crossed, random and half-shrinkage alternatives and a theoretical best common fitted intensity under absolute loss given all four targets. Score both directions and both distances equally. Retain unfavorable cases. Use ±1e-10 lx for pair ties. Report the worst pair and worst single-target loss separately.
+
+Reserve the holdouts before computing method outcomes. The split is a local design choice made after viewing product metadata and the older Signify results. It has no third-party registration or blinding. Never reclassify samples to improve performance.

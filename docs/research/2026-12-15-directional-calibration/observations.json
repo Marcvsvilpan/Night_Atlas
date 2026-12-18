@@ -1,0 +1,49 @@
+{
+  "source": "Night Atlas, November 2026, Tables 1 and 3b, record.md",
+  "sha256": "d3fb7c362b2f80ce6b720d2875d42ddb4ffb2fcc33063ca86efa8439df32dad1",
+  "columns": [
+    "5 m (lx)",
+    "20 m (lx)"
+  ],
+  "rounding": "upward to 0.1 lx",
+  "sessions": [
+    {
+      "site": "Troparyovo",
+      "date": "2026-11-29",
+      "endpoint": "direct",
+      "pairsLx": [
+        [
+          8.2,
+          0.7
+        ],
+        [
+          8.2,
+          0.6
+        ],
+        [
+          8.2,
+          0.6
+        ]
+      ]
+    },
+    {
+      "site": "Leninsky",
+      "date": "2026-11-30",
+      "endpoint": "total",
+      "pairsLx": [
+        [
+          8.2,
+          0.8
+        ],
+        [
+          7.8,
+          0.7
+        ],
+        [
+          8.1,
+          0.7
+        ]
+      ]
+    }
+  ]
+}

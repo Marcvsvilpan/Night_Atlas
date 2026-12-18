@@ -1,0 +1,123 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=21mm,bottom=22mm]{geometry}
+\usepackage{booktabs,amsmath,graphicx,tikz,hyperref}
+\definecolor{ink}{HTML}{182F42}
+\definecolor{sea}{HTML}{006F68}
+\definecolor{rust}{HTML}{A54428}
+\definecolor{gridline}{HTML}{DDE5E8}
+\hypersetup{colorlinks=true,urlcolor=sea,pdftitle={Where should you measure light around a streetlamp?}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\renewcommand{\arraystretch}{1.13}
+\newcommand{\head}[1]{{\sffamily\bfseries\color{sea}NIGHT ATLAS\hfill #1}\par\vspace{0pt}{\color{gridline}\hrule}\vspace{9pt}}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\large\sffamily\bfseries\color{ink}#1}\par}
+\newcommand{\titleline}[1]{{\LARGE\sffamily\bfseries\color{ink}#1\par}\vspace{3pt}}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
+\begin{document}
+\color{ink}
+\head{COMPUTATIONAL STUDY  /  18 DECEMBER 2026}
+\titleline{Where should you measure light around a streetlamp?}
+{\large\sffamily Choosing a distance and a direction with a limited number of readings}
+
+\sub{Abstract}
+We simulated direct horizontal illuminance around one lamp at a time using 51 manufacturer files grouped into 12 optical blocks. The targets were circles at 8 and 12 m from the pole, with a 7 m vertical gap between lamp and meter. With four readings, a search using the other eleven blocks always selected a 9 m radius and 90$^\circ$ spacing. Moving the four readings from 5 to 9 m reduced mean normalized absolute error from 45.53\% to 32.86\%. With only one reading, the same move increased error from 64.11\% to 67.31\%. With one reading, selecting the radius on other blocks helped only three out of twelve. The radius search was exploratory. These results concern direct ground illumination under idealized conditions.
+
+\sub{Four readings at 9 m or twelve at 5 m?}
+The four-reading layout had lower mean error, 32.86\% versus 38.90\%. Nine of the twelve blocks favored the smaller budget. The other three favored twelve readings closer to the pole. 
+
+{\small\sffamily\bfseries FIGURE 1 \quad Mean normalized absolute error (\%) \hfill Lower is better\par}
+\centerline{\input{budget.tex}}
+{\small Lines connect tested budgets only. The same targets, rotations and optical blocks enter every point. The two radii are fixed here. The selected design in the table can vary by training set.\par}
+
+\begin{center}\small
+\begin{tabular*}{.99\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Readings & Random 5 m & Even 5 m & Even 9 m & Selected design & Wins$^*$\\
+\midrule
+1 &64.11&64.11&67.31&67.03&3/12\\
+2 &57.37&54.70&50.55&51.13&10/12\\
+3 &52.47&49.11&41.59&42.46&9/12\\
+4 &49.01&45.53&32.86&32.86&12/12\\
+6 &44.47&41.81&22.35&22.35&12/12\\
+12&38.90&38.90&14.66&14.66&12/12\\
+\bottomrule
+\end{tabular*}\end{center}
+{\small $^*$Blocks where the selected design beat even spacing at 5 m. Errors are percentages. Random means an equal chance for each subset of the twelve candidate bearings. All designs use the same radial transfer rule.\par}
+\newpage
+\head{METHODS  /  02}
+\titleline{Predicting two circles from one}
+\sub{Question and prior work}
+The Moscow observations in the earlier Night Atlas study followed one line at each of two sites. They motivate the question but cannot test different directions. Yao et al. [1] reconstructed road lighting from nine points between luminaires. Ogando-Martínez et al. [2] calibrated maintenance and pavement factors. Sensor placement has also been studied for reconstruction in other domains [3]. We ask a narrower question. For one unobstructed streetlamp with unknown rotation, how should a fixed number of readings be distributed on a single circle?
+
+\sub{Profiles and optical model}
+Five Signify catalogue pages provided 304 product listings. We sampled low, middle and high order codes per family and distribution label, including the original DigiStreet case. After deduplication, 15 of 70 downloads failed and four archives had multiple variants. The 51 usable Type C files had 27 test identifiers. We linked files sharing a distribution code, a test identifier or a root mean square difference below 0.02 between 5 m profiles divided by their own means. The 12 connected groups are called blocks. A shared test joined DM11 and DM50. Each block has equal weight and products within it share that weight.
+
+We linearly interpolated tabulated intensity in native angles [4]. For intensity $I$ in candela, horizontal range $r$, vertical gap $h=7$ m, azimuth $\phi$ and $R_r=\sqrt{h^2+r^2}$, a level receiver gets direct illuminance in lux [5]
+\[
+E(r,\phi)=I(\arctan(r/h),\phi)\,h/R_r^3,\qquad
+\widehat E(r,\phi)=\widetilde E(r_0,\phi)(R_{r_0}/R_r)^{3+n}.
+\]
+Here $\widetilde E$ linearly interpolates between adjacent readings around the reference circle, wrapping through zero. A single reading applies everywhere. We set $n=0$ for constant intensity along each bearing and tested $n=1.7$ separately. All lamps are level point sources without obstructions, reflections or other light.
+
+\sub{Measurement designs and error}
+We averaged absolute errors over both target circles, each with 72 bearings at $5^\circ$ intervals, and all 72 rotations of the layout. We divided each file's mean absolute error by its mean target illuminance and multiplied by 100. This weights brighter rings more than averaging two separately normalized scores. Rotations reuse the same data.
+
+Candidate stations lie $30^\circ$ apart. Assign each gap its left endpoint and omit its right. Under uniform rotation, the expected contribution $C(g)$ to total normalized error depends only on the gap length $g$ in steps. The minimum cost of $k$ gaps spanning $j$ steps satisfies
+\[
+D(k,j)=\min_{1\le g\le j-k+1}\{D(k-1,j-g)+C(g)\}.
+\]
+Start with $D(0,0)=0$ and infinite cost for impossible states. We checked $D(k,12)$ by exhaustive enumeration. For each held-out block, the other eleven supplied costs. We first fixed $r_0=5$ m, then searched 3, 5, 7, 9, 10, 11, 13 and 15 m. The two target radii never supplied calibration readings. We chose the wider search after examining the 5 m results.
+\newpage
+\head{RESULTS  /  03}
+\titleline{Four readings improved every block average}
+At 5 m, optimizing the gaps alone returned regular spacing in every training fold. Allowing the radius to change moved all four stations to 9 m, still a quarter turn apart. This lowered the block-averaged error by 12.68 percentage points. Mean absolute error fell from 3.83 to 2.72 lx under the same weighting. The smallest normalized improvement was 0.98 points for DM32. DN11 still had almost 60\% error.
+
+{\small\sffamily\bfseries FIGURE 2 \quad Normalized error by optical block (\%)\hfill\textcolor{sea}{9 m filled}\quad\textcolor{rust}{5 m open}\par}
+\centerline{\input{blocks.tex}}
+{\small Every row compares four stations with the same angular spacing. Each endpoint averages products and rotations. Groups contain one to twenty product files.\par}
+
+\sub{A counterexample at a particular orientation}
+For DM12 product 910925868893, the four bearings $30^\circ$, $120^\circ$, $210^\circ$ and $300^\circ$ gave 52.29\% error at 5 m and 54.44\% at 9 m. Across the 18 distinct square orientations per file, the 9 m design lost in 2.20\% of the weighted comparisons. Averaging over orientation conceals those losses.
+
+\sub{One known direction is a different problem}
+If only one target direction matters, one can take the 5 m reference on that bearing or on a perpendicular one. Matching the bearing gave 37.91\% error versus 53.80\% for a fair coin choosing between the two. Matching improved eleven block means and tied on DS50. It lost on 7.73\% of weighted perpendicular pairs after averaging both targets and radii. A beam can change which path is brighter farther out. Sorting by brightness minimizes absolute assignment loss [6], but the target ordering is unknown in advance.
+
+\sub{Where the remaining error comes from}
+With four readings at 5 m, a cosine-power beam gave 53.90\% error. Fitting one transfer factor for each radius by averaging training-block ratios of ring means gave 46.51\%. Both exceeded 45.53\% for constant intensity. Even a reading on every bearing at 5 m left 37.91\% error.
+
+Consider DS50 product 910925866223. At 8 m its brightest prediction from any 5 m reading was 12.00 lx. The dimmest target was 14.56 lx. Every prediction fell short, so exchanging two predictions left the sum of absolute errors unchanged. A tie can hide a systematic error.
+\newpage
+\head{ROBUSTNESS AND LIMITS  /  04}
+\titleline{How far does the result travel?}
+\sub{Four-station sensitivity checks}
+\begin{center}\small
+\begin{tabular*}{.95\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Change to the reference analysis & 5 m error (\%) & 9 m error (\%)\\
+\midrule
+Vertical gap of 5 m &59.31&48.98\\
+Vertical gap of 9 m &34.77&23.87\\
+Angular grid shifted by $2.5^\circ$ &45.63&32.93\\
+Equal weight per product &44.52&32.62\\
+Equal weight per test identifier &45.77&32.40\\
+8 m target alone, normalized by its mean &36.57&25.83\\
+12 m target alone, normalized by its mean &67.54&49.92\\
+\bottomrule
+\end{tabular*}\end{center}
+The outer target remained harder. Even at 9 m, four stations gave a mean normalized error near 50\% on the 12 m circle alone. For an illustrative 30\% threshold on the pooled score, seven blocks met it with four readings at 9 m, nine with six and all twelve with twelve. A threshold on averages says little about individual locations.
+
+\sub{Simulated measurement errors}
+We made 4,096 paired draws (seed 180726). Each selected a block uniformly, then a product within it and a rotation. Independent uniform deviations bounded by $0.25$ m in radius, $5^\circ$ in bearing and 0.1 lx in additive noise affected each station. A shared meter gain varied by up to 5\%. We interpolated around each station and reused the same perturbations for both layouts. The targets remained exact. With four readings the 9 m layout improved 96.61\% of simulated draws. The mean paired change was $-12.30$ points and the 5th to 95th percentiles ran from $-26.76$ to $-0.51$. These are sensitivity scenarios [7]. The assumed distributions have no independent field calibration.
+
+\sub{Limits and a prospective check}
+All data came from one manufacturer. Shared optics, incomplete downloads and exploratory choices limit transfer to other fixtures. A 9 m reading is close to the 8 m target. Changing the target region could favor a different radius. Field comparisons can differ from software predictions [8]. No new observations were taken. At new lamps, record direct light at matched 5 and 9 m stations and freeze predictions before measuring separate 8 and 12 m targets. Compare errors by lamp, retaining one-reading failures. This experiment cannot validate total sky brightness or stellar visibility.
+
+\sub{Sources and research record}
+{\small
+[1] \doi{10.3390/app8091646}{Yao et al. (2018), Applied Sciences 8, 1646}. \quad
+[2] \doi{10.3390/infrastructures5010002}{Ogando-Martínez et al. (2020), Infrastructures 5, 2}.\par
+[3] \doi{10.1109/MCS.2018.2810460}{Manohar et al. (2018), sparse sensor placement}. \quad [4] \doi{10.25039/TR.140.2019}{CIE 140:2019}. \quad
+[5] \href{https://cie.co.at/eilvterm/17-25-104}{CIE, photometric distance law}.\par
+[6] \href{https://optimaltransport.github.io/slides-peyre/CourseOT.pdf}{Peyré, optimal transport notes, §1.1}. \quad [7] \doi{10.59161/JCGM101-2008}{JCGM 101:2008}. \quad [8] \doi{10.3141/2384-07}{Medina et al. (2013), TRR 2384}.\par
+The companion archive identifies products, code, figures and exclusions. Codex developed the simulation, checked calculations and drafted this note using PaperOrchestra for outlining. Independent field and editorial review remain open.\par}
+\end{document}

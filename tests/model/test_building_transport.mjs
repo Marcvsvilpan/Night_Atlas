@@ -45,7 +45,6 @@ for (const distanceM of [1, 10, 50, 99, 99.99]) {
 const boundary = clone(scene); boundary.fixtures[0].lon = 100.2 / 111319.490793;
 assert.equal(run(boundary).status, 'supported');
 const flipped = clone(scene); flipped.receiver.normal = [-1, 0, 0]; assert.equal(run(flipped).observerLux, 0);
-// Uniform hemispheric and cosine-power angular integrals, independent midpoint quadrature.
 let upperW = 0, lowerW = 0;
 for (let i = 0; i < 100000; i++) {
   const mu = (i + .5) / 100000;
@@ -64,7 +63,7 @@ assert.equal(totalSkyBackground(baseline, external, 'synthetic-context').status,
 delete external.regional.provenance.includesLocalSources;
 assert.equal(totalSkyBackground(baseline, external, 'synthetic-context').status, 'unassessed');
 console.log(JSON.stringify({ baseline: baseline.radianceWm2sr, refined: fine.radianceWm2sr, relativeRefinement: Math.abs(baseline.radianceWm2sr / fine.radianceWm2sr - 1), budget, upperW, lowerW }, null, 2));
-if (process.argv.includes('--save-fixture')) writeFileSync(new URL('../../docs/benchmarks/transport-v1/synthetic-scene.json', import.meta.url), exportTransportScene(scene));// Multibin energy and photopic normalization; same gray optics as delta mode.
+if (process.argv.includes('--save-fixture')) writeFileSync(new URL('../../docs/benchmarks/transport-v1/synthetic-scene.json', import.meta.url), exportTransportScene(scene));
 const multi = clone(spectral);
 multi.band = { ...multi.band, wavelengthsNm: [450,555,650], photopic: [.1,1,.2], transmission: [1,1,1], opticalDepth: [.05,.05,.05], singleScatteringAlbedo: [1,1,1] };
 multi.fixtures[0].spectrum.fractions = [.2,.5,.3];
@@ -74,7 +73,6 @@ close(run(multi).radianceWm2sr, baseline.radianceWm2sr / .58);
 const plain = clone(vacuum); plain.geometry.rectangles = [];
 const analytic = run(plain), x = 6378137 * Math.sin(.002 * Math.PI / 180), d = [-x,0,-8], r = Math.hypot(...d);
 close(analytic.observerLux, 683 * lampIntensityWsr(15600 / 683,.14,d) * x / r / r ** 2);
-// Independent angular interception of the square below the lamp, no extinction.
 const square = run(vacuum, { cells: 32, subdivisions: 256 });
 let interceptedW = 0;
 const steps = 20000;
@@ -85,7 +83,6 @@ for (let i = 0; i < steps; i++) {
   interceptedW += (15600 / 683) * .86 * (1 - mu ** 2.7) / steps;
 }
 close(square.bins[0].budget.interceptedW, interceptedW, .001);
-// A facade between source and pavement suppresses its intercepted flux.
 const surfaceShadow = clone(scene);
 surfaceShadow.geometry.buildings = [{ id:'canopy-box', footprint:[[215,-10],[230,-10],[230,10],[215,10]], baseM:2,heightM:2,
   heightProvenance:'estimated_default',source:'Synthetic elevated opaque box' }];

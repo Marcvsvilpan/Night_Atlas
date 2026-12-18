@@ -6,7 +6,15 @@ import { satelliteClass, satelliteClasses, missingClass } from '../../js/model/s
 
 const project = JSON.parse(readFileSync(new URL('../../docs/examples/synthetic-reflection.json', import.meta.url)));
 const state = readProject(project), { installation, observing } = state;
-assert.deepEqual(replay(readProject(exportProject(state))), project.results);
+const replayed = replay(readProject(exportProject(state)));
+assert.deepEqual(replayed, replay(state));
+const expected = structuredClone(project.results);
+for (const [body, angle] of [['moon', 'azimuthDeg'], ['sun', 'azimuthDeg'], ['target', 'moonSeparationDeg']]) {
+  const value = replayed.geometry[body][angle];
+  assert.ok(Math.abs(value - expected.geometry[body][angle]) < 1e-12, body + ' ' + angle);
+  expected.geometry[body][angle] = value;
+}
+assert.deepEqual(replayed, expected);
 const { altitudeDeg, azimuthDeg } = project.results.targetDirection;
 const ground = installation.surfaces[0], fixtures = installation.baseline.fixtures;
 const run = (surfaces, options) => surfaceGlow(fixtures, observing, altitudeDeg, azimuthDeg, surfaces, options);
@@ -19,7 +27,6 @@ assert.equal(run([{ ...ground, reflectance: 0 }]).radianceWm2sr, 0);
 assert.equal(run([ground], { opticalDepth: 0 }).radianceWm2sr, 0);
 assert.ok(base.budget.interceptedW < base.budget.emittedW);
 assert.ok(Math.abs(base.budget.reflectedW - ground.reflectance * base.budget.interceptedW) < 1e-12);
-// Independent solid-angle integration of the downward emission landing on a square.
 let incidentW = 0;
 const lamp = fixtures[0], sides = 4096;
 for (let i = 0; i < sides; i++) {

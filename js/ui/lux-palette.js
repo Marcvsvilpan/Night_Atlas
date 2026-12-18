@@ -19,7 +19,6 @@ export function luxColor(lux) {
 
 export const luxCssColor = ([r, g, b, a]) => 'rgb(' + r + ' ' + g + ' ' + b + ' / ' + a / 255 + ')';
 
-// Sample the same nonlinear opacity curve used by the dots on the fixed 0–20 lx scale.
 export const luxGradient = 'linear-gradient(90deg, ' +
   Array.from({ length: 41 }, (_, i) => luxCssColor(luxColor(i / 2))).join(', ') + ')';
 

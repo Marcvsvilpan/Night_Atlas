@@ -1,4 +1,3 @@
-// Analytic critically damped spring; re-targeting preserves position and velocity.
 export function springStep(value, velocity, target, elapsedSeconds, response = 0.35) {
   const omega = 2 * Math.PI / response;
   const displacement = value - target;

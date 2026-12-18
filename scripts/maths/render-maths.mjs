@@ -1,6 +1,5 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
-// Use an installed KaTeX package, or an explicit local ESM module path.
 const module = process.env.KATEX_MODULE;
 const { default: katex } = module ? await import(pathToFileURL(module).href) : await import('katex');
 const reference = readFileSync(new URL('../../docs/maths/REFERENCE.md', import.meta.url), 'utf8');

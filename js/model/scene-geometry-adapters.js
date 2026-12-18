@@ -1,8 +1,6 @@
 import { emptyGeometry, validateGeometry, toEnu, observerPosition } from './scene-geometry.js';
 import { METRES_PER_DEGREE_LAT, metresPerDegreeLon, wrapLongitude } from './atlas-utils.js';
 
-// Rectangles remain geographic records with their historical flat-plane convention.
-// They are not inferred closed buildings, nor automatically added reflecting walls.
 export function geometryForScene(scene, site) {
   const g = scene.geometry ? validateGeometry(scene.geometry) : emptyGeometry(site);
   if (!scene.geometry) g.rectangles = structuredClone(scene.surfaces ?? []);
@@ -11,7 +9,7 @@ export function geometryForScene(scene, site) {
 export function previewGeometry(buildings, fixture) {
   if (!Array.isArray(buildings)) {
     const g = validateGeometry(buildings);
-    const origin = observerPosition(g, { longitudeDeg: fixture.lon, latitudeDeg: fixture.lat });
+    const origin = observerPosition(g, { longitudeDeg: fixture.lon, latitudeDeg: fixture.lat, z_ground: fixture.z_ground ?? 0 });
     return { ...g, buildings: g.buildings.map(b => ({ ...b, baseM: b.baseM - origin[2],
       footprint: b.footprint.map(p => [p[0] - origin[0], p[1] - origin[1]]) })) };
   }

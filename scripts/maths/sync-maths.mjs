@@ -1,4 +1,4 @@
-import { referenceHtml } from './maths-html.mjs';
+import { guideLine, citedProse, analysisHeading, referenceHtml } from './maths-html.mjs';
 import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
@@ -8,30 +8,44 @@ const read = p => readFileSync(resolve(root, p), 'utf8');
 const walk = dir => readdirSync(resolve(root, dir), { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(dir + '/' + e.name) : [dir + '/' + e.name]).sort();
 const reference = read('docs/maths/REFERENCE.md');
 const sourcePaths = [...new Set([...reference.matchAll(/(?:js|scripts|tests|docs|archive)\/[\w/.-]+\.(?:mjs|js|md)/g)].map(m => m[0]))];
-const models = walk('js/model');
+const models = [...walk('js/model'), ...walk('js/research').filter(p=>p!=='js/research/revision.js')];
 for (const p of models) if (!sourcePaths.includes(p)) throw new Error('Model not documented: ' + p);
 sourcePaths.forEach(read);
 const archived = ['archive/js', 'archive/scripts', 'archive/legacy'].flatMap(walk).filter(p => /\.(m?js|py)$/.test(p) && !p.includes('/vendor/'));
 const files = [...new Set([...models, ...sourcePaths, ...archived])].sort();
 const hashes = JSON.stringify(Object.fromEntries(files.map(p => [p, createHash('sha256').update(read(p)).digest('hex')])), null, 2) + '\n';
+const revision = createHash('sha256').update(JSON.stringify(models.map(p=>[p,JSON.parse(hashes)[p]]))).digest('hex');
+const revisionFile = "export const revision = '" + revision + "';\n";
 const manifest = 'docs/maths/source-review.json';
 const args = process.argv.slice(2);
 if (args.some(a => !['--check', '--reviewed'].includes(a)) || args.length > 1) throw new Error('Use --check or --reviewed');
 if (args.includes('--reviewed')) writeFileSync(resolve(root, manifest), hashes);
 if (!existsSync(resolve(root, manifest)) || read(manifest) !== hashes) throw new Error('Mathematical sources changed: review REFERENCE.md against code, then run npm run maths:reviewed. Hashes detect review needs; they do not prove mathematical equivalence.');
-const esc = text => text.replace(/[\\{}$&#_%~^]/g, c => ({'\\':'\\textbackslash{}','{':'\\{','}':'\\}','$':'\\$','&':'\\&','#':'\\#','_':'\\_','%':'\\%','~':'\\textasciitilde{}','^':'\\textasciicircum{}'}[c]));
+const esc = text => text.replace(/[\\{}$&#_%~^]/g, c => ({'\\':'\\textbackslash{}','{':'\\{','}':'\\}','$':'\\$','&':'\\&','#':'\\#','_':'\\_','%':'\\%','~':'\\textasciitilde{}','^':'\\textasciicircum{}'}[c])).replaceAll('–', '--').replaceAll('−', '$-$').replaceAll('²', '$^2$').replaceAll('³', '$^3$').replaceAll('×', '$\\times$');
 let tex = '\\documentclass[10pt]{article}\n\\usepackage[a4paper,margin=18mm]{geometry}\n\\usepackage{amsmath,amssymb}\n\\usepackage[T1]{fontenc}\n\\usepackage{hyperref}\n\\usepackage{xurl}\n\\setlength{\\emergencystretch}{3em}\n\\allowdisplaybreaks\n\\begin{document}\n';
-let equation = false, count = 0, sectionCount = 0;
+let equation = false, count = 0, sectionCount = 0, analysis = false;
 const notes = [];
 for (const line of reference.split('\n')) {
   if (line === '$$') {
-    if (equation) tex += '\\\\[0.5em] (' + count + ')\n\\end{gathered}\\]\n';
-    else { count++; tex += '\\[\\begin{gathered}\n'; }
+    if (equation) tex += '\\]\n';
+    else { count++; tex += '\\[\n'; }
     equation = !equation;
   } else if (equation) tex += line + '\n';
-  else if (line.startsWith('# ')) tex += '\\title{' + esc(line.slice(2)) + '}\\author{Night Atlas}\\date{}\\maketitle\\tableofcontents\\newpage\n';
-  else if (line.startsWith('## ')) { sectionCount++; tex += '\\section{' + esc(line.slice(3)) + '}\n'; }
-  else if (/^Sources?: /.test(line)) { /* Provenance remains in SOURCES.md. */ }
+  else if (guideLine.test(line)) {
+    const [, tier, number, explanation] = line.match(guideLine);
+    tex += '\\par\\medskip\\noindent\\textbf{' + tier + ' (' + number + ')} ' + esc(explanation) + '\\nopagebreak\n';
+  }
+  else if (line.startsWith('# ')) tex += '\\title{' + esc(line.slice(2)) + '}\\author{Night Atlas}\\date{}\\maketitle\\setcounter{tocdepth}{1}\\tableofcontents\n';
+  else if (!sectionCount && line.trim() && !line.startsWith('#')) tex += '\\section*{Reading guide}\n' + esc(line) + '\\newpage\n';
+  else if (line.startsWith('## ')) {
+    analysis = line === analysisHeading;
+    sectionCount++;
+    if (analysis) tex += '\\clearpage\n';
+    tex += '\\section{' + esc(line.slice(3)) + '}\n';
+  }
+  else if (analysis && line.startsWith('### ')) tex += '\\subsection{' + esc(line.slice(4)) + '}\n';
+  else if (analysis && !/^Sources?: /.test(line) && line.trim()) tex += citedProse(line, esc, (label, url) => '\\href{' + url + '}{' + label + '}') + '\n\n';
+  else if (/^Sources?: /.test(line)) { }
   else if (line.trim() && !line.startsWith('Canonical source:')) notes.push('(*) ' + (sectionCount ? sectionCount + '. ' : '') + line);
 }
 if (equation) throw new Error('Unclosed equation');
@@ -41,7 +55,7 @@ const index = read('web/index.html');
 const start = '<!-- maths-reference:start -->', end = '<!-- maths-reference:end -->';
 if (index.split(start).length !== 2 || index.split(end).length !== 2) throw new Error('Expected one mathematical reference region');
 const site = index.slice(0, index.indexOf(start) + start.length) + '\n' + referenceHtml(reference) + index.slice(index.indexOf(end));
-for (const [p, text] of [['web/index.html', site], ['docs/maths/latex/main.tex', tex], ['docs/maths/SOURCES.md', inventory]]) {
+for (const [p, text] of [['js/research/revision.js',revisionFile], ['web/index.html', site], ['docs/maths/latex/main.tex', tex], ['docs/maths/SOURCES.md', inventory]]) {
   if (args.includes('--check')) { if (!existsSync(resolve(root,p)) || read(p) !== text) throw new Error('Stale output: ' + p + '; run npm run maths:sync'); }
   else writeFileSync(resolve(root,p), text);
 }

@@ -1,3 +1,4 @@
+import { cosinePowerIntensity, resolvePhotometry, SYNTHETIC_DOWN_EXPONENT } from './ground-photometry.js';
 import { validateGeometry, observerPosition, toEnu, intersectRay } from './scene-geometry.js';
 import { surfaceGlow, validateSurfaces } from './surface-sky.js';
 import { receiverBinIlluminance } from './observer-illuminance.js';
@@ -6,8 +7,8 @@ import { validateBand, lampBinPower, surfaceBinReflectance, integratePassband } 
 export const TRANSPORT_VERSION = 'building-light-transport/1';
 const norm = a => Math.hypot(...a);
 const sub = (a, b) => a.map((v, i) => v - b[i]);
-export function lampIntensityWsr(powerW, upwardFraction, direction) {
-  return direction[2] >= 0 ? powerW * upwardFraction / (2 * Math.PI) : powerW * (1 - upwardFraction) * 2.7 * (-direction[2] / norm(direction)) ** 1.7 / (2 * Math.PI);
+export function lampIntensityWsr(powerW, upwardFraction, direction, exponent = SYNTHETIC_DOWN_EXPONENT) {
+  return direction[2] >= 0 ? powerW * upwardFraction / (2 * Math.PI) : powerW * cosinePowerIntensity(1 - upwardFraction, exponent, -direction[2] / norm(direction));
 }
 function prepare(input) {
   const geometry = validateGeometry(input.geometry), band = validateBand(input.band);
@@ -16,7 +17,8 @@ function prepare(input) {
   const receiver = input.receiver;
   if (!receiver || ![receiver.positionM, receiver.normal].every(a => Array.isArray(a) && a.length === 3 && a.every(Number.isFinite)) || !norm(receiver.normal)) throw new Error('Explicit receiver position and normal required');
   if (![input.altitudeDeg, input.azimuthDeg, input.dim ?? 1].every(Number.isFinite) || input.altitudeDeg > 90 || (input.dim ?? 1) < 0 || (input.dim ?? 1) > 1 || !Array.isArray(input.fixtures)) throw new Error('Invalid scene');
-  const lamps = input.fixtures.map(f => {
+  const lamps = input.fixtures.map(fixture => {
+    const f = resolvePhotometry(fixture);
     if (![f.lon, f.lat, f.heightM, f.wattage, f.efficacyLmW, f.ufr, f.dim ?? 1, f.z_ground ?? 0].every(Number.isFinite) || Math.abs(f.lon) > 180 || Math.abs(f.lat) > 85 || f.heightM <= 0 || f.wattage < 0 || f.efficacyLmW < 0 || f.ufr < 0 || f.ufr > 1 || (f.dim ?? 1) < 0 || (f.dim ?? 1) > 1) throw new Error('Invalid lamp');
     const position = toEnu(f.lon, f.lat, f.z_ground ?? 0, geometry.frame);
     position[2] = (f.z_ground ?? 0) - geometry.frame.originHeightM + f.heightM;
@@ -33,7 +35,7 @@ export function buildingLightTransport(input, { cells = 8, subdivisions = 256 } 
     uncertainty: { inputSensitivity: null, calibratedPredictionInterval: null } };
   const fail = (status, reason) => ({ ...base, status, reason, radianceWm2sr: null, observerLux: null });
   if (!lamps.length) return fail('missing_component', 'No configured lamps');
-  if (geometry.buildings.some(b => b.heightM === null)) return fail('unsupported_geometry', 'Unknown building height');
+  if (geometry.buildings.some(b => b.heightM === null)) return fail('unsupported_geometry', 'Add a height for every building in the scene');
   if (input.altitudeDeg < 10) return fail('unsupported_sightline', 'Elevation below 10 degrees');
   if (origin[2] !== 0) return fail('unsupported_observer_height', 'Legacy sky slab requires observing z=0; lux receiver height is independent');
   for (const position of [origin, receiver.positionM, ...lamps.filter(l => l.power.some(p => p > 0)).map(l => l.position)]) {

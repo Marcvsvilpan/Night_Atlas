@@ -9,7 +9,6 @@ const exposures = [0, 2, 8].map((t, i) => ({ state: i === 1 ? 'alternative' : 'b
   startUtc: new Date(t * 1000).toISOString(), endUtc: new Date((t + 1) * 1000).toISOString() }));
 const weights = contrastWeights(exposures);
 assert.deepEqual(weights, [-.75, 1, -.25]);
-// Linear drifting background 10 + 2t, plus a true alternative effect -3.
 const readings = [11, 12, 27];
 close(weights.reduce((s, w, i) => s + w * readings[i], 0), -3);
 const reversed = exposures.map(e => ({ ...e, state: e.state === 'baseline' ? 'alternative' : 'baseline' }));
@@ -29,8 +28,6 @@ const project = JSON.parse(readFileSync('docs/examples/synthetic-reflection.json
 project.installation.baseline.fixtures[0].z_ground = 3;
 const state = readProject(project);
 assert.equal(readProject(exportProject(state)).installation.baseline.fixtures[0].z_ground, 3);
-// Translation of all vertical coordinates preserves local geometry. The field slab
-// top is translated relative to the observer, so a small residual is expected.
 const lamp = { ...state.installation.baseline.fixtures[0], z_ground: 0 };
 const site = { ...state.observing, h_observer: 2, z_ground: 0 };
 const options = { transportVersion: 'surface-glow/2-field', subdivisions: 1024 };

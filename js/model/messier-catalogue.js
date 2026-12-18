@@ -1,4 +1,3 @@
-// User-supplied OpenNGC extract; M102 follows its disputed M101 identification.
 export const MESSIER_TARGETS = {
   "m1": {
     "name": "M1 \u00b7 Crab Nebula",

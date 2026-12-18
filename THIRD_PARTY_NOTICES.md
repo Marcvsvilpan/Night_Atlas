@@ -14,8 +14,12 @@ Night Atlas extracts Messier targets, converts coordinates, adds application ide
 
 ## MapLibre
 
-[MapLibre GL JS](https://github.com/maplibre/maplibre-gl-js) stylesheet and notices are in `js/vendor/maplibre/`. See [the bundled license](js/vendor/maplibre/LICENSE.txt) for its BSD and third-party terms. The application loads the rendering script from a CDN.
+[MapLibre GL JS](https://github.com/maplibre/maplibre-gl-js) 4.7.1 renderer, stylesheet and notices are in `js/vendor/maplibre/`. See [the bundled license](js/vendor/maplibre/LICENSE.txt) for its BSD and third-party terms.
 
 ## Online services
 
 Map imagery, building tiles, and place search are provided by the services named in the README and application attribution. They are external services, not assets relicensed under the project's MIT license.
+
+## CIE visual response tables
+
+`js/research/vision.js` contains a reformatted 380–780 nm subset of CIE 2019, CIE spectral luminous efficiency for [photopic vision](https://doi.org/10.25039/CIE.DS.dktna2s3) and [scotopic vision](https://doi.org/10.25039/CIE.DS.gr6w4b5g), International Commission on Illumination (CIE), Vienna, AT. The data and this adaptation are licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The original CSV MD5 digests are f389958555461a7d9a7562145e8ca9c0 and 3e45714a429d02e5d1f2a752226d7698 respectively.

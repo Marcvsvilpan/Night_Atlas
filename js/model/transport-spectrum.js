@@ -1,4 +1,3 @@
-// Fractions are bin-integrated radiant power, not spectral density in W/nm.
 export const LEGACY_555 = { mode: '555nm', id: 'delta-555nm', wavelengthsNm: [555],
   photopic: [1], transmission: [1], opticalDepth: [.05], singleScatteringAlbedo: [1],
   provenance: { kind: 'assumed', source: 'Legacy monochromatic conservative atmosphere.' } };

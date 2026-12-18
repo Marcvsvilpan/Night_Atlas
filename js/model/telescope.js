@@ -12,7 +12,6 @@ export function validateTelescope(telescope) {
   }
   return telescope;
 }
-// Geometrical optics only; these values do not imply a detection threshold.
 export function telescopeOptics(telescope) {
   validateTelescope(telescope);
   const magnification = telescope.focalLengthMm / telescope.eyepieceFocalLengthMm;

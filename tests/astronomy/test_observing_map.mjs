@@ -25,7 +25,6 @@ console.log('Observing map: geometry, limits, linearity and quadrature passed');
 {
   const site = { latitudeDeg: 32.7767, longitudeDeg: -96.797, elevationM: 130 };
   const eclipse = screenObservation({ ...site, timestamp: '2024-04-08T18:40:00Z' });
-  // Dallas total solar eclipse: near-coincident Sun/Moon, independently known event.
   assert.ok(Math.abs(eclipse.sun.altitudeDeg - eclipse.moon.altitudeDeg) < .3);
   assert.ok(Math.abs(eclipse.sun.azimuthDeg - eclipse.moon.azimuthDeg) < .5);
   assert.ok(eclipse.sun.altitudeDeg > 60 && eclipse.sun.altitudeDeg < 70);
@@ -45,7 +44,6 @@ console.log('Observing map: geometry, limits, linearity and quadrature passed');
 }
 
 
-// Moving planets use the same topocentric geometric convention as Sun/Moon.
 const { Equator, Horizon, Observer } = await import('../../js/vendor/astronomy-engine.js');
 const { readProject, exportProject, replay } = await import('../../js/model/installation.js');
 const { readFileSync } = await import('node:fs');

@@ -7,6 +7,7 @@ const development = process.argv.includes('--source');
 const portIndex = process.argv.indexOf('--port');
 const port = Number(portIndex < 0 ? 8765 : process.argv[portIndex + 1]);
 if (!Number.isInteger(port) || port < 1 || port > 65535) throw new Error('Port must be 1–65535');
+const binary = { '.png':'image/png', '.pdf':'application/pdf', '.zip':'application/zip' };
 const types = { '.html':'text/html', '.js':'text/javascript', '.mjs':'text/javascript', '.css':'text/css', '.json':'application/json', '.svg':'image/svg+xml', '.csv':'text/csv' };
 const server = http.createServer(async (req, res) => {
   if (!['GET', 'HEAD'].includes(req.method)) { res.writeHead(405, { Allow: 'GET, HEAD' }).end(); return; }
@@ -17,7 +18,7 @@ const server = http.createServer(async (req, res) => {
     const file = await realpath(path.join(root, development ? sourceFile(relative) : relative));
     if (!file.startsWith(root + path.sep)) { res.writeHead(403).end(); return; }
     const data = await readFile(file);
-    res.writeHead(200, { 'Content-Type': (types[path.extname(file)] ?? 'application/octet-stream') + '; charset=utf-8', 'Content-Length': data.length, 'Cache-Control':'no-cache' });
+    res.writeHead(200, { 'Content-Type': binary[path.extname(file)] ?? (types[path.extname(file)] ?? 'application/octet-stream') + '; charset=utf-8', 'Content-Length': data.length, 'Cache-Control':'no-cache' });
     res.end(req.method === 'HEAD' ? undefined : data);
   } catch { res.writeHead(404).end('Not found'); }
 });

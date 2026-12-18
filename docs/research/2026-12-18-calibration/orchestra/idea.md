@@ -1,0 +1,7 @@
+# Where should readings go around one streetlight?
+
+This is a computational extension to the directional calibration case study. The earlier real sessions at two Moscow sites each sampled one bearing, so they cannot test a directional design. Do not mix them with simulations. No new measurements. No direct conclusions about total sky radiance, visibility of stars or citywide accuracy.
+
+Use manufacturer Type C IES tables at zero tilt. Direct horizontal illuminance in lux is E = I(theta, phi) h / (h² + r²)^(3/2), with theta = atan(r/h), vertical gap h = 7 m and horizontal radius r. Use a 5 m calibration ring to predict fixed 8 m and 12 m rings. Average over unknown yaw. Ask (1) whether same-bearing calibration beats a perpendicular bearing, (2) how the number and spacing of readings affect reconstruction, and (3) whether trends persist under assumed perturbations.
+
+For budget k on twelve candidate positions 30 degrees apart, interpolate readings linearly around the ring then scale radially by the distance ratio to power 3 or 4.7. Every gap contributes an additive error if scored half-open. Averaging over all rotations makes its expected cost depend only on gap length. Optimize integer gaps summing to twelve by dynamic programming. Compare with regular and uniformly random subsets at equal cost. Select positions without the evaluated optic. Also examine a scale fitted on other beams. Compare against the limit of obtaining a same-direction reading everywhere. Results only characterize the sampled optics and conditional models.

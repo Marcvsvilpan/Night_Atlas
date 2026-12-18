@@ -1,0 +1,38 @@
+\begin{tikzpicture}[x=1.05cm,y=.068cm,font=\sffamily\small]
+\draw[gridline] (0,10)--(12.4,10); \node[left,ink] at (0,10) {10};
+\draw[gridline] (0,20)--(12.4,20); \node[left,ink] at (0,20) {20};
+\draw[gridline] (0,30)--(12.4,30); \node[left,ink] at (0,30) {30};
+\draw[gridline] (0,40)--(12.4,40); \node[left,ink] at (0,40) {40};
+\draw[gridline] (0,50)--(12.4,50); \node[left,ink] at (0,50) {50};
+\draw[gridline] (0,60)--(12.4,60); \node[left,ink] at (0,60) {60};
+\draw[gridline] (0,70)--(12.4,70); \node[left,ink] at (0,70) {70};
+\node[ink] at (1,0) {1};
+\node[ink] at (2,0) {2};
+\node[ink] at (3,0) {3};
+\node[ink] at (4,0) {4};
+\node[ink] at (6,0) {6};
+\node[ink] at (12,0) {12};
+\draw[rust,line width=1.4pt,dashed] (1,64.1082573)--(2,54.7046371)--(3,49.1148939)--(4,45.5319711)--(6,41.8126073)--(12,38.9020674);
+\fill[rust] (1,64.1082573) circle (2.6pt);
+\fill[rust] (2,54.7046371) circle (2.6pt);
+\fill[rust] (3,49.1148939) circle (2.6pt);
+\fill[rust] (4,45.5319711) circle (2.6pt);
+\node[rust,above,fill=white,inner sep=1.3pt] at (4,47.5319711) {\bfseries 45.5};
+\fill[rust] (6,41.8126073) circle (2.6pt);
+\node[rust,above,fill=white,inner sep=1.3pt] at (6,43.8126073) {\bfseries 41.8};
+\fill[rust] (12,38.9020674) circle (2.6pt);
+\node[rust,above,fill=white,inner sep=1.3pt] at (12,40.9020674) {\bfseries 38.9};
+\draw[sea,line width=1.4pt,solid] (1,67.3103692)--(2,50.5465378)--(3,41.5909751)--(4,32.855407)--(6,22.350276)--(12,14.6552138);
+\fill[sea] (1,67.3103692) circle (2.6pt);
+\fill[sea] (2,50.5465378) circle (2.6pt);
+\fill[sea] (3,41.5909751) circle (2.6pt);
+\fill[sea] (4,32.855407) circle (2.6pt);
+\node[sea,below,fill=white,inner sep=1.3pt] at (4,30.855407) {\bfseries 32.9};
+\fill[sea] (6,22.350276) circle (2.6pt);
+\node[sea,below,fill=white,inner sep=1.3pt] at (6,20.350276) {\bfseries 22.4};
+\fill[sea] (12,14.6552138) circle (2.6pt);
+\node[sea,below,fill=white,inner sep=1.3pt] at (12,12.6552138) {\bfseries 14.7};
+\node[anchor=west,rust] at (7.5,65) {\bfseries 5 m calibration (dashed)};
+\node[anchor=west,sea] at (7.5,56) {\bfseries 9 m calibration (solid)};
+\node[ink] at (6,-7) {Number of equally spaced readings};
+\end{tikzpicture}

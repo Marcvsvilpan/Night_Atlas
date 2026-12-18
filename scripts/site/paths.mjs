@@ -1,7 +1,6 @@
-// These files live together in web/ but are published at the site root.
 export const webFiles = [
   'index.html', 'styles.css', 'research.html',
-  'observations.html', 'defense.html'
+  'paper.html', 'paper.css', 'benchmarks.json'
 ];
 
 export function sourceFile(file) {

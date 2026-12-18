@@ -6,7 +6,7 @@ function near(actual, expected, tolerance = 1e-10) {
 }
 
 const noiseless = { aperturePixels: 10, skyRate: 0, exposureS: 100 };
-near(stellarSnr(4, noiseless), 20); // Pure source Poisson noise: sqrt(400).
+near(stellarSnr(4, noiseless), 20);
 near(limitingSourceRate(5, noiseless), 0.25);
 const detector = { aperturePixels: 9, skyRate: 3, darkRate: 0.02, readNoise: 4, exposureS: 60 };
 for (const target of [1, 5, 10, 100]) {
@@ -20,7 +20,6 @@ const brighter = compareBackgrounds({ referenceSkyRate: 10, comparisonSkyRate: 4
 near(brighter.limitingMagnitudeChange, -0.752574989159953);
 near(brighter.matchedDepthExposureS, 240);
 near(compareBackgrounds({ referenceSkyRate: 10, comparisonSkyRate: 40, referenceExposureS: 60, comparisonExposureS: 240 }).limitingMagnitudeChange, 0);
-// Artificial background quadruples (10 -> 40), but natural background is 90.
 near(compareBackgrounds({ referenceSkyRate: 100, comparisonSkyRate: 130, referenceExposureS: 60 }).matchedDepthExposureS, 78);
 for (const invalid of [NaN, Infinity, -1, '3']) {
   assert.throws(() => stellarSnr(invalid, detector), RangeError);
@@ -74,7 +73,6 @@ assert.equal(assess('m102', { ...researchInput, geometry: { ...researchInput.geo
 assert.equal(assess('polaris', { ...researchInput, lampResult: { skyWm2sr: null, obstruction: { status: 'building_blocked' } } }).status, 'blocked');
 console.log('Target comparison: lamp-driven visibility, boundaries, extended objects, missing data and obstruction precedence passed.');
 
-// Synthetic zenith, moonless scene; analytical collecting-area gain, tolerance 1e-12 mag.
 const telescopeInput = { ...researchInput, observing: { ...researchInput.observing,
   visualInstrument: 'telescope', telescope: { apertureMm: 100, focalLengthMm: 1000, eyepieceFocalLengthMm: 25 } } };
 const telescopeLimit = researchVisualLimit(telescopeInput);

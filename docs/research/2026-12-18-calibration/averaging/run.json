@@ -1,0 +1,33 @@
+{
+  "profilesSha256": "2aed178d97e4a3578c060e8f296fe1e9551a8f230c0b7533f2da4b2c7e154ed4",
+  "ringsSha256": "62409e7987e7f9d2566ba9a4584aca47ec0e7d3be30fb4354fff633d07e502fd",
+  "gaps": [
+    4,
+    6,
+    7,
+    8,
+    10,
+    12
+  ],
+  "references": [
+    5,
+    9
+  ],
+  "targets": [
+    8,
+    12
+  ],
+  "origins": 144,
+  "stepDeg": 2.5,
+  "draws": 32,
+  "seed": 181226,
+  "scenarios": [
+    "clean",
+    "referenceNoise",
+    "sharedGain",
+    "combined",
+    "largeNoise"
+  ],
+  "tieToleranceLx": 1e-10,
+  "pairs": 88128
+}

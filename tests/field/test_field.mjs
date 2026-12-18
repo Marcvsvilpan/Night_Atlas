@@ -65,7 +65,7 @@ try {
   assert.deepEqual(bracket.pairs[0].weights, [-.75,1,-.25]);
   assert.ok(Math.abs(bracket.pairs[0].measured - (alternativeExposure.radiance - .75 * baselineExposure.radiance - .25 * after.radiance)) < 1e-22);
   assert.equal(bracket.predictionVersion, 'surface-glow/2-field');
-  alternativeExposure.radiance = -1e-10; // Signed calibrated estimates must be retained.
+  alternativeExposure.radiance = -1e-10;
   assert.deepEqual(run().excluded, []);
   writeFileSync(path, JSON.stringify(data));
   data.frozenPredictions = JSON.parse(execFileSync(process.execPath, ['scripts/field/field-comparison.mjs', path, '--freeze'])).frozenPredictions;

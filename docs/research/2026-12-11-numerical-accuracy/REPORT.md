@@ -6,17 +6,19 @@ The run timestamp and runtime are recorded in results.json. The current applicat
 
 | Check | Cases | Maximum error | Tolerance | Error units | Result |
 | --- | --- | --- | --- | --- | --- |
-| Direct receiver photometry | 72 | 9.142e-16 | 1.000e-12 | relative | PASS |
-| Public preview point illuminance | 36 | 5.243e-16 | 1.000e-12 | relative | PASS |
+| Direct receiver photometry | 72 | 7.618e-16 | 1.000e-12 | relative | PASS |
+| Public preview point illuminance | 36 | 5.891e-16 | 1.000e-12 | relative | PASS |
 | Disk mean illuminance | 2 | 9.368e-7 | 0.001000 | relative | PASS |
 | Opaque wall shadow area | 1 | 1.800e-5 | 0.000200 | fraction of disk | PASS |
 | Direct sky radiance vs independent integration | 9 | 2.224e-9 | 0.005000 | relative | PASS |
 | Independent radiance reference stability | 9 | 3.827e-13 | 1.000e-7 | relative | PASS |
 | Direct sky radiance refinement | 9 | 2.216e-9 | 0.005000 | relative | PASS |
+| Mounted lamp sky radiance | 12 | 5.891e-6 | 1.000e-5 | relative | PASS |
+| Mounted lamp reference stability | 12 | 3.889e-10 | 1.000e-6 | relative | PASS |
 | Surface transport refinement | 6 | 0.001137 | 0.005000 | relative | PASS |
 | Surface intercepted power | 1 | 0.000162 | 0.001000 | relative | PASS |
 
-9 of 9 numerical check groups passed. The largest default-to-fine surface-transport difference was 0.1137%. This is a convergence result for the benchmark scene, not a bound on real-sky prediction error. The independent sky integral tests the same physical scattering assumptions using a different numerical method.
+11 of 11 numerical check groups passed. The largest default-to-fine surface-transport difference was 0.1137%. This is a convergence result for the benchmark scene, not a bound on real-sky prediction error. The independent sky integral tests the same physical scattering assumptions using a different numerical method.
 
 ### Reference calculations and coverage
 
@@ -33,6 +35,10 @@ Direct sky radiance vs independent integration: Composite Simpson integration in
 Independent radiance reference stability: 200,000 versus 400,000 physical path intervals.
 
 Direct sky radiance refinement: Production 256 versus 1,024 log-Gauss subdivisions.
+
+Mounted lamp sky radiance: Independent Simpson integration from the exact height crossing, 800,000 intervals. The previous solver uses the same lamp and observer positions.
+
+Mounted lamp reference stability: Difference between 400,000 and 800,000 Simpson intervals.
 
 Surface transport refinement: Stored synthetic 8 m square scene; default 8×8 / 256 versus 32×32 / 1,024. Convergence is not an independent physical reference.
 

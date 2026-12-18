@@ -2,7 +2,6 @@ import assert from "node:assert/strict";
 import { computeLightSpreadRadiusM, previewGroundIlluminanceAt, previewFixture } from "../../js/model/atlas-preview-physics.js";
 import { fixture as originFixture, syntheticWall } from "../fixtures/building-case.mjs";
 
-// 9. Height-based light spread & building ray-casting test
 const rShort = computeLightSpreadRadiusM(5, 0.01);
 const rTall = computeLightSpreadRadiusM(25, 0.14);
 assert.ok(rTall > rShort * 3, "Taller pole must illuminate a wider ground radius in meters");
@@ -18,7 +17,6 @@ const wallBuilding = [
     ]
   }
 ];
-// 10. Cosine-power photometry & 3D ray-building height occlusion test
 const luxCutoff = previewGroundIlluminanceAt(0, 10, 120, 130, 1.0, 0.01);
 const luxUnshielded = previewGroundIlluminanceAt(0, 10, 120, 130, 1.0, 0.25);
 assert.ok(luxCutoff > luxUnshielded, "Full-cutoff optics must concentrate more flux directly beneath the pole");
@@ -38,8 +36,6 @@ assert.ok(traceLowPole.shadowedFraction > traceTallTower.shadowedFraction, "10m 
 
 console.log("Regression checks passed.");
 
-// Close-zoom regressions: meter-based mesh covers the center, dims linearly,
-// and clips against a long wall even when both endpoints lie far away.
 const openMesh = previewFixture(originFixture);
 const dimMesh = previewFixture(originFixture, [], 0.5);
 assert.equal(openMesh.groundCells.length, 96 * 32);
@@ -51,10 +47,8 @@ const blockedMesh = previewFixture(originFixture, longWall);
 assert.ok(blockedMesh.shadowedFraction > 0.3);
 assert.ok(blockedMesh.groundCells.every(c => c.polygon.every(([lon]) => lon * 111320 <= 5.01)));
 const lowWall = previewFixture(originFixture, syntheticWall(5));
-// shadowedAt takes local east/north metres from the fixture.
 const shadowed = metres => lowWall.shadowedAt(metres, 0);
 assert.equal(shadowed(4.9), false, "Ground in front of the wall stays lit");
-// The 1 m thick, 5 m wall spans x = 5–6 m. Its far top edge sets the shadow end at 2 × 6 m.
 assert.ok(shadowed(9.9), "A wall at half lamp height shadows ground beyond twice its front distance");
 assert.ok(shadowed(11.9), "The far top edge extends the shadow to twice its distance");
 assert.equal(shadowed(12.2), false, "The shadow ends at twice the far-edge distance");
@@ -62,13 +56,11 @@ assert.equal(shadowed(-9.9), false, "Ground behind the lamp stays lit");
 assert.equal(previewFixture(originFixture, [], 0).groundCells.length, 0);
 console.log("Close-range mesh and wall-shadow regression checks passed.");
 
-// The circular preview and the paired solver use the same photometric law.
 const cosine = 10 / Math.hypot(15, 10);
 const expectedLux = 120 * 130 * .86 * 2.7 * cosine ** 2.7 / (2 * Math.PI * 325);
 assert.ok(Math.abs(previewGroundIlluminanceAt(15) - expectedLux) < 1e-12);
 assert.equal(previewGroundIlluminanceAt(0, 10, 0), 0);
 
-// Four tall walls can block every sampled upward direction.
 const ring = [[-1,-1], [1,-1], [1,1], [-1,1], [-1,-1]].map(point => point.map(value => value / 111320));
 assert.equal(previewFixture(originFixture, [{ ring, heightM: 30 }]).upwardVisibility, 0);
 
@@ -77,8 +69,6 @@ const closeWallRing = [[.25, -2], [.4, -2], [.4, 2], [.25, 2], [.25, -2]]
 assert.ok(previewFixture(originFixture, [{ ring: closeWallRing, heightM: 30 }]).upwardVisibility < 1,
   "An exterior wall less than 0.5 m from a fixture can block upward directions");
 
-// Compare disk summaries with an independent circle-cap area and a quadrature
-// over ground radius. A tall wall at x = 5 m blocks precisely the cap x > 5 m.
 const radius = 31.75;
 const diskArea = Math.PI * radius ** 2;
 const height = 10;
@@ -106,7 +96,6 @@ assert.equal(coarseMesh.directMeanLux, blockedMesh.directMeanLux);
 assert.equal(coarseMesh.shadowedFraction, blockedMesh.shadowedFraction);
 console.log("Direct-light preview and shared photometry checks passed.");
 
-// Single diffuse facade at x=5 m. The black-wall benchmark is the direct-only control.
 const facade = rho => ({ ...longWall[0], facadeReflectance: rho });
 const black = previewFixture(originFixture, [facade(0)]);
 assert.deepEqual(black.groundCells, blockedMesh.groundCells);
@@ -136,15 +125,12 @@ for (const rho of [0, 0.4, 1]) {
   close(depositedLm, b.reflectedDiskLm, 1e-8);
   close(trace.meanGroundLux * diskArea, b.directDiskLm + depositedLm, 1e-8);
 }
-// Black facade west of the lamp intercepts the reflected leg to x=-10 m.
 const westWall = { ...facade(0), ring: facade(0).ring.map(([x, y]) => [-x, y]) };
 const canyon = previewFixture(originFixture, [facade(1), westWall]);
 assert.equal(canyon.reflectedLuxAt(-10, 0), 0);
 assert.ok(canyon.reflectedLuxAt(2, 0) > 0);
 const reverse = previewFixture(originFixture, [{ ...facade(0.4), ring: facade(0.4).ring.toReversed() }]);
 close(reverse.reflectedMeanLux, reflective.reflectedMeanLux, 1e-12);
-// Uniform downward intensity, infinite-wall limit. The incident directions form
-// a spherical lune of angular width atan(h/a) in the downward hemisphere.
 const wide = { ...facade(1), ring: facade(1).ring.map(([x, y]) => [x, y * 100]) };
 const isotropic = previewFixture({ ...originFixture, downExponent: 0 }, [wide], 1,
   { groundRadiusM: 10000, rings: 4, azimuths: 8, summaryAzimuths: 1536 });
@@ -152,9 +138,6 @@ close(isotropic.fluxBudget.reflectedLm / downwardFlux, Math.atan(10 / 5) / Math.
 close(isotropic.fluxBudget.reflectedDiskLm / isotropic.fluxBudget.reflectedLm, 0.5, 0.002);
 console.log('Single-bounce facade transport, visibility and lumen balance checks passed.');
 
-// Independent area integral onto a 3 m receiver disk, entirely in front of the
-// wall. Integrate lamp -> wall in square metres, then wall -> ground using the
-// receiver solid angle. The preview's nearby-wall search extends to 85 m here.
 const receiverRadiusM = 3;
 const receiverArea = Math.PI * receiverRadiusM ** 2;
 const halfWallLength = Math.sqrt(85 ** 2 - 5 ** 2);

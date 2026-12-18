@@ -4,7 +4,6 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { renderAccuracyReport } from '../../scripts/research/research-accuracy-report.mjs';
 
-// A failed scientific check must never produce an all-passed narrative.
 const result = JSON.parse(readFileSync(new URL('../../docs/research/2026-12-11-numerical-accuracy/results.json', import.meta.url)));
 const root = mkdtempSync(join(tmpdir(), 'night-atlas-report-'));
 try {

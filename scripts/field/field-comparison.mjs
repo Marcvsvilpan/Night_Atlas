@@ -13,7 +13,6 @@ function requireMatch(condition, message) {
 const documented = value => typeof value === 'string' && value.trim().length > 0;
 const positive = value => Number.isFinite(value) && value > 0;
 
-// Equal-solid-angle midpoint bins within a circular, uniform-response cone.
 function coneMean(state, pointing, diameterDeg, name, protocol) {
   const { rings = 4, sectors = 16, cells = 4, subdivisions = 256 } = protocol.numerical ?? {};
   requireMatch([rings, sectors, cells, subdivisions].every(Number.isInteger) && rings >= 1 && rings <= 32 && sectors >= 4 && sectors <= 128 && cells >= 1 && cells <= 128 && subdivisions >= 16 && subdivisions <= 16384, 'Invalid field quadrature settings');

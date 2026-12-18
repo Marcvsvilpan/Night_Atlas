@@ -30,7 +30,7 @@ export function validateGeometry(input) {
   for (const b of g.buildings) {
     check(typeof b.id === 'string' && b.id.length && !ids.has(b.id), 'unique building ID'); ids.add(b.id);
     check(['measured', 'osm_tagged', 'estimated_default', 'unknown'].includes(b.heightProvenance), 'height provenance');
-    check((b.heightM === null && b.heightProvenance === 'unknown') || (Number.isFinite(b.heightM) && b.heightM > 0 && b.heightProvenance !== 'unknown'), 'height (unknown must be null)');
+    check((b.heightM === null && b.heightProvenance === 'unknown') || (Number.isFinite(b.heightM) && b.heightM > 0 && b.heightProvenance !== 'unknown'), 'building height and provenance pairing');
     check(Number.isFinite(b.baseM) && typeof b.source === 'string', 'base/source');
     check(Array.isArray(b.footprint) && b.footprint.length >= 3 && b.footprint.every(p => finite(p) && p.length === 2), 'footprint');
     if (b.footprint[0].every((v, i) => v === b.footprint.at(-1)[i])) b.footprint.pop();
@@ -128,7 +128,7 @@ export function targetObstruction(g, site, altitudeDeg, azimuthDeg) {
   if (![altitudeDeg, azimuthDeg].every(Number.isFinite) || Math.abs(altitudeDeg) > 90) return result;
   if (altitudeDeg <= 0) return { ...result, status: 'below_horizon' };
   const origin = observerPosition(g, site);
-  if (g.buildings.some(b => b.heightM === null)) return { ...result, reason: 'Unknown building height.' };
+  if (g.buildings.some(b => b.heightM === null)) return { ...result, reason: 'Add a height for every building in the scene.' };
   const hit = intersectRay(g, origin, directionEnu(azimuthDeg, altitudeDeg));
   if (hit?.observerInside) return { ...result, ...hit, reason: 'Observer inside building.' };
   return { ...result, status: hit ? 'building_blocked' : 'unobstructed', blockerId: hit?.blockerId ?? null, hitPoint: hit?.hitPoint ?? null, clearanceElevationDeg: altitudeDeg - skylineElevation(g, origin, azimuthDeg) };
