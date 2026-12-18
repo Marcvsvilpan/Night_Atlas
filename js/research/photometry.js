@@ -1,5 +1,5 @@
 import { cosinePowerIntensity, SYNTHETIC_DOWN_EXPONENT } from '../model/ground-photometry.js';
-// Adapted from Night Atlas archive/js/study-type-c.js and study-ies.js.
+// Adapted from the earlier Night Atlas Type C and IES readers.
 // Native Type C angular interpolation. theta is radians from local nadir;
 // phi is counterclockwise from local +x. Installation orientation is explicit.
 const TAU = 2 * Math.PI;
