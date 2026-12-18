@@ -25,11 +25,20 @@ jobs:
       - run: npm run lint
       - run: npm test
       - run: npm run build
+
+  research:
+    # Replay on the platform used to generate the exact numerical snapshots.
+    runs-on: macos-15
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
       - uses: actions/setup-python@v5
-        if: matrix.node == 24
         with:
           python-version: '3.11'
-      - if: matrix.node == 24
-        run: |
-          python3 -m pip install -r research/v1/requirements.txt
-          npm run research:all
+      - run: python3 -m pip install -r research/v1/requirements.txt
+      - run: npm run research:all
