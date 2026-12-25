@@ -1,0 +1,187 @@
+/* Timeline, playback and target altitude */
+@media screen {
+  .time-track::after {
+    content: '';
+    position: absolute;
+    left: var(--cursor, 50%);
+    top: 0;
+    width: 8px;
+    height: 6px;
+    background: var(--map-ink);
+    transform: translateX(-50%);
+    clip-path: polygon(0 0,100% 0,100% 40%,50% 100%,0 40%);
+    pointer-events: none;
+  }
+  .observer-marker-anchor .observer-marker::before {
+    inset: auto;
+    width: 19px;
+    height: 19px;
+    border: 3px solid var(--map-ink);
+    border-radius: 50%;
+    transform: none;
+    background: var(--observer-pin);
+    box-shadow: 0 0 0 9px var(--observer-halo), 0 0 0 10px var(--observer-rim), 0 0 0 20px #599aff15, 0 0 0 21px #8ac2ff47, 0 1px 8px #000b;
+  }
+  .observer-marker-anchor .observer-marker::after { display: none; }
+  .time-controls { display: flex; align-items: center; gap: 12px; }
+  #time-play, #time-object {
+    cursor: pointer;
+    background: none;
+    border: 0;
+    color: var(--ink);
+  }
+  #time-play {
+    width: var(--target-size);
+    height: var(--target-size);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: var(--accent);
+    background: var(--accent-well);
+  }
+  #time-play:hover { background: var(--accent-active); }
+  #time-play:disabled { opacity: .5; cursor: not-allowed; }
+  #time-object { display: grid; text-align: left; padding: 4px 6px; border-radius: 8px; max-width: 116px; }
+  #time-object:hover { background: var(--hud-btn-hover); }
+  #time-object #time-target { margin: 0; min-width: 0; font-size: .875rem; font-weight: 500; }
+  #time-object .time-height { margin: 0; white-space: nowrap; font: var(--technical); text-transform: uppercase; }
+  #time-object #time-altitude { color: var(--accent); font-weight: 500; }
+  .time-settings {
+    grid-column: 1/-1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 8px 0;
+    border-top: 1px solid var(--divider);
+  }
+  .time-settings label { white-space: nowrap; display: flex; align-items: center; gap: 10px; font-size: var(--type-small); color: var(--secondary); }
+  .time-settings #observing-date, .time-settings select {
+    background: var(--field);
+    border: 1px solid var(--divider);
+    border-radius: 10px;
+    color: var(--ink);
+    padding: 0 8px;
+    font-size: var(--type-control);
+  }
+  .time-reading { display: grid; align-content: center; min-height: 3.375rem; white-space: nowrap; line-height: 1.2; font-variant-numeric: tabular-nums; }
+  #observing-clock { font: 550 1.025rem/1.35 var(--font-mono); letter-spacing: -.025em; }
+  #observing-clock::after { content: attr(data-day); display: block; margin-top: 2px; color: var(--secondary); font: var(--technical); text-transform: uppercase; letter-spacing: .05em; }
+  .time-height { margin-top: 4px; color: var(--secondary); font-size: var(--type-small); }
+  #time-altitude { color: var(--ink); font-weight: 600; }
+  #observing-date { background: transparent; min-width: 0; width: 100%; max-width: 144px; color: var(--secondary); font: 400 .875rem var(--font-sans); border: none; padding: 0; cursor: pointer; }
+  .time-chart { min-width: 0; container-type: inline-size; }
+  @container (max-width: 250px) {
+    .time-scale span:is(:nth-child(2), :nth-child(4)) { display: none; }
+    .time-chart .time-legend { flex-wrap: wrap; gap: 4px 8px; }
+
+  }
+  .time-legend, .time-scale { display: flex; align-items: center; gap: 16px; font-size: .75rem; color: var(--secondary); }
+  .time-legend label::before, .time-legend span:first-of-type::before { content: ''; display: inline-block; vertical-align: middle; margin-right: 7px; width: 14px; height: 2px; background: var(--accent); }
+  .moonless-stripe { stroke: var(--night-stripe); stroke-width: 1; vector-effect: non-scaling-stroke; }
+  .time-legend span:first-of-type::before {
+    height: 10px;
+    background: repeating-linear-gradient(-32deg, var(--night-band) 0 4px, var(--night-stripe) 4px 5px);
+  }
+  .time-legend > :not(:last-child) { flex-shrink: 0; }
+  #time-target { margin-left: auto; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .time-track { position: relative; margin: 6px 0 4px; height: 48px; }
+  #observing-timeline { display: block; width: 100%; height: 100%; }
+  #observing-time {
+    position: absolute;
+    opacity: 0;
+    inset: 0 -7px;
+    width: calc(100% + 14px);
+    height: 100%;
+    cursor: ew-resize;
+    margin: 0;
+    touch-action: pan-y;
+  }
+  .time-track:has(:focus-visible) { outline: 2px solid var(--observer); outline-offset: 2px; }
+  .time-scale { position: relative; justify-content: space-between; font-size: var(--type-caption); }
+  .time-scale span:nth-child(2), .time-scale span:nth-child(3), .time-scale span:nth-child(4) { position: absolute; transform: translateX(-50%); }
+  .time-scale span:nth-child(2) { left: 25%; }
+  .time-scale span:nth-child(3) { left: 50%; }
+  .time-scale span:nth-child(4) { left: 75%; }
+  .time-scale { line-height: 1.3; }
+  .time-scale span { letter-spacing: 0; }
+
+  #time-strip {
+    position: absolute;
+    z-index: var(--z-panel);
+    inset: auto 0 max(36px, var(--hud-bottom), calc(var(--attribution-height) + 8px)) var(--rail);
+    width: min(764px, calc(100% - var(--rail) - 32px));
+    margin: auto;
+    display: grid;
+    grid-template-columns: auto minmax(0,1fr) auto auto;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 8px 10px 16px;
+    border-radius: var(--radius-panel);
+  }
+  #time-toggle { grid-column: 4; grid-row: 1; }
+  #observing-timeline { border-radius: 6px; overflow: hidden; }
+  .time-start { display: grid; color: var(--secondary); font-size: var(--type-caption); }
+  #time-strip { transition: opacity var(--menu-duration) ease, visibility var(--menu-duration) allow-discrete; }
+  #sky-panel-toggle .glyph, #time-toggle .glyph, #site-step .glyph-right,
+  #object-menu > summary::after {
+    transition: transform var(--material-duration) var(--material-ease);
+  }
+
+  #time-strip:has([aria-expanded=false]) :is(.time-legend, .time-settings) { display:none; }
+  #time-strip:has([aria-expanded=false]) .time-track { height: var(--target-size); margin-top: 0; }
+  .time-track::after { border-radius: 1px; }
+
+  .time-track:has(:focus-visible) { border-radius: 12px; }
+  .time-scale { padding-top: 2px; font: var(--technical); }
+  #time-altitude { color: var(--observer); }
+}
+
+/* The compact and full-field charts share a single sky projection. */
+#observing-panel .sky-figure { position: relative; }
+#expand-sky, #sky-view button {
+  display: grid;
+  place-items: center;
+  width: var(--target-size);
+  height: var(--target-size);
+  border: none;
+  border-radius: 50%;
+  color: var(--ink);
+  background: var(--field);
+  cursor: pointer;
+}
+#expand-sky { position: absolute; right: 0; top: 0; }
+#expand-sky:hover, #sky-view button:hover:not(:disabled) { background: var(--hud-btn-active); }
+#sky-view {
+  padding: clamp(12px, 3vmin, 32px);
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  color: var(--ink);
+  background: #080a0df7;
+  border: none;
+  overflow: auto;
+}
+#sky-view::backdrop { background: #080a0dbc; }
+#sky-view[open] { display: grid; grid-template-rows: auto minmax(190px, 1fr) auto; }
+#sky-view header, #sky-view footer { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+#sky-view header > div { min-width: 0; }
+#sky-site { margin: 0 0 4px; font-size: var(--type-body); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#sky-epoch, #sky-direction { display: block; color: var(--secondary); font: var(--technical); text-transform: uppercase; letter-spacing: .08em; }
+#sky-direction { white-space: pre; color: var(--observer); }
+#sky-view footer { justify-self: center; max-width: 100%; text-align: center; }
+#sky-view button:disabled { opacity: .35; cursor: default; }
+#sky-selection { width: min(250px, 52vw); text-align: center; text-overflow: ellipsis; font-weight: 500; border: 0; background: var(--panel); color: var(--ink); padding: 0 8px; border-radius: var(--radius); margin-bottom: 6px; cursor: pointer; }
+#sky-field { display: grid; place-items: center; container-type: size; min-width: 0; }
+#sky-field #observing-sky { width: min(100cqw, 103cqh); max-width: none; margin: 0; }
+#sky-field .sky-grid { stroke-width: .4; }
+#sky-field .sky-grid text { font-size: 7px; fill: var(--secondary); font-family: var(--font-mono); }
+#sky-field .sky-captions text { font-family: var(--font-mono); fill: var(--secondary); letter-spacing: .04em; }
+#sky-field [data-object] { r: .88px; }
+#sky-field [data-object]:hover { fill: var(--accent); }
+@media (prefers-reduced-motion: no-preference) {
+  #sky-view { transition: opacity .24s, display .24s allow-discrete, overlay .24s allow-discrete; }
+  #sky-view:not([open]) { opacity: 0; }
+  @starting-style { #sky-view[open] { opacity: 0; } }
+}

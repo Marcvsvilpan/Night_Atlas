@@ -1,0 +1,604 @@
+/* Site controls and observing conditions */
+#observing-panel {
+  position:absolute; z-index:var(--z-observing); top:max(5rem, calc(var(--header-inset) + 4rem)); left:max(1rem, env(safe-area-inset-left)); width:23rem;
+  max-height:calc(100dvh - 12rem); display:flex; flex-direction:column;
+  overflow:hidden; padding:0; border-radius:1.5rem;
+  background:var(--hud-surface); color: var(--text-primary);
+  border:1px solid var(--glass-rim);
+  box-shadow: none;
+}
+.observing-heading { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:1.25rem 1.25rem 1rem; flex-shrink:0; }
+#observing-panel h2 { font-size:var(--type-title); font-weight:600; line-height:1.14286; letter-spacing:-.025em; margin:0; }
+#observing-panel h3 { font-size:1.0625rem; font-weight:600; line-height:1.23529; margin:1.5rem 0 .75rem; }
+#observer-body { overflow-y:auto; overscroll-behavior:contain; padding:0 1.25rem 1.25rem; scrollbar-width:thin; scrollbar-color:var(--line-strong) transparent; }
+#observer-body[hidden] { display:none; }
+#observing-panel p { font-size: var(--type-control); line-height:1.55; color: var(--text-secondary); }
+#observing-panel .section-label { margin:0 0 .375rem; font-size: var(--type-caption); font-weight:500; letter-spacing:.025em; color: var(--text-secondary); }
+#observer-body > p:first-child { margin:0 0 1rem; }
+#observing-panel .btn { min-height:2.5rem; border-radius:999px; border:1px solid transparent; background:var(--hud-btn-hover); color: var(--text-primary); font-weight:500; }
+#observing-panel .btn:hover:not(:disabled) { background:var(--hud-btn-active); }
+#observing-panel .btn:active:not(:disabled) { transform:scale(var(--press-scale)); transition-duration:0s; }
+#observing-panel #observer-place { width:100%; background:var(--hud-btn-hover); color: var(--text-primary); border-color:transparent; }
+#observing-panel #observer-place:hover:not(:disabled) { background:var(--hud-btn-active); }
+#observing-panel label { display:grid; gap:.5rem; font-size: var(--type-control); font-weight:500; color: var(--text-secondary); margin:.875rem 0; letter-spacing:.01em; }
+#observing-panel :is(input,select) { width:100%; min-width:0; padding:.625rem .875rem; border:1px solid var(--glass-rim); background:var(--hud-btn-hover); color: var(--text-primary); border-radius:1rem; font:inherit; min-height:2.75rem; }
+#observing-panel select option { background:var(--panel); color:var(--text-primary); }
+#observing-panel :is(input, select, textarea):not(:disabled):hover { border-color: var(--line-strong); }
+#observing-panel input[type="checkbox"] {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  min-height: 0;
+  margin: .125rem 0 0;
+  padding: 0;
+  accent-color: var(--observer);
+}
+#observing-panel input[type=range] { padding:0; min-height:2rem; accent-color:var(--observer); cursor:ew-resize; border:0; background:transparent; }
+#observing-clock { font-variant-numeric:tabular-nums; color: var(--text-primary); }
+.observer-fields, .study-actions {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:.75rem;
+}
+#observing-panel .observer-fields > label {
+  grid-template-rows:1fr auto;
+  min-width:0;
+}
+#observing-panel .observer-fields > label { margin:.375rem 0; }
+
+#observing-panel summary { cursor:pointer; font-size: var(--type-control); font-weight:500; padding:.875rem 0; color: var(--text-primary); }
+#observing-panel svg { display:block; width:100%; }
+#observing-sky { margin:.75rem auto 0; max-width:19rem; }
+#observing-status { text-align:center; margin:.5rem 0 1.25rem; font-weight:500; color: var(--text-primary) !important; }
+#observing-metrics { display:grid; grid-template-columns:1fr 1fr; gap:0; margin:0; border-radius:0; background:transparent; padding:.25rem 0; }
+#observing-metrics > div { padding:.875rem .25rem; }
+#observing-metrics > div:nth-child(n+3) { border-top:1px solid var(--divider); }
+#observing-metrics dt { font-size: var(--type-caption); letter-spacing:.01em; color: var(--text-secondary); }
+#observing-metrics dd { margin:.375rem 0 0; font-size:1.25rem; line-height:1.2; font-weight:500; letter-spacing:-.015em; }
+#observing-panel .observer-caption { font-size: var(--type-caption); line-height:1.6; color: var(--text-secondary); }
+
+#observing-panel #observer-error { color: var(--text-primary); }
+#observer-error:empty { display:none; }
+#map-loading { max-width:340px; }
+@media(max-width:760px) {
+  #observing-panel { top:auto; bottom:calc(var(--hud-footer-height,100px) + 1.5rem); left:var(--hud-left); width:calc(100% - var(--hud-left) - var(--hud-right)); max-height:52dvh; border-radius:1.5rem; }
+  .observing-heading { padding:1rem 1.25rem; }
+  #observing-panel h2 { font-size:1.5rem; }
+  #observing-panel :is(input,select) { font-size:1rem; }
+  #observing-panel .observer-fields :is(input,select) { min-height:3rem; }
+  .atlas-dock:not([hidden]) { z-index:var(--z-toast); }
+}
+@media(prefers-reduced-motion:reduce) {
+  #observing-panel .btn:active:not(:disabled) { transform:none; background-color:var(--hud-btn-active); }
+}
+@media(prefers-reduced-transparency:reduce) {
+  #observing-panel { background:var(--panel); -webkit-backdrop-filter:none; backdrop-filter:none; }
+}
+@media(prefers-contrast:more) {
+  #observing-panel { background:var(--canvas); border-color:var(--line-strong); -webkit-backdrop-filter:none; backdrop-filter:none; }
+  #observing-panel :is(p,label,dt,summary,.section-label,.observer-caption) { color: var(--text-primary); }
+  #observing-panel :is(input,select,.btn) { border-color:var(--line-strong); }
+}
+
+:is(.section-label, .slider-val, .fixture-location, .lux-key),
+#observing-panel :is(label, input, select, dt, dd, output),
+#observing-sky text, #observing-timeline text { font-family:var(--font-sans); }
+#observing-panel svg text { fill:var(--text-secondary); }
+#observing-panel #observer-error { color:var(--danger); border-left:2px solid var(--danger); padding-left:.75rem; }
+button:disabled, .btn:disabled, #observing-panel .btn:disabled { opacity:.55; color:var(--text-secondary); cursor:not-allowed; }
+::placeholder { color:var(--text-secondary); opacity:1; }
+
+#planning-conditions { list-style:none; margin:.5rem 0 1rem; padding:0; }
+#planning-conditions li { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:.2rem .75rem; padding:.5rem .75rem; margin:.4rem 0; border-inline-start:3px solid var(--condition-color); font-size: var(--type-control); }
+#planning-conditions [data-state="met"] { --condition-color:var(--positive); }
+#planning-conditions [data-state="unmet"] { --condition-color:var(--danger); }
+#planning-conditions [data-state="unavailable"] { --condition-color:var(--warning); }
+.condition-status { color:var(--condition-color); }
+.condition-value { grid-column:1/-1; color:var(--text-secondary); font-variant-numeric:tabular-nums; }
+
+#observing-panel[hidden], #sky-panel-toggle[hidden] { display:none; }
+
+@media (max-width:760px) {
+  .topbar .btn { font-size: var(--type-control); min-height:36px; }
+}
+
+#site-step { border-top:1px solid var(--glass-rim); }
+#observing-panel .study-actions .btn { margin:0; font:400 var(--type-control)/1.42857 var(--font-sans); text-align:center; }
+#observing-panel .study-actions .file-action { display:flex; color:var(--text-primary); }
+#study-status:empty { margin:0; }
+#observing-panel textarea { width:100%; min-height:4rem; resize:vertical; padding:.65rem; border:1px solid var(--glass-rim); border-radius:.65rem; background:var(--hud-btn-hover); font:inherit; color:var(--text-primary); }
+
+/* Target picker, instrument and forecast */
+#observing-panel .object-menu { margin-block: .75rem 1rem; }
+#observing-panel .object-menu > summary { justify-content: flex-start; padding: .75rem 1rem; border: 1px solid var(--glass-rim); border-radius: 1rem; }
+#selected-object-name { min-width: 0; overflow-wrap: anywhere; text-align: start; }
+#observing-panel .object-menu-body { padding: 0 .25rem .75rem; }
+#observing-panel .object-menu select { width: 100%; }
+#observing-panel .target-search-results { max-height: 240px; overflow-y: auto; border: 1px solid var(--line-strong); border-radius: var(--radius); }
+#observing-panel .target-search-results .search-item { min-height: 48px; }
+#observing-panel .target-search-results .search-item + .search-item { border-top: 1px solid var(--line); }
+
+.telescope-fields { margin-top: 14px; }
+.telescope-results { margin: 12px 0; }
+.telescope-results > div { display: flex; justify-content: space-between; gap: 16px; padding: 5px 0; }
+.telescope-results dd { margin: 0; font-variant-numeric: tabular-nums; }
+#telescope-error:empty { display: none; }
+#telescope-error { color: var(--danger); font-size: .875rem; }
+
+.instrument-choice { display: grid; gap: 6px; margin: 16px 0; }
+#observing-panel #object-menu { margin: 0; }
+#observing-panel #object-menu > summary { width: 100%; white-space: normal; text-align: left; font-size: 1rem; font-weight: 600; background: var(--table-stripe); }
+#observing-panel #selected-object-magnitude { margin: .4rem 1rem .85rem; }
+#observing-panel #observer-error:empty { display: none; }
+#observing-panel #site-summary { display: inline-block; margin-left: .4rem; color: var(--secondary); font-size: .8125rem; }
+#observer-body > details:not(.object-menu) { border-top: 1px solid var(--divider); }
+#visibility-estimate {
+  --signal: var(--signal-neutral);
+  margin-bottom: .85rem;
+  padding: 1rem;
+  border: 1px solid var(--glass-rim);
+  border-radius: 1rem;
+  background: var(--panel);
+}
+#geometry-details[data-state="visible"] { --signal: var(--positive); }
+#geometry-details[data-state="too-faint"] { --signal: var(--danger); }
+#forecast-heading { color: var(--signal, var(--signal-neutral)); font-size: 1rem; }
+#observing-panel #visibility-reason { margin: .375rem 0 0; line-height: 1.45; }
+#forecast-position:not([hidden]) { display: grid; grid-template-columns: 1fr 1fr 1.3fr; gap: .4rem; border-top: 1px solid var(--glass-rim); padding-top: .75rem; margin: .8rem 0 0; }
+#forecast-position dt { min-height: 2.6em; line-height: 1.3; font-size: var(--type-caption); color: var(--secondary); }
+#forecast-position dd { font-weight: 500; margin: .2rem 0 0; font-size: 1.125rem; }
+#observing-panel #observing-clock { font-size: .875rem; color: var(--ink); }
+#observing-panel h2 { font-size: 1.375rem; }
+#observing-panel .observing-heading { padding-top: 1rem; }
+
+#observing-panel label { letter-spacing: 0; }
+#observing-panel .observer-fields { grid-template-columns: minmax(0, 1fr); }
+#observing-metrics dd { overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+#observing-metrics > div { min-width: 0; }
+#observing-panel .target-search-results:empty { display: none; }
+
+#observing-panel {
+  top: calc(var(--hud-top) + var(--hud-header-height) + .75rem);
+  max-height: calc(100dvh - var(--hud-top) - var(--hud-header-height) - var(--hud-footer-height, 7rem) - var(--hud-bottom) - 1.5rem);
+  transform-origin: top left;
+  transition: opacity var(--material-duration) var(--material-ease),
+    transform var(--material-duration) var(--material-ease), display var(--material-duration) allow-discrete;
+}
+#observer-body { min-height: 0; scroll-padding-block: 1rem; }
+#observing-panel[hidden] { opacity: 0; transform: translateY(-.5rem); pointer-events: none; }
+@starting-style { #observing-panel:not([hidden]) { opacity: 0; transform: translateY(-.5rem); } }
+
+#place-search-status:empty { display: none; }
+
+#observing-panel :is(.site-search, .site-search > *, .search-item) { min-width: 0; }
+:is(.search-item, #inspector-title, .condition-value) { overflow-wrap: anywhere; }
+
+@media screen {
+  #observer-body > #object-menu { border: 0; }
+  #observing-panel #object-menu > summary {
+    padding: 0;
+    font-size: var(--type-target);
+    font-weight: 600;
+    letter-spacing: -.02em;
+    line-height: 1.18;
+    background: none;
+    border: 0;
+    border-radius: 0;
+    justify-content: space-between;
+  }
+  #observing-panel #object-menu > summary:hover, #observing-panel summary:hover { color: var(--ink); }
+  #object-menu > summary::after {
+    content: '';
+    flex: none;
+    width: .44rem;
+    height: .44rem;
+    border: solid var(--observer);
+    border-width: 0 2px 2px 0;
+    margin: -4px 5px 0 10px;
+    transform: rotate(45deg);
+  }
+  #object-menu[open] > summary::after { transform: rotate(225deg); margin-top: 4px; }
+  #sky-target {
+    flex: 1; text-align: right; margin-left: auto;
+    font-size: var(--type-control);
+    font-weight: 400;
+    color: var(--secondary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  #astronomy[open] #sky-target { display: none; }
+  #observing-panel #selected-object-magnitude { margin: 0; color: var(--secondary); font-size: .8125rem; }
+  #observing-panel #object-menu[open] + #selected-object-magnitude { display: none; }
+  #observing-panel :is(input:not([type=range]), select) {
+    border-radius: var(--radius);
+    background: var(--control);
+    border-color: var(--glass-rim);
+  }
+  #observing-panel :is(input, select) { padding-inline: .7rem; }
+  #observing-panel .target-search-results { max-height: min(35dvh, 300px); border-color: var(--line); }
+  #observing-panel .search-item:hover { background: var(--control-hover); }
+  #observing-panel .sky-figure { margin: 8px 0 12px; }
+  #observing-panel #observing-sky { margin: 0 auto; max-width: 268px; height: clamp(184px, 26dvh, 248px); }
+  #observing-panel #observing-sky text { font-size: 16px; font-weight: 500; fill: var(--secondary); }
+  #observing-sky [data-object] { cursor: pointer; stroke: transparent; stroke-width: 5; }
+  #observing-sky [data-object]:hover { fill: var(--map-ink); stroke: var(--plot-hover); }
+  #observing-status { font-size: var(--type-small); margin: 0; color: var(--secondary) !important; }
+  #visibility-estimate { margin: 0; padding: 0; background: none; border: 0; }
+  #forecast-position:not([hidden]) {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    padding: 12px 0;
+    border-top: 1px solid var(--line);
+    margin: 0;
+  }
+  #forecast-position div + div { border-left: 1px solid var(--line); padding-left: 12px; }
+  #forecast-position dt { min-height: 0; font-size: .75rem; white-space: nowrap; color: var(--secondary); }
+  #forecast-position dd { font-size: var(--type-value); font-weight: 500; letter-spacing: 0; }
+  #forecast-heading { font-size: var(--type-label); font-weight: 600; }
+  #observing-panel #visibility-reason { font-size: .8125rem; margin: .25rem 0 0; }
+  #observing-panel summary { font-size: .875rem; padding-block: .8rem; }
+  #observing-panel #site-summary { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; font: var(--technical); letter-spacing: .025em; margin: 2px 0 0; }
+  #observing-panel .instrument-choice { display: flex; justify-content: space-between; align-items: center; margin: 0; padding: 10px 0; border-top: 1px solid var(--line); color: var(--secondary); }
+  #observing-panel .observer-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #observing-panel input[type=number] { padding-inline: .5rem; }
+  #observer-body:not(:has(#visual-instrument option[value="telescope"]:checked)) #telescope-parameters { display: none; }
+  #observer-body #telescope-parameters[hidden] { display: none; }
+  #observer-body .telescope-fields { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Panel layout and lamp inspector */
+@media screen {
+  #observing-panel {
+    inset: var(--hud-top) auto auto var(--hud-left);
+    width: var(--sidebar);
+    max-height: calc(100dvh - var(--hud-top) - var(--hud-bottom));
+    border-radius: var(--radius-panel);
+  }
+  #observing-panel .observing-heading {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) auto;
+    gap: 8px;
+    padding: 8px var(--panel-pad) 12px;
+    position: relative;
+    z-index: 5;
+  }
+  #observing-panel #observing-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: var(--type-value);
+    letter-spacing: -.02em;
+    font-weight: 600;
+  }
+  #observing-panel #observing-title .glyph { width: 26px; height: 26px; color: var(--accent); }
+  #sky-panel-toggle, #time-toggle, #observing-panel #inspector-close {
+    border: none; border-radius: 50%;
+    cursor: pointer; display: grid; place-items: center;
+    color: var(--secondary);
+    background: transparent;
+  }
+  #sky-panel-toggle:hover, #time-toggle:hover, #observing-panel #inspector-close:hover { background: var(--hud-btn-active); }
+  #sky-panel-toggle[aria-expanded=false] .glyph, #time-toggle[aria-expanded=true] .glyph { transform: rotate(180deg); }
+  #observing-panel .search-wrap { grid-column: 1/-1; }
+
+  #observing-panel #search-input, #observing-panel #observer-body #target-search {
+    padding: 0 44px 0 40px;
+    border: 1px solid var(--glass-rim);
+    background: var(--field);
+    border-radius: var(--radius);
+    font-size: .9375rem;
+  }
+  #search-dropdown { background: var(--popover-surface); max-height: min(40dvh, 310px); }
+  #observer-body { padding: 0 var(--panel-pad) var(--panel-pad); }
+  #observing-panel[data-level="0"] #observer-body { overflow: hidden; }
+  #observing-panel #observer-body[hidden] { display: none; }
+  #observer-body > #site-step { border-top: 0; margin: 0; }
+  #site-step[open] { padding-bottom: 12px; }
+  #observing-panel #site-step > summary {
+    display:flex; align-items:center; gap:8px; padding: 4px 0 16px;
+  }
+  .site-icon {
+    display: grid; place-items: center; flex: none;
+    width: 20px; height: 20px; color: var(--observer);
+  }
+  .site-info { display:grid; gap: 2px; min-width:0; flex:1; }
+  .site-info strong { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:var(--type-label); }
+  #observing-panel:not([data-level="0"]) .site-info strong {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  #observing-panel .glyph-right { width: 16px; height:16px; color: var(--secondary); }
+  #site-step[open] .glyph-right { transform: rotate(90deg); }
+  #observer-body > details:not(#object-menu,#site-step) > summary { font-size: .9375rem; }
+  :is(#observer-body, #lamp-inspector, .lab-drawer, .research-summary)
+    details:not(#object-menu, #site-step) > summary,
+  :is(.lab-drawer, .research-summary) > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    text-align: left;
+  }
+  :is(#observer-body, #lamp-inspector, .lab-drawer, .research-summary)
+    details:not(#object-menu, #site-step) > summary::after,
+  :is(.lab-drawer, .research-summary) > summary::after {
+    content: "";
+    flex: none;
+    width: 8px;
+    height: 8px;
+    margin-inline: 4px;
+    border: solid var(--secondary);
+    border-width: 1.5px 1.5px 0 0;
+    transform: rotate(45deg);
+    transition: transform var(--menu-duration) var(--material-ease);
+  }
+  :is(#observer-body, #lamp-inspector, .lab-drawer, .research-summary)
+    details[open]:not(#object-menu, #site-step) > summary::after,
+  :is(.lab-drawer, .research-summary)[open] > summary::after { transform: rotate(135deg); }
+  #observing-panel #site-results > details > summary {
+    justify-content: flex-start;
+    font-size: var(--type-label);
+    color: var(--ink);
+    padding-block: 12px;
+    font-weight: 500;
+  }
+  #observing-panel #site-results > details[open] > summary {
+    font-weight: 600;
+  }
+  #observing-panel #observer-body :is(input:not([type=range]), select) { font-size: 1rem; }
+  #observing-panel .btn:not(summary) { border-radius: var(--radius); }
+  #observing-panel .study-actions { gap: var(--row-gap); }
+  #observing-panel .atlas-dock {
+    position: relative;
+    inset: auto;
+    width: 100%; max-height: none; min-height: 0;
+    border: none; box-shadow: none; border-radius:0;
+    background: transparent; backdrop-filter: none; -webkit-backdrop-filter:none;
+    scrollbar-gutter: auto; scrollbar-width: thin;
+    font-size: .875rem;
+  }
+  #lamp-inspector .inspector-header { align-items: center; padding: 4px var(--panel-pad) 8px; position: static; background: transparent; border: 0; }
+  #lamp-inspector .inspector-body { padding: 0 var(--panel-pad) var(--panel-pad); }
+  #lamp-inspector .fixture-location { font-size: var(--type-small); margin: 0 0 4px; }
+  #lamp-inspector #inspector-specs { padding-bottom: 12px; border-bottom: 1px solid var(--divider); }
+  #lamp-inspector .slider-header { align-items: baseline; }
+  #lamp-inspector .slider-header output { font-weight: 500; white-space: nowrap; }
+  #lamp-inspector .fixture-fields { gap: var(--row-gap); }
+  #observing-panel input[type="range"] { padding: 0; border: 0; accent-color: var(--observer); }
+  #lamp-inspector .fixture-stats { line-height: 1.6; color: var(--ink); }
+  #lamp-inspector .fixture-form > .fixture-actions { border-top: 1px solid var(--divider); padding-top: 16px; }
+  #lamp-inspector .fixture-actions .btn { flex-basis: 116px; border-radius: var(--pill); }
+  #lamp-inspector #btn-fx-delete { background: transparent; border-color: var(--line-strong); }
+  #lamp-inspector #btn-fx-delete:hover { background: var(--hud-btn-hover); }
+  #lamp-inspector .fixture-fields label:has(input[type=checkbox]) {
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: center;
+    justify-content: space-between;
+    min-height: var(--target-size);
+    cursor: pointer;
+    color: var(--ink);
+  }
+  #lamp-inspector .fixture-fields label { margin: 0; }
+  #lamp-inspector #atlas-fixture-panel > summary { background: none; border: 0; padding-inline: 0; }
+  #lamp-inspector .fixture-actions { flex-wrap:wrap; }
+  #lamp-inspector .fixture-actions .btn { flex-grow: 1; }
+  #lamp-inspector #btn-fx-delete { color: var(--danger); }
+
+  #observing-panel .sheet-handle:active { transform: none; }
+  #observing-panel .sheet-handle:active::before { background: var(--ink); }
+  #observing-panel #visual-instrument { width: auto; min-width: 0; max-width: 68%; }
+  #geometry-details #visual-limit { font-size: var(--type-small); }
+  #observing-panel abbr { text-decoration: none; }
+  #forecast-position, #observing-metrics, #observing-atmosphere-value { font-variant-numeric: tabular-nums; }
+}
+
+@media screen {
+  #search-dropdown .search-item { font-size: .9rem; line-height: 1.4; padding: 12px 14px; }
+  #search-dropdown .search-item + .search-item { border-top: 1px solid var(--divider); }
+  #search-dropdown .search-item:first-child { color: var(--ink); }
+  #search-dropdown .search-item:hover { background:var(--hud-btn-hover); }
+  #lamp-inspector #fx-enabled { margin: 0; padding: 0; cursor: pointer; }
+  @media (forced-colors: none) {
+    #observing-panel #fx-enabled {
+      appearance: none;
+      width: 44px;
+      height: 26px;
+      border-radius: var(--pill);
+      background: var(--line-strong);
+      border: none;
+    }
+    #fx-enabled::before {
+      content: '';
+      display: block;
+      width: 22px;
+      height: 22px;
+      margin: 2px;
+      background: white;
+      border-radius: 50%;
+      box-shadow: 0 1px 3px #0003;
+    }
+    #observing-panel #fx-enabled:checked { background: #1672d9; }
+    #fx-enabled:checked::before { transform: translateX(18px); }
+  }
+  .atlas-map .maplibregl-ctrl-attrib.maplibregl-compact::after { display:none; }
+}
+
+#fx-reference { padding-top:8px; border-top:1px solid var(--divider); font-size:var(--type-control); }
+#fx-reference summary { cursor:pointer; padding:6px 0; font-weight:600; color:var(--ink); }
+#fx-reference p { color:var(--secondary); margin:.65rem 0; line-height:1.45; }
+#fx-reference label { display:grid; grid-template-columns:1fr minmax(70px,30%); gap:10px; align-items:center; margin-block:6px; }
+#fx-reference input { width:100%; padding:8px; color:var(--ink); background:var(--control); border:1px solid var(--line-strong); border-radius:8px; font-size:16px; }
+#fx-reference #fx-feedback { color:var(--ink); }
+#fx-reference #fx-feedback:empty { display:none; }
+
+/* Predictions, scene controls and darker spots */
+#observing-panel .predictions { border-top: 1px solid var(--divider); padding: 14px 0; }
+#observing-panel .predictions h3, #observing-panel .scene-heading h3 { margin:0; font-size:var(--type-label); }
+.predictions dl { margin: 14px 0 12px; display:grid; gap:12px; }
+.predictions dl > div { display:flex; align-items:baseline; gap:4px 12px; justify-content:space-between; flex-wrap:wrap; }
+.predictions dt, #lamp-count, #lamp-list span + span { font-size:var(--type-control); color:var(--secondary); }
+.predictions dd { margin:0 0 0 auto; color:var(--ink); font-size:1.125rem; font-weight:600; font-variant-numeric:tabular-nums; }
+.predictions dd span { color:var(--secondary); font-size:var(--type-small); font-weight:400; white-space:nowrap; }
+#observing-panel .predictions p { margin:0; font-size:var(--type-small); overflow-wrap:anywhere; }
+#observing-panel #prediction-scope { margin-top:4px; }
+#observing-panel #sky-share { color:var(--ink); font-weight:500; }
+#layer-context:empty, #qgis-status:empty, #building-geometry-status:empty, #planning-summary:empty, #visual-limit:empty, #visibility-reason:empty, .predictions p:empty, #study-status:empty { display:none; }
+#lamp-inspector .predictions { border-bottom:1px solid var(--divider); margin-bottom:12px; }
+#scene-controls, #scene-controls:not([hidden]) + #scene-files { border-top:1px solid var(--divider); }
+#scene-controls { padding:16px 0 0; }
+#scene-files > summary { font-size:var(--type-label); font-weight:500; }
+.scene-heading, #lamp-list button { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+#lamp-list { max-height:156px; overflow:auto; margin:8px 0 16px; }
+#lamp-list button { border:0; background:none; width:100%; text-align:left; color:var(--ink); font:500 var(--type-label) var(--font-sans); padding:0 6px; cursor:pointer; border-radius:8px; }
+#lamp-list button:is(:hover,:focus-visible) { background:var(--hud-btn-hover); outline-offset:-2px; }
+#lamp-list button::after { content:'›'; color:var(--secondary); font-size:1.25rem; }
+#lamp-list span:first-child { overflow-wrap:anywhere; flex:1; }
+#observing-panel #lamp-share-label { margin:6px 0 0; font-size:var(--type-small); }
+#lamp-list span:last-child { color:var(--ink); min-width:5ch; text-align:right; font-variant-numeric:tabular-nums; }
+#observing-panel .scene-dim label { margin:0; }
+#observing-panel .scene-dim input { accent-color:var(--observer); }
+#astronomy, #astronomy > details:not(#object-menu), #scene-files { border-top:1px solid var(--divider); }
+#object-menu[open] ~ #planet-fields, #planet-fields[hidden], #planet-auto[hidden] { display:none; }
+#observing-panel #planet-fields .observer-fields { grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+#observing-panel #planet-fields label { gap:4px; font-size:var(--type-label); color:var(--secondary); }
+#observing-panel #planet-fields input { appearance:textfield; font-size:1rem; font-variant-numeric:tabular-nums; color:var(--ink); }
+#planet-fields input::-webkit-inner-spin-button { appearance:none; }
+#planet-fields input::placeholder { color:var(--secondary); opacity:1; }
+#planet-auto { display:block; margin-left:auto; padding:8px 0 8px 12px; color:var(--observer); background:none; border:0; font:inherit; font-size:var(--type-label); cursor:pointer; }
+#workspace-menu [hidden], .topbar .mode-btn[hidden] { display:none; }
+
+#workspace-menu { display: flex; align-items: center; }
+#map-container .maplibregl-ctrl-group button .maplibregl-ctrl-icon { background-image:none; }
+#observing-panel:has(#lamp-inspector:not([hidden])) .search-wrap { display:none; }
+#observing-panel #fixture-details { border-top:1px solid var(--divider); margin-top:12px; }
+@media screen and (max-width:760px) {
+  #observing-panel:has(#lamp-inspector:not([hidden])) .sheet-handle { grid-column:1; grid-row:1; }
+  #observing-panel:has(#lamp-inspector:not([hidden])) #sky-panel-toggle { grid-column:2; grid-row:1; }
+  #observing-panel:has(#lamp-inspector:not([hidden])) .observing-heading { grid-template-columns: minmax(0,1fr) auto; }
+  #observing-panel:has(#lamp-inspector:not([hidden])) .inspector-header { padding-block:0; }
+  #lamp-inspector .predictions { padding:0 0 8px; margin:0; }
+  #lamp-inspector .predictions dl { margin:8px 0; gap:6px; }
+}
+
+#catalogue-comparison { margin-block: 8px; }
+#catalogue-comparison summary { cursor: pointer; font-size: var(--type-label); color: var(--ink); }
+
+#spot-finder { border-top:1px solid var(--divider); font-variant-numeric:tabular-nums; }
+#observing-panel #spot-finder > summary { font-size:var(--type-label); }
+#spot-finder[open] { padding-bottom:14px; }
+#observing-panel #spot-finder p { margin:0; color:var(--secondary); font-size:var(--type-small); line-height:1.45; text-wrap:pretty; }
+#spot-finder p:empty, #spot-finder .spot-actions:has(button:disabled) { display:none; }
+#spot-finder .spot-actions { display:grid; grid-template-columns: minmax(104px, 2fr) 3fr; gap:8px; margin:10px 0; }
+#observing-panel #spot-radius { border-radius:var(--radius); padding-inline:10px; }
+#observing-panel #spot-search, #observing-panel #spot-use { background:var(--observer); color:var(--canvas); font-weight:600; }
+#observing-panel #spot-finder button.btn:hover { filter:brightness(1.1); }
+#spot-use, #spot-undo { width:100%; margin-top:10px; }
+#observing-panel #spot-finder #spot-status { color:var(--ink); }
+#spot-list:not(:empty) { margin:8px 0 10px; display:grid; gap:2px; }
+#spot-list button { display:flex; gap:10px; align-items:center; min-height:44px; padding:6px 10px; border:0; border-radius:var(--radius); cursor:pointer; color:var(--ink); background:transparent; font:500 var(--type-control)/1.4 var(--font-sans); font-variant-numeric:tabular-nums; text-align:left; }
+#spot-list button:hover { background:var(--hud-btn-hover); }
+#spot-list button[aria-pressed=true] { background:var(--selection); }
+#spot-list span:last-child { margin-left:auto; color:var(--positive); text-align:right; }
+#spot-list span:first-child, .spot-pin { display:grid; place-items:center; border-radius:50%; width:22px; height:22px; flex:none; background:var(--control-selected); color:var(--ink); font:600 var(--type-small)/1 var(--font-sans); }
+#spot-list button[aria-pressed=true] span:first-child, .spot-pin[aria-pressed=true] { background:var(--observer); color:var(--canvas); }
+.spot-pin { width:32px; height:32px; cursor:pointer; border:2px solid var(--observer); box-shadow:0 1px 5px var(--map-shadow); }
+.spot-pin[aria-pressed=true] { border-color:var(--map-ink); z-index:1; }
+#observing-panel #spot-finder #spot-note:not(:empty) { margin-top:10px; }
+@media (max-width:760px) {
+  #view-atlas.scanning-spots .hud-utilities { display:none; }
+}
+
+/* Search and panel actions */
+@media screen {
+  .search-field { position: relative; min-width: 0; }
+  #observing-panel .search-field > .glyph {
+    position: absolute;
+    inset: 50% auto auto 14px;
+    translate: 0 -50%;
+    color: var(--secondary);
+    pointer-events: none;
+  }
+  #observing-panel .search-field:focus-within > .glyph { color: var(--observer); }
+  .search-field input::-webkit-search-cancel-button { appearance: none; }
+  .search-field input:placeholder-shown + .search-clear { display: none; }
+  .search-clear {
+    position: absolute;
+    inset: 0 0 0 auto;
+    display: grid;
+    place-items: center;
+    border: 0;
+    background: none;
+    color: var(--secondary);
+    border-radius: 50%;
+    cursor: pointer;
+  }
+  #observing-panel .search-clear .glyph {
+    width: 18px;
+    height: 18px;
+    padding: 2px;
+    border-radius: 50%;
+    background: var(--secondary);
+    color: var(--panel);
+    stroke-width: 3;
+  }
+  #observing-panel .search-clear:hover .glyph { background: var(--ink); }
+  #observing-panel :is(.search-clear, .search-item, #spot-list button, #site-results > details > summary):focus-visible {
+    outline-offset: -2px;
+    border-radius: var(--radius);
+  }
+  #observing-panel #target-search-results { margin-top: 8px; }
+  #observing-panel .target-search-results .search-item { padding-block: 10px; }
+  #observing-panel .target-search-results .search-item + .search-item { border-top: 1px solid var(--divider); }
+  #observing-panel #observer-body #target-search:focus, #observing-panel #search-input:focus {
+    outline: 2px solid var(--observer);
+    outline-offset: -2px;
+    background: var(--panel);
+  }
+  #search-dropdown { box-shadow: var(--elevation); border-radius: 18px; }
+  #site-results > details > summary > .glyph { color: var(--secondary); }
+  #astronomy > summary > .glyph { color: var(--accent); }
+  #observing-panel #site-results > details > summary::after { margin-left: auto; }
+  #observing-panel #site-results #astronomy > summary::after { margin-left: 0; }
+  #observing-panel #site-results #astronomy[open] > summary::after { margin-left: auto; }
+  #observing-panel #site-results > details[open] > summary { color: var(--observer); }
+  #observing-panel .site-icon { margin-right: 4px; }
+  #observing-panel #site-results > details > summary:hover, #observing-panel #site-step > summary:hover strong { color: var(--observer); }
+  #observing-panel #site-step > summary:focus-visible { outline-offset: -2px; border-radius: 12px; }
+  #observing-panel[data-level="0"] #site-results { visibility: hidden; }
+  #observing-panel #observer-body #site-step > summary { min-height: 56px; }
+  #observing-panel #sky-panel-toggle, #time-toggle, #observing-panel #inspector-close {
+    background: var(--field);
+    background-clip: padding-box;
+    border: 6px solid transparent;
+    width: var(--target-size);
+    padding: 0;
+    color: var(--ink);
+  }
+  #observing-panel #sky-panel-toggle:hover, #time-toggle:hover, #observing-panel #inspector-close:hover {
+    background-color: var(--hud-btn-active);
+  }
+  #observing-panel :is(#sky-panel-toggle,#inspector-close) .glyph, #time-toggle .glyph { width: 17px; }
+
+  #observing-panel :is(#observer-body,#lamp-inspector), #atlas-map-controls, .search-dropdown {
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--line-strong) transparent;
+  }
+}
+
+.search-field kbd {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  translate: 0 -50%;
+  padding: 2px 6px;
+  font: var(--technical);
+  color: var(--secondary);
+  border: 1px solid var(--divider);
+  border-radius: 5px;
+  pointer-events: none;
+}
+.search-field input:not(:placeholder-shown) ~ kbd, .search-field:focus-within kbd { display: none; }
+@media (pointer: coarse), (max-width: 760px) { .search-field kbd { display: none; } }
