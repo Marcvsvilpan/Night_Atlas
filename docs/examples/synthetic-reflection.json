@@ -1,0 +1,204 @@
+{
+  "installation": {
+    "name": "Synthetic shielded lamp over pavement",
+    "surfaces": [
+      {
+        "kind": "ground",
+        "lon": 37.775,
+        "lat": 55.862,
+        "widthM": 8,
+        "lengthM": 8,
+        "bearingDeg": 0,
+        "reflectance": 0.2,
+        "source": "Assumed 8 m square of diffuse pavement."
+      }
+    ],
+    "baseline": {
+      "dim": 1,
+      "kind": "hypothetical",
+      "source": "Illustrative positions and assumed fixture specifications.",
+      "unknowns": "Actual output, spectrum, angular photometry and operating schedule are unknown.",
+      "fixtures": [
+        {
+          "id": "FX-C1",
+          "dim": 1,
+          "enabled": true,
+          "lon": 37.775,
+          "lat": 55.862,
+          "wattage": 120,
+          "efficacyLmW": 130,
+          "heightM": 10,
+          "cct": 4000,
+          "ufr": 0
+        }
+      ]
+    },
+    "alternative": {
+      "dim": 1,
+      "kind": "hypothetical",
+      "source": "Illustrative positions and assumed fixture specifications.",
+      "unknowns": "Actual output, spectrum, angular photometry and operating schedule are unknown.",
+      "fixtures": [
+        {
+          "id": "FX-C1",
+          "dim": 1,
+          "enabled": false,
+          "lon": 37.775,
+          "lat": 55.862,
+          "wattage": 120,
+          "efficacyLmW": 130,
+          "heightM": 10,
+          "cct": 4000,
+          "ufr": 0
+        }
+      ]
+    }
+  },
+  "observing": {
+    "latitudeDeg": 55.862,
+    "longitudeDeg": 37.765,
+    "elevationM": 0,
+    "target": "polaris",
+    "date": "2026-12-05",
+    "minute": 780,
+    "opticalDepth": 0.05
+  },
+  "active": "alternative",
+  "measuredBackgrounds": {
+    "inputs": {
+      "reference": "",
+      "comparison": "",
+      "referenceSkyRate": "",
+      "comparisonSkyRate": "",
+      "referenceExposureS": "",
+      "comparisonExposureS": ""
+    },
+    "confirmed": false,
+    "report": null
+  },
+  "type": "night-atlas-installation",
+  "version": 2,
+  "utc": "2026-12-06T01:00:00.000Z",
+  "models": {
+    "sky": "surface-glow/1",
+    "ground": "open-ground/1",
+    "geometry": "Astronomy Engine 2.1.19",
+    "score": "planning/1"
+  },
+  "settings": {
+    "wavelengthNm": 555,
+    "slabHeightM": 8000,
+    "subdivisions": 256,
+    "quadrature": "two-node Gauss in log(1+s)",
+    "surfaceCellsPerSide": 4
+  },
+  "units": {
+    "lampOutput": "lm",
+    "groundLux": "lx",
+    "skyWm2sr": "W m⁻² sr⁻¹",
+    "measuredBackgroundRate": "electrons/s/pixel"
+  },
+  "methods": "docs/methods/OBSERVING-MAP.md",
+  "results": {
+    "groundLux": {
+      "baseline": 67.03606203030633,
+      "alternative": 0,
+      "change": -67.03606203030633,
+      "percent": -100
+    },
+    "receiver": {
+      "lon": 37.775,
+      "lat": 55.862,
+      "lamp": "FX-C1"
+    },
+    "historicalDirectWm2sr": {
+      "baseline": 0,
+      "alternative": 0,
+      "change": 0,
+      "percent": null
+    },
+    "pathsWm2sr": {
+      "direct": {
+        "baseline": 0,
+        "alternative": 0,
+        "change": 0,
+        "percent": null
+      },
+      "ground": {
+        "baseline": 1.776656972101222e-10,
+        "alternative": 0,
+        "change": -1.776656972101222e-10,
+        "percent": -100
+      },
+      "facade": {
+        "baseline": 0,
+        "alternative": 0,
+        "change": 0,
+        "percent": null
+      }
+    },
+    "skyWm2sr": {
+      "baseline": 1.776656972101222e-10,
+      "alternative": 0,
+      "change": -1.776656972101222e-10,
+      "percent": -100
+    },
+    "skyReasons": [
+      null,
+      null
+    ],
+    "targetDirection": {
+      "altitudeDeg": 55.956258021003606,
+      "azimuthDeg": 358.9016826858978
+    },
+    "geometry": {
+      "latitudeDeg": 55.862,
+      "longitudeDeg": 37.765,
+      "elevationM": 0,
+      "target": {
+        "altitudeDeg": 55.956258021003606,
+        "azimuthDeg": 358.9016826858978,
+        "airmass": 1.205981900776628,
+        "moonSeparationDeg": 110.96771477662098
+      },
+      "date": "2026-12-05",
+      "minute": 780,
+      "opticalDepth": 0.05,
+      "timestamp": "2026-12-06T01:00:00.000Z",
+      "timestampUtc": "2026-12-06T01:00:00.000Z",
+      "sun": {
+        "altitudeDeg": -37.83104518027953,
+        "azimuthDeg": 73.55699872896238
+      },
+      "moon": {
+        "altitudeDeg": -16.439265581901495,
+        "azimuthDeg": 102.18228951823154
+      },
+      "moonIlluminatedFraction": 0.08424654171164364,
+      "geometryStatus": "passes-geometry",
+      "fieldEligibility": "requires-controls-review"
+    },
+    "score": {
+      "version": "planning/1",
+      "count": 3,
+      "summary": "3 of 3 conditions met",
+      "conditions": [
+        {
+          "label": "Sun altitude ≤ −18°",
+          "value": "-37.83°",
+          "passed": true
+        },
+        {
+          "label": "Transmission ≥ 0.80",
+          "value": "0.941",
+          "passed": true
+        },
+        {
+          "label": "Moon below horizon or separation ≥ 60°",
+          "value": "-16.44° altitude, 110.97° separation",
+          "passed": true
+        }
+      ]
+    }
+  }
+}

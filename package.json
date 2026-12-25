@@ -1,0 +1,29 @@
+{
+  "name": "night-atlas",
+  "author": "Mark Vilpan",
+  "version": "2.7.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "npm run maths:check && node scripts/checks/verify.mjs",
+    "test:astronomy": "node tests/astronomy/test_opportunity.mjs && node tests/astronomy/test_observing_map.mjs && node tests/astronomy/test_stellar_detection.mjs && node tests/model/test_replay.mjs",
+    "analysis": "node scripts/cli/analysis.mjs",
+    "field": "node scripts/cli/field-comparison.mjs",
+    "replay": "node scripts/cli/replay.mjs",
+    "maths:sync": "node scripts/maths/sync-maths.mjs",
+    "maths:check": "node scripts/maths/sync-maths.mjs --check",
+    "maths:reviewed": "node scripts/maths/sync-maths.mjs --reviewed",
+    "maths:render": "node scripts/maths/render-maths.mjs",
+    "build": "node scripts/checks/benchmarks.mjs && node scripts/site/build.mjs",
+    "dev": "node scripts/site/serve.mjs . --source",
+    "preview": "node scripts/site/serve.mjs dist",
+    "lint": "node scripts/checks/lint.mjs",
+    "benchmarks:check": "node scripts/checks/benchmarks.mjs --check",
+    "benchmarks:update": "node scripts/checks/benchmarks.mjs --write"
+  },
+  "description": "Interactive lamp-light and observing-site planner with reproducible numerical models and study replay.",
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}

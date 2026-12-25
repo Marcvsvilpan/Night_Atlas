@@ -1,0 +1,112 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Façade shader regression</title>
+<canvas width="201" height="201"></canvas>
+<pre id="report"></pre>
+<script src="../../js/vendor/maplibre/maplibre-gl.js"></script>
+<script type="module">
+import { createFacadeLayer } from '../../js/ui/facade-shader.js';
+import { previewInput, previewPerLumen } from '../../js/ui/ground-preview.js';
+import { GROUND_GRID } from '../../js/model/atlas-preview-physics.js';
+import { luxColor } from '../../js/ui/lux-palette.js';
+import { circularGroundLux } from '../../js/model/ground-photometry.js';
+import { fixture, metersPerDegree } from '../fixtures/building-case.mjs';
+
+// Serve with npm run dev. A transparent framebuffer makes the display
+// transfer functions measurable without map tiles or external services.
+const report = document.querySelector('#report');
+const gl = document.querySelector('canvas').getContext('webgl2', { antialias:false });
+const layer = createFacadeLayer();
+const center = { lng:0, lat:0 };
+layer.onAdd({ triggerRepaint() {}, getCenter: () => center }, gl);
+if (!layer.available) throw new Error('WebGL 2 shader unavailable');
+const m = 1 / (360 * metersPerDegree);
+const z = maplibregl.MercatorCoordinate.fromLngLat(center).meterInMercatorCoordinateUnits();
+// Orthographic views. One pixel spans 0.1 m. The centre is the lamp base
+// in plan view and the lamp head in the elevation looking north.
+const a = 1 / (10.05 * m), b = 1 / (40 * m);
+const plan = [a,0,0,0, 0,-a,0,0, 0,0,-1/(40*z),0, -a/2,a/2,0,1];
+const front = [a,0,0,0, 0,0,-b,0, 0,1/(10.05*z),0,0, -a/2,-10/10.05,b/2,1];
+const lamp = {...fixture,wattage:20,efficacyLmW:100,dim:1};
+const wall = (y,top=19,rho=.4,baseM=0) => ({
+  baseM, heightM:top-baseM, facadeReflectance:rho,
+  ring:[[-8,y],[8,y],[8,y+1],[-8,y+1],[-8,y]].map(p=>p.map(v=>v/metersPerDegree))
+});
+const buildings = [wall(5)];
+let count = 0;
+function check(name, expected, { lamps=[lamp], scene=[], x=100, y=100, matrix=plan, mode=0, traces=[], visible=true }={}) {
+  layer.update({ inputs:lamps.map(f=>previewInput(f,1)), buildings:scene, traces, visible, mode });
+  gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+  layer.render(gl,matrix);
+  const pixel = new Uint8Array(4);
+  gl.readPixels(x,y,1,1,gl.RGBA,gl.UNSIGNED_BYTE,pixel);
+  const error = gl.getError();
+  if (error || Math.abs(pixel[3] - Math.round(expected)) > 1) {
+    report.textContent = 'FAIL ' + name + ' — expected ' + expected + ', got ' + pixel[3] + ', GL error ' + error;
+    throw new Error(report.textContent);
+  }
+  count++;
+}
+const lux = x => circularGroundLux(x,10,2000*.86);
+const alpha = e => luxColor(e)[3];
+function wallAlpha(dz, flux=2000, rho=.4, n=1.7, extra=0) {
+  const d = Math.hypot(5,dz);
+  const intensity = flux/(2*Math.PI)*(dz<0 ? .14 : .86*(n+1)*(dz/d)**n);
+  const luminance = (intensity * 5/d**3 * rho + extra)/Math.PI;
+  return 255*luminance/(.32+luminance);
+}
+const face = {matrix:front,scene:buildings,y:50};
+check('nadir',alpha(lux(0)));
+check('gap between dots',0,{x:108});
+check('odd row gap',0,{y:116});
+check('staggered dot',alpha(lux(Math.hypot(.8,1.6))),{x:108,y:116});
+check('off axis',alpha(lux(6)),{y:160});
+check('street overlap',alpha(2*lux(0)),{lamps:[lamp,lamp]});
+check('dimming',alpha(.5*lux(0)),{lamps:[{...lamp,dim:.5}]});
+check('off',0,{lamps:[{...lamp,enabled:false}]});
+check('hidden',0,{visible:false});
+check('below source',wallAlpha(5),face);
+check('above source',wallAlpha(-5),{...face,y:150});
+check('absorber',0,{...face,scene:[wall(5,19,0)]});
+check('less reflective',wallAlpha(5,2000,.2),{...face,scene:[wall(5,19,.2)]});
+check('uniform lower beam',wallAlpha(5,2000,.4,0),{...face,lamps:[{...lamp,downExponent:0}]});
+check('wall overlap',wallAlpha(5,4000),{...face,lamps:[lamp,lamp]});
+const fifthRow = {x:108,y:180};
+const openLux = lux(Math.hypot(.8,8));
+check('shadow',0,{scene:buildings,...fifthRow});
+check('raised base',alpha(openLux),{scene:[wall(5,19,.4,8)],...fifthRow});
+check('over roof',alpha(openLux),{scene:[wall(5,1)],...fifthRow});
+check('through roof',0,{scene:[wall(5,3)],...fifthRow});
+check('occluded wall',0,{...face,scene:[wall(2,12,0),wall(5)]});
+const trace = previewPerLumen(previewInput(lamp,1).lamp,buildings,false);
+trace.reflectedCells.fill(.0003);
+trace.multiBounceCells.fill(.00003);
+check('bounce only',alpha(.6*10),{scene:buildings,traces:[trace],mode:2});
+check('direct only',alpha(lux(0)),{scene:buildings,traces:[trace],mode:1});
+check('combined',alpha(.6+lux(0)),{scene:buildings,traces:[trace]});
+check('2+ dots',alpha(.06*100),{scene:buildings,traces:[trace],mode:3});
+check('2+ gap',0,{x:108,scene:buildings,traces:[trace],mode:3});
+const indirect = {...trace,wallExitance:new Map([['preview-0:0',{
+  bottom:0,height:19,cols:1,rows:1,exitance:new Float32Array([.0005])
+}]])};
+check('secondary wall light',wallAlpha(5,2000,.4,1.7,1),{...face,traces:[indirect]});
+check('secondary dimming',wallAlpha(5,1000,.4,1.7,.5),{...face,traces:[indirect],lamps:[{...lamp,dim:.5}]});
+check('secondary off',0,{...face,traces:[indirect],lamps:[{...lamp,enabled:false}]});
+check('secondary cleared',wallAlpha(5),{...face,traces:[trace]});
+// Use the worker's actual model with two walls. Clip the foreground
+// wall from the view only, so it still illuminates the opposite wall.
+const canyon = [wall(5,20),wall(-6,20)];
+const solved = previewPerLumen(previewInput(lamp,1).lamp,canyon,false);
+const elevation = front.slice();
+elevation[14] -= 1;
+const { cols, rows, exitance } = solved.wallExitance.get('preview-0:0');
+// Centre of the 16 m face, 5 m above ground, halfway between columns.
+const k = Math.round(rows*.25-.5)*cols + cols/2;
+const extra = 2000 * (exitance[k-1]+exitance[k])/2;
+if (!(extra > 0)) throw new Error('No indirect wall light');
+check('solver to wall',wallAlpha(5,2000,.4,1.7,extra),{matrix:elevation,scene:canyon,y:50,traces:[solved]});
+const atBase = 2000 * (solved.multiBounceCells[0]+solved.multiBounceCells.at(-GROUND_GRID.rings))/2;
+check('solver to dots',alpha(atBase*100),{scene:canyon,traces:[solved],mode:3});
+layer.onRemove(null,gl);
+report.textContent = 'PASS ' + count + ' WebGL checks';
+</script>

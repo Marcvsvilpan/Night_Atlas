@@ -1,0 +1,124 @@
+/* Reading view and print layout */
+.secondary-view {
+  position: absolute;
+  z-index: var(--z-workspace);
+  inset: 0;
+  overflow: auto;
+  padding: calc(var(--hud-top) + 64px) var(--gutter) 32px;
+  background: var(--canvas);
+  transition: opacity var(--feedback-duration) var(--material-ease), display var(--feedback-duration) allow-discrete;
+}
+.secondary-view[hidden] { opacity: 0; pointer-events: none; }
+@starting-style { .secondary-view:not([hidden]) { opacity: 0; } }
+.container-narrow { max-width: 900px; margin-inline: auto; }
+
+.container-narrow h1 { margin: 0 0 10px; font-size: var(--type-display); font-weight: 600; line-height: 1.08; letter-spacing: -0.03em; }
+.container-narrow p, .container-narrow ol { max-width: 66ch; color: var(--secondary); }
+.report-section { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--line); }
+.report-section h2 { margin: 0 0 8px; font-size: var(--type-section); font-weight: 600; }
+
+@media print {
+  body:has(.secondary-view:not([hidden])) { overflow: visible; color-scheme: light; }
+  body:has(.secondary-view:not([hidden])) :is(.topbar, .atlas-view, .toast) { display: none; }
+  body:has(.secondary-view:not([hidden])) :is(.app-main, .secondary-view) {
+    position: static;
+    overflow: visible;
+    background: var(--paper);
+    color: var(--print-ink);
+  }
+  #view-methods :is(p, ol, a) { color: var(--print-ink); }
+}
+
+#view-methods .method-equation math { width:max-content; margin-inline:auto; font-family:var(--font-math); font-size:1.15rem; }
+#view-methods .method-equation { max-width:100%; padding:1rem; overflow-x:auto; background:var(--panel); border-radius:.75rem; color:var(--ink); font-variant-numeric:tabular-nums; }
+
+/* Contents, equation links and horizontal scrolling */
+.maths-contents { position: relative; font-size: var(--type-label); }
+.maths-contents summary { display: flex; align-items: center; gap: .6rem; width: fit-content; font-weight: 500; }
+.maths-contents summary::after { content: ''; width: .45rem; height: .45rem; border: solid var(--secondary); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.maths-contents details[open] summary::after { transform: rotate(225deg); }
+.maths-contents ol { columns: 2; column-gap: 2rem; list-style: none; padding: 0; margin: .5rem 0 0; }
+.maths-contents li { break-inside: avoid; }
+#view-methods .maths-contents + .report-section { margin-top: .5rem; }
+#view-methods .method-equation:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+#view-methods h2 { scroll-margin-top: 6rem; }
+#view-methods .report-section > :is(h2,h3) { display: flex; align-items: baseline; }
+#view-methods .maths-index { flex: none; }
+#view-methods .maths-analysis > h3 {
+  scroll-margin-top: 6rem;
+  margin: 2rem 0 .75rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--divider);
+  font-size: 1.125rem;
+  line-height: 1.35;
+}
+.maths-analysis .maths-index { min-width: 4ch; }
+.maths-analysis p { line-height: 1.6; margin: .875rem 0; }
+@media (max-width: 640px) { .maths-contents ol { columns: 1; } }
+@media print { #view-methods .method-equation { overflow: visible; } }
+
+.maths-contents a { display: flex; gap: .75rem; align-items: baseline; }
+.maths-index { display: inline-block; min-width: 2ch; margin-right: .75rem; color: var(--text-primary); font-variant-numeric: tabular-nums; font-weight: 600; }
+.maths-contents .maths-index { min-width: 4ch; margin-right: 0; color: var(--secondary); }
+.maths-equation-row { scroll-margin-top: 6rem; }
+#view-methods .maths-guide { display: flex; align-items: baseline; margin: 0; max-width: none; color: var(--secondary); font-size: var(--type-label); line-height: 1.4; }
+#view-methods .equation-index { min-width: var(--target-size); flex: none; padding-block: .625rem; color: var(--observer); text-decoration: none; font-variant-numeric: tabular-nums; }
+#view-methods .equation-index:hover { color: var(--ink); }
+#view-methods details.maths-equation-row { border-top: 1px solid var(--divider); margin-block: 0; }
+#view-methods details.maths-equation-row > summary::after { content: '+'; margin-left: auto; padding-left: .5rem; font-size: 1.125rem; }
+#view-methods details.maths-equation-row[open] > summary::after { content: '−'; }
+#view-methods details.maths-equation-row[open] { padding-bottom: 1rem; }
+#view-methods .maths-equation-row:target .maths-guide,
+#view-methods summary.maths-guide:hover { color: var(--ink); }
+#view-methods .maths-equation-row:target .method-equation { box-shadow: inset 2px 0 var(--observer); }
+@media (max-width: 640px) { #view-methods .method-equation { padding-inline: .5rem; } }
+
+.maths-contents a {
+  display: flex;
+  align-items: center;
+  min-height: var(--target-size);
+  padding-block: .5rem;
+}
+.container-narrow { min-width: 0; }
+.method-equation { max-width: 100%; overscroll-behavior-x: contain; }
+
+.report-section { border-top-color: var(--divider); }
+
+@media screen {
+  .atlas-view[inert] { visibility: hidden; }
+  .secondary-view {
+    top: calc(var(--hud-top) + var(--hud-header-height) + 12px);
+    padding-block: 16px 48px;
+    scroll-padding-block: 12px;
+    overscroll-behavior: contain;
+  }
+  .secondary-view :is(h1, h2, h3) { line-height: 1.2; }
+  .secondary-view :is(h1,h2,h3):focus { outline-offset: 2px; }
+  #view-methods .report-section { margin-top: 32px; padding-top: 24px; }
+  #view-methods .maths-contents ol { max-width: none; }
+  .maths-contents a { align-items: baseline; }
+  .maths-contents a:hover, .report-section a:hover { color: var(--ink); }
+  .maths-equation-row { margin-block: .5rem 1rem; }
+  #view-methods .method-equation { scrollbar-color: var(--line-strong) var(--panel); }
+  .maths-guide:has(+ .scrollable-data)::after {
+    content: '↔';
+    margin-left: auto;
+    padding-left: .5rem;
+  }
+}
+
+@media screen {
+  #view-methods #methods-title { font-size: var(--type-display); letter-spacing: -.035em; }
+  #view-methods .maths-contents summary {
+    background: var(--control);
+    border-radius: var(--pill);
+    padding-inline: 16px;
+    color: var(--observer);
+  }
+  #view-methods .maths-contents a { border-radius: 12px; padding-inline: 12px; }
+  #view-methods .maths-contents :is(a, summary):hover { background: var(--control-hover); }
+  #view-methods .maths-index, #view-methods .equation-index { color: var(--accent); font: var(--technical); }
+  #view-methods .method-equation { border-radius: 16px; border: 1px solid var(--divider); }
+  #view-methods .maths-equation-row[open] .maths-guide { color: var(--ink); font-weight: 500; }
+  #view-methods .equation-index { font-weight: 500; }
+}
