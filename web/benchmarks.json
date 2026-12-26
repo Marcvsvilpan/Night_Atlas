@@ -1,6 +1,6 @@
 {
   "schema": "night-atlas-benchmarks/1",
-  "generatedAt": "2026-12-22T17:48:40.551Z",
+  "generatedAt": "2026-12-26T14:48:05.037Z",
   "runtime": "v24.24.0",
   "checks": [
     {
@@ -1675,7 +1675,7 @@
       "tolerance": 0.00002,
       "units": "relative",
       "passed": true,
-      "reference": "Stored synthetic 8 m square scene; default 8×8 / 256 versus 32×32 / 1,024. Convergence is not an independent physical reference.",
+      "reference": "8 m square test scene. Compare the default 8×8 / 256 grid with 32×32 / 1,024 to check numerical convergence. This comparison does not establish field accuracy.",
       "cases": [
         {
           "reflectance": 0,
@@ -1799,7 +1799,7 @@
     "js/model/visual-limiting-magnitude.js": "77b9037f2d084153ff920a5925d4fbb00504cc8cebf880400c05bd249b716149",
     "js/model/visual-targets.js": "bebf4eeb54468821d515a8e60feb21ecdef131a72a961421eb7425494d7c4257",
     "js/vendor/astronomy-engine.js": "068f1445ed0c636c94818fe6d20d7d125120e605e0bab9fc4675c3d531be5ad7",
-    "scripts/checks/numerical-cases.mjs": "e4a2fe3392892d415d4d58c15e35c88f3392b39e1b9d966dc1d1e831d1f46edd",
+    "scripts/checks/numerical-cases.mjs": "1fb17706463a9a0d88b99bdb8012176b4f92f537c88320aaa0c6c271176d31e5",
     "tests/fixtures/transport-v1.json": "348400549a503ca8994d14cf87bf4e7a03097415d96af7c3a431a29edf0975d1"
   }
 }

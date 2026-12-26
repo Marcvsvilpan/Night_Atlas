@@ -75,7 +75,7 @@ export function initInspector(sheet, onChange, onInspect = () => {}) {
   return {
     open: options => setOpen(true, options),
     close: (options = { focus: true }) => setOpen(false, options),
-    setLamp(next, activeDim = 1, synthetic = false) {
+    setLamp(next, activeDim = 1, localGrid = false) {
       if (selected !== next) {
         selected = next;
         if (next && !panel.hidden) onInspect(next);
@@ -84,14 +84,14 @@ export function initInspector(sheet, onChange, onInspect = () => {}) {
       }
       if (!next) setOpen(false);
       if (next) activeDim = effectiveDim(next, activeDim);
-      const key = next && JSON.stringify([next.id, next.heightM, next.wattage, next.efficacyLmW, next.ufr, next.downExponent, next.cct, next.lat, next.lon, activeDim, synthetic, next.directReference]);
+      const key = next && JSON.stringify([next.id, next.heightM, next.wattage, next.efficacyLmW, next.ufr, next.downExponent, next.cct, next.lat, next.lon, activeDim, localGrid, next.directReference]);
       if (key === readoutKey) return;
       readoutKey = key;
-      title.textContent = next ? (synthetic ? 'Synthetic · ' : '') + next.id : 'Select a lamp';
+      title.textContent = next ? next.id : 'Select a lamp';
       location.hidden = !next;
       specs.hidden = !next;
       if (next) {
-        location.textContent = synthetic ?
+        location.textContent = localGrid ?
           'Local grid · x ' + next.position[0] + ' m · y ' + next.position[1] + ' m' :
           next.lat.toFixed(5) + '°, ' + next.lon.toFixed(5) + '°';
         specs.textContent = next.heightM + ' m · ' +

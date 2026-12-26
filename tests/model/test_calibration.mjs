@@ -104,7 +104,11 @@ const elements=Object.fromEntries([...html.matchAll(/ id="([^"]+)"/g)].map(([,id
 globalThis.document={getElementById:id=>elements[id],querySelector:s=>elements[s.slice(1)],addEventListener(){}};
 let changes=0;
 const inspector=initInspector({},()=>changes++);
+inspector.setLamp({...lamp,position:[3,7]},1,true);
+assert.equal(elements['inspector-title'].textContent,lamp.id);
+assert.equal(elements['inspector-location'].textContent,'Local grid · x 3 m · y 7 m');
 inspector.setLamp(lamp);
+assert.equal(elements['inspector-title'].textContent,lamp.id);
 const fx=id=>elements['fx-'+id];
 fx('lux').valueAsNumber=8.2;
 fx('radius').valueAsNumber=5;

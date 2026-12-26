@@ -309,7 +309,7 @@ function checkSurfaceTransport(check, sceneJson) {
     transport,
     'relativeError',
     2e-5,
-    'Stored synthetic 8 m square scene; default 8×8 / 256 versus 32×32 / 1,024. Convergence is not an independent physical reference.'
+    '8 m square test scene. Compare the default 8×8 / 256 grid with 32×32 / 1,024 to check numerical convergence. This comparison does not establish field accuracy.'
   );
   const vacuum = structuredClone(scene);
   vacuum.band.opticalDepth = [0];
