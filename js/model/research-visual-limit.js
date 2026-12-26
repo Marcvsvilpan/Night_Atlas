@@ -1,9 +1,9 @@
-import { Illumination } from '../vendor/astronomy-engine.js?v=c8aca36d0f94';
-import { MESSIER_TARGETS } from './messier-catalogue.js?v=c8aca36d0f94';
-import { moonlightNL, skyBrightnessNL } from './moonlight.js?v=c8aca36d0f94';
-import { airmass } from './observing-model.js?v=c8aca36d0f94';
-import { telescopeOptics } from './telescope.js?v=c8aca36d0f94';
-import { visualTargets } from './visual-targets.js?v=c8aca36d0f94';
+import { Illumination } from '../vendor/astronomy-engine.js?v=d146b8cf726f';
+import { MESSIER_TARGETS } from './messier-catalogue.js?v=d146b8cf726f';
+import { moonlightNL, skyBrightnessNL } from './moonlight.js?v=d146b8cf726f';
+import { airmass } from './observing-model.js?v=d146b8cf726f';
+import { telescopeOptics } from './telescope.js?v=d146b8cf726f';
+import { visualTargets } from './visual-targets.js?v=d146b8cf726f';
 export const RESEARCH_LIMIT_VERSION = 'research-visual-limit/5';
 export const VISUAL_ASSUMPTIONS = Object.freeze({ darkSkyMagArcsec2: 21.7, nakedEyeZenithMagnitude: 6.5, pupilMm: 7, throughput: 1, unmodeledRegionalRadianceWm2sr: 0, backgroundExponent: .5, empiricalError: null });
 export function validateRegionalBackground(value) {

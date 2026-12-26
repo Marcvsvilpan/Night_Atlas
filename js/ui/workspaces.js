@@ -1,5 +1,5 @@
-import { moveTimeline } from './atlas-sheet.js?v=c8aca36d0f94';
-import { icon, basemapSwatch } from './icons.js?v=c8aca36d0f94';
+import { moveTimeline } from './atlas-sheet.js?v=d146b8cf726f';
+import { icon, basemapSwatch } from './icons.js?v=d146b8cf726f';
 
 export function initWorkspaces(getMap) {
   const tools = document.getElementById("atlas-tools-panel");
@@ -11,7 +11,6 @@ export function initWorkspaces(getMap) {
   }
   document.getElementById('open-methods').title = 'Equations';
   document.getElementById('open-methods').insertAdjacentHTML('afterbegin', icon('book'));
-  document.getElementById('open-ecology').insertAdjacentHTML('afterbegin', icon('leaf'));
   document.getElementById('return-map').insertAdjacentHTML('afterbegin', icon('back'));
   place.innerHTML = icon('plus') + '<span>Place lamp</span>';
   document.getElementById('toast-close').innerHTML = icon('close');

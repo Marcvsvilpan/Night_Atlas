@@ -1,4 +1,4 @@
-import { buildingIntersector } from './study-geometry.js?v=c8aca36d0f94';
+import { buildingIntersector } from './study-geometry.js?v=d146b8cf726f';
 
 export const FACADE_BOUNCES = 8;
 const heightSamples = 8;

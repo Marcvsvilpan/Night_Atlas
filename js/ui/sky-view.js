@@ -1,4 +1,4 @@
-import { icon } from './icons.js?v=c8aca36d0f94';
+import { icon } from './icons.js?v=d146b8cf726f';
 
 // Move the live chart between the planner and the expanded view. Keep one
 // set of samples, event handlers, SVG hit targets and selected coordinates.

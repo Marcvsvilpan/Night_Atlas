@@ -1,17 +1,17 @@
-import { initPlayback } from './time-playback.js?v=c8aca36d0f94';
-import { initWorkspaces } from './workspaces.js?v=c8aca36d0f94';
-import { initPlaceSearch } from './place-search.js?v=c8aca36d0f94';
-import { icon } from './icons.js?v=c8aca36d0f94';
-import { lampDragPosition } from './lamp-drag.js?v=c8aca36d0f94';
-import { satelliteClass } from "../model/satellite-class.js?v=c8aca36d0f94";
-import { initSiteResults } from "./site-results.js?v=c8aca36d0f94";
-import { initProductModes } from "./product-modes.js?v=c8aca36d0f94";
-import { luxGradient } from "./lux-palette.js?v=c8aca36d0f94";
-import { initObservingMap } from "./observing-map.js?v=c8aca36d0f94";
-import { initInspector } from "./atlas-inspector.js?v=c8aca36d0f94";
-import { CITY_PRESETS } from "./presets.js?v=c8aca36d0f94";
-import { createGroundPreview } from "./ground-preview.js?v=c8aca36d0f94";
-import { summarizeGeoJson, formatNumber, mapCenter } from "../model/atlas-utils.js?v=c8aca36d0f94";
+import { initPlayback } from './time-playback.js?v=d146b8cf726f';
+import { initWorkspaces } from './workspaces.js?v=d146b8cf726f';
+import { initPlaceSearch } from './place-search.js?v=d146b8cf726f';
+import { icon } from './icons.js?v=d146b8cf726f';
+import { lampDragPosition } from './lamp-drag.js?v=d146b8cf726f';
+import { satelliteClass } from "../model/satellite-class.js?v=d146b8cf726f";
+import { initSiteResults } from "./site-results.js?v=d146b8cf726f";
+import { initProductModes } from "./product-modes.js?v=d146b8cf726f";
+import { luxGradient } from "./lux-palette.js?v=d146b8cf726f";
+import { initObservingMap } from "./observing-map.js?v=d146b8cf726f";
+import { initInspector } from "./atlas-inspector.js?v=d146b8cf726f";
+import { CITY_PRESETS } from "./presets.js?v=d146b8cf726f";
+import { createGroundPreview } from "./ground-preview.js?v=d146b8cf726f";
+import { summarizeGeoJson, formatNumber, mapCenter } from "../model/atlas-utils.js?v=d146b8cf726f";
 import {
   initMap,
   focusMap,
@@ -25,7 +25,7 @@ import {
   setQgisGeoJson,
   updateSimulationLayers,
   captureBuildingGeometry
-} from "./map.js?v=c8aca36d0f94";
+} from "./map.js?v=d146b8cf726f";
 
 const state = {
   city: { ...structuredClone(CITY_PRESETS.mit), fixtures: [] },
@@ -89,7 +89,7 @@ function withMapTimeout(promise) {
 }
 
 async function loadLiveMap() {
-  if (!globalThis.maplibregl) await withMapTimeout(loadMapScript('js/vendor/maplibre/maplibre-gl.js?v=c8aca36d0f94'));
+  if (!globalThis.maplibregl) await withMapTimeout(loadMapScript('js/vendor/maplibre/maplibre-gl.js?v=d146b8cf726f'));
 }
 
 function showToast(msg) {

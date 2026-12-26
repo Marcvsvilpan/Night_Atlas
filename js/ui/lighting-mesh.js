@@ -1,7 +1,7 @@
-import { computeLightSpreadRadiusM } from '../model/atlas-preview-physics.js?v=c8aca36d0f94';
-import { SYNTHETIC_DOWN_EXPONENT } from '../model/ground-photometry.js?v=c8aca36d0f94';
-import { METRES_PER_DEGREE_LAT, metresPerDegreeLon, wrapLongitude } from '../model/atlas-utils.js?v=c8aca36d0f94';
-import { previewGeometry } from '../model/scene-geometry-adapters.js?v=c8aca36d0f94';
+import { computeLightSpreadRadiusM } from '../model/atlas-preview-physics.js?v=d146b8cf726f';
+import { SYNTHETIC_DOWN_EXPONENT } from '../model/ground-photometry.js?v=d146b8cf726f';
+import { METRES_PER_DEGREE_LAT, metresPerDegreeLon, wrapLongitude } from '../model/atlas-utils.js?v=d146b8cf726f';
+import { previewGeometry } from '../model/scene-geometry-adapters.js?v=d146b8cf726f';
 
 function offset(origin, point) {
   return [wrapLongitude(point.lon - origin.lon) * metresPerDegreeLon(origin.lat),

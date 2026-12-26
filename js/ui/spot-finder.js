@@ -1,6 +1,6 @@
-import { offsetCoordinates, searchIssue } from '../model/dark-spots.js?v=c8aca36d0f94';
-import { TARGETS } from '../model/observing-model.js?v=c8aca36d0f94';
-import { focusMap } from './map.js?v=c8aca36d0f94';
+import { offsetCoordinates, searchIssue } from '../model/dark-spots.js?v=d146b8cf726f';
+import { TARGETS } from '../model/observing-model.js?v=d146b8cf726f';
+import { focusMap } from './map.js?v=d146b8cf726f';
 
 const get = id => document.getElementById(id);
 const coordinates = point => [point.longitudeDeg, point.latitudeDeg];
@@ -173,7 +173,7 @@ export function initSpotFinder(observing, { planner, getMap, useBuildings }) {
         polygons.some(p => p.heightM > 0) ? 'Mapped buildings' : 'No building heights loaded';
       const coverage = !map ? 'No map checks' : !map.isSourceLoaded('openmap') ? 'Partial map coverage' : '';
       status.textContent = 'Scanning…';
-      const worker = run.worker = new Worker(new URL('./dark-spots-worker.js?v=c8aca36d0f94', import.meta.url), { type:'module' });
+      const worker = run.worker = new Worker(new URL('./dark-spots-worker.js?v=d146b8cf726f', import.meta.url), { type:'module' });
       worker.onerror = () => fail('Could not run the search worker. Reload and retry.');
       worker.onmessage = ({ data }) => {
         if (run !== active) return;

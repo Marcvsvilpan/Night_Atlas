@@ -1,4 +1,4 @@
-import { airmass } from './observing-model.js?v=c8aca36d0f94';
+import { airmass } from './observing-model.js?v=d146b8cf726f';
 export const VISUAL_LIMIT_VERSION = 'visual-calibration/1';
 export const visualLimitFields = {
   referenceMagnitude: { label: 'Faintest star you saw (mag)', min: -5, max: 25 },

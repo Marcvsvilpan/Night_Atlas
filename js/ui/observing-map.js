@@ -1,11 +1,11 @@
-import { icon } from './icons.js?v=c8aca36d0f94';
-import { focusMap } from './map.js?v=c8aca36d0f94';
-import { initSkyCharts } from './sky-charts.js?v=c8aca36d0f94';
-import { mapCenter } from '../model/atlas-utils.js?v=c8aca36d0f94';
-import { forecastVisibility } from '../model/research-visual-limit.js?v=c8aca36d0f94';
-import { initTelescopeCalculator } from './telescope-calculator.js?v=c8aca36d0f94';
-import { TARGETS, observingGeometry, planningDiagnostics } from '../model/observing-model.js?v=c8aca36d0f94';
-import { initTargetPicker } from './target-picker.js?v=c8aca36d0f94';
+import { icon } from './icons.js?v=d146b8cf726f';
+import { focusMap } from './map.js?v=d146b8cf726f';
+import { initSkyCharts } from './sky-charts.js?v=d146b8cf726f';
+import { mapCenter } from '../model/atlas-utils.js?v=d146b8cf726f';
+import { forecastVisibility } from '../model/research-visual-limit.js?v=d146b8cf726f';
+import { initTelescopeCalculator } from './telescope-calculator.js?v=d146b8cf726f';
+import { TARGETS, observingGeometry, planningDiagnostics } from '../model/observing-model.js?v=d146b8cf726f';
+import { initTargetPicker } from './target-picker.js?v=d146b8cf726f';
 
 export function initObservingMap(onChange, openStudy) {
   const panel = document.createElement('aside'); panel.id = 'observing-panel'; panel.setAttribute('aria-labelledby', 'observing-title');

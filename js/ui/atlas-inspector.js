@@ -1,5 +1,5 @@
-import { resolvePhotometry, referenceIntensityCd } from '../model/ground-photometry.js?v=c8aca36d0f94';
-import { effectiveDim } from '../model/lamp-output.js?v=c8aca36d0f94';
+import { resolvePhotometry, referenceIntensityCd } from '../model/ground-photometry.js?v=d146b8cf726f';
+import { effectiveDim } from '../model/lamp-output.js?v=d146b8cf726f';
 
 export function initInspector(sheet, onChange, onInspect = () => {}) {
   const panel = document.querySelector('#lamp-inspector');
