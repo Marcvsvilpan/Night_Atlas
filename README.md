@@ -1,6 +1,6 @@
 # Night Atlas
 
-**Mark Vilpan** · [Live site](https://marcvsvilpan.github.io/Night_Atlas/) · [Equations](https://marcvsvilpan.github.io/Night_Atlas/#methods) · [Ecology (PDF in Russian)](docs/ecology.pdf)
+**Mark Vilpan** · [Live site](https://marcvsvilpan.github.io/Night_Atlas/) · [Equations](https://marcvsvilpan.github.io/Night_Atlas/#methods)
 
 Night Atlas is a browser-based planner for urban astronomy. Place an observer and lamps on a map, select a target and UTC time, and estimate ground illuminance and sky radiance toward the target. Results cover the configured lamps only. Independent field accuracy remains unverified.
 
@@ -34,8 +34,6 @@ The finder ranks up to three separated samples by modeled lamp radiance toward t
 For a lamp with a measured direct contribution, select **Settings → Calibration**. Enter background-subtracted horizontal lux at full output, the horizontal distance and the lamp’s height above the meter. The simplified model assumes uniform intensity below the lamp and preserves nominal upward output. Remove the reading to return to the assumed beam. Check the prediction at a second distance. The **Catalogue** comparison uses [lamp intensity data](data/catalogues/README.md#lamp-intensity) when a lamp has no direct calibration.
 
 Open **Equations** for the mathematical reference. Section 21 covers the experimental models available through the [analysis CLI](docs/ANALYSIS.md).
-
-**Ecology** opens the archived study of winter night lighting across five Moscow districts. See the [methodology notes](docs/methods/SCIENTIFIC_CORRECTIONS.md#historical-moscow-report) for limits on interpreting the satellite data.
 
 ## Examples
 

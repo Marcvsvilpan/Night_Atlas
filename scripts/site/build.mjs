@@ -12,7 +12,7 @@ await mkdir(out, { recursive: true });
 const files = new Set([...webFiles,
   ...(await readdir(path.join(root, 'web/styles'))).filter(name => name.endsWith('.css')).map(name => 'web/styles/' + name),
   ...(await readdir(path.join(root, 'data/mit'))).filter(name => /^(?:[a-zA-Z0-9-]+\.pbf|OFL\.txt)$/.test(name)).map(name => 'data/mit/' + name),
-  'LICENSE', 'THIRD_PARTY_NOTICES.md', 'docs/catalogues/README.md', 'docs/ecology.pdf',
+  'LICENSE', 'THIRD_PARTY_NOTICES.md', 'docs/catalogues/README.md',
   'data/catalogues/openngc_messier.csv', 'js/vendor/maplibre/maplibre-gl.css', 'js/vendor/maplibre/maplibre-gl.js', 'js/vendor/maplibre/LICENSE.txt', 'js/vendor/README.md']);
 async function visit(file) {
   if (files.has(file)) return;

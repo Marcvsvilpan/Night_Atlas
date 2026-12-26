@@ -11,7 +11,6 @@ export function initWorkspaces(getMap) {
   }
   document.getElementById('open-methods').title = 'Equations';
   document.getElementById('open-methods').insertAdjacentHTML('afterbegin', icon('book'));
-  document.getElementById('open-ecology').insertAdjacentHTML('afterbegin', icon('leaf'));
   document.getElementById('return-map').insertAdjacentHTML('afterbegin', icon('back'));
   place.innerHTML = icon('plus') + '<span>Place lamp</span>';
   document.getElementById('toast-close').innerHTML = icon('close');

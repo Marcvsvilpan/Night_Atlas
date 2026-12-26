@@ -65,18 +65,12 @@ const html = read('web/index.html');
 assert.doesNotMatch(html, /id="view-research"|class="research-back"|Streetlight calibration|Path comparison|id="(?:path-svg|path-plot|calibration-study|previous-study)"|paper\.html/i);
 const menu = html.match(/<nav id="workspace-menu"[^>]*>([\s\S]*?)<\/nav>/)[1];
 assert.deepEqual([...menu.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>([^<]+)<\/a>/g)].map(([,href,label]) => [href,label]),
-  [['#map', 'Map'], ['#methods', 'Equations'], ['docs/ecology.pdf', 'Ecology']]);
+  [['#map', 'Map'], ['#methods', 'Equations']]);
 assert.doesNotMatch(html, /calculator|id="lab-|id="view-analysis"|id="study-analyze"|data-workspace="(?:analysis|methods)"/i);
 assert.match(html, /id="view-methods"[\s\S]*id="maths-research-analysis-models"/);
 assert.doesNotMatch(menu, /validation-file|Field validation|building-diagnostics|Numerical verification|<details|<input/i);
 for (const [tag, href] of html.matchAll(/<a\b[^>]*\bhref="([^"]*)"[^>]*>/gi)) {
-  if (href === 'docs/ecology.pdf') {
-    assert.ok(menu.includes(tag));
-    assert.match(tag, /type="application\/pdf"/);
-    assert.match(tag, /target="_blank" rel="noopener"/);
-  } else {
-    assert.match(href, /^#[\w-]+$/);
-  }
+  assert.match(href, /^#[\w-]+$/);
   assert.doesNotMatch(tag, /\sdownload(?:\s|=|>)/i);
 }
 assert.match(read('web/research.html'), /http-equiv="refresh" content="0; url=index.html#methods"/);

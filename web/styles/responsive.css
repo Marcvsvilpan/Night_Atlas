@@ -194,8 +194,8 @@
   #observing-panel.resizing[data-level="0"] #observer-body { pointer-events: none; }
 }
 @media (max-width: 500px), (min-width: 761px) and (max-width: 900px) {
-  #workspace-menu :is(#open-methods, #open-ecology) { font-size: 0; padding: 0; gap: 0; }
-  #workspace-menu :is(#open-methods, #open-ecology) .glyph { width: 20px; height: 20px; }
+  #workspace-menu #open-methods { font-size: 0; padding: 0; gap: 0; }
+  #workspace-menu #open-methods .glyph { width: 20px; height: 20px; }
 }
 
 @media (max-width: 870px) {
