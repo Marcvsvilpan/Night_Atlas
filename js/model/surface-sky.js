@@ -1,9 +1,9 @@
-import { resolvePhotometry, cosinePowerIntensity, SYNTHETIC_DOWN_EXPONENT } from './ground-photometry.js?v=b58dcdef58a0';
-import { rectanglePatch, skyGeometry, lampInSkyGeometry, geometryForScene } from './scene-geometry-adapters.js?v=b58dcdef58a0';
-import { directionEnu, toEnu, observerPosition, intersectRay, intersectSegment } from './scene-geometry.js?v=b58dcdef58a0';
-import { directionalGlow, legacySkyPosition, scatter } from './observing-model.js?v=b58dcdef58a0';
-import { emittedLumens } from './lamp-output.js?v=b58dcdef58a0';
-import { receiverIrradiance } from './observer-illuminance.js?v=b58dcdef58a0';
+import { resolvePhotometry, cosinePowerIntensity, SYNTHETIC_DOWN_EXPONENT } from './ground-photometry.js?v=c8aca36d0f94';
+import { rectanglePatch, skyGeometry, lampInSkyGeometry, geometryForScene } from './scene-geometry-adapters.js?v=c8aca36d0f94';
+import { directionEnu, toEnu, observerPosition, intersectRay, intersectSegment } from './scene-geometry.js?v=c8aca36d0f94';
+import { directionalGlow, legacySkyPosition, scatter } from './observing-model.js?v=c8aca36d0f94';
+import { emittedLumens } from './lamp-output.js?v=c8aca36d0f94';
+import { receiverIrradiance } from './observer-illuminance.js?v=c8aca36d0f94';
 
 export const MOUNTED_SKY = 'surface-glow/4-mounted';
 export const isMountedSky = version => version === MOUNTED_SKY || version === 'surface-glow/3-mounted';

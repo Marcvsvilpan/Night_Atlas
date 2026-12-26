@@ -1,4 +1,4 @@
-import { intensity } from '../../data/catalogues/lamp-intensity.js?v=b58dcdef58a0';
+import { intensity } from '../../data/catalogues/lamp-intensity.js?v=c8aca36d0f94';
 
 export function catalogueLux(radiusM, gapM) {
   if (![radiusM, gapM].every(Number.isFinite) || radiusM < 0 || gapM <= 0) return null;

@@ -1,5 +1,5 @@
-import { TARGETS } from '../model/observing-model.js?v=b58dcdef58a0';
-import { planningPhotometry } from '../model/research-visual-limit.js?v=b58dcdef58a0';
+import { TARGETS } from '../model/observing-model.js?v=c8aca36d0f94';
+import { planningPhotometry } from '../model/research-visual-limit.js?v=c8aca36d0f94';
 
 export function targetMagnitudeLabel(id, timestamp) {
   const { magnitude, source } = planningPhotometry(id, TARGETS[id], timestamp);

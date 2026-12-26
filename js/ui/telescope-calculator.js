@@ -1,4 +1,4 @@
-import { defaultTelescope, telescopeFields, telescopeOptics } from '../model/telescope.js?v=b58dcdef58a0';
+import { defaultTelescope, telescopeFields, telescopeOptics } from '../model/telescope.js?v=c8aca36d0f94';
 
 export function initTelescopeCalculator(container, onChange) {
   let telescope = { ...defaultTelescope };

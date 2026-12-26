@@ -1,5 +1,5 @@
-import { moveTimeline } from './atlas-sheet.js?v=b58dcdef58a0';
-import { icon, basemapSwatch } from './icons.js?v=b58dcdef58a0';
+import { moveTimeline } from './atlas-sheet.js?v=c8aca36d0f94';
+import { icon, basemapSwatch } from './icons.js?v=c8aca36d0f94';
 
 export function initWorkspaces(getMap) {
   const tools = document.getElementById("atlas-tools-panel");

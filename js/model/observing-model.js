@@ -1,8 +1,8 @@
-import { directionEnu } from './scene-geometry.js?v=b58dcdef58a0';
-import { MESSIER_TARGETS } from './messier-catalogue.js?v=b58dcdef58a0';
-import { effectiveDim } from './lamp-output.js?v=b58dcdef58a0';
-import { Equator, Observer, Horizon, Spherical, VectorFromSphere, RotateVector, Rotation_EQJ_EQD, SphereFromVector } from '../vendor/astronomy-engine.js?v=b58dcdef58a0';
-import { screenObservation } from './observation-astronomy.js?v=b58dcdef58a0';
+import { directionEnu } from './scene-geometry.js?v=c8aca36d0f94';
+import { MESSIER_TARGETS } from './messier-catalogue.js?v=c8aca36d0f94';
+import { effectiveDim } from './lamp-output.js?v=c8aca36d0f94';
+import { Equator, Observer, Horizon, Spherical, VectorFromSphere, RotateVector, Rotation_EQJ_EQD, SphereFromVector } from '../vendor/astronomy-engine.js?v=c8aca36d0f94';
+import { screenObservation } from './observation-astronomy.js?v=c8aca36d0f94';
 const rayleigh = cosine => 3 * (1 + cosine ** 2) / (16 * Math.PI);
 const henyeyGreenstein = (cosine, g) => (1 - g * g) /
   (4 * Math.PI * (1 + g * g - 2 * g * cosine) ** 1.5);

@@ -1,7 +1,7 @@
-import { singleLampComparison } from './lamp-catalogue.js?v=b58dcdef58a0';
-import { MOUNTED_SKY, isMountedSky } from '../model/surface-sky.js?v=b58dcdef58a0';
-import { initSpotFinder } from './spot-finder.js?v=b58dcdef58a0';
-import { exportScene, readScene, sceneResults } from '../model/installation.js?v=b58dcdef58a0';
+import { singleLampComparison } from './lamp-catalogue.js?v=c8aca36d0f94';
+import { MOUNTED_SKY, isMountedSky } from '../model/surface-sky.js?v=c8aca36d0f94';
+import { initSpotFinder } from './spot-finder.js?v=c8aca36d0f94';
+import { exportScene, readScene, sceneResults } from '../model/installation.js?v=c8aca36d0f94';
 
 function formatShare(fraction) {
   if (fraction > 0 && fraction < .001) return '<0.1%';

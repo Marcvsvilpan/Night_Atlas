@@ -1,10 +1,10 @@
-import { previewGeometry } from './scene-geometry-adapters.js?v=b58dcdef58a0';
-import { intersectSegment } from './scene-geometry.js?v=b58dcdef58a0';
-import { effectiveDim } from './lamp-output.js?v=b58dcdef58a0';
-import { METRES_PER_DEGREE_LAT, metresPerDegreeLon } from './atlas-utils.js?v=b58dcdef58a0';
-import { facadeGroundTransport } from './atlas-facade-reflection.js?v=b58dcdef58a0';
-import { distanceToSegment, insideRing } from './study-geometry.js?v=b58dcdef58a0';
-import { annularFluxFraction, circularGroundLux, resolvePhotometry, SYNTHETIC_DOWN_EXPONENT } from './ground-photometry.js?v=b58dcdef58a0';
+import { previewGeometry } from './scene-geometry-adapters.js?v=c8aca36d0f94';
+import { intersectSegment } from './scene-geometry.js?v=c8aca36d0f94';
+import { effectiveDim } from './lamp-output.js?v=c8aca36d0f94';
+import { METRES_PER_DEGREE_LAT, metresPerDegreeLon } from './atlas-utils.js?v=c8aca36d0f94';
+import { facadeGroundTransport } from './atlas-facade-reflection.js?v=c8aca36d0f94';
+import { distanceToSegment, insideRing } from './study-geometry.js?v=c8aca36d0f94';
+import { annularFluxFraction, circularGroundLux, resolvePhotometry, SYNTHETIC_DOWN_EXPONENT } from './ground-photometry.js?v=c8aca36d0f94';
 
 export function computeLightSpreadRadiusM(heightM = 10, ufr = 0.14) {
   const h = Math.max(1, Number(heightM) || 10);

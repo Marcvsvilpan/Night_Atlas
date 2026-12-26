@@ -1,9 +1,9 @@
-import { METRES_PER_DEGREE_LAT, metresPerDegreeLon, wrapLongitude } from './atlas-utils.js?v=b58dcdef58a0';
-import { sceneResults, selectedUtc } from './installation.js?v=b58dcdef58a0';
-import { emittedLumens } from './lamp-output.js?v=b58dcdef58a0';
-import { observingGeometry, TARGETS } from './observing-model.js?v=b58dcdef58a0';
-import { forecastVisibility } from './research-visual-limit.js?v=b58dcdef58a0';
-import { directionEnu, pointInFootprint } from './scene-geometry.js?v=b58dcdef58a0';
+import { METRES_PER_DEGREE_LAT, metresPerDegreeLon, wrapLongitude } from './atlas-utils.js?v=c8aca36d0f94';
+import { sceneResults, selectedUtc } from './installation.js?v=c8aca36d0f94';
+import { emittedLumens } from './lamp-output.js?v=c8aca36d0f94';
+import { observingGeometry, TARGETS } from './observing-model.js?v=c8aca36d0f94';
+import { forecastVisibility } from './research-visual-limit.js?v=c8aca36d0f94';
+import { directionEnu, pointInFootprint } from './scene-geometry.js?v=c8aca36d0f94';
 
 export function offsetCoordinates(site, east, north) {
   return [wrapLongitude(site.longitudeDeg + east / metresPerDegreeLon(site.latitudeDeg)),

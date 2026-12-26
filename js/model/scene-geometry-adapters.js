@@ -1,5 +1,5 @@
-import { emptyGeometry, validateGeometry, toEnu, observerPosition } from './scene-geometry.js?v=b58dcdef58a0';
-import { METRES_PER_DEGREE_LAT, metresPerDegreeLon, wrapLongitude } from './atlas-utils.js?v=b58dcdef58a0';
+import { emptyGeometry, validateGeometry, toEnu, observerPosition } from './scene-geometry.js?v=c8aca36d0f94';
+import { METRES_PER_DEGREE_LAT, metresPerDegreeLon, wrapLongitude } from './atlas-utils.js?v=c8aca36d0f94';
 
 export function geometryForScene(scene, site) {
   const g = scene.geometry ? validateGeometry(scene.geometry) : emptyGeometry(site);

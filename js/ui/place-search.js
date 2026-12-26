@@ -1,5 +1,5 @@
-import { CITY_PRESETS } from './presets.js?v=b58dcdef58a0';
-import { mapCenter } from '../model/atlas-utils.js?v=b58dcdef58a0';
+import { CITY_PRESETS } from './presets.js?v=c8aca36d0f94';
+import { mapCenter } from '../model/atlas-utils.js?v=c8aca36d0f94';
 
 function coordinate(value) {
   if (typeof value === 'number' || (typeof value === 'string' && value.trim())) return Number(value);

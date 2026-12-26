@@ -1,6 +1,6 @@
-import { initSkyView, skyCaptions } from './sky-view.js?v=b58dcdef58a0';
-import { screenObservation } from '../model/observation-astronomy.js?v=b58dcdef58a0';
-import { TARGETS, targetDirection } from '../model/observing-model.js?v=b58dcdef58a0';
+import { initSkyView, skyCaptions } from './sky-view.js?v=c8aca36d0f94';
+import { screenObservation } from '../model/observation-astronomy.js?v=c8aca36d0f94';
+import { TARGETS, targetDirection } from '../model/observing-model.js?v=c8aca36d0f94';
 
 const catalogue = Object.entries(TARGETS).filter(([id, t]) => t.kind === 'messier' && id !== 'm102');
 const svg = (tag, attrs, text) => {

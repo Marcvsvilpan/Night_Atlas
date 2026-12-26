@@ -1,7 +1,7 @@
-import { GROUND_GRID } from '../model/atlas-preview-physics.js?v=b58dcdef58a0';
-import { METRES_PER_DEGREE_LAT } from '../model/atlas-utils.js?v=b58dcdef58a0';
-import { dotGrid, luxStops } from './lux-palette.js?v=b58dcdef58a0';
-import { lightGroups, lightingMesh, packWallFields } from './lighting-mesh.js?v=b58dcdef58a0';
+import { GROUND_GRID } from '../model/atlas-preview-physics.js?v=c8aca36d0f94';
+import { METRES_PER_DEGREE_LAT } from '../model/atlas-utils.js?v=c8aca36d0f94';
+import { dotGrid, luxStops } from './lux-palette.js?v=c8aca36d0f94';
+import { lightGroups, lightingMesh, packWallFields } from './lighting-mesh.js?v=c8aca36d0f94';
 
 const vertex = `#version 300 es
 layout(location = 0) in vec3 point;

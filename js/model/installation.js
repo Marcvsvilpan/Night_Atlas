@@ -1,15 +1,15 @@
-import { researchVisualLimit, validateRegionalBackground, targetVisibility, forecastVisibility } from './research-visual-limit.js?v=b58dcdef58a0';
-import { validateVisualCalibration, visualLimitingMagnitude } from './visual-limiting-magnitude.js?v=b58dcdef58a0';
-import { geometryForScene } from './scene-geometry-adapters.js?v=b58dcdef58a0';
-import { GEOMETRY_VERSION, targetObstruction, toEnu } from './scene-geometry.js?v=b58dcdef58a0';
-import { visualTargets } from './visual-targets.js?v=b58dcdef58a0';
-import { validateTelescope } from './telescope.js?v=b58dcdef58a0';
-import { facadeBlocksTarget, surfaceGlow, validateSurfaces, MOUNTED_SKY, isMountedSky } from './surface-sky.js?v=b58dcdef58a0';
-import { emittedLumens } from './lamp-output.js?v=b58dcdef58a0';
-import { METRES_PER_DEGREE_LAT, metresPerDegreeLon } from './atlas-utils.js?v=b58dcdef58a0';
-import { directionalGlow, observingGeometry, planningScore, TARGETS, validatePlanetOverride } from './observing-model.js?v=b58dcdef58a0';
-import { directHorizontalLuxAt, resolvePhotometry, SYNTHETIC_DOWN_EXPONENT } from './ground-photometry.js?v=b58dcdef58a0';
-import { instant } from './observation-astronomy.js?v=b58dcdef58a0';
+import { researchVisualLimit, validateRegionalBackground, targetVisibility, forecastVisibility } from './research-visual-limit.js?v=c8aca36d0f94';
+import { validateVisualCalibration, visualLimitingMagnitude } from './visual-limiting-magnitude.js?v=c8aca36d0f94';
+import { geometryForScene } from './scene-geometry-adapters.js?v=c8aca36d0f94';
+import { GEOMETRY_VERSION, targetObstruction, toEnu } from './scene-geometry.js?v=c8aca36d0f94';
+import { visualTargets } from './visual-targets.js?v=c8aca36d0f94';
+import { validateTelescope } from './telescope.js?v=c8aca36d0f94';
+import { facadeBlocksTarget, surfaceGlow, validateSurfaces, MOUNTED_SKY, isMountedSky } from './surface-sky.js?v=c8aca36d0f94';
+import { emittedLumens } from './lamp-output.js?v=c8aca36d0f94';
+import { METRES_PER_DEGREE_LAT, metresPerDegreeLon } from './atlas-utils.js?v=c8aca36d0f94';
+import { directionalGlow, observingGeometry, planningScore, TARGETS, validatePlanetOverride } from './observing-model.js?v=c8aca36d0f94';
+import { directHorizontalLuxAt, resolvePhotometry, SYNTHETIC_DOWN_EXPONENT } from './ground-photometry.js?v=c8aca36d0f94';
+import { instant } from './observation-astronomy.js?v=c8aca36d0f94';
 
 export const lampLimits = {
   lon: [-180, 180], lat: [-85, 85], wattage: [20, 500], efficacyLmW: [1, 683],

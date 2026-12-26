@@ -1,7 +1,7 @@
-import { GROUND_GRID, previewFixture } from '../model/atlas-preview-physics.js?v=b58dcdef58a0';
-import { resolvePhotometry } from '../model/ground-photometry.js?v=b58dcdef58a0';
-import { emittedLumens } from '../model/lamp-output.js?v=b58dcdef58a0';
-import { sampleLuxField } from './lux-palette.js?v=b58dcdef58a0';
+import { GROUND_GRID, previewFixture } from '../model/atlas-preview-physics.js?v=c8aca36d0f94';
+import { resolvePhotometry } from '../model/ground-photometry.js?v=c8aca36d0f94';
+import { emittedLumens } from '../model/lamp-output.js?v=c8aca36d0f94';
+import { sampleLuxField } from './lux-palette.js?v=c8aca36d0f94';
 
 // Geometry and reflection are independent of total flux. Sample per lumen,
 // then scale the linear values before color mapping, including at zero output.
@@ -81,7 +81,7 @@ export function createGroundPreview(refresh) {
     if (fallback) return cache.set(key, calculate(lamp, includeDots));
     try {
       if (!worker) {
-        worker = new Worker(new URL('./ground-preview-worker.js?v=b58dcdef58a0', import.meta.url), { type: 'module' });
+        worker = new Worker(new URL('./ground-preview-worker.js?v=c8aca36d0f94', import.meta.url), { type: 'module' });
         worker.onmessage = event => complete(event.data);
         worker.onerror = () => {
           worker.terminate();

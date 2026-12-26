@@ -1,4 +1,4 @@
-import { Body, Observer, Equator, Horizon, Illumination } from '../vendor/astronomy-engine.js?v=b58dcdef58a0';
+import { Body, Observer, Equator, Horizon, Illumination } from '../vendor/astronomy-engine.js?v=c8aca36d0f94';
 
 export function instant(value) {
   const match = typeof value === 'string' && /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})(?:\.\d{1,3})?(Z|[+-]\d{2}:\d{2})$/.exec(value);

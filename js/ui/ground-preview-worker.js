@@ -1,4 +1,4 @@
-import { previewPerLumen } from './ground-preview.js?v=b58dcdef58a0';
+import { previewPerLumen } from './ground-preview.js?v=c8aca36d0f94';
 
 let geometry;
 self.onmessage = ({ data: { key, lamp, buildings, version, includeDots } }) => {
