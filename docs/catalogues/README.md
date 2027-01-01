@@ -1,10 +1,15 @@
 # Imported Messier targets
 
-Source: user-supplied [openngc_messier.csv](../../data/catalogues/openngc_messier.csv), an OpenNGC extract preserved in data/catalogues/. Its 110 rows contain two M101 designations: NGC5457 and the disputed M102 duplicate. M102 retains the supplied duplicate coordinates and is explicitly labeled disputed in the selector. No NGC5866 substitution was made.
+The [OpenNGC extract](../../data/catalogues/openngc_messier.csv) contains 110 Messier entries. Two entries share the coordinates of M101 (NGC5457). The selector labels the duplicate M102 designation as disputed and preserves the supplied coordinates.
 
-RA h:m:s converts to hours; signed declination d:m:s converts to degrees. Epoch: J2000. Imported IDs m1–m110 are sorted numerically. Existing andromeda/orion/pleiades IDs retain their former coordinates for saved scenes.
+The importer converts right ascension to decimal hours and signed declination to decimal degrees at epoch J2000. IDs m1–m110 are sorted numerically. The andromeda, orion and pleiades IDs retain their earlier coordinates for saved scenes.
 
-Input SHA-256: c64d15ae2222ebeefe2254d01859b199c48c84396fb6d5c59d2da798b923ade0
+Git normalizes the original line endings. Both files contain the same rows and values.
+
+| CSV line endings | SHA-256 |
+| --- | --- |
+| LF (Git) | `6cb4fb001d7810d2b39cab728d7ed99ff6ad43862c6c6bd7f6907adaa5151255` |
+| CRLF (original) | `c64d15ae2222ebeefe2254d01859b199c48c84396fb6d5c59d2da798b923ade0` |
 
 Object types and angular axes now come from Type, MajAx and MinAx. Missing axes remain null. Mean V surface brightness uses a uniform ellipse of area 900 × pi × major × minor square arcseconds; it is a diagnostic, not a validated visual detection criterion.
 
