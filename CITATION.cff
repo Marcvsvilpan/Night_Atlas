@@ -1,7 +1,9 @@
 cff-version: 1.2.0
 message: "If you use Night Atlas in academic research, please cite it using this metadata."
 title: "Night Atlas: Observing-Site and Lamp-Light Planner"
-abstract: "A browser-based planner for inspecting modeled lamp illuminance, directional sky radiance, celestial geometry, and observing conditions. Includes reproducible study replay and numerical checks; outputs are not calibrated measurements of total city sky brightness."
+url: "https://marcvsvilpan.github.io/Night_Atlas/"
+repository-code: "https://github.com/Marcvsvilpan/Night_Atlas"
+abstract: "A browser-based planner for comparing observing sites and times in cities. Night Atlas models ground illuminance and directional sky radiance from configured lamps. It includes reproducible scene replay and numerical checks. Independent field accuracy remains unverified."
 authors:
   - family-names: "Vilpan"
     given-names: "Mark"

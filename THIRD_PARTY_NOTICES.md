@@ -14,6 +14,8 @@ The eyepiece orientation table in `data/catalogues/position-angles.js` contains 
 
 The horizon view uses [HYG 4.1 by David Nash / Astronexus](https://github.com/astronexus/HYG-Database/blob/main/hyg/README.md). The [source CSV](https://github.com/astronexus/HYG-Database/blob/main/hyg/CURRENT/hygdata_v41.csv) and derived `data/catalogues/hyg-stars.js` are distributed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The extract excludes the Sun, retains magnitude 6.5 and brighter, sorts by magnitude and rounds J2000 right ascension to five decimal hours, declination to four decimal degrees and B−V to two decimals. Missing color defaults to 0.5. Names are retained for stars brighter than 2.1. The view omits proper motion.
 
+The repository cover (`docs/images/night-atlas.svg`) projects HYG positions around the north celestial pole. It adapts star sizes and colours, adds constellation lines and places the chart above an illustrated skyline. The cover is available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The horizon screenshot also uses HYG data.
+
 ## Astronomy Engine
 
 [Astronomy Engine](https://github.com/cosinekitty/astronomy), version 2.1.19, is distributed under MIT. Its copyright and full license are retained in `js/vendor/astronomy-engine.js`.
@@ -24,7 +26,7 @@ The horizon view uses [HYG 4.1 by David Nash / Astronexus](https://github.com/as
 
 ## Online services
 
-Map imagery, building tiles, and place search are provided by the services named in the README and application attribution. They are external services, not assets relicensed under the project's MIT license.
+The map uses OpenFreeMap vector tiles, Esri satellite imagery, OpenStreetMap street tiles and NASA GIBS VIIRS imagery. Nominatim provides online place search. The map screenshot includes OpenFreeMap, © [OpenMapTiles](https://www.openmaptiles.org/), data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). Each provider retains its own terms.
 
 ## CIE visual response tables
 

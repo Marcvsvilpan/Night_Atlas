@@ -21,7 +21,9 @@
     "benchmarks:check": "node scripts/checks/benchmarks.mjs --check",
     "benchmarks:update": "node scripts/checks/benchmarks.mjs --write"
   },
-  "description": "Interactive lamp-light and observing-site planner with reproducible numerical models and study replay.",
+  "description": "Plan urban stargazing sessions and model how nearby streetlights affect the view.",
+  "homepage": "https://marcvsvilpan.github.io/Night_Atlas/",
+  "repository": "github:Marcvsvilpan/Night_Atlas",
   "engines": {
     "node": ">=20"
   },

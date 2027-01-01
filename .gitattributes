@@ -9,3 +9,13 @@
 *.docx binary
 *.xlsx binary
 *.pbf binary
+
+# Keep generated references, catalogues and bundled libraries out of code stats.
+js/vendor/** linguist-vendored
+data/catalogues/*.js linguist-generated
+js/model/messier-catalogue.js linguist-generated
+docs/maths/equations-mathml.json linguist-generated
+docs/maths/latex/main.tex linguist-generated
+docs/maths/source-review.json linguist-generated
+docs/images/night-atlas.svg linguist-generated
+web/benchmarks.json linguist-generated
