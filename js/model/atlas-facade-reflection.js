@@ -1,4 +1,4 @@
-import { buildingIntersector } from './study-geometry.js?v=d146b8cf726f';
+import { buildingIntersector } from './study-geometry.js?v=95b15c103252';
 
 export const FACADE_BOUNCES = 8;
 const heightSamples = 8;
@@ -56,7 +56,8 @@ export function facadeGroundTransport(solids, radialBins, sectors, radiusM, maxB
   const multiple = new Float64Array(cells.length);
   const walls = new Map();
   const diskLmByBounce = new Float64Array(maxBounces);
-  const area = j => Math.PI * (2 * j + 1) * (radiusM / radialBins) ** 2 / sectors;
+  const ringWidth = radiusM / radialBins;
+  const cellAreas = Array.from({ length: radialBins }, (_, j) => Math.PI * (2 * j + 1) * ringWidth ** 2 / sectors);
   const budget = { interceptedLm: 0, absorbedLm: 0, reflectedLm: 0, reflectedDiskLm: 0,
     reflectedUpwardLm: 0, reflectedOutsideDiskLm: 0, reflectedBlockedLm: 0, unresolvedLm: 0 };
   // Each packet has exactly one terminal fate. Keep the first-hit budget
@@ -87,8 +88,9 @@ export function facadeGroundTransport(solids, radialBins, sectors, radiusM, maxB
         const angle = (Math.atan2(gy, gx) + 2 * Math.PI) % (2 * Math.PI);
         const sector = Math.floor(angle * sectors / (2 * Math.PI));
         const cell = sector * radialBins + j;
-        cells[cell] += lm / area(j);
-        if (order > 1) multiple[cell] += lm / area(j);
+        const lux = lm / cellAreas[j];
+        cells[cell] += lux;
+        if (order > 1) multiple[cell] += lux;
         diskLmByBounce[order - 1] += lm;
         budget.reflectedDiskLm += lm;
         return;

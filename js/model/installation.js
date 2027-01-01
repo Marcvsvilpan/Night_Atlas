@@ -1,15 +1,17 @@
-import { researchVisualLimit, validateRegionalBackground, targetVisibility, forecastVisibility } from './research-visual-limit.js?v=d146b8cf726f';
-import { validateVisualCalibration, visualLimitingMagnitude } from './visual-limiting-magnitude.js?v=d146b8cf726f';
-import { geometryForScene } from './scene-geometry-adapters.js?v=d146b8cf726f';
-import { GEOMETRY_VERSION, targetObstruction, toEnu } from './scene-geometry.js?v=d146b8cf726f';
-import { visualTargets } from './visual-targets.js?v=d146b8cf726f';
-import { validateTelescope } from './telescope.js?v=d146b8cf726f';
-import { facadeBlocksTarget, surfaceGlow, validateSurfaces, MOUNTED_SKY, isMountedSky } from './surface-sky.js?v=d146b8cf726f';
-import { emittedLumens } from './lamp-output.js?v=d146b8cf726f';
-import { METRES_PER_DEGREE_LAT, metresPerDegreeLon } from './atlas-utils.js?v=d146b8cf726f';
-import { directionalGlow, observingGeometry, planningScore, TARGETS, validatePlanetOverride } from './observing-model.js?v=d146b8cf726f';
-import { directHorizontalLuxAt, resolvePhotometry, SYNTHETIC_DOWN_EXPONENT } from './ground-photometry.js?v=d146b8cf726f';
-import { instant } from './observation-astronomy.js?v=d146b8cf726f';
+import { researchVisualLimit, validateRegionalBackground, targetVisibility, forecastVisibility } from './research-visual-limit.js?v=95b15c103252';
+import { validateVisualCalibration, visualLimitingMagnitude } from './visual-limiting-magnitude.js?v=95b15c103252';
+import { geometryForScene } from './scene-geometry-adapters.js?v=95b15c103252';
+import { GEOMETRY_VERSION, targetObstruction, toEnu } from './scene-geometry.js?v=95b15c103252';
+import { visualTargets } from './visual-targets.js?v=95b15c103252';
+import { validateTelescope } from './telescope.js?v=95b15c103252';
+import { facadeBlocksTarget, surfaceGlow, validateSurfaces, MOUNTED_SKY, isMountedSky,
+  OBSERVER_RESOLUTION_M } from './surface-sky.js?v=95b15c103252';
+import { emittedLumens } from './lamp-output.js?v=95b15c103252';
+import { METRES_PER_DEGREE_LAT, metresPerDegreeLon } from './atlas-utils.js?v=95b15c103252';
+import { directionalGlow, observingGeometry, planningScore, TARGETS, validatePlanetOverride } from './observing-model.js?v=95b15c103252';
+import { groundRay, resolvePhotometry, SYNTHETIC_DOWN_EXPONENT } from './ground-photometry.js?v=95b15c103252';
+import { PLANNER_SKY, SLAB_HEIGHT_M, COSINE_BEAM, UNIFORM_BEAM } from './planner-physics.js?v=95b15c103252';
+import { instant } from './observation-astronomy.js?v=95b15c103252';
 
 export const lampLimits = {
   lon: [-180, 180], lat: [-85, 85], wattage: [20, 500], efficacyLmW: [1, 683],
@@ -42,49 +44,61 @@ function difference(baseline, alternative) {
   return { baseline, alternative, change, percent: change === null || baseline === 0 ? null : 100 * (change / baseline) };
 }
 export function compareInstallation(installation, site, target, opticalDepth) {
+  const current = skyVersion(installation) === PLANNER_SKY;
   const receiver = installation.baseline.fixtures[0] ?? null;
   const pair = [installation.baseline, installation.alternative].map(scene =>
     sceneResults({ ...scene, surfaces: installation.surfaces, geometry: installation.geometry }, site, target, opticalDepth, receiver));
   const ground = pair.map(r => r.groundLux), sky = pair.map(r => r.skyWm2sr);
   const paths = pair.map(r => r.pathsWm2sr), reference = pair.map(r => r.historicalDirectWm2sr), reasons = pair.map(r => r.reason);
   return { groundLux: difference(...ground), receiver: receiver ? { lon: receiver.lon, lat: receiver.lat, lamp: receiver.id } : null,
-    historicalDirectWm2sr: difference(...reference),
+    ...(!current && { historicalDirectWm2sr: difference(...reference) }),
     pathsWm2sr: Object.fromEntries(Object.keys(paths[0]).map(k => [k, difference(paths[0][k], paths[1][k])])),
     skyWm2sr: difference(...sky), skyReasons: reasons, targetDirection: target ? { altitudeDeg: target.altitudeDeg, azimuthDeg: target.azimuthDeg } : null };
 }
-function groundContributions(fixtures, dim, receiver, geometry, mounted) {
+function groundContributions({ fixtures, dim, skyModel }, receiver, geometry) {
   if (!receiver) return [];
-  const groundPoint = f => toEnu(f.lon, f.lat, geometry.frame.originHeightM, geometry.frame);
+  const mounted = isMountedSky(skyModel);
+  // Use the same ground elevations for east/north offsets as the sky rays.
+  // Older saved projects used the frame height for both endpoints.
+  const groundPoint = f => toEnu(f.lon, f.lat,
+    skyModel === PLANNER_SKY ? f.z_ground ?? 0 : geometry.frame.originHeightM, geometry.frame);
   const anchor = mounted ? groundPoint(receiver) : null;
   const receiverHeightM = mounted ? (receiver.z_ground ?? 0) + (receiver.h_observer ?? 0) : 0;
   return fixtures.map(fixture => {
-    const f = resolvePhotometry(fixture);
-    const downwardLm = emittedLumens(f, dim) * (1 - f.ufr);
+    const f = resolvePhotometry(fixture, skyModel);
+    const flux = emittedLumens(f, dim);
+    const downwardLm = flux * (1 - f.ufr);
     const point = mounted ? groundPoint(f) : null;
     const east = mounted ? point[0]-anchor[0] : (((f.lon - receiver.lon + 540) % 360) - 180) * metresPerDegreeLon(receiver.lat);
     const north = mounted ? point[1]-anchor[1] : (f.lat - receiver.lat) * METRES_PER_DEGREE_LAT;
     const radiusM = Math.hypot(east, north);
     const lampHeightM = (mounted ? f.z_ground ?? 0 : 0) + f.heightM;
-    const coincident = radiusM === 0 && lampHeightM === receiverHeightM;
-    const groundLux = coincident ? (downwardLm ? null : 0) : directHorizontalLuxAt({
-      radiusM, lampHeightM, receiverHeightM, downwardLm, exponent: f.downExponent ?? SYNTHETIC_DOWN_EXPONENT
-    });
-    return { id: fixture.id, horizontalDistanceM: radiusM, groundLux };
+    const separationM = lampHeightM - receiverHeightM;
+    const base = { id: fixture.id, horizontalDistanceM: radiusM };
+    if (radiusM === 0 && separationM === 0) return { ...base, groundLux: downwardLm ? null : 0 };
+    const exponent = f.downExponent ?? SYNTHETIC_DOWN_EXPONENT;
+    const ray = groundRay(radiusM, separationM, downwardLm, exponent);
+    if (skyModel !== PLANNER_SKY) return { ...base, groundLux: ray.groundLux };
+    return { ...base, ...ray, separationM, exponent, downwardLm, upwardLm: flux * f.ufr };
   });
+}
+
+export function plannerResults(scene, site, target, opticalDepth) {
+  return sceneResults(scene, site, target, opticalDepth, undefined, { includeReference: false });
 }
 
 export function sceneResults(scene, site, target, opticalDepth, receiver = {
   lon: site.longitudeDeg, lat: site.latitudeDeg, z_ground: site.z_ground, h_observer: site.h_observer
-}) {
+}, { includeReference = scene.skyModel !== PLANNER_SKY } = {}) {
   const { fixtures, dim } = scene;
   const geometry = geometryForScene(scene, site);
   const surfaces = scene.geometry ? geometry.rectangles : scene.surfaces;
   const obstruction = target ? targetObstruction(geometry, site, target.altitudeDeg, target.azimuthDeg) : null;
   const mounted = isMountedSky(scene.skyModel);
-  const contributions = groundContributions(fixtures, dim, receiver, geometry, mounted);
+  const contributions = groundContributions(scene, receiver, geometry);
   const groundLux = contributions.length && contributions.every(c => c.groundLux !== null)
     ? contributions.reduce((sum, c) => sum + c.groundLux, 0) : null;
-  const options = { dim, opticalDepth, transportVersion:scene.skyModel, sceneGeometry: scene.geometry || mounted ? geometry : undefined };
+  const options = { dim, opticalDepth, includeReference, transportVersion:scene.skyModel, sceneGeometry: scene.geometry || mounted ? geometry : undefined };
   if (obstruction?.status === 'unobstructed' && facadeBlocksTarget(surfaces, site, options.sceneGeometry, target)) {
     obstruction.status = 'building_blocked';
     obstruction.reason = 'Saved façade blocks the target.';
@@ -99,10 +113,11 @@ export function sceneResults(scene, site, target, opticalDepth, receiver = {
   for (const [i, contribution] of contributions.entries()) {
     contribution.skyWm2sr = glow.reason ? null : glow.byFixtureWm2sr[i];
     contribution.skyFraction = skyWm2sr > 0 ? contribution.skyWm2sr / skyWm2sr : null;
+    if (glow.fixturePaths) contribution.pathsWm2sr = glow.fixturePaths[i];
   }
   return { obstruction, skyWm2sr, groundLux, contributions, reason: glow.reason,
     pathsWm2sr: glow.paths ?? { direct: skyWm2sr, ground: glow.reason ? null : 0, facade: glow.reason ? null : 0 },
-    historicalDirectWm2sr: glow.referenceWm2sr ?? skyWm2sr };
+    ...(includeReference && { historicalDirectWm2sr: glow.referenceWm2sr ?? skyWm2sr }) };
 }
 const bounded = (v, lo, hi) => Number.isFinite(v) && v >= lo && v <= hi;
 function requireValue(condition, label) {
@@ -173,10 +188,14 @@ function validateObservation(data, clean) {
     for (const [key, value] of Object.entries(settingsFor(clean))) requireValue(data.settings?.[key] === value, key);
     for (const [key, value] of Object.entries(units)) requireValue(data.units?.[key] === value, key + ' units');
     for (const key of Object.keys(models)) requireValue(typeof data.models?.[key] === 'string' && data.models[key].trim(), key + ' model version');
+    if (skyVersion(clean) === PLANNER_SKY || data.models.sky === PLANNER_SKY) {
+      const expected = modelsFor(clean);
+      for (const key of ['sky', 'ground']) requireValue(data.models[key] === expected[key], key + ' model for this scene');
+    }
   }
 }
 export const models = Object.freeze({ sky: 'directional-glow/1', ground: 'open-ground/1', geometry: 'Astronomy Engine 2.1.19', score: 'planning/1' });
-const settings = { wavelengthNm: 555, slabHeightM: 8000, subdivisions: 256, quadrature: 'two-node Gauss in log(1+s)' };
+const settings = { wavelengthNm: 555, slabHeightM: SLAB_HEIGHT_M, subdivisions: 256, quadrature: 'two-node Gauss in log(1+s)' };
 const units = { lampOutput: 'lm', groundLux: 'lx', skyWm2sr: 'W m⁻² sr⁻¹', measuredBackgroundRate: 'electrons/s/pixel' };
 export function selectedUtc(observing) {
   return new Date(+instant(observing.date + 'T12:00:00Z') + observing.minute * 60000).toISOString();
@@ -195,18 +214,34 @@ export function exportProject(state) {
   return project;
 }
 
+function skyVersion(installation) {
+  const { baseline, alternative } = installation;
+  if (baseline?.skyModel === PLANNER_SKY || alternative?.skyModel === PLANNER_SKY) {
+    requireValue(baseline?.skyModel === alternative?.skyModel, 'matching physics in both configurations');
+    return PLANNER_SKY;
+  }
+  return installation.skyModel ?? (installation.surfaces || installation.geometry ? 'surface-glow/1' : models.sky);
+}
+
 export function modelsFor(installation) {
   const calibrated = [installation.baseline,installation.alternative,installation]
     .some(scene=>scene?.fixtures?.some(f=>f.directReference));
-  const sky = installation.skyModel ?? (installation.surfaces || installation.geometry ? 'surface-glow/1' : models.sky);
-  const ground = calibrated ? 'direct-reference/1' : isMountedSky(sky) ? 'open-ground/2-enu' : models.ground;
+  const sky = skyVersion(installation);
+  const ground = sky === PLANNER_SKY ? 'direct-ground/3' :
+    calibrated ? 'direct-reference/1' : isMountedSky(sky) ? 'open-ground/2-enu' : models.ground;
   return { ...models, sky, ground, ...(installation.geometry ? { sceneGeometry: GEOMETRY_VERSION } : {}) };
 }
 
 function settingsFor(installation) {
-  if (installation.skyModel === MOUNTED_SKY) return { ...settings, surfaceCellsPerSide: 4,
-    quadrature: 'two-node Gauss on paired surface cells and in shifted log distance' };
-  if (isMountedSky(installation.skyModel)) return { ...settings, surfaceCellsPerSide:4,
+  const sky = skyVersion(installation);
+  if ([MOUNTED_SKY, PLANNER_SKY].includes(sky)) return { ...settings, surfaceCellsPerSide: 4,
+    quadrature: 'two-node Gauss on paired surface cells and in shifted log distance',
+    ...(sky === PLANNER_SKY && {
+      phase: 'Rayleigh', nominalExponent: COSINE_BEAM, calibratedExponent: UNIFORM_BEAM,
+      surfaceRefinement: 'split at lamp height and bisect near the lamp or observer',
+      observerResolutionM: OBSERVER_RESOLUTION_M
+    }) };
+  if (isMountedSky(sky)) return { ...settings, surfaceCellsPerSide:4,
     quadrature:'two-node Gauss, shifted log distance for direct light' };
   return installation.surfaces || installation.geometry ? { ...settings, surfaceCellsPerSide: 4 } : { ...settings };
 }
@@ -236,6 +271,8 @@ export function replayScene({ scene, observing }) {
   const output = { ...result, geometry, score: planningScore(geometry, observing.opticalDepth) };
   if (observing.visualCalibration) output.visualLimit = visualLimitingMagnitude(observing.visualCalibration, { altitudeDeg: geometry.target.altitudeDeg, sunAltitudeDeg: geometry.sun.altitudeDeg, opticalDepth: observing.opticalDepth, obstruction: result.obstruction, equipment: JSON.stringify([observing.visualInstrument ?? 'eye', observing.visualInstrument === 'telescope' ? observing.telescope : null]) });
   output.forecast = forecastVisibility({ geometry, observing, lampResult: result, target: TARGETS[observing.target] });
+  // New exports report the same single forecast shown in the planner.
+  if (scene.skyModel === PLANNER_SKY) return output;
   output.researchVisualLimit = researchVisualLimit({ geometry, observing, lampResult: result });
   output.targetVisibility = targetVisibility({ targetId: observing.target, target: TARGETS[observing.target], geometry, lampResult: result, limit: output.researchVisualLimit });
   return output;

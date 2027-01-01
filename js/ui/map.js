@@ -1,13 +1,13 @@
-import { vectorSource, mapResource, refreshSource } from './map-source.js?v=d146b8cf726f';
-import { terrain, labels, nightLayerIds } from './night-style.js?v=d146b8cf726f';
-import { createFacadeLayer } from './facade-shader.js?v=d146b8cf726f';
-import { previewInput } from './ground-preview.js?v=d146b8cf726f';
-import { icon } from './icons.js?v=d146b8cf726f';
-import { satelliteClass } from "../model/satellite-class.js?v=d146b8cf726f";
+import { vectorSource, mapResource, refreshSource } from './map-source.js?v=95b15c103252';
+import { terrain, labels, nightLayerIds } from './night-style.js?v=95b15c103252';
+import { createFacadeLayer } from './facade-shader.js?v=95b15c103252';
+import { previewInput } from './ground-preview.js?v=95b15c103252';
+import { icon } from './icons.js?v=95b15c103252';
+import { satelliteClass } from "../model/satellite-class.js?v=95b15c103252";
 
-import { previewGeometry } from "../model/scene-geometry-adapters.js?v=d146b8cf726f";
-import { dotColor } from "./lux-palette.js?v=d146b8cf726f";
-import { METRES_PER_DEGREE_LAT, metresPerDegreeLon, mapCenter } from "../model/atlas-utils.js?v=d146b8cf726f";
+import { previewGeometry } from "../model/scene-geometry-adapters.js?v=95b15c103252";
+import { dotColor } from "./lux-palette.js?v=95b15c103252";
+import { METRES_PER_DEGREE_LAT, metresPerDegreeLon, mapCenter } from "../model/atlas-utils.js?v=95b15c103252";
 
 let map = null;
 let deckOverlay = null;
@@ -275,11 +275,11 @@ export function captureBuildingGeometry() {
         const geom = feat.geometry;
         const polygons = geom?.type === "Polygon" ? [geom.coordinates] :
           geom?.type === "MultiPolygon" ? geom.coordinates : [];
-        for (const [ring] of polygons) {
+        for (const [ring, ...holes] of polygons) {
           if (!ring || ring.length < 4) continue;
-          const key = JSON.stringify([baseM, heightM, ring]);
+          const key = JSON.stringify([baseM, heightM, ring, holes]);
           if (!buildingCache.has(key)) {
-            const building = { id: "tile-" + nextBuildingId++, baseM, heightM, ring, box: ringExtent(ring) };
+            const building = { id: "tile-" + nextBuildingId++, baseM, heightM, ring, holes, box: ringExtent(ring) };
             try {
               const center = mapCenter(...ring[0]);
               if (!center) continue;
@@ -316,7 +316,7 @@ function groundLightLayer(fixture, trace) {
 }
 
 export function updateSimulationLayers({
-  city, traces, buildings, dim, streetMode, onSelectFixture, onSelectPolygon, selectedFixtureId = null, simulationVisible = true
+  city, traces, buildings, dim, streetMode, previewOptions, onSelectFixture, onSelectPolygon, selectedFixtureId = null, simulationVisible = true
 }) {
   const selected = city.fixtures.find(f => f.id === selectedFixtureId);
   if (!selected) {
@@ -334,7 +334,7 @@ export function updateSimulationLayers({
     }
   }
   if (lighting?.available) lighting.update({
-    inputs: city.fixtures.map(f => previewInput(f, dim)), buildings,
+    inputs: city.fixtures.map(f => previewInput(f, dim, previewOptions)), buildings,
     traces, mode: streetMode, visible: simulationVisible, revealMs: duration(160)
   });
   if (!deckOverlay) return;

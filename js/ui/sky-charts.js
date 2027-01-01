@@ -1,6 +1,6 @@
-import { initSkyView, skyCaptions } from './sky-view.js?v=d146b8cf726f';
-import { screenObservation } from '../model/observation-astronomy.js?v=d146b8cf726f';
-import { TARGETS, targetDirection } from '../model/observing-model.js?v=d146b8cf726f';
+import { initSkyView, skyCaptions } from './sky-view.js?v=95b15c103252';
+import { screenObservation } from '../model/observation-astronomy.js?v=95b15c103252';
+import { TARGETS, targetDirection } from '../model/observing-model.js?v=95b15c103252';
 
 const catalogue = Object.entries(TARGETS).filter(([id, t]) => t.kind === 'messier' && id !== 'm102');
 const svg = (tag, attrs, text) => {
@@ -144,12 +144,12 @@ function plotDay(chart, samples) {
   chart.replaceChildren(bands, svg('polyline', { points: altitude, stroke: 'var(--accent)', 'stroke-width': 1.65, fill: 'none', 'vector-effect': 'non-scaling-stroke' }));
 }
 
-export function initSkyCharts(sky, chart) {
+export function initSkyCharts(sky, chart, context) {
   const layer = svg('g', {});
   sky.replaceChildren(reticle(), layer);
   const cursor = svg('line', { y1: 0, y2: 60, stroke: '#fff', 'stroke-width': 1.5, 'vector-effect': 'non-scaling-stroke' });
   const plot = skyLayer(layer);
-  let key, dayKey, day, lastPosition;
+  let key, dayKey, day, samples, lastPosition;
   const astronomy = sky.closest('details');
   function updateSky() {
     if (!lastPosition) return;
@@ -157,9 +157,9 @@ export function initSkyCharts(sky, chart) {
     if (!expanded && (!astronomy.open || sky.closest('[hidden], [inert]'))) return;
     const { position, targetId } = lastPosition;
     plot.update(position, targetId, expanded ? sky.clientWidth : 0);
-    if (expanded) syncView(position, targetId);
+    if (expanded) syncView(position, targetId, samples);
   }
-  const syncView = initSkyView(sky, updateSky);
+  const syncView = initSkyView(sky, updateSky, context);
   astronomy.addEventListener('toggle', updateSky);
   // The planner and inspector can exchange places while Astronomy stays open.
   const body = sky.closest('#observer-body');
@@ -168,6 +168,10 @@ export function initSkyCharts(sky, chart) {
     visibility.observe(element, { attributes: true, attributeFilter: ['hidden', 'inert'] });
   }
   return {
+    refreshSkyline() {
+      if (sky.closest('dialog[open]')) updateSky();
+      else chart.querySelector('.best-band')?.remove();
+    },
     pointAt(event) {
       if (!lastPosition) return;
       const matrix = layer.getScreenCTM();
@@ -204,7 +208,7 @@ export function initSkyCharts(sky, chart) {
           }));
           dayKey = dateKey;
         }
-        const samples = day.map(sample => ({
+        samples = day.map(sample => ({
           ...sample, target: targetDirection({ ...sample, planetOverride:site.planetOverride }, TARGETS[targetId])
         }));
         plot.track(samples);
@@ -217,7 +221,7 @@ export function initSkyCharts(sky, chart) {
       cursor.setAttribute('x2', minute / 2);
       if (lastPosition?.key !== key || lastPosition.minute !== minute) {
         lastPosition = { key, minute, position, targetId };
-        if (!sky.closest("dialog[open]")) syncView(position, targetId);
+        if (!sky.closest("dialog[open]")) syncView(position, targetId, samples);
         updateSky();
       }
     }

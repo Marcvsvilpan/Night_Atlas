@@ -1,5 +1,6 @@
-import { moveTimeline } from './atlas-sheet.js?v=d146b8cf726f';
-import { icon, basemapSwatch } from './icons.js?v=d146b8cf726f';
+import { moveTimeline } from './atlas-sheet.js?v=95b15c103252';
+import { icon, basemapSwatch } from './icons.js?v=95b15c103252';
+import { initLampExample } from './calculation.js?v=95b15c103252';
 
 export function initWorkspaces(getMap) {
   const tools = document.getElementById("atlas-tools-panel");
@@ -52,6 +53,8 @@ export function initWorkspaces(getMap) {
   const methods = document.getElementById('view-methods');
   const entry = document.getElementById('open-methods');
   const back = document.getElementById('return-map');
+  const reference = document.getElementById('full-reference');
+  let example;
 
   // Only equations that need horizontal scrolling belong in the tab order.
   const equationWidths = new ResizeObserver(entries => {
@@ -80,7 +83,8 @@ export function initWorkspaces(getMap) {
 
   function navigate() {
     const hash = location.hash.slice(1);
-    const anchor = document.getElementById(hash);
+    const fragment = document.getElementById(hash);
+    const anchor = fragment?.closest('.maths-equation-row') ?? fragment;
     const showMethods = hash === 'methods' || hash === 'research' || methods.contains(anchor);
     const returning = atlas.inert;
     tools.open = false;
@@ -92,10 +96,12 @@ export function initWorkspaces(getMap) {
       if (returning) entry.focus({ preventScroll: true });
       return;
     }
+    example ??= initLampExample();
+    if (reference.contains(anchor) || hash === 'research') reference.open = true;
     if (anchor && anchor !== methods) {
       if (anchor.matches('details')) anchor.open = true;
       const focus = anchor.matches('details') ? anchor.querySelector('summary') : anchor;
-      if (!focus.hasAttribute('tabindex') && !focus.matches('summary,a,button')) focus.tabIndex = -1;
+      if (!focus.hasAttribute('tabindex') && !focus.matches('summary,a,button,input')) focus.tabIndex = -1;
       focus.focus({ preventScroll: true });
       anchor.scrollIntoView({ block: 'start' });
     } else {

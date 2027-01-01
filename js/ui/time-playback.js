@@ -1,4 +1,4 @@
-import { icon } from './icons.js?v=d146b8cf726f';
+import { icon } from './icons.js?v=95b15c103252';
 
 // Advance only in the planner's native sample interval. No interpolated
 // values enter the photometry, geometry or exported scene.

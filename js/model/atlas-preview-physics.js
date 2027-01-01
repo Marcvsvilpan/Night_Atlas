@@ -1,15 +1,16 @@
-import { previewGeometry } from './scene-geometry-adapters.js?v=d146b8cf726f';
-import { intersectSegment } from './scene-geometry.js?v=d146b8cf726f';
-import { effectiveDim } from './lamp-output.js?v=d146b8cf726f';
-import { METRES_PER_DEGREE_LAT, metresPerDegreeLon } from './atlas-utils.js?v=d146b8cf726f';
-import { facadeGroundTransport } from './atlas-facade-reflection.js?v=d146b8cf726f';
-import { distanceToSegment, insideRing } from './study-geometry.js?v=d146b8cf726f';
-import { annularFluxFraction, circularGroundLux, resolvePhotometry, SYNTHETIC_DOWN_EXPONENT } from './ground-photometry.js?v=d146b8cf726f';
+import { previewGeometry } from './scene-geometry-adapters.js?v=95b15c103252';
+import { intersectSegment } from './scene-geometry.js?v=95b15c103252';
+import { effectiveDim } from './lamp-output.js?v=95b15c103252';
+import { METRES_PER_DEGREE_LAT, metresPerDegreeLon } from './atlas-utils.js?v=95b15c103252';
+import { facadeGroundTransport } from './atlas-facade-reflection.js?v=95b15c103252';
+import { distanceToSegment, insideRing } from './study-geometry.js?v=95b15c103252';
+import { annularFluxFraction, circularGroundLux, resolvePhotometry, SYNTHETIC_DOWN_EXPONENT } from './ground-photometry.js?v=95b15c103252';
 
-export function computeLightSpreadRadiusM(heightM = 10, ufr = 0.14) {
+// A cosine lamp gives E(r)/E(0) = (1 + (r/h)²)^-2. At r = 3h that
+// is 1%. Use the same viewing disk after calibration for fair comparisons.
+export function computeLightSpreadRadiusM(heightM = 10) {
   const h = Math.max(1, Number(heightM) || 10);
-  const tanMax = 1.88 + 1.85 * Math.max(0, Math.min(1, 5 * Number(ufr) || 0));
-  return Math.max(4, Math.min(120, h * tanMax));
+  return Math.min(120, 3 * h);
 }
 
 // Slice each footprint along the bearing. Pair crossings from the far side so
@@ -115,7 +116,7 @@ export function previewFixture(
   const { downExponent = SYNTHETIC_DOWN_EXPONENT } = fixture;
   const wattage = fixture.wattage ?? 120;
   const efficacy = Number(fixture.efficacyLmW ?? 130);
-  const spreadM = computeLightSpreadRadiusM(h, ufr);
+  const spreadM = computeLightSpreadRadiusM(h);
 
   const mPerLat = METRES_PER_DEGREE_LAT;
   const mPerLon = metresPerDegreeLon(lat0);
@@ -179,8 +180,8 @@ export function previewFixture(
   let blockedFluxFraction = 0;
   let blockedOutsideFraction = 0;
   const diskArea = Math.PI * radiusM ** 2;
-  const downwardFlux = Math.max(0, Number(wattage) || 0) * efficacy * activeDim * (1 - ufr);
-  const upwardFlux = Math.max(0, Number(wattage) || 0) * efficacy * activeDim * ufr;
+  const flux = Math.max(0, Number(wattage) || 0) * efficacy * activeDim;
+  const downwardFlux = flux * (1 - ufr), upwardFlux = flux * ufr;
   let upwardIntercepted = 0;
   const reflection = facadeGroundTransport(solids, nRings, nAz, radiusM, maxBounces);
   if (buildingsInView.length) {
@@ -198,15 +199,18 @@ export function previewFixture(
           upwardFlux / summaryAzimuths, i + summaryAzimuths, true);
       }
       for (const [start, end] of disjoint(shadows)) {
+        // Only split an interval that crosses the disk boundary. Keep
+        // the full interval for wall sampling to avoid adding rounded tails.
+        const intercepted = fraction(start, end);
         const diskEnd = Math.min(radiusM, end);
         if (start < diskEnd) {
           shadowedRadialArea += (diskEnd - start) * (diskEnd + start);
-          blockedFluxFraction += fraction(start, diskEnd);
+          blockedFluxFraction += diskEnd === end ? intercepted : fraction(start, diskEnd);
         }
         const outsideStart = Math.max(start, radiusM);
-        if (outsideStart < end) blockedOutsideFraction += fraction(outsideStart, end);
+        if (outsideStart < end) blockedOutsideFraction += outsideStart === start ? intercepted : fraction(outsideStart, end);
         if (downwardFlux > 0) reflection.intercept(Math.cos(angle), Math.sin(angle), h,
-          fraction(start, end), fraction(end, Infinity), downExponent + 1, downwardFlux / summaryAzimuths, i);
+          intercepted, fraction(end, Infinity), downExponent + 1, downwardFlux / summaryAzimuths, i);
       }
     }
   }

@@ -1,7 +1,7 @@
-import { computeLightSpreadRadiusM } from '../model/atlas-preview-physics.js?v=d146b8cf726f';
-import { SYNTHETIC_DOWN_EXPONENT } from '../model/ground-photometry.js?v=d146b8cf726f';
-import { METRES_PER_DEGREE_LAT, metresPerDegreeLon, wrapLongitude } from '../model/atlas-utils.js?v=d146b8cf726f';
-import { previewGeometry } from '../model/scene-geometry-adapters.js?v=d146b8cf726f';
+import { computeLightSpreadRadiusM } from '../model/atlas-preview-physics.js?v=95b15c103252';
+import { SYNTHETIC_DOWN_EXPONENT } from '../model/ground-photometry.js?v=95b15c103252';
+import { METRES_PER_DEGREE_LAT, metresPerDegreeLon, wrapLongitude } from '../model/atlas-utils.js?v=95b15c103252';
+import { previewGeometry } from '../model/scene-geometry-adapters.js?v=95b15c103252';
 
 function offset(origin, point) {
   return [wrapLongitude(point.lon - origin.lon) * metresPerDegreeLon(origin.lat),
@@ -13,7 +13,7 @@ function offset(origin, point) {
 export function lightGroups(inputs) {
   const groups = [];
   for (const [index, { lamp }] of inputs.entries()) {
-    const radius = computeLightSpreadRadiusM(lamp.heightM, lamp.ufr);
+    const radius = computeLightSpreadRadiusM(lamp.heightM);
     const group = [{ lamp, index, radius }];
     for (let i = groups.length - 1; i >= 0; i--) {
       if (groups[i].some(other => Math.hypot(...offset(lamp, other.lamp)) <= radius + other.radius)) {

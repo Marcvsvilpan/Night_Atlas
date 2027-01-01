@@ -1,6 +1,9 @@
-import { offsetCoordinates, searchIssue } from '../model/dark-spots.js?v=d146b8cf726f';
-import { TARGETS } from '../model/observing-model.js?v=d146b8cf726f';
-import { focusMap } from './map.js?v=d146b8cf726f';
+import { offsetCoordinates, searchIssue } from '../model/dark-spots.js?v=95b15c103252';
+import { TARGETS } from '../model/observing-model.js?v=95b15c103252';
+import { bestWindow } from '../model/observing-windows.js?v=95b15c103252';
+import { scanNight, utcClock } from './night-plan.js?v=95b15c103252';
+import { skyline } from './horizon.js?v=95b15c103252';
+import { focusMap } from './map.js?v=95b15c103252';
 
 const get = id => document.getElementById(id);
 const coordinates = point => [point.longitudeDeg, point.latitudeDeg];
@@ -68,7 +71,10 @@ async function mapFeatures(map, buildings, signal) {
         geometry.type === 'MultiPolygon' ? geometry.coordinates : [];
       const height = sourceLayer === 'building' ? Number(properties.render_height ?? properties.height) : 0;
       for (const rings of parts) {
-        if (rings[0]?.length) polygons.push({ rings, heightM: Number.isFinite(height) && height > 0 ? height : 0, sourceLayer });
+        const base = Number(properties.render_min_height ?? 0);
+        const baseM = sourceLayer === 'building' && Number.isFinite(base) && base < height ? base : 0;
+        if (rings[0]?.length) polygons.push({ rings, baseM,
+          heightM: Number.isFinite(height) && height > 0 ? height - baseM : 0, sourceLayer });
       }
     }
   }
@@ -81,6 +87,67 @@ export function initSpotFinder(observing, { planner, getMap, useBuildings }) {
   const preview = get('spot-preview'), use = get('spot-use'), note = get('spot-note');
   let scene, site, issue, previous, active, selected;
   const markers = [];
+  const windows = get('spot-windows'), compare = get('spot-compare');
+  const recommendation = get('spot-recommendation'), apply = get('spot-apply');
+  let nightWorker;
+  const durationInput = get('night-duration');
+  function resetComparison() {
+    nightWorker?.terminate();
+    nightWorker = null;
+    apply.hidden = true;
+    apply.onclick = null;
+    recommendation.textContent = '';
+    compare.textContent = 'Compare ' + durationInput.value + '-minute windows';
+  }
+  durationInput.addEventListener('change', resetComparison);
+
+  function compareWindows(spots, baseline, polygons, select) {
+    if (!spots.length) return;
+    windows.hidden = false;
+    resetComparison();
+    compare.onclick = () => {
+      if (nightWorker) return resetComparison();
+      const duration = Number(durationInput.value);
+      const places = spots.map((point,i) => ({ point, index:i, name:'Spot ' + (i+1) }));
+      if (baseline) places.unshift({ point:site, name:'Here' });
+      const tiles = polygons.filter(b => b.sourceLayer === 'building' && b.heightM > 0)
+        .map((b,i) => ({ id:String(i), heightM:b.heightM, baseM:b.baseM, ring:b.rings[0], holes:b.rings.slice(1) }));
+      const sites = places.map(({ point }) => {
+        const candidate = { ...site, latitudeDeg:point.latitudeDeg, longitudeDeg:point.longitudeDeg };
+        return { site:candidate, mapped:skyline(scene,candidate,tiles).mapped };
+      });
+      const finish = message => {
+        nightWorker = null;
+        recommendation.textContent = message;
+        compare.textContent = 'Compare ' + duration + '-minute windows';
+      };
+      resetComparison();
+      compare.textContent = 'Cancel comparison';
+      recommendation.textContent = 'Checking night conditions at ' + sites.length + ' sites…';
+      try {
+        nightWorker = scanNight(scene, sites, results => {
+          const ranked = results.map((rows,i) => ({ ...places[i], best:bestWindow(rows,duration) }))
+            .filter(place => place.best).sort((a,b) => a.best.loss-b.best.loss);
+          if (!ranked.length) return finish('No matching window at the sampled sites.');
+          const { best, index, name, point } = ranked[0];
+          if (index != null) select(index);
+          finish(name + ' · ' + utcClock(best.start) + '–' + utcClock(best.end) + ' UTC · lowest mean sky and air loss among ' +
+            ranked.length + ' qualifying sites.' + (baseline ? '' : ' Current site excluded.'));
+          apply.textContent = 'Use ' + name.toLowerCase() + ' at ' + utcClock(best.peak.minute) + ' UTC';
+          apply.hidden = false;
+          apply.onclick = () => {
+            const original = { site, name:get('map-place-name').textContent, minute:site.minute };
+            get('observing-time').value = best.peak.minute;
+            move(point, index == null ? original.name : 'Selected spot');
+            previous = original;
+            undo.hidden = false;
+            undo.textContent = 'Undo site and time';
+            status.textContent = 'Applied ' + name.toLowerCase() + ' at ' + utcClock(best.peak.minute) + ' UTC.';
+          };
+        },finish);
+      } catch (problem) { finish(problem.message); }
+    };
+  }
 
   function stop() {
     active?.controller.abort();
@@ -90,6 +157,9 @@ export function initSpotFinder(observing, { planner, getMap, useBuildings }) {
   }
   function clear() {
     stop();
+    resetComparison();
+    windows.hidden = true;
+    compare.onclick = null;
     get('view-atlas').classList.remove('scanning-spots');
     for (const marker of markers.splice(0)) marker.remove();
     const map = getMap();
@@ -101,7 +171,7 @@ export function initSpotFinder(observing, { planner, getMap, useBuildings }) {
     note.textContent = '';
     status.textContent = issue;
   }
-  function display(result, scope) {
+  function display(result, scope, polygons) {
     const { spots, baseline, checked, excluded, invalid, message } = result;
     status.textContent = message || (baseline ? 'Here · ' + radiance(baseline) : result.baselineIssue || 'Current site excluded from comparison.');
     note.textContent = [checked + ' sampled', excluded + ' excluded', invalid ? invalid + ' unavailable' : '', scope]
@@ -147,6 +217,7 @@ export function initSpotFinder(observing, { planner, getMap, useBuildings }) {
       markers.push(new globalThis.maplibregl.Marker({ element }).setLngLat(coordinates(point)).addTo(map));
     });
     if (spots.length) select(0);
+    compareWindows(spots,baseline,polygons,select);
     if (planner.sheet.mobile && planner.sheet.level) status.scrollIntoView({ block: 'start' });
   }
 
@@ -173,14 +244,14 @@ export function initSpotFinder(observing, { planner, getMap, useBuildings }) {
         polygons.some(p => p.heightM > 0) ? 'Mapped buildings' : 'No building heights loaded';
       const coverage = !map ? 'No map checks' : !map.isSourceLoaded('openmap') ? 'Partial map coverage' : '';
       status.textContent = 'Scanning…';
-      const worker = run.worker = new Worker(new URL('./dark-spots-worker.js?v=d146b8cf726f', import.meta.url), { type:'module' });
+      const worker = run.worker = new Worker(new URL('./dark-spots-worker.js?v=95b15c103252', import.meta.url), { type:'module' });
       worker.onerror = () => fail('Could not run the search worker. Reload and retry.');
       worker.onmessage = ({ data }) => {
         if (run !== active) return;
         if (data.error) return fail(data.error);
         if (!data.result) { status.textContent = data.checked + ' checked…'; return; }
         stop();
-        display(data.result, [scope, coverage].filter(Boolean).join(' · '));
+        display(data.result, [scope, coverage].filter(Boolean).join(' · '), polygons);
       };
       worker.postMessage({ scene, site, radius: metres, polygons, roads });
     } catch (error) { fail(error.message); }
@@ -198,15 +269,22 @@ export function initSpotFinder(observing, { planner, getMap, useBuildings }) {
     move(selected, 'Selected spot');
     previous = original;
     undo.hidden = false;
+    undo.textContent = 'Undo move';
     status.textContent = 'Site moved.';
   };
-  undo.onclick = () => { if (previous) move(previous.site, previous.name); };
+  undo.onclick = () => {
+    if (!previous) return;
+    if (previous.minute != null) get('observing-time').value = previous.minute;
+    move(previous.site, previous.name);
+    previous = null;
+    undo.hidden = true;
+  };
   radius.onchange = clear;
   panel.addEventListener('toggle', () => { if (!panel.open) clear(); });
   window.addEventListener('pagehide', clear);
   return {
     update(nextScene, nextSite, target) {
-      if (site?.latitudeDeg !== nextSite?.latitudeDeg || site?.longitudeDeg !== nextSite?.longitudeDeg) {
+      if (site?.latitudeDeg !== nextSite?.latitudeDeg || site?.longitudeDeg !== nextSite?.longitudeDeg || site?.date !== nextSite?.date) {
         previous = null;
         undo.hidden = true;
       }

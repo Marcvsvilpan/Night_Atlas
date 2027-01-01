@@ -1,3 +1,5 @@
+import { transmission } from './planner-physics.js?v=95b15c103252';
+
 // Krisciunas & Schaefer (1991), eqs. 3, 15, 20–21. Angles in degrees.
 // Use only the wide-angle fit. A sightline inside the lunar aureole is
 // outside this planner's model, not a zero-light result.
@@ -19,9 +21,10 @@ export function moonlightNL({ moon, target, moonIlluminatedFraction: fraction },
   const opposition = 1 + .35 * Math.max(0, 1 - phase / 7);
   const incident = opposition * 10 ** (-.4 * (3.84 + .026 * phase + 4e-9 * phase ** 4));
   const scattering = 10 ** 5.36 * (1.06 + Math.cos(rho * rad) ** 2) + 10 ** (6.15 - rho / 40);
-  const transmission = Math.exp(-opticalDepth * scatteringMass(alt));
+  const incoming = transmission(opticalDepth, scatteringMass(alt));
+  // Stable evaluation of 1 - transmission, even for very small depths.
   const scattered = -Math.expm1(-opticalDepth * scatteringMass(elevation));
-  return scattering * incident * transmission * scattered;
+  return scattering * incident * incoming * scattered;
 }
 
 // K&S eq. 1. Refer lunar and lamp luminance to the same assumed dark sky.

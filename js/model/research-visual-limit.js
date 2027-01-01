@@ -1,11 +1,17 @@
-import { Illumination } from '../vendor/astronomy-engine.js?v=d146b8cf726f';
-import { MESSIER_TARGETS } from './messier-catalogue.js?v=d146b8cf726f';
-import { moonlightNL, skyBrightnessNL } from './moonlight.js?v=d146b8cf726f';
-import { airmass } from './observing-model.js?v=d146b8cf726f';
-import { telescopeOptics } from './telescope.js?v=d146b8cf726f';
-import { visualTargets } from './visual-targets.js?v=d146b8cf726f';
+import { Illumination } from '../vendor/astronomy-engine.js?v=95b15c103252';
+import { MESSIER_TARGETS } from './messier-catalogue.js?v=95b15c103252';
+import { moonlightNL, skyBrightnessNL } from './moonlight.js?v=95b15c103252';
+import { meetsCriterion } from './observing-opportunity.js?v=95b15c103252';
+import { airmass } from './observing-model.js?v=95b15c103252';
+import { telescopeOptics } from './telescope.js?v=95b15c103252';
+import { visualTargets } from './visual-targets.js?v=95b15c103252';
+import { DARK_SKY_MAG, ZENITH_LIMIT_MAG, PUPIL_MM, STELLAR_MARGIN_MAG as stellarMargin,
+  apertureGain, extinctionMag, stellarBudget } from './planner-physics.js?v=95b15c103252';
 export const RESEARCH_LIMIT_VERSION = 'research-visual-limit/5';
-export const VISUAL_ASSUMPTIONS = Object.freeze({ darkSkyMagArcsec2: 21.7, nakedEyeZenithMagnitude: 6.5, pupilMm: 7, throughput: 1, unmodeledRegionalRadianceWm2sr: 0, backgroundExponent: .5, empiricalError: null });
+export const VISUAL_ASSUMPTIONS = Object.freeze({ darkSkyMagArcsec2: DARK_SKY_MAG, nakedEyeZenithMagnitude: ZENITH_LIMIT_MAG, pupilMm: PUPIL_MM, throughput: 1, unmodeledRegionalRadianceWm2sr: 0, backgroundExponent: .5, empiricalError: null });
+const zenithAirmass = airmass(90);
+const backgroundNL = skyBrightnessNL(DARK_SKY_MAG);
+
 export function validateRegionalBackground(value) {
   if (value == null) return value;
   if (!Number.isFinite(value.radianceWm2sr) || value.radianceWm2sr < 0 || value.units !== 'W m⁻² sr⁻¹' || (value.wavelengthNm !== undefined && value.wavelengthNm !== 555) || (value.source !== undefined && typeof value.source !== 'string') || value.includesLocalSources !== false) throw new Error('Regional background must be non-negative 555 nm radiance and exclude local lamps.');
@@ -15,7 +21,7 @@ export function researchVisualLimit(inputs) {
   return stellarLimit(inputs, true);
 }
 
-function stellarLimit({ geometry, observing, lampResult }, requireMoonlessNight) {
+export function stellarLimit({ geometry, observing, lampResult }, requireMoonlessNight) {
   const base = { modelVersion: RESEARCH_LIMIT_VERSION, units: 'V mag', magnitude: null, assumptions: { ...VISUAL_ASSUMPTIONS }, status: 'unavailable' };
   const unavailable = reason => ({ ...base, reason });
   if (!geometry || !observing) return unavailable('Select an observing site.');
@@ -30,33 +36,28 @@ function stellarLimit({ geometry, observing, lampResult }, requireMoonlessNight)
   if (!hasLampRadiance && regional == null) return unavailable(lampResult?.reason || 'Lamp radiance or documented regional background is required.');
   const tau = observing.opticalDepth;
   if (!Number.isFinite(tau) || tau < 0 || tau > .3) return unavailable('Unsupported atmosphere.');
-  let effectiveApertureMm = 7;
-  let magnification = 1;
+  let optics = apertureGain(PUPIL_MM, 1);
   if (instrument === 'binoculars') {
-    effectiveApertureMm = 50;
-    magnification = 10;
+    optics = apertureGain(50, 10);
   } else if (instrument === 'telescope') {
     try {
-      magnification = telescopeOptics(observing.telescope).magnification;
-      effectiveApertureMm = Math.min(observing.telescope.apertureMm, 7 * magnification);
+      const { magnification } = telescopeOptics(observing.telescope);
+      optics = apertureGain(observing.telescope.apertureMm, magnification);
     } catch (error) { return unavailable(error.message); }
   } else if (instrument !== 'eye') return unavailable('Unsupported observing equipment.');
-  const gain = 5 * Math.log10(effectiveApertureMm / 7);
+  const { effectiveApertureMm, magnification, gain } = optics;
   base.assumptions = { ...base.assumptions, instrument, effectiveApertureMm, magnification,
     equipmentModel: 'Ideal collecting-area gain; no binocular summation or magnification contrast benefit.' };
-  const darkSky = VISUAL_ASSUMPTIONS.darkSkyMagArcsec2;
-  const backgroundCdm2 = 108000 * 10 ** (-.4 * darkSky);
   const lunarNL = requireMoonlessNight ? 0 : moonlightNL(geometry, tau);
   if (lunarNL === null) return unavailable('Moon geometry outside model.');
-  // Sum light in linear units before applying the logarithmic penalty.
-  const lunarRatio = lunarNL / skyBrightnessNL(darkSky);
   const regionalRadianceWm2sr = regional?.radianceWm2sr ?? 0;
   const lampRadianceWm2sr = hasLampRadiance ? lampResult.skyWm2sr : 0;
-  const ratio = 1 + lunarRatio + 683 * (lampRadianceWm2sr + regionalRadianceWm2sr) / backgroundCdm2;
-  const extinctionMag = 2.5 * Math.LOG10E * tau * (airmass(geometry.target.altitudeDeg) - airmass(90));
-  const skyPenaltyMag = 2.5 * Math.log10(ratio);
-  const magnitude = 6.5 + gain - skyPenaltyMag / 2 - extinctionMag;
-  return { ...base, status: 'hypothetical', magnitude, wavelengthNm: 555, lampRadianceWm2sr, regionalRadianceWm2sr, modeledSkyMagArcsec2: darkSky - skyPenaltyMag, extinctionMag, equipmentGainMag: gain };
+  const airLoss = extinctionMag(tau, airmass(geometry.target.altitudeDeg) - zenithAirmass);
+  const budget = stellarBudget(lampRadianceWm2sr, regionalRadianceWm2sr, lunarNL / backgroundNL, gain, airLoss);
+  if (!Number.isFinite(budget.limitMag)) return unavailable('Brightness outside the supported range.');
+  return { ...base, status: 'hypothetical', magnitude: budget.limitMag, wavelengthNm: 555,
+    lampRadianceWm2sr, regionalRadianceWm2sr, modeledSkyMagArcsec2: budget.skyMagArcsec2,
+    extinctionMag: airLoss, equipmentGainMag: gain, budget };
 }
 
 function meanSurfaceBrightness(magnitude, axes) {
@@ -66,7 +67,7 @@ function meanSurfaceBrightness(magnitude, axes) {
 
 export function targetVisibility({ targetId, target, geometry, lampResult, limit }) {
   const base = { modelVersion: 'target-visibility/1', status: 'unavailable', label: 'Visibility unavailable',
-    magnitudeV: null, marginMag: null, criterionMarginMag: .5, meanSurfaceBrightnessMagArcsec2: null,
+    magnitudeV: null, marginMag: null, criterionMarginMag: stellarMargin, meanSurfaceBrightnessMagArcsec2: null,
     empiricalAccuracy: 'unassessed' };
   const finish = (status, label, reason, extra = {}) => ({ ...base, ...extra, status, label, reason });
   if (geometry?.target?.altitudeDeg <= 0 || lampResult?.obstruction?.status === 'below_horizon') return finish('blocked', 'Not visible · below horizon', 'The target is at or below the geometric horizon.');
@@ -83,8 +84,9 @@ export function targetVisibility({ targetId, target, geometry, lampResult, limit
   const comparison = (manual === undefined ? 'Catalogue V ' : 'Manual V ') + magnitudeV.toFixed(2) + ' versus modeled stellar limit ' + limit.magnitude.toFixed(2) + '. ';
   if (targetId !== 'polaris') return finish('uncertain', 'Visibility uncertain · extended object', comparison +
     'Integrated object magnitude does not establish visual detection. Assessment requires an extended-object model of angular size, brightness profile and visual contrast.', extra);
-  if (marginMag > .5) return finish('visible', 'Visible in model', comparison + 'Brighter than the limit by ' + marginMag.toFixed(2) + ' mag. This is a hypothetical stellar estimate.', extra);
-  if (marginMag < -.5) return finish('too-faint', 'Too faint in model', comparison + 'Fainter than the limit by ' + (-marginMag).toFixed(2) + ' mag. This is a hypothetical stellar estimate.', extra);
+  const visible = meetsCriterion(marginMag, marginMag, 0, stellarMargin);
+  if (visible === true) return finish('visible', 'Visible in model', comparison + 'Brighter than the limit by ' + marginMag.toFixed(2) + ' mag. This is a hypothetical stellar estimate.', extra);
+  if (visible === false) return finish('too-faint', 'Too faint in model', comparison + 'Fainter than the limit by ' + (-marginMag).toFixed(2) + ' mag. This is a hypothetical stellar estimate.', extra);
   return finish('borderline', 'Borderline in model', comparison + 'The difference falls within the provisional 0.5-mag decision margin, which does not represent measured uncertainty.', extra);
 }
 
@@ -133,8 +135,9 @@ export function forecastVisibility({ geometry, observing, lampResult, target }) 
       'Mean ' + mean.toFixed(1) + ' mag/arcsec² · catalogue'), skyMagArcsec2, meanSurfaceBrightnessMagArcsec2: mean };
   }
   const margin = limit.magnitude - magnitude;
-  const visible = Math.abs(margin) <= .5 ? null : margin > 0;
+  const visible = meetsCriterion(margin, margin, 0, stellarMargin);
   const label = visible === null ? 'Near stellar limit' : visible ? 'Within stellar limit' : 'Beyond stellar limit';
   const reason = 'Magnitude ' + magnitude.toFixed(2) + ' · limit ' + limit.magnitude.toFixed(1);
-  return { visible, label, reason, skyMagArcsec2, limitingMagnitude: limit.magnitude };
+  return { visible, label, reason, skyMagArcsec2, limitingMagnitude: limit.magnitude,
+    targetMagnitude: magnitude, marginMag: margin, budget: limit.budget };
 }

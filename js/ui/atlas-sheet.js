@@ -1,4 +1,4 @@
-import { createSpring } from './spring.js?v=d146b8cf726f';
+import { createSpring } from './spring.js?v=95b15c103252';
 
 export function nearestStop(stops, height, speed) {
   const projected = height + speed * 0.18;

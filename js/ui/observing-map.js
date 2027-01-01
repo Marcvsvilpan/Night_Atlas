@@ -1,13 +1,15 @@
-import { icon } from './icons.js?v=d146b8cf726f';
-import { focusMap } from './map.js?v=d146b8cf726f';
-import { initSkyCharts } from './sky-charts.js?v=d146b8cf726f';
-import { mapCenter } from '../model/atlas-utils.js?v=d146b8cf726f';
-import { forecastVisibility } from '../model/research-visual-limit.js?v=d146b8cf726f';
-import { initTelescopeCalculator } from './telescope-calculator.js?v=d146b8cf726f';
-import { TARGETS, observingGeometry, planningDiagnostics } from '../model/observing-model.js?v=d146b8cf726f';
-import { initTargetPicker } from './target-picker.js?v=d146b8cf726f';
+import { icon } from './icons.js?v=95b15c103252';
+import { focusMap } from './map.js?v=95b15c103252';
+import { initSkyCharts } from './sky-charts.js?v=95b15c103252';
+import { mapCenter } from '../model/atlas-utils.js?v=95b15c103252';
+import { forecastVisibility } from '../model/research-visual-limit.js?v=95b15c103252';
+import { initTelescopeCalculator } from './telescope-calculator.js?v=95b15c103252';
+import { TARGETS, observingGeometry, planningDiagnostics } from '../model/observing-model.js?v=95b15c103252';
+import { initTargetPicker } from './target-picker.js?v=95b15c103252';
+import { showStellarCalculation } from './calculation.js?v=95b15c103252';
+import { LM_PER_W_555, transmission } from '../model/planner-physics.js?v=95b15c103252';
 
-export function initObservingMap(onChange, openStudy) {
+export function initObservingMap(onChange, openStudy, skyContext) {
   const panel = document.createElement('aside'); panel.id = 'observing-panel'; panel.setAttribute('aria-labelledby', 'observing-title');
   panel.innerHTML = `<header class="observing-heading">
       <button class="sheet-handle" type="button" aria-label="Resize planner"></button>
@@ -64,6 +66,10 @@ export function initObservingMap(onChange, openStudy) {
       <details id="geometry-details"><summary><strong id="forecast-heading" role="status"></strong></summary>
         <p id="visibility-reason"></p>
         <p id="visual-limit"></p>
+        <div id="stellar-calculation" class="calculation" hidden>
+          <dl id="stellar-steps"></dl>
+          <p id="stellar-note"></p>
+        </div>
         <dl id="observing-metrics"></dl>
         <p class="observer-caption">Clear sky · saved geometry only</p>
       </details>
@@ -109,6 +115,7 @@ export function initObservingMap(onChange, openStudy) {
   const telescopeCalculator = initTelescopeCalculator(get('observer-body'), () => draw());
   get('visual-instrument').parentElement.after(get('telescope-parameters'));
   function showForecast(state, heading, reason, position) {
+    get('stellar-calculation').hidden = true;
     get('geometry-details').dataset.state = state;
     get('forecast-heading').textContent = heading;
     get('visibility-reason').textContent = reason;
@@ -157,7 +164,7 @@ export function initObservingMap(onChange, openStudy) {
     button.classList.toggle('above', horizontal);
     button.classList.toggle('align-left', !horizontal && start.x + Math.sin(rotation) * length > innerWidth - 180);
   }
-  const charts = initSkyCharts(get('observing-sky'), get('observing-timeline'));
+  const charts = initSkyCharts(get('observing-sky'), get('observing-timeline'), () => ({ ...skyContext(), site: snapshot() }));
   const credits = new ResizeObserver(([entry]) => {
     get('view-atlas').style.setProperty('--attribution-height', Math.ceil(entry.contentRect.height) + 'px');
   });
@@ -235,7 +242,7 @@ export function initObservingMap(onChange, openStudy) {
         ' · ' + Math.abs(site.longitudeDeg).toFixed(4) + (site.longitudeDeg < 0 ? '° W' : '° E');
       get('observing-status').textContent = geometry.sun.altitudeDeg >= 0 ? 'Daylight' : geometry.sun.altitudeDeg > -18 ? 'Twilight' : geometry.moon.altitudeDeg >= 0 ? 'Moonlit night' : 'Moonless night';
       if (get('geometry-details').open) {
-        const metrics = [['Airmass', t.airmass ? t.airmass.toFixed(2) + '×' : 'Below horizon'], ['Transmission', t.altitudeDeg >= 10 ? Math.round(100 * Math.exp(-depth * t.airmass)) + '%' : 'Below 10°'], ['Moon phase', Math.round(100 * geometry.moonIlluminatedFraction) + '% lit'], ['Moon altitude', geometry.moon.altitudeDeg.toFixed(1) + '°']];
+        const metrics = [['Airmass', t.airmass ? t.airmass.toFixed(2) + '×' : 'Below horizon'], ['Transmission', t.altitudeDeg >= 10 ? Math.round(100 * transmission(depth, t.airmass)) + '%' : 'Below 10°'], ['Moon phase', Math.round(100 * geometry.moonIlluminatedFraction) + '% lit'], ['Moon altitude', geometry.moon.altitudeDeg.toFixed(1) + '°']];
         get('observing-metrics').replaceChildren(...metrics.map(([label,value]) => {const d=document.createElement('div');const dt=document.createElement('dt'), dd=document.createElement('dd');dt.textContent=label;dd.textContent=value;d.append(dt,dd);return d;}));
       }
     } catch (error) {
@@ -311,14 +318,16 @@ export function initObservingMap(onChange, openStudy) {
   });
   draw();
   return {
+    refreshSkyline: charts.refreshSkyline,
     updateVisibility(site, selected) {
       if (!geometry) return;
       const forecast = forecastVisibility({ geometry, observing: site, lampResult: selected, target: TARGETS[site.target] });
       const state = forecast.visible === null ? 'pending' : forecast.visible ? 'visible' : 'too-faint';
       showForecast(state, forecast.label, forecast.reason, geometry.target);
+      showStellarCalculation(forecast);
       get('visual-limit').textContent = [
         Number.isFinite(forecast.skyMagArcsec2) ? 'Sky ≈ ' + forecast.skyMagArcsec2.toFixed(1) + ' mag/arcsec²' : '',
-        Number.isFinite(selected.skyWm2sr) ? 'Lamps ' + Number((683e6 * selected.skyWm2sr).toPrecision(3)) + ' µcd/m²' : ''
+        Number.isFinite(selected.skyWm2sr) ? 'Lamps ' + Number((LM_PER_W_555 * 1e6 * selected.skyWm2sr).toPrecision(3)) + ' µcd/m²' : ''
       ].filter(Boolean).join(' · ');
     },
     attachMap(instance, callback) {

@@ -1,4 +1,4 @@
-import { initAtlasSheet } from './atlas-sheet.js?v=d146b8cf726f';
+import { initAtlasSheet } from './atlas-sheet.js?v=95b15c103252';
 
 export function initProductModes(observing, closeLamp) {
   const get = id => document.getElementById(id);

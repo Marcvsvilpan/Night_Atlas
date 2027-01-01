@@ -1,4 +1,4 @@
-import { findDarkSpots } from '../model/dark-spots.js?v=d146b8cf726f';
+import { findDarkSpots } from '../model/dark-spots.js?v=95b15c103252';
 
 self.onmessage = ({ data }) => {
   try {

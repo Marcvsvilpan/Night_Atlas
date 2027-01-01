@@ -1,17 +1,18 @@
-import { initPlayback } from './time-playback.js?v=d146b8cf726f';
-import { initWorkspaces } from './workspaces.js?v=d146b8cf726f';
-import { initPlaceSearch } from './place-search.js?v=d146b8cf726f';
-import { icon } from './icons.js?v=d146b8cf726f';
-import { lampDragPosition } from './lamp-drag.js?v=d146b8cf726f';
-import { satelliteClass } from "../model/satellite-class.js?v=d146b8cf726f";
-import { initSiteResults } from "./site-results.js?v=d146b8cf726f";
-import { initProductModes } from "./product-modes.js?v=d146b8cf726f";
-import { luxGradient } from "./lux-palette.js?v=d146b8cf726f";
-import { initObservingMap } from "./observing-map.js?v=d146b8cf726f";
-import { initInspector } from "./atlas-inspector.js?v=d146b8cf726f";
-import { CITY_PRESETS } from "./presets.js?v=d146b8cf726f";
-import { createGroundPreview } from "./ground-preview.js?v=d146b8cf726f";
-import { summarizeGeoJson, formatNumber, mapCenter } from "../model/atlas-utils.js?v=d146b8cf726f";
+import { initPlayback } from './time-playback.js?v=95b15c103252';
+import { initWorkspaces } from './workspaces.js?v=95b15c103252';
+import { initPlaceSearch } from './place-search.js?v=95b15c103252';
+import { icon } from './icons.js?v=95b15c103252';
+import { lampDragPosition } from './lamp-drag.js?v=95b15c103252';
+import { satelliteClass } from "../model/satellite-class.js?v=95b15c103252";
+import { FACADE_BOUNCES } from "../model/atlas-facade-reflection.js?v=95b15c103252";
+import { initSiteResults } from "./site-results.js?v=95b15c103252";
+import { initProductModes } from "./product-modes.js?v=95b15c103252";
+import { luxGradient } from "./lux-palette.js?v=95b15c103252";
+import { initObservingMap } from "./observing-map.js?v=95b15c103252";
+import { initInspector } from "./atlas-inspector.js?v=95b15c103252";
+import { CITY_PRESETS } from "./presets.js?v=95b15c103252";
+import { createGroundPreview } from "./ground-preview.js?v=95b15c103252";
+import { summarizeGeoJson, formatNumber, mapCenter } from "../model/atlas-utils.js?v=95b15c103252";
 import {
   initMap,
   focusMap,
@@ -25,7 +26,7 @@ import {
   setQgisGeoJson,
   updateSimulationLayers,
   captureBuildingGeometry
-} from "./map.js?v=d146b8cf726f";
+} from "./map.js?v=95b15c103252";
 
 const state = {
   city: { ...structuredClone(CITY_PRESETS.mit), fixtures: [] },
@@ -34,6 +35,7 @@ const state = {
   viirsOn: false,
   simulationOn: true,
   streetMode: 0,
+  extraReflections: false,
   buildingModel: "3d",
   interactionMode: "navigate",
   selectedFixture: null
@@ -89,7 +91,7 @@ function withMapTimeout(promise) {
 }
 
 async function loadLiveMap() {
-  if (!globalThis.maplibregl) await withMapTimeout(loadMapScript('js/vendor/maplibre/maplibre-gl.js?v=d146b8cf726f'));
+  if (!globalThis.maplibregl) await withMapTimeout(loadMapScript('js/vendor/maplibre/maplibre-gl.js?v=95b15c103252'));
 }
 
 function showToast(msg) {
@@ -121,11 +123,18 @@ function refreshBuildingGeometry() {
     next.buildings = previous;
   }
   buildingGeometry = next;
+  if (next.buildings !== previous && state.buildingModel === '3d' && !lampScene?.geometry) {
+    observing?.refreshSkyline();
+  }
   updateTelemetryAndMap();
 }
 
 function previewBuildings() {
   return state.buildingModel === "3d" ? lampScene?.geometry ?? buildingGeometry.buildings : openSpace;
+}
+
+function previewOptions() {
+  return { skyModel: lampScene?.skyModel, maxBounces: state.extraReflections ? FACADE_BOUNCES : 1 };
 }
 
 function showStreetMean(trace) {
@@ -140,7 +149,7 @@ function showStreetMean(trace) {
   }
   const multiple = document.getElementById("street-multiple");
   const extra = trace?.multiBounceMeanLux;
-  multiple.hidden = state.buildingModel !== "3d" && state.streetMode !== 3;
+  multiple.hidden = !state.extraReflections;
   multiple.textContent = "From 2+ bounces · " + (extra == null ? "—" :
     extra > 0 && extra < .001 ? "<0.001" : Number(extra.toPrecision(3))) + " lx";
 }
@@ -159,7 +168,7 @@ function updateTelemetryAndMap() {
   if (fixtures.length) ensureSimulationRenderer();
   inspector.setLamp(state.selectedFixture, state.dim);
   const buildings = previewBuildings();
-  const visibleTraces = preview.update(fixtures, buildings, state.dim, !shaderReady);
+  const visibleTraces = preview.update(fixtures, buildings, state.dim, !shaderReady, previewOptions());
   latestTraces = visibleTraces;
   const pending = visibleTraces.includes(undefined);
   const hasLux = visibleTraces.some(trace => trace?.flux && (shaderReady || trace.dots.length)) || (shaderReady && pending);
@@ -202,7 +211,7 @@ function updateTelemetryAndMap() {
   }
 
   updateSimulationLayers({
-    city: state.city, buildings, dim: state.dim, streetMode: state.streetMode,
+    city: state.city, buildings, dim: state.dim, streetMode: state.streetMode, previewOptions: previewOptions(),
     traces: visibleTraces,
     simulationVisible: state.simulationOn,
     onSelectFixture: (fx) => {
@@ -227,7 +236,9 @@ document.addEventListener("DOMContentLoaded", async () => {
   observing = initObservingMap((settings, direction, conditions) => {
     site = settings; target = direction; score = conditions;
     study?.updateResults();
-  }, () => planner.openSite());
+  }, () => planner.openSite(), () => ({
+    scene: lampScene, tiles: state.buildingModel === '3d' ? buildingGeometry?.buildings ?? openSpace : openSpace
+  }));
   planner = initProductModes(observing, () => inspector.close({ focus: false }));
   initPlayback();
   inspector = initInspector(planner.sheet, updateTelemetryAndMap, lamp => study?.inspect(lamp));
@@ -350,6 +361,16 @@ document.addEventListener("DOMContentLoaded", async () => {
   });
   const streetMode = document.getElementById("street-mode");
   streetMode.disabled = !shaderReady;
+  document.getElementById("extra-reflections").addEventListener("change", event => {
+    state.extraReflections = event.target.checked;
+    const option = streetMode.querySelector('[value="3"]');
+    option.hidden = option.disabled = !state.extraReflections;
+    document.getElementById("reflection-label").textContent = state.extraReflections ? "Reflected" : "1 bounce";
+    if (state.streetMode === 3 && !state.extraReflections) {
+      streetMode.value = "0";
+      streetMode.dispatchEvent(new Event("change"));
+    } else updateTelemetryAndMap();
+  });
   streetMode.addEventListener("change", () => {
     state.streetMode = Number(streetMode.value);
     const midpoint = [10, 10, 1, .1][state.streetMode];
@@ -408,7 +429,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         initSimulationOverlay();
         updateTelemetryAndMap();
       } catch {
-        showToast("Preview unavailable · reload");
+        showToast(shaderReady ? "Map overlay unavailable · select lamps in Lighting" : "Lighting preview unavailable · reload");
       }
     })();
   };
@@ -479,7 +500,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       traces[state.city.fixtures.indexOf(fixture)] = undefined;
       showStreetMean(undefined);
       updateSimulationLayers({ city: state.city, traces, buildings: previewBuildings(),
-        dim: state.dim, streetMode: state.streetMode,
+        dim: state.dim, streetMode: state.streetMode, previewOptions: previewOptions(),
         selectedFixtureId: fixture.id, simulationVisible: state.simulationOn });
     });
   });

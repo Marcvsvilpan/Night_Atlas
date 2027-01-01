@@ -1,10 +1,19 @@
-import { icon } from './icons.js?v=d146b8cf726f';
+import { initNightPlan } from './night-plan.js?v=95b15c103252';
+import { icon } from './icons.js?v=95b15c103252';
 
 // Move the live chart between the planner and the expanded view. Keep one
 // set of samples, event handlers, SVG hit targets and selected coordinates.
-export function initSkyView(sky, refresh) {
+export function initSkyView(sky, refresh, context) {
   const get = id => document.getElementById(id);
   const figure = sky.parentElement;
+  const plan = initNightPlan(context);
+  function mode(name) {
+    get('sky-field').dataset.mode = name;
+    for (const key of ['horizon', 'chart']) get('show-' + key).setAttribute('aria-pressed',String(key === name));
+    refresh();
+  }
+  get('show-horizon').onclick = () => mode('horizon');
+  get('show-chart').onclick = () => mode('chart');
   const dialog = get('sky-view');
   const expand = get('expand-sky');
   const launch = get('open-sky');
@@ -30,25 +39,27 @@ export function initSkyView(sky, refresh) {
   }
   back.onclick = () => step(-1);
   next.onclick = () => step(1);
-  function open() {
+  function open(event) {
     get('sky-site').textContent = get('map-place-name').textContent;
     get('sky-field').append(sky);
     dialog.showModal();
-    refresh();
+    mode(event.currentTarget === expand ? 'chart' : 'horizon');
   }
   launch.onclick = expand.onclick = open;
   close.onclick = () => dialog.close();
   dialog.addEventListener('close', () => {
     if (dialog.open) return;
+    plan.close();
     figure.prepend(sky);
     refresh();
   });
   window.addEventListener('hashchange', () => { if (dialog.open) dialog.close(); });
   const resize = new ResizeObserver(() => { if (dialog.open) refresh(); });
   resize.observe(get('sky-field'));
-  return (position, id) => {
+  return (position, id, samples) => {
     expand.disabled = launch.disabled = !position;
     if (!dialog.open || !position) return;
+    plan.update(position, id, samples);
     select.value = id;
     const { altitudeDeg, azimuthDeg } = position.target;
     get('sky-direction').textContent = 'Alt ' + altitudeDeg.toFixed(1) + '°   Az ' + azimuthDeg.toFixed(1) + '°';
