@@ -2,6 +2,8 @@
 
 Use a JSON scene exported from the map, a saved study or a previous run. The first horizontal receiver in a map export is at the observer. Map tiles and preview shadows do not supply surveyed geometry.
 
+Use `npm run replay -- docs/examples/one-lamp.json` for the map result. The analysis command imports the lamp, including its beam exponent and direct calibration, into a separate experiment. That experiment supplies its own atmospheric mixture, wavelength bins, receivers and integration settings. Its values can differ from the planner.
+
 The synthetic example illustrates the study settings and design constraints. Its results do not establish field accuracy.
 
 ## Replay

@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { referenceHtml } from '../../scripts/maths/maths-html.mjs';
 import { skyPoint } from '../../js/ui/sky-charts.js';
 import { TARGETS } from '../../js/model/observing-model.js';
 import { forecastVisibility, planningPhotometry } from '../../js/model/research-visual-limit.js';
@@ -69,7 +70,37 @@ assert.deepEqual([...menu.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>([^<]+)<\/a>/g)
 assert.doesNotMatch(html, /calculator|id="lab-|id="view-analysis"|id="study-analyze"|data-workspace="(?:analysis|methods)"/i);
 assert.match(html, /id="view-methods"[\s\S]*id="maths-research-analysis-models"/);
 assert.doesNotMatch(menu, /validation-file|Field validation|building-diagnostics|Numerical verification|<details|<input/i);
-for (const [tag, href] of html.matchAll(/<a\b[^>]*\bhref="([^"]*)"[^>]*>/gi)) {
+const reference = read('docs/maths/REFERENCE.md');
+const firstOrigin = /^\*\*Adaptation\*\* .+$/m;
+assert.throws(() => referenceHtml(reference.replace(firstOrigin, '')), /Missing source or derivation for equation 1$/);
+assert.throws(() => referenceHtml(reference.replace(firstOrigin, '**Source** [unsafe](javascript:alert)')), /Check citation link/);
+assert.throws(() => referenceHtml(reference.replace(firstOrigin, '**Derivation** See equation 999.')), /Invalid equation reference/);
+const originPattern = /<p class="maths-origin">(.+?)<\/p>/g;
+const origins = [...html.matchAll(originPattern)].map(m => m[1]);
+assert.equal(origins.length, (html.match(/class="maths-equation-row"/g) ?? []).length);
+const rows = html.split('class="maths-equation-row"').slice(1);
+const originFor = n => origins[rows.findIndex(row => row.includes('id="equation-' + n + '"'))];
+assert.equal(rows.length, 65);
+for (let n = 1; n <= 94; n++) assert.equal(rows.filter(row => row.includes('id="equation-' + n + '"')).length, 1);
+assert.equal(originFor(46), originFor(48));
+assert.match(originFor(3), /cie\.co\.at\/eilvterm\/17-25-104/);
+assert.match(originFor(18), /10\.1364\/AO\.28\.004735/);
+assert.match(originFor(18), /href="#equation-77"/);
+assert.match(originFor(22), /Night Atlas/);
+assert.match(originFor(69), /10\.1016\/S0010-4655\(98\)00154-4"/);
+assert.match(originFor(93), /10\.1086\/132921/);
+assert.throws(() => referenceHtml(reference.replace(firstOrigin, '**Derivation** See equation 2.')), /Invalid equation reference/);
+assert.throws(() => referenceHtml(reference.replace('**Core (3)**', '**Core (4)**')), /Out of order/);
+for (const note of origins) {
+  for (const [tag, href] of note.matchAll(/<a\b[^>]*\bhref="([^"]*)"[^>]*>/gi)) {
+    if (/^#equation-\d+$/.test(href)) assert.ok(html.includes('id="' + href.slice(1) + '"'));
+    else {
+      assert.equal(new URL(href).protocol, 'https:');
+      assert.match(tag, /target="_blank" rel="noopener noreferrer"/);
+    }
+  }
+}
+for (const [tag, href] of html.replace(originPattern, '').matchAll(/<a\b[^>]*\bhref="([^"]*)"[^>]*>/gi)) {
   assert.match(href, /^#[\w-]+$/);
   assert.doesNotMatch(tag, /\sdownload(?:\s|=|>)/i);
 }

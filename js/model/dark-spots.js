@@ -1,5 +1,5 @@
 import { METRES_PER_DEGREE_LAT, metresPerDegreeLon, wrapLongitude } from './atlas-utils.js';
-import { sceneResults, selectedUtc } from './installation.js';
+import { plannerResults, selectedUtc } from './installation.js';
 import { emittedLumens } from './lamp-output.js';
 import { observingGeometry, TARGETS } from './observing-model.js';
 import { forecastVisibility } from './research-visual-limit.js';
@@ -34,6 +34,27 @@ function crossesWall(ring, x, y, dx, dy) {
   return false;
 }
 
+// Map height is the vertical extent above the base. A rising ray can
+// enter through the underside of a raised building, or pass under it.
+export function insideMapFootprint(building, point) {
+  return pointInFootprint(point, building.footprint) !== 'outside' &&
+    !building.holes?.some(ring => pointInFootprint(point, ring) === 'inside');
+}
+
+export function mappedSightlineBlocked(building, origin, direction) {
+  const { baseM = 0, heightM, footprint, holes } = building;
+  const [x,y,z] = origin;
+  const end = (baseM + heightM - z) / direction[2];
+  if (end <= 0) return false;
+  const start = Math.max(0, (baseM - z) / direction[2]);
+  const sx = x + start * direction[0], sy = y + start * direction[1];
+  const dx = (end - start) * direction[0], dy = (end - start) * direction[1];
+  if (sx + Math.max(0, dx) < building.left || sx + Math.min(0, dx) > building.right ||
+      sy + Math.max(0, dy) < building.bottom || sy + Math.min(0, dy) > building.top) return false;
+  if (start > 0 && insideMapFootprint(building, [sx,sy])) return true;
+  return crossesWall(footprint,sx,sy,dx,dy) || !!holes?.some(r => crossesWall(r,sx,sy,dx,dy));
+}
+
 // Live polygons screen candidate positions only. Keep the saved scene and its
 // radiance calculation identical to what the planner shows after moving.
 function mapScreen(site, polygons, roads, radius) {
@@ -56,7 +77,7 @@ function mapScreen(site, polygons, roads, radius) {
     }
   }
   const nearby = [];
-  for (const { rings, heightM, sourceLayer } of polygons) {
+  for (const { rings, heightM, baseM = 0, sourceLayer } of polygons) {
     const footprint = rings[0].map(local);
     if (footprint.length < 3) continue;
     let left = Infinity, bottom = Infinity, right = -Infinity, top = -Infinity;
@@ -64,9 +85,9 @@ function mapScreen(site, polygons, roads, radius) {
       left = Math.min(left,x); right = Math.max(right,x);
       bottom = Math.min(bottom,y); top = Math.max(top,y);
     }
-    const reach = radius + 6 * heightM; // cot(10°) < 6
+    const reach = radius + 6 * (heightM + baseM); // cot(10°) < 6
     if (left > reach || right < -reach || bottom > reach || top < -reach) continue;
-    nearby.push({ footprint, heightM, sourceLayer, holes: rings.slice(1).map(r => r.map(local)), left, bottom, right, top });
+    nearby.push({ footprint, baseM, heightM, sourceLayer, holes: rings.slice(1).map(r => r.map(local)), left, bottom, right, top });
   }
   return (x, y, direction) => {
     for (const s of segments) {
@@ -76,15 +97,10 @@ function mapScreen(site, polygons, roads, radius) {
     }
     const origin = [x, y, site.h_observer ?? 0];
     for (const b of nearby) {
-      const t = Math.max(0, b.heightM - origin[2]) / direction[2];
-      const dx = direction[0] * t, dy = direction[1] * t;
-      if (x + Math.max(0, dx) < b.left || x + Math.min(0, dx) > b.right ||
-          y + Math.max(0, dy) < b.bottom || y + Math.min(0, dy) > b.top) continue;
-      const inHole = b.holes.find(r => pointInFootprint(origin, r) === 'inside');
-      if (!inHole && pointInFootprint(origin, b.footprint) !== 'outside') {
+      if (x >= b.left && x <= b.right && y >= b.bottom && y <= b.top && insideMapFootprint(b,origin)) {
         return b.sourceLayer === 'water' ? 'Site on mapped water.' : 'Site inside a mapped building.';
       }
-      if (t && crossesWall(inHole ?? b.footprint, x, y, dx, dy)) return 'Mapped building blocks the target.';
+      if (mappedSightlineBlocked(b,origin,direction)) return 'Mapped building blocks the target.';
     }
     return false;
   };
@@ -102,7 +118,8 @@ function shortlist(points, separation) {
 export function findDarkSpots({ scene, site, radius, polygons = [], roads = [] }, progress = () => {}) {
   if (![100, 250, 500].includes(radius)) throw new Error('Unsupported search radius.');
   const utc = selectedUtc(site), target = TARGETS[site.target];
-  const issue = searchIssue(scene, site, observingGeometry(site, utc, target).target);
+  const initial = observingGeometry(site, utc, target);
+  const issue = searchIssue(scene, site, initial.target);
   if (issue) throw new Error(issue);
   const screened = mapScreen(site, polygons, roads, radius);
   const seen = new Set(), valid = [];
@@ -116,7 +133,7 @@ export function findDarkSpots({ scene, site, radius, polygons = [], roads = [] }
     const [longitudeDeg, latitudeDeg] = offsetCoordinates(site, x, y);
     if (Math.abs(latitudeDeg) > 85) { excluded++; return; }
     const observing = { ...site, latitudeDeg, longitudeDeg };
-    const geometry = observingGeometry(observing, utc, target);
+    const geometry = distanceM ? observingGeometry(observing, utc, target) : initial;
     const { azimuthDeg, altitudeDeg } = geometry.target;
     const view = directionEnu(azimuthDeg, altitudeDeg);
     const blocked = screened(x, y, view);
@@ -125,7 +142,7 @@ export function findDarkSpots({ scene, site, radius, polygons = [], roads = [] }
       excluded++;
       return;
     }
-    const lampResult = sceneResults(scene, observing, geometry.target, site.opticalDepth);
+    const lampResult = plannerResults(scene, observing, geometry.target, site.opticalDepth);
     if (lampResult.obstruction?.status !== 'unobstructed') {
       if (!distanceM) baselineIssue = lampResult.obstruction?.reason || 'Saved building blocks the target.';
       excluded++;
@@ -133,8 +150,8 @@ export function findDarkSpots({ scene, site, radius, polygons = [], roads = [] }
     }
     const { skyWm2sr, groundLux } = lampResult;
     if (!Number.isFinite(skyWm2sr)) { invalid++; reason = lampResult.reason; return; }
-    const forecast = forecastVisibility({ geometry, observing, lampResult, target });
-    const point = { x, y, longitudeDeg, latitudeDeg, distanceM, altitudeDeg, skyWm2sr, groundLux, forecast };
+    // Ranking uses radiance alone. Defer photometry until the shortlist is final.
+    const point = { x, y, longitudeDeg, latitudeDeg, distanceM, altitudeDeg, skyWm2sr, groundLux, geometry, obstruction: lampResult.obstruction };
     if (distanceM === 0) baseline = point;
     else valid.push(point);
   }
@@ -153,5 +170,12 @@ export function findDarkSpots({ scene, site, radius, polygons = [], roads = [] }
   if (!valid.length) message = reason || 'No clear sites found.';
   else if (!baseline && valid.every(p => p.skyWm2sr === 0)) message = 'No modeled lamp radiance to compare.';
   else if (!spots.length) message = baseline.skyWm2sr === 0 ? 'Lamp radiance is already zero here.' : 'No lower lamp radiance found.';
-  return { checked, excluded, invalid, baseline, baselineIssue, spots: message ? [] : spots, message };
+  function withForecast({ geometry, obstruction, ...point }) {
+    const lampResult = { skyWm2sr: point.skyWm2sr, obstruction };
+    const observing = { ...site, latitudeDeg: point.latitudeDeg, longitudeDeg: point.longitudeDeg };
+    const forecast = forecastVisibility({ geometry, observing, lampResult, target });
+    return { ...point, forecast };
+  }
+  return { checked, excluded, invalid, baseline: baseline && withForecast(baseline), baselineIssue,
+    spots: message ? [] : spots.map(withForecast), message };
 }

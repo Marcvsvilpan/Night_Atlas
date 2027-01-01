@@ -1,4 +1,5 @@
 import { directionEnu, intersectRay, intersectSegment, validateGeometry, skylineElevation } from '../model/scene-geometry.js';
+import { spectralPower } from '../model/transport-spectrum.js';
 import { intensityProfile } from './photometry.js';
 import { photopic, scotopic } from './vision.js';
 
@@ -108,14 +109,22 @@ function kernel(source,to,normal,air,s,g) {
 }
 
 export function exchange(primary,matrix,orders) {
-  let next=primary.slice();
+  const {total,history}=exchangeOrders(primary,matrix,orders);
+  return {total,history};
+}
+
+function exchangeOrders(primary,matrix,orders) {
+  let next=primary, previous;
   const total=primary.slice(), history=[sum(primary)];
   for(let k=1;k<orders;k++){
+    // Air contributes through one fewer order because the final sky
+    // integral scatters it once more. Keep the sum before the last step.
+    if(k===orders-1) previous=total.slice();
     next=matrix.map(row=>sum(row.map((v,i)=>v*next[i])));
     next.forEach((v,i)=>{total[i]+=v;});
     history.push(sum(next));
   }
-  return {total,history};
+  return {total,history,previous};
 }
 
 function prepareBin(s,g,lamps,bin,k) {
@@ -128,11 +137,14 @@ function prepareBin(s,g,lamps,bin,k) {
   const emitted=sum(direct.map(l=>l.power));
   const maxTransfer=Math.max(0,...nodes.map((_,i)=>sum(matrix.map(row=>row[i]))));
   check(maxTransfer<=1+1e-6 && sum(primary)<=emitted*(1+1e-6),'Energy budget exceeded. Refine patch or air discretization.');
-  const {total,history}=exchange(primary,matrix,s.grid.orders);
-  const secondary=nodes.map((node,i)=>({...node,power:node.normal?total[i]:0}));
-  const airPower=s.grid.orders>1 ? exchange(primary,matrix,s.grid.orders-1).total : [];
-  const sources=[...direct,...secondary,...nodes.flatMap((b,i)=>b.normal?[]:[{...b,power:airPower[i]}])];
-  const receiverIrradiance=s.receivers.map(p=>incident([...direct,...secondary],p,[0,0,1]));
+  const {total,history,previous}=exchangeOrders(primary,matrix,s.grid.orders);
+  const surfaceSources=direct.slice(), airSources=[];
+  nodes.forEach((node,i)=>{
+    if(node.normal) surfaceSources.push({...node,power:total[i]});
+    else airSources.push({...node,power:previous[i]});
+  });
+  const skySources=[...surfaceSources,...airSources];
+  const receiverIrradiance=s.receivers.map(p=>incident(surfaceSources,p,[0,0,1]));
   function sky(u,steps) {
     const extent=Math.min(s.grid.maxRange,(s.grid.top-s.origin[2])/u[2]);
     let L=0, left=0;
@@ -140,7 +152,7 @@ function prepareBin(s,g,lamps,bin,k) {
     for(let i=1;i<=steps;i++){
       const right=Math.expm1(log*i/steps), r=(left+right)/2;
       const p=at(s.origin,u,r);
-      L+=incident(sources,p,null)*air.beta(p[2])*air.transmission(s.origin,p,r)*(right-left)/(4*pi);
+      L+=incident(skySources,p,null)*air.beta(p[2])*air.transmission(s.origin,p,r)*(right-left)/(4*pi);
       left=right;
     }
     return L;
@@ -168,20 +180,20 @@ export function solve(s,full=false) {
   check(g.buildings.every(b=>b.heightM!==null),'Missing terrain or building heights');
   function clear(p){return !g.buildings.length || !intersectRay(g,p,[0,0,1])?.observerInside;}
   check([origin,...s.receivers].every(clear),'Observer or receiver inside an opaque solid');
+  const response=bins.map(b=>photopic[b.nm-380]);
   const lamps=s.lamps.map(l=>{
     check(vec(l.p) && clear(l.p) && [l.wattage,l.efficacyLmW].every(positive) && fraction(l.ufr) && fraction(l.dim) &&
       [l.yawDeg??0,l.tiltDeg??0].every(Number.isFinite),'Check lamp position, orientation and output');
     const lamp=intensityProfile(l,full);
     const weights=l.weights??bins.map(b=>b.weight);
     check(weights.length===bins.length && weights.every(v=>Number.isFinite(v)&&v>=0),'Invalid lamp spectrum');
-    const norm=683*sum(bins.map((b,k)=>weights[k]*photopic[b.nm-380]));
-    check(positive(norm),'Spectrum needs positive photopic flux');
-    const power=weights.map(w=>lamp.flux*l.dim*w/norm);
+    const power=spectralPower(lamp.flux*l.dim,weights,response);
+    check(power,'Spectrum needs positive photopic flux');
     check(power.every(Number.isFinite),'Non-finite lamp power');
     return {p:l.p,lamp,power};
   });
   const models=bins.map((b,k)=>prepareBin(s,g,lamps,b,k));
-  const lux=s.receivers.map((_,j)=>683*sum(models.map((m,i)=>photopic[bins[i].nm-380]*m.receiverIrradiance[j])));
+  const lux=s.receivers.map((_,j)=>683*sum(models.map((m,i)=>response[i]*m.receiverIrradiance[j])));
   const scotopicLux=s.receivers.map((_,j)=>1700*sum(models.map((m,i)=>scotopic[bins[i].nm-380]*m.receiverIrradiance[j])));
   function blocked(u) {
     return !!intersectRay(g,origin,u) || opaque(s.patches,g,origin,at(origin,u,grid.maxRange));
@@ -192,9 +204,10 @@ export function solve(s,full=false) {
     const u=directionEnu(d.azimuth,d.altitude);
     if(d.altitude<=0 || blocked(u)) return {L:null,reason:d.altitude<=0?'Below horizon':'Obstructed'};
     const values=models.map(m=>m.sky(u,grid.steps));
-    if(!full) return {L:radiance(values)};
+    const L=radiance(values);
+    if(!full) return {L};
     const refined=radiance(models.map(m=>m.sky(u,grid.steps*2)));
-    return {L:radiance(values),spectral:values,refined,absoluteChange:Math.abs(refined-radiance(values)),
+    return {L,spectral:values,refined,absoluteChange:Math.abs(refined-L),
       skylineDeg:skylineElevation(g,origin,d.azimuth)};
   });
   check(directions.length>0,'Missing sky direction');

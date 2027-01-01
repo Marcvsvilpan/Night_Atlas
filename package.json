@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "test": "npm run maths:check && node scripts/checks/verify.mjs",
-    "test:astronomy": "node tests/astronomy/test_opportunity.mjs && node tests/astronomy/test_observing_map.mjs && node tests/astronomy/test_stellar_detection.mjs && node tests/model/test_replay.mjs",
+    "test:astronomy": "node tests/astronomy/test_moonlight.mjs && node tests/astronomy/test_observing_windows.mjs && node tests/ui/test_horizon.mjs && node tests/astronomy/test_opportunity.mjs && node tests/astronomy/test_observing_map.mjs && node tests/astronomy/test_stellar_detection.mjs && node tests/model/test_replay.mjs",
     "analysis": "node scripts/cli/analysis.mjs",
     "field": "node scripts/cli/field-comparison.mjs",
     "replay": "node scripts/cli/replay.mjs",

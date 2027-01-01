@@ -1,13 +1,13 @@
 {
   "schema": "night-atlas-benchmarks/1",
-  "generatedAt": "2026-12-26T14:48:05.037Z",
+  "generatedAt": "2026-12-28T01:26:16.667Z",
   "runtime": "v24.24.0",
   "checks": [
     {
       "name": "Direct receiver photometry",
       "n": 72,
       "metric": "relativeError",
-      "worst": 5.104543841624336e-16,
+      "worst": 1.0665276450804871e-15,
       "tolerance": 1e-12,
       "units": "relative",
       "passed": true,
@@ -234,9 +234,9 @@
           "lampHeightM": 8,
           "receiverHeightM": 0,
           "exponent": 0,
-          "actual": 20.34455328407677,
+          "actual": 20.344553284076774,
           "expected": 20.34455328407677,
-          "relativeError": 0
+          "relativeError": 1.7462726407372782e-16
         },
         {
           "radiusM": 5,
@@ -288,52 +288,52 @@
           "lampHeightM": 20,
           "receiverHeightM": 0,
           "exponent": 0,
-          "actual": 4.874047775465087,
+          "actual": 4.874047775465086,
           "expected": 4.874047775465088,
-          "relativeError": 1.822260389344202e-16
+          "relativeError": 3.644520778688404e-16
         },
         {
           "radiusM": 5,
           "lampHeightM": 20,
           "receiverHeightM": 0,
           "exponent": 1,
-          "actual": 9.457041789434985,
+          "actual": 9.457041789434983,
           "expected": 9.457041789434987,
-          "relativeError": 1.8783430156613268e-16
+          "relativeError": 3.7566860313226536e-16
         },
         {
           "radiusM": 5,
           "lampHeightM": 20,
           "receiverHeightM": 0,
           "exponent": 1.7,
-          "actual": 12.498962010838289,
+          "actual": 12.498962010838287,
           "expected": 12.49896201083829,
-          "relativeError": 1.4212034870254897e-16
+          "relativeError": 2.8424069740509795e-16
         },
         {
           "radiusM": 5,
           "lampHeightM": 20,
           "receiverHeightM": 1,
           "exponent": 0,
-          "actual": 5.349532436611682,
+          "actual": 5.349532436611683,
           "expected": 5.349532436611682,
-          "relativeError": 0
+          "relativeError": 1.6602916801130472e-16
         },
         {
           "radiusM": 5,
           "lampHeightM": 20,
           "receiverHeightM": 1,
           "exponent": 1,
-          "actual": 10.34679321141552,
+          "actual": 10.346793211415521,
           "expected": 10.346793211415518,
-          "relativeError": 1.7168187312764818e-16
+          "relativeError": 3.4336374625529635e-16
         },
         {
           "radiusM": 5,
           "lampHeightM": 20,
           "receiverHeightM": 1,
           "exponent": 1.7,
-          "actual": 13.644621785636845,
+          "actual": 13.644621785636849,
           "expected": 13.644621785636847,
           "relativeError": 1.301873270881096e-16
         },
@@ -342,27 +342,27 @@
           "lampHeightM": 4,
           "receiverHeightM": 0,
           "exponent": 0,
-          "actual": 1.0066144875560743,
+          "actual": 1.0066144875560745,
           "expected": 1.0066144875560743,
-          "relativeError": 0
+          "relativeError": 2.2058554458532182e-16
         },
         {
           "radiusM": 20,
           "lampHeightM": 4,
           "receiverHeightM": 0,
           "exponent": 1,
-          "actual": 0.3948266857472019,
+          "actual": 0.394826685747202,
           "expected": 0.39482668574720187,
-          "relativeError": 1.405962495321309e-16
+          "relativeError": 2.811924990642618e-16
         },
         {
           "radiusM": 20,
           "lampHeightM": 4,
           "receiverHeightM": 0,
           "exponent": 1.7,
-          "actual": 0.17041177301903218,
+          "actual": 0.17041177301903224,
           "expected": 0.17041177301903218,
-          "relativeError": 0
+          "relativeError": 3.257471608200341e-16
         },
         {
           "radiusM": 20,
@@ -378,45 +378,45 @@
           "lampHeightM": 4,
           "receiverHeightM": 1,
           "exponent": 1,
-          "actual": 0.22975716846130534,
+          "actual": 0.2297571684613053,
           "expected": 0.22975716846130534,
-          "relativeError": 0
+          "relativeError": 1.2080395924753653e-16
         },
         {
           "radiusM": 20,
           "lampHeightM": 4,
           "receiverHeightM": 1,
           "exponent": 1.7,
-          "actual": 0.08156137887179953,
+          "actual": 0.08156137887179957,
           "expected": 0.08156137887179957,
-          "relativeError": 5.104543841624336e-16
-        },
-        {
-          "radiusM": 20,
-          "lampHeightM": 8,
-          "receiverHeightM": 0,
-          "exponent": 0,
-          "actual": 1.7090556225330427,
-          "expected": 1.7090556225330424,
-          "relativeError": 1.2992239807615646e-16
-        },
-        {
-          "radiusM": 20,
-          "lampHeightM": 8,
-          "receiverHeightM": 0,
-          "exponent": 1,
-          "actual": 1.269454647158661,
-          "expected": 1.269454647158661,
           "relativeError": 0
         },
         {
           "radiusM": 20,
           "lampHeightM": 8,
           "receiverHeightM": 0,
+          "exponent": 0,
+          "actual": 1.7090556225330429,
+          "expected": 1.7090556225330424,
+          "relativeError": 2.598447961523129e-16
+        },
+        {
+          "radiusM": 20,
+          "lampHeightM": 8,
+          "receiverHeightM": 0,
+          "exponent": 1,
+          "actual": 1.2694546471586612,
+          "expected": 1.269454647158661,
+          "relativeError": 1.749133814445593e-16
+        },
+        {
+          "radiusM": 20,
+          "lampHeightM": 8,
+          "receiverHeightM": 0,
           "exponent": 1.7,
-          "actual": 0.8567076717142953,
+          "actual": 0.8567076717142956,
           "expected": 0.8567076717142954,
-          "relativeError": 1.2959181542095567e-16
+          "relativeError": 2.5918363084191135e-16
         },
         {
           "radiusM": 20,
@@ -441,54 +441,54 @@
           "lampHeightM": 8,
           "receiverHeightM": 1,
           "exponent": 1.7,
-          "actual": 0.6453461924849345,
+          "actual": 0.6453461924849347,
           "expected": 0.6453461924849345,
-          "relativeError": 0
+          "relativeError": 3.4407052758774105e-16
         },
         {
           "radiusM": 20,
           "lampHeightM": 20,
           "receiverHeightM": 0,
           "exponent": 0,
-          "actual": 1.8872880777443333,
+          "actual": 1.887288077744333,
           "expected": 1.8872880777443335,
-          "relativeError": 1.1765273544800678e-16
+          "relativeError": 2.3530547089601356e-16
         },
         {
           "radiusM": 20,
           "lampHeightM": 20,
           "receiverHeightM": 0,
           "exponent": 1,
-          "actual": 2.6690283956510843,
+          "actual": 2.669028395651084,
           "expected": 2.6690283956510847,
-          "relativeError": 1.6638609412086497e-16
+          "relativeError": 3.3277218824172995e-16
         },
         {
           "radiusM": 20,
           "lampHeightM": 20,
           "receiverHeightM": 0,
           "exponent": 1.7,
-          "actual": 2.8270042686846693,
+          "actual": 2.827004268684669,
           "expected": 2.8270042686846706,
-          "relativeError": 4.712648099997586e-16
+          "relativeError": 6.283530799996781e-16
         },
         {
           "radiusM": 20,
           "lampHeightM": 20,
           "receiverHeightM": 1,
           "exponent": 0,
-          "actual": 1.9325013102125843,
+          "actual": 1.932501310212584,
           "expected": 1.9325013102125848,
-          "relativeError": 2.298002115202761e-16
+          "relativeError": 3.447003172804141e-16
         },
         {
           "radiusM": 20,
           "lampHeightM": 20,
           "receiverHeightM": 1,
           "exponent": 1,
-          "actual": 2.6620184751167133,
+          "actual": 2.662018475116713,
           "expected": 2.662018475116714,
-          "relativeError": 3.3364848065571133e-16
+          "relativeError": 5.00472720983567e-16
         },
         {
           "radiusM": 20,
@@ -522,36 +522,36 @@
           "lampHeightM": 4,
           "receiverHeightM": 0,
           "exponent": 1.7,
-          "actual": 0.00009654666569065064,
+          "actual": 0.00009654666569065071,
           "expected": 0.00009654666569065068,
-          "relativeError": 4.211184423341881e-16
+          "relativeError": 2.8074562822279205e-16
         },
         {
           "radiusM": 100,
           "lampHeightM": 4,
           "receiverHeightM": 1,
           "exponent": 0,
-          "actual": 0.00639703021596449,
+          "actual": 0.006397030215964492,
           "expected": 0.00639703021596449,
-          "relativeError": 0
+          "relativeError": 2.7117637675801726e-16
         },
         {
           "radiusM": 100,
           "lampHeightM": 4,
           "receiverHeightM": 1,
           "exponent": 1,
-          "actual": 0.0003836492096405435,
+          "actual": 0.00038364920964054354,
           "expected": 0.00038364920964054344,
-          "relativeError": 1.4130123889755143e-16
+          "relativeError": 2.8260247779510285e-16
         },
         {
           "radiusM": 100,
           "lampHeightM": 4,
           "receiverHeightM": 1,
           "exponent": 1.7,
-          "actual": 0.000044475026282756276,
+          "actual": 0.00004447502628275632,
           "expected": 0.000044475026282756276,
-          "relativeError": 0
+          "relativeError": 1.0665276450804871e-15
         },
         {
           "radiusM": 100,
@@ -567,27 +567,27 @@
           "lampHeightM": 8,
           "receiverHeightM": 0,
           "exponent": 1,
-          "actual": 0.002698434586558101,
+          "actual": 0.0026984345865581007,
           "expected": 0.0026984345865581016,
-          "relativeError": 1.6071572427752231e-16
+          "relativeError": 3.2143144855504463e-16
         },
         {
           "radiusM": 100,
           "lampHeightM": 8,
           "receiverHeightM": 0,
           "exponent": 1.7,
-          "actual": 0.0006203530677657624,
+          "actual": 0.0006203530677657626,
           "expected": 0.0006203530677657624,
-          "relativeError": 0
+          "relativeError": 3.495435837499189e-16
         },
         {
           "radiusM": 100,
           "lampHeightM": 8,
           "receiverHeightM": 1,
           "exponent": 0,
-          "actual": 0.014837370856771089,
+          "actual": 0.014837370856771085,
           "expected": 0.01483737085677109,
-          "relativeError": 1.1691582644408727e-16
+          "relativeError": 3.5074747933226177e-16
         },
         {
           "radiusM": 100,
@@ -603,9 +603,9 @@
           "lampHeightM": 8,
           "receiverHeightM": 1,
           "exponent": 1.7,
-          "actual": 0.0004340931820776396,
+          "actual": 0.0004340931820776398,
           "expected": 0.0004340931820776396,
-          "relativeError": 0
+          "relativeError": 3.7464381516993845e-16
         },
         {
           "radiusM": 100,
@@ -630,7 +630,7 @@
           "lampHeightM": 20,
           "receiverHeightM": 0,
           "exponent": 1.7,
-          "actual": 0.006816470920761287,
+          "actual": 0.006816470920761289,
           "expected": 0.006816470920761288,
           "relativeError": 1.272449846953258e-16
         },
@@ -639,27 +639,27 @@
           "lampHeightM": 20,
           "receiverHeightM": 1,
           "exponent": 0,
-          "actual": 0.03846752738560974,
+          "actual": 0.03846752738560973,
           "expected": 0.03846752738560974,
-          "relativeError": 0
+          "relativeError": 1.8038315367529937e-16
         },
         {
           "radiusM": 100,
           "lampHeightM": 20,
           "receiverHeightM": 1,
           "exponent": 1,
-          "actual": 0.014360747010044491,
+          "actual": 0.014360747010044488,
           "expected": 0.014360747010044493,
-          "relativeError": 1.2079618663036613e-16
+          "relativeError": 3.623885598910984e-16
         },
         {
           "radiusM": 100,
           "lampHeightM": 20,
           "receiverHeightM": 1,
           "exponent": 1.7,
-          "actual": 0.005987530445957221,
+          "actual": 0.005987530445957223,
           "expected": 0.005987530445957223,
-          "relativeError": 2.8972269813643977e-16
+          "relativeError": 0
         }
       ]
     },
@@ -667,299 +667,299 @@
       "name": "Public preview point illuminance",
       "n": 36,
       "metric": "relativeError",
-      "worst": 7.854413499995976e-16,
+      "worst": 6.026839660407086e-16,
       "tolerance": 1e-12,
       "units": "relative",
       "passed": true,
-      "reference": "Closed-form reference evaluated independently of the production helper.",
+      "reference": "Cosine beam. Closed-form reference evaluated independently of the production helper.",
       "cases": [
         {
           "r": 0,
           "h": 4,
           "dim": 0.1,
-          "actual": 36.03188334128964,
-          "expected": 36.03188334128965,
-          "relativeError": 1.9719833377287697e-16
+          "actual": 26.690283956510847,
+          "expected": 26.69028395651085,
+          "relativeError": 1.3310887529669196e-16
         },
         {
           "r": 0,
           "h": 4,
           "dim": 0.5,
-          "actual": 180.15941670644824,
-          "expected": 180.15941670644824,
+          "actual": 133.45141978255424,
+          "expected": 133.45141978255424,
           "relativeError": 0
         },
         {
           "r": 0,
           "h": 4,
           "dim": 1,
-          "actual": 360.3188334128965,
-          "expected": 360.3188334128965,
+          "actual": 266.9028395651085,
+          "expected": 266.9028395651085,
           "relativeError": 0
         },
         {
           "r": 0,
           "h": 8,
           "dim": 0.1,
-          "actual": 9.00797083532241,
-          "expected": 9.007970835322414,
-          "relativeError": 3.9439666754575385e-16
+          "actual": 6.672570989127712,
+          "expected": 6.6725709891277125,
+          "relativeError": 1.3310887529669196e-16
         },
         {
           "r": 0,
           "h": 8,
           "dim": 0.5,
-          "actual": 45.03985417661206,
-          "expected": 45.03985417661206,
+          "actual": 33.36285494563856,
+          "expected": 33.36285494563856,
           "relativeError": 0
         },
         {
           "r": 0,
           "h": 8,
           "dim": 1,
-          "actual": 90.07970835322412,
-          "expected": 90.07970835322412,
+          "actual": 66.72570989127712,
+          "expected": 66.72570989127712,
           "relativeError": 0
         },
         {
           "r": 0,
           "h": 20,
           "dim": 0.1,
-          "actual": 1.4412753336515858,
-          "expected": 1.4412753336515862,
-          "relativeError": 3.081223965201202e-16
+          "actual": 1.0676113582604339,
+          "expected": 1.0676113582604339,
+          "relativeError": 0
         },
         {
           "r": 0,
           "h": 20,
           "dim": 0.5,
-          "actual": 7.2063766682579296,
-          "expected": 7.20637666825793,
-          "relativeError": 1.232489586080481e-16
+          "actual": 5.3380567913021695,
+          "expected": 5.3380567913021695,
+          "relativeError": 0
         },
         {
           "r": 0,
           "h": 20,
           "dim": 1,
-          "actual": 14.412753336515859,
-          "expected": 14.41275333651586,
-          "relativeError": 1.232489586080481e-16
+          "actual": 10.676113582604339,
+          "expected": 10.676113582604339,
+          "relativeError": 0
         },
         {
           "r": 5,
           "h": 4,
           "dim": 0.1,
-          "actual": 3.94754290257445,
-          "expected": 3.9475429025744506,
-          "relativeError": 1.124976272101927e-16
+          "actual": 4.064671441324673,
+          "expected": 4.064671441324675,
+          "relativeError": 4.3702347533933425e-16
         },
         {
           "r": 5,
           "h": 4,
           "dim": 0.5,
-          "actual": 19.73771451287225,
-          "expected": 19.73771451287225,
+          "actual": 20.32335720662337,
+          "expected": 20.32335720662337,
           "relativeError": 0
         },
         {
           "r": 5,
           "h": 4,
           "dim": 1,
-          "actual": 39.4754290257445,
-          "expected": 39.4754290257445,
+          "actual": 40.64671441324674,
+          "expected": 40.64671441324674,
           "relativeError": 0
         },
         {
           "r": 5,
           "h": 8,
           "dim": 0.1,
-          "actual": 4.150337311316849,
-          "expected": 4.15033731131685,
-          "relativeError": 2.1400150230640345e-16
+          "actual": 3.45042933612765,
+          "expected": 3.4504293361276495,
+          "relativeError": 1.2870549331361048e-16
         },
         {
           "r": 5,
           "h": 8,
           "dim": 0.5,
-          "actual": 20.75168655658425,
-          "expected": 20.751686556584247,
-          "relativeError": 1.712012018451228e-16
+          "actual": 17.252146680638248,
+          "expected": 17.252146680638248,
+          "relativeError": 0
         },
         {
           "r": 5,
           "h": 8,
           "dim": 1,
-          "actual": 41.5033731131685,
-          "expected": 41.50337311316849,
-          "relativeError": 1.712012018451228e-16
+          "actual": 34.504293361276495,
+          "expected": 34.504293361276495,
+          "relativeError": 0
         },
         {
           "r": 5,
           "h": 20,
           "dim": 0.1,
-          "actual": 1.2498962010838288,
-          "expected": 1.2498962010838293,
-          "relativeError": 3.5530087175637235e-16
+          "actual": 0.9457041789434983,
+          "expected": 0.9457041789434987,
+          "relativeError": 3.521893154364988e-16
         },
         {
           "r": 5,
           "h": 20,
           "dim": 0.5,
-          "actual": 6.2494810054191445,
-          "expected": 6.249481005419145,
-          "relativeError": 1.4212034870254897e-16
+          "actual": 4.728520894717492,
+          "expected": 4.7285208947174935,
+          "relativeError": 3.7566860313226536e-16
         },
         {
           "r": 5,
           "h": 20,
           "dim": 1,
-          "actual": 12.498962010838289,
-          "expected": 12.49896201083829,
-          "relativeError": 1.4212034870254897e-16
+          "actual": 9.457041789434983,
+          "expected": 9.457041789434987,
+          "relativeError": 3.7566860313226536e-16
         },
         {
           "r": 20,
           "h": 4,
           "dim": 0.1,
-          "actual": 0.017041177301903215,
-          "expected": 0.01704117730190322,
-          "relativeError": 2.0359197551252131e-16
+          "actual": 0.0394826685747202,
+          "expected": 0.039482668574720194,
+          "relativeError": 1.757453119151636e-16
         },
         {
           "r": 20,
           "h": 4,
           "dim": 0.5,
-          "actual": 0.08520588650951609,
-          "expected": 0.08520588650951609,
+          "actual": 0.197413342873601,
+          "expected": 0.19741334287360093,
+          "relativeError": 2.811924990642618e-16
+        },
+        {
+          "r": 20,
+          "h": 4,
+          "dim": 1,
+          "actual": 0.394826685747202,
+          "expected": 0.39482668574720187,
+          "relativeError": 2.811924990642618e-16
+        },
+        {
+          "r": 20,
+          "h": 8,
+          "dim": 0.1,
+          "actual": 0.12694546471586612,
+          "expected": 0.12694546471586612,
           "relativeError": 0
         },
         {
           "r": 20,
-          "h": 4,
-          "dim": 1,
-          "actual": 0.17041177301903218,
-          "expected": 0.17041177301903218,
-          "relativeError": 0
-        },
-        {
-          "r": 20,
-          "h": 8,
-          "dim": 0.1,
-          "actual": 0.08567076717142952,
-          "expected": 0.08567076717142955,
-          "relativeError": 3.2397953855238914e-16
-        },
-        {
-          "r": 20,
           "h": 8,
           "dim": 0.5,
-          "actual": 0.42835383585714765,
-          "expected": 0.4283538358571477,
-          "relativeError": 1.2959181542095567e-16
+          "actual": 0.6347273235793306,
+          "expected": 0.6347273235793305,
+          "relativeError": 1.749133814445593e-16
         },
         {
           "r": 20,
           "h": 8,
           "dim": 1,
-          "actual": 0.8567076717142953,
-          "expected": 0.8567076717142954,
-          "relativeError": 1.2959181542095567e-16
+          "actual": 1.2694546471586612,
+          "expected": 1.269454647158661,
+          "relativeError": 1.749133814445593e-16
         },
         {
           "r": 20,
           "h": 20,
           "dim": 0.1,
-          "actual": 0.28270042686846686,
-          "expected": 0.2827004268684671,
-          "relativeError": 7.854413499995976e-16
+          "actual": 0.2669028395651084,
+          "expected": 0.26690283956510846,
+          "relativeError": 2.079826176510812e-16
         },
         {
           "r": 20,
           "h": 20,
           "dim": 0.5,
-          "actual": 1.4135021343423346,
-          "expected": 1.4135021343423353,
-          "relativeError": 4.712648099997586e-16
+          "actual": 1.334514197825542,
+          "expected": 1.3345141978255424,
+          "relativeError": 3.3277218824172995e-16
         },
         {
           "r": 20,
           "h": 20,
           "dim": 1,
-          "actual": 2.8270042686846693,
-          "expected": 2.8270042686846706,
-          "relativeError": 4.712648099997586e-16
+          "actual": 2.669028395651084,
+          "expected": 2.6690283956510847,
+          "relativeError": 3.3277218824172995e-16
         },
         {
           "r": 100,
           "h": 4,
           "dim": 0.1,
-          "actual": 0.000009654666569065062,
-          "expected": 0.000009654666569065068,
-          "relativeError": 7.018640705569802e-16
+          "actual": 0.00006810900375759384,
+          "expected": 0.00006810900375759387,
+          "relativeError": 3.979658021222416e-16
         },
         {
           "r": 100,
           "h": 4,
           "dim": 0.5,
-          "actual": 0.00004827333284532532,
-          "expected": 0.00004827333284532534,
-          "relativeError": 4.211184423341881e-16
+          "actual": 0.0003405450187879692,
+          "expected": 0.0003405450187879693,
+          "relativeError": 3.183726416977933e-16
         },
         {
           "r": 100,
           "h": 4,
           "dim": 1,
-          "actual": 0.00009654666569065064,
-          "expected": 0.00009654666569065068,
-          "relativeError": 4.211184423341881e-16
+          "actual": 0.0006810900375759384,
+          "expected": 0.0006810900375759386,
+          "relativeError": 3.183726416977933e-16
         },
         {
           "r": 100,
           "h": 8,
           "dim": 0.1,
-          "actual": 0.00006203530677657623,
-          "expected": 0.00006203530677657625,
-          "relativeError": 4.369294796873985e-16
+          "actual": 0.00026984345865581,
+          "expected": 0.0002698434586558102,
+          "relativeError": 6.026839660407086e-16
         },
         {
           "r": 100,
           "h": 8,
           "dim": 0.5,
-          "actual": 0.0003101765338828812,
-          "expected": 0.0003101765338828812,
-          "relativeError": 0
+          "actual": 0.0013492172932790503,
+          "expected": 0.0013492172932790508,
+          "relativeError": 3.2143144855504463e-16
         },
         {
           "r": 100,
           "h": 8,
           "dim": 1,
-          "actual": 0.0006203530677657624,
-          "expected": 0.0006203530677657624,
-          "relativeError": 0
+          "actual": 0.0026984345865581007,
+          "expected": 0.0026984345865581016,
+          "relativeError": 3.2143144855504463e-16
         },
         {
           "r": 100,
           "h": 20,
           "dim": 0.1,
-          "actual": 0.0006816470920761286,
-          "expected": 0.0006816470920761289,
-          "relativeError": 4.771686926074717e-16
+          "actual": 0.0015793067429888078,
+          "expected": 0.0015793067429888076,
+          "relativeError": 1.3730102493372158e-16
         },
         {
           "r": 100,
           "h": 20,
           "dim": 0.5,
-          "actual": 0.0034082354603806437,
-          "expected": 0.003408235460380644,
-          "relativeError": 1.272449846953258e-16
+          "actual": 0.007896533714944039,
+          "expected": 0.007896533714944037,
+          "relativeError": 2.1968163989395454e-16
         },
         {
           "r": 100,
           "h": 20,
           "dim": 1,
-          "actual": 0.006816470920761287,
-          "expected": 0.006816470920761288,
-          "relativeError": 1.272449846953258e-16
+          "actual": 0.015793067429888077,
+          "expected": 0.015793067429888074,
+          "relativeError": 2.1968163989395454e-16
         }
       ]
     },
@@ -1668,6 +1668,1830 @@
       ]
     },
     {
+      "name": "Planner zenith radiance",
+      "n": 12,
+      "metric": "relativeError",
+      "worst": 1.5185353513003194e-9,
+      "tolerance": 1e-7,
+      "units": "relative",
+      "passed": true,
+      "reference": "Independent Simpson integration in angle, 32,768 intervals, 10 m lamp, 2,184 lm upward.",
+      "cases": [
+        {
+          "altitudeDeg": 90,
+          "azimuthDeg": 0,
+          "distanceM": 2,
+          "opticalDepth": 0.01,
+          "actual": 4.471792907359394e-8,
+          "expected": 4.4717929061132304e-8,
+          "relativeError": 2.786720004352865e-10
+        },
+        {
+          "altitudeDeg": 90,
+          "azimuthDeg": 0,
+          "distanceM": 2,
+          "opticalDepth": 0.05,
+          "actual": 2.2354731383986743e-7,
+          "expected": 2.2354731365383893e-7,
+          "relativeError": 8.321661140515692e-10
+        },
+        {
+          "altitudeDeg": 90,
+          "azimuthDeg": 0,
+          "distanceM": 2,
+          "opticalDepth": 0.3,
+          "actual": 0.000001339733682656341,
+          "expected": 0.000001339733680621908,
+          "relativeError": 1.5185353513003194e-9
+        },
+        {
+          "altitudeDeg": 90,
+          "azimuthDeg": 0,
+          "distanceM": 10,
+          "opticalDepth": 0.01,
+          "actual": 8.93503482541014e-9,
+          "expected": 8.935034824984408e-9,
+          "relativeError": 4.764745427931895e-11
+        },
+        {
+          "altitudeDeg": 90,
+          "azimuthDeg": 0,
+          "distanceM": 10,
+          "opticalDepth": 0.05,
+          "actual": 4.464789804052884e-8,
+          "expected": 4.464789803819061e-8,
+          "relativeError": 5.237039001142985e-11
+        },
+        {
+          "altitudeDeg": 90,
+          "azimuthDeg": 0,
+          "distanceM": 10,
+          "opticalDepth": 0.3,
+          "actual": 2.6690156389389514e-7,
+          "expected": 2.6690156387849386e-7,
+          "relativeError": 5.7703979769789246e-11
+        },
+        {
+          "altitudeDeg": 90,
+          "azimuthDeg": 0,
+          "distanceM": 100,
+          "opticalDepth": 0.01,
+          "actual": 8.842526762414238e-10,
+          "expected": 8.842526762335652e-10,
+          "relativeError": 8.887311987602368e-12
+        },
+        {
+          "altitudeDeg": 90,
+          "azimuthDeg": 0,
+          "distanceM": 100,
+          "opticalDepth": 0.05,
+          "actual": 4.404737751215785e-9,
+          "expected": 4.404737751176731e-9,
+          "relativeError": 8.866289088387353e-12
+        },
+        {
+          "altitudeDeg": 90,
+          "azimuthDeg": 0,
+          "distanceM": 100,
+          "opticalDepth": 0.3,
+          "actual": 2.5844955643921232e-8,
+          "expected": 2.584495564369699e-8,
+          "relativeError": 8.676433796585486e-12
+        },
+        {
+          "altitudeDeg": 90,
+          "azimuthDeg": 0,
+          "distanceM": 1000,
+          "opticalDepth": 0.01,
+          "actual": 7.963846412477671e-11,
+          "expected": 7.963846412469887e-11,
+          "relativeError": 9.773232899185541e-13
+        },
+        {
+          "altitudeDeg": 90,
+          "azimuthDeg": 0,
+          "distanceM": 1000,
+          "opticalDepth": 0.05,
+          "actual": 3.9054007674875106e-10,
+          "expected": 3.905400767483754e-10,
+          "relativeError": 9.618562038581008e-13
+        },
+        {
+          "altitudeDeg": 90,
+          "azimuthDeg": 0,
+          "distanceM": 1000,
+          "opticalDepth": 0.3,
+          "actual": 2.086579493937979e-9,
+          "expected": 2.086579493936334e-9,
+          "relativeError": 7.884972718025631e-13
+        }
+      ]
+    },
+    {
+      "name": "Planner oblique radiance",
+      "n": 36,
+      "metric": "relativeError",
+      "worst": 3.1715551552166825e-8,
+      "tolerance": 0.000001,
+      "units": "relative",
+      "passed": true,
+      "reference": "Independent Simpson integration in angle, 32,768 intervals, 10 m lamp, 2,184 lm upward. Sightlines toward, across and away from the lamp, including the 10 degree altitude cutoff.",
+      "cases": [
+        {
+          "altitudeDeg": 10,
+          "azimuthDeg": 90,
+          "distanceM": 2,
+          "opticalDepth": 0.01,
+          "actual": 1.384998050862008e-9,
+          "expected": 1.3849980508738082e-9,
+          "relativeError": 8.519972299549731e-12
+        },
+        {
+          "altitudeDeg": 10,
+          "azimuthDeg": 90,
+          "distanceM": 2,
+          "opticalDepth": 0.05,
+          "actual": 6.9004943970746156e-9,
+          "expected": 6.900494397125858e-9,
+          "relativeError": 7.425871486509426e-12
+        },
+        {
+          "altitudeDeg": 10,
+          "azimuthDeg": 90,
+          "distanceM": 2,
+          "opticalDepth": 0.3,
+          "actual": 4.0620704132534056e-8,
+          "expected": 4.0620704132993326e-8,
+          "relativeError": 1.130631627951297e-11
+        },
+        {
+          "altitudeDeg": 10,
+          "azimuthDeg": 90,
+          "distanceM": 10,
+          "opticalDepth": 0.01,
+          "actual": 1.6226448054343988e-9,
+          "expected": 1.6226448054482836e-9,
+          "relativeError": 8.55692319141037e-12
+        },
+        {
+          "altitudeDeg": 10,
+          "azimuthDeg": 90,
+          "distanceM": 10,
+          "opticalDepth": 0.05,
+          "actual": 8.087788313328568e-9,
+          "expected": 8.087788313383368e-9,
+          "relativeError": 6.775735647155344e-12
+        },
+        {
+          "altitudeDeg": 10,
+          "azimuthDeg": 90,
+          "distanceM": 10,
+          "opticalDepth": 0.3,
+          "actual": 4.770948539199008e-8,
+          "expected": 4.7709485392602815e-8,
+          "relativeError": 1.2843058106111595e-11
+        },
+        {
+          "altitudeDeg": 10,
+          "azimuthDeg": 90,
+          "distanceM": 100,
+          "opticalDepth": 0.01,
+          "actual": 2.204228171251314e-8,
+          "expected": 2.2042281347686213e-8,
+          "relativeError": 1.6551232672318997e-8
+        },
+        {
+          "altitudeDeg": 10,
+          "azimuthDeg": 90,
+          "distanceM": 100,
+          "opticalDepth": 0.05,
+          "actual": 1.1012358661243555e-7,
+          "expected": 1.1012358311980537e-7,
+          "relativeError": 3.1715551552166825e-8
+        },
+        {
+          "altitudeDeg": 10,
+          "azimuthDeg": 90,
+          "distanceM": 100,
+          "opticalDepth": 0.3,
+          "actual": 6.575921806066593e-7,
+          "expected": 6.5759218855427e-7,
+          "relativeError": 1.2085926295851996e-8
+        },
+        {
+          "altitudeDeg": 10,
+          "azimuthDeg": 90,
+          "distanceM": 1000,
+          "opticalDepth": 0.01,
+          "actual": 1.007773918443885e-9,
+          "expected": 1.0077739183735733e-9,
+          "relativeError": 6.976941787355855e-11
+        },
+        {
+          "altitudeDeg": 10,
+          "azimuthDeg": 90,
+          "distanceM": 1000,
+          "opticalDepth": 0.05,
+          "actual": 4.99331969032696e-9,
+          "expected": 4.9933196899700204e-9,
+          "relativeError": 7.148334371251476e-11
+        },
+        {
+          "altitudeDeg": 10,
+          "azimuthDeg": 90,
+          "distanceM": 1000,
+          "opticalDepth": 0.3,
+          "actual": 2.8424537452131188e-8,
+          "expected": 2.8424537450187754e-8,
+          "relativeError": 6.837171520625395e-11
+        },
+        {
+          "altitudeDeg": 45,
+          "azimuthDeg": 0,
+          "distanceM": 2,
+          "opticalDepth": 0.01,
+          "actual": 7.518628891738211e-9,
+          "expected": 7.518628892012648e-9,
+          "relativeError": 3.650093979777537e-11
+        },
+        {
+          "altitudeDeg": 45,
+          "azimuthDeg": 0,
+          "distanceM": 2,
+          "opticalDepth": 0.05,
+          "actual": 3.756573308256649e-8,
+          "expected": 3.756573308375794e-8,
+          "relativeError": 3.1716258055853484e-11
+        },
+        {
+          "altitudeDeg": 45,
+          "azimuthDeg": 0,
+          "distanceM": 2,
+          "opticalDepth": 0.3,
+          "actual": 2.2441638279578785e-7,
+          "expected": 2.2441638280297405e-7,
+          "relativeError": 3.2021731056217024e-11
+        },
+        {
+          "altitudeDeg": 45,
+          "azimuthDeg": 0,
+          "distanceM": 10,
+          "opticalDepth": 0.01,
+          "actual": 5.532699894871185e-9,
+          "expected": 5.532699897250801e-9,
+          "relativeError": 4.3010028730857384e-10
+        },
+        {
+          "altitudeDeg": 45,
+          "azimuthDeg": 0,
+          "distanceM": 10,
+          "opticalDepth": 0.05,
+          "actual": 2.7637743194640343e-8,
+          "expected": 2.7637743206469896e-8,
+          "relativeError": 4.2802166823604637e-10
+        },
+        {
+          "altitudeDeg": 45,
+          "azimuthDeg": 0,
+          "distanceM": 10,
+          "opticalDepth": 0.3,
+          "actual": 1.649104623187125e-7,
+          "expected": 1.649104623896629e-7,
+          "relativeError": 4.302358401623388e-10
+        },
+        {
+          "altitudeDeg": 45,
+          "azimuthDeg": 0,
+          "distanceM": 100,
+          "opticalDepth": 0.01,
+          "actual": 8.580406878722766e-10,
+          "expected": 8.580406878821286e-10,
+          "relativeError": 1.1481888947454068e-11
+        },
+        {
+          "altitudeDeg": 45,
+          "azimuthDeg": 0,
+          "distanceM": 100,
+          "opticalDepth": 0.05,
+          "actual": 4.272598318289606e-9,
+          "expected": 4.272598318339128e-9,
+          "relativeError": 1.1590716562419074e-11
+        },
+        {
+          "altitudeDeg": 45,
+          "azimuthDeg": 0,
+          "distanceM": 100,
+          "opticalDepth": 0.3,
+          "actual": 2.5024547508380614e-8,
+          "expected": 2.5024547508688997e-8,
+          "relativeError": 1.2323214172805442e-11
+        },
+        {
+          "altitudeDeg": 45,
+          "azimuthDeg": 0,
+          "distanceM": 1000,
+          "opticalDepth": 0.01,
+          "actual": 8.204454685539084e-11,
+          "expected": 8.20445468552929e-11,
+          "relativeError": 1.193782623698998e-12
+        },
+        {
+          "altitudeDeg": 45,
+          "azimuthDeg": 0,
+          "distanceM": 1000,
+          "opticalDepth": 0.05,
+          "actual": 4.013723565125996e-10,
+          "expected": 4.013723565121403e-10,
+          "relativeError": 1.1443041048248583e-12
+        },
+        {
+          "altitudeDeg": 45,
+          "azimuthDeg": 0,
+          "distanceM": 1000,
+          "opticalDepth": 0.3,
+          "actual": 2.119439571554773e-9,
+          "expected": 2.1194395715529657e-9,
+          "relativeError": 8.527677140160436e-13
+        },
+        {
+          "altitudeDeg": 30,
+          "azimuthDeg": 270,
+          "distanceM": 2,
+          "opticalDepth": 0.01,
+          "actual": 3.931749267882888e-9,
+          "expected": 3.9317492667205614e-9,
+          "relativeError": 2.95625895994326e-10
+        },
+        {
+          "altitudeDeg": 30,
+          "azimuthDeg": 270,
+          "distanceM": 2,
+          "opticalDepth": 0.05,
+          "actual": 1.963346919991322e-8,
+          "expected": 1.9633469194065093e-8,
+          "relativeError": 2.9786519989285974e-10
+        },
+        {
+          "altitudeDeg": 30,
+          "azimuthDeg": 270,
+          "distanceM": 2,
+          "opticalDepth": 0.3,
+          "actual": 1.1691910708440681e-7,
+          "expected": 1.169191070495869e-7,
+          "relativeError": 2.978119717447124e-10
+        },
+        {
+          "altitudeDeg": 30,
+          "azimuthDeg": 270,
+          "distanceM": 10,
+          "opticalDepth": 0.01,
+          "actual": 2.778784277076729e-9,
+          "expected": 2.778784276412209e-9,
+          "relativeError": 2.3914058396999076e-10
+        },
+        {
+          "altitudeDeg": 30,
+          "azimuthDeg": 270,
+          "distanceM": 10,
+          "opticalDepth": 0.05,
+          "actual": 1.387053244041345e-8,
+          "expected": 1.3870532437081733e-8,
+          "relativeError": 2.4020104721955653e-10
+        },
+        {
+          "altitudeDeg": 30,
+          "azimuthDeg": 270,
+          "distanceM": 10,
+          "opticalDepth": 0.3,
+          "actual": 8.241205895534961e-8,
+          "expected": 8.241205893542024e-8,
+          "relativeError": 2.4182595668942655e-10
+        },
+        {
+          "altitudeDeg": 30,
+          "azimuthDeg": 270,
+          "distanceM": 100,
+          "opticalDepth": 0.01,
+          "actual": 6.428980270205905e-10,
+          "expected": 6.428980269655048e-10,
+          "relativeError": 8.568338522155437e-11
+        },
+        {
+          "altitudeDeg": 30,
+          "azimuthDeg": 270,
+          "distanceM": 100,
+          "opticalDepth": 0.05,
+          "actual": 3.1976636658271554e-9,
+          "expected": 3.197663665551572e-9,
+          "relativeError": 8.618276394951334e-11
+        },
+        {
+          "altitudeDeg": 30,
+          "azimuthDeg": 270,
+          "distanceM": 100,
+          "opticalDepth": 0.3,
+          "actual": 1.8619045148611584e-8,
+          "expected": 1.8619045146952312e-8,
+          "relativeError": 8.911688844010191e-11
+        },
+        {
+          "altitudeDeg": 30,
+          "azimuthDeg": 270,
+          "distanceM": 1000,
+          "opticalDepth": 0.01,
+          "actual": 6.983441639893044e-11,
+          "expected": 6.983441639823425e-11,
+          "relativeError": 9.969136188766318e-12
+        },
+        {
+          "altitudeDeg": 30,
+          "azimuthDeg": 270,
+          "distanceM": 1000,
+          "opticalDepth": 0.05,
+          "actual": 3.4050661684602193e-10,
+          "expected": 3.405066168425248e-10,
+          "relativeError": 1.0270322694899006e-11
+        },
+        {
+          "altitudeDeg": 30,
+          "azimuthDeg": 270,
+          "distanceM": 1000,
+          "opticalDepth": 0.3,
+          "actual": 1.7723124610119087e-9,
+          "expected": 1.7723124609901793e-9,
+          "relativeError": 1.2260487236076048e-11
+        }
+      ]
+    },
+    {
+      "name": "Planner pavement at different scales",
+      "n": 24,
+      "metric": "relativeError",
+      "worst": 0.0005690024357250951,
+      "tolerance": 0.001,
+      "units": "relative",
+      "passed": true,
+      "reference": "Exact cosine-source power on a centred square, including a 3 m lamp above a 100 m square. Observer at the centre or 75 m away.",
+      "cases": [
+        {
+          "heightM": 3,
+          "sideM": 8,
+          "offsetM": 0,
+          "actual": 13.500450944708184,
+          "expected": 13.500178624678647,
+          "relativeError": 0.000020171587140336184
+        },
+        {
+          "heightM": 3,
+          "sideM": 8,
+          "offsetM": 75,
+          "actual": 13.507860259198813,
+          "expected": 13.500178624678647,
+          "relativeError": 0.0005690024357250951
+        },
+        {
+          "heightM": 3,
+          "sideM": 20,
+          "offsetM": 0,
+          "actual": 18.296531577721904,
+          "expected": 18.298404055501933,
+          "relativeError": 0.00010233011438319397
+        },
+        {
+          "heightM": 3,
+          "sideM": 20,
+          "offsetM": 75,
+          "actual": 18.297124779170247,
+          "expected": 18.298404055501933,
+          "relativeError": 0.00006991190749785762
+        },
+        {
+          "heightM": 3,
+          "sideM": 50,
+          "offsetM": 0,
+          "actual": 19.41042619173626,
+          "expected": 19.414077939442983,
+          "relativeError": 0.00018809792142142825
+        },
+        {
+          "heightM": 3,
+          "sideM": 50,
+          "offsetM": 75,
+          "actual": 19.412459353445577,
+          "expected": 19.414077939442983,
+          "relativeError": 0.00008337176776845008
+        },
+        {
+          "heightM": 3,
+          "sideM": 100,
+          "offsetM": 0,
+          "actual": 19.58106691839674,
+          "expected": 19.585062615139243,
+          "relativeError": 0.00020401756282437255
+        },
+        {
+          "heightM": 3,
+          "sideM": 100,
+          "offsetM": 75,
+          "actual": 19.583100080106053,
+          "expected": 19.585062615139243,
+          "relativeError": 0.00010020570634647628
+        },
+        {
+          "heightM": 10,
+          "sideM": 8,
+          "offsetM": 0,
+          "actual": 3.3029967422357864,
+          "expected": 3.302998436746015,
+          "relativeError": 5.130218076177789e-7
+        },
+        {
+          "heightM": 10,
+          "sideM": 8,
+          "offsetM": 75,
+          "actual": 3.3019227876111725,
+          "expected": 3.302998436746015,
+          "relativeError": 0.00032565838447752034
+        },
+        {
+          "heightM": 10,
+          "sideM": 20,
+          "offsetM": 0,
+          "actual": 10.884727785555945,
+          "expected": 10.884568234421577,
+          "relativeError": 0.000014658471602375333
+        },
+        {
+          "heightM": 10,
+          "sideM": 20,
+          "offsetM": 75,
+          "actual": 10.885410292984181,
+          "expected": 10.884568234421577,
+          "relativeError": 0.00007736260589015979
+        },
+        {
+          "heightM": 10,
+          "sideM": 50,
+          "offsetM": 0,
+          "actual": 17.37608846840211,
+          "expected": 17.3770073567814,
+          "relativeError": 0.00005287955287270618
+        },
+        {
+          "heightM": 10,
+          "sideM": 50,
+          "offsetM": 75,
+          "actual": 17.380520520971846,
+          "expected": 17.3770073567814,
+          "relativeError": 0.00020217314283826966
+        },
+        {
+          "heightM": 10,
+          "sideM": 100,
+          "offsetM": 0,
+          "actual": 19.01790621273631,
+          "expected": 19.020854313856102,
+          "relativeError": 0.00015499309711047005
+        },
+        {
+          "heightM": 10,
+          "sideM": 100,
+          "offsetM": 75,
+          "actual": 19.02233826530604,
+          "expected": 19.020854313856102,
+          "relativeError": 0.0000780170767017986
+        },
+        {
+          "heightM": 20,
+          "sideM": 8,
+          "offsetM": 0,
+          "actual": 0.9498649399490204,
+          "expected": 0.9498650466635712,
+          "relativeError": 1.1234706564522689e-7
+        },
+        {
+          "heightM": 20,
+          "sideM": 8,
+          "offsetM": 75,
+          "actual": 0.9498243664730955,
+          "expected": 0.9498650466635712,
+          "relativeError": 0.00004282733701860151
+        },
+        {
+          "heightM": 20,
+          "sideM": 20,
+          "offsetM": 0,
+          "actual": 4.703583646763369,
+          "expected": 4.703584198684828,
+          "relativeError": 1.173406141878473e-7
+        },
+        {
+          "heightM": 20,
+          "sideM": 20,
+          "offsetM": 75,
+          "actual": 4.701876470202538,
+          "expected": 4.703584198684828,
+          "relativeError": 0.00036306961035536915
+        },
+        {
+          "heightM": 20,
+          "sideM": 50,
+          "offsetM": 0,
+          "actual": 12.947643680132506,
+          "expected": 12.947381702167343,
+          "relativeError": 0.000020234049724454043
+        },
+        {
+          "heightM": 20,
+          "sideM": 50,
+          "offsetM": 75,
+          "actual": 12.952075732702234,
+          "expected": 12.947381702167343,
+          "relativeError": 0.00036254670194090676
+        },
+        {
+          "heightM": 20,
+          "sideM": 100,
+          "offsetM": 0,
+          "actual": 17.37608846840214,
+          "expected": 17.3770073567814,
+          "relativeError": 0.00005287955287086613
+        },
+        {
+          "heightM": 20,
+          "sideM": 100,
+          "offsetM": 75,
+          "actual": 17.380520520971846,
+          "expected": 17.3770073567814,
+          "relativeError": 0.00020217314283826966
+        }
+      ]
+    },
+    {
+      "name": "Planner wall across lamp height",
+      "n": 144,
+      "metric": "relativeError",
+      "worst": 0.0010918035365548421,
+      "tolerance": 0.002,
+      "units": "relative",
+      "passed": true,
+      "reference": "Closed-form wall integral for the cosine lower beam and uniform upper beam, zero extinction.",
+      "cases": [
+        {
+          "distanceM": 1,
+          "widthM": 8,
+          "heightM": 4,
+          "actual": 0.3622568719058141,
+          "expected": 0.3622620997155099,
+          "relativeError": 0.000014431014726235259
+        },
+        {
+          "distanceM": 1,
+          "widthM": 8,
+          "heightM": 8,
+          "actual": 2.7295007668099713,
+          "expected": 2.7312565854963777,
+          "relativeError": 0.0006428611269004206
+        },
+        {
+          "distanceM": 1,
+          "widthM": 8,
+          "heightM": 10,
+          "actual": 8.048830491321855,
+          "expected": 8.053986698764708,
+          "relativeError": 0.0006402056069504486
+        },
+        {
+          "distanceM": 1,
+          "widthM": 8,
+          "heightM": 11,
+          "actual": 8.81825897834634,
+          "expected": 8.823447109873298,
+          "relativeError": 0.000587993724261484
+        },
+        {
+          "distanceM": 1,
+          "widthM": 8,
+          "heightM": 12,
+          "actual": 9.118173789647418,
+          "expected": 9.12333611437123,
+          "relativeError": 0.0005658373931528005
+        },
+        {
+          "distanceM": 1,
+          "widthM": 8,
+          "heightM": 15,
+          "actual": 9.328675097644137,
+          "expected": 9.333862489407728,
+          "relativeError": 0.0005557604656677111
+        },
+        {
+          "distanceM": 1,
+          "widthM": 8,
+          "heightM": 19,
+          "actual": 9.374444568686378,
+          "expected": 9.379673207791562,
+          "relativeError": 0.0005574436325607077
+        },
+        {
+          "distanceM": 1,
+          "widthM": 8,
+          "heightM": 20,
+          "actual": 9.378767862138478,
+          "expected": 9.38400242990008,
+          "relativeError": 0.0005578182444757253
+        },
+        {
+          "distanceM": 1,
+          "widthM": 8,
+          "heightM": 25,
+          "actual": 9.389292766248662,
+          "expected": 9.394601626255945,
+          "relativeError": 0.0005650968735540034
+        },
+        {
+          "distanceM": 1,
+          "widthM": 8,
+          "heightM": 30,
+          "actual": 9.393178871077282,
+          "expected": 9.39843483981554,
+          "relativeError": 0.0005592387272816139
+        },
+        {
+          "distanceM": 1,
+          "widthM": 8,
+          "heightM": 50,
+          "actual": 9.396934123247178,
+          "expected": 9.40219630318385,
+          "relativeError": 0.0005596756084416108
+        },
+        {
+          "distanceM": 1,
+          "widthM": 8,
+          "heightM": 100,
+          "actual": 9.397886287437704,
+          "expected": 9.403213680111099,
+          "relativeError": 0.0005665502087508123
+        },
+        {
+          "distanceM": 1,
+          "widthM": 30,
+          "heightM": 4,
+          "actual": 0.6086008527235208,
+          "expected": 0.6086107879098678,
+          "relativeError": 0.00001632436779682205
+        },
+        {
+          "distanceM": 1,
+          "widthM": 30,
+          "heightM": 8,
+          "actual": 3.3658075697708014,
+          "expected": 3.368457472743173,
+          "relativeError": 0.000786681439149487
+        },
+        {
+          "distanceM": 1,
+          "widthM": 30,
+          "heightM": 10,
+          "actual": 8.788362002879111,
+          "expected": 8.795149522640868,
+          "relativeError": 0.0007717344366100499
+        },
+        {
+          "distanceM": 1,
+          "widthM": 30,
+          "heightM": 11,
+          "actual": 9.585451012942148,
+          "expected": 9.592311992160024,
+          "relativeError": 0.0007152581383386834
+        },
+        {
+          "distanceM": 1,
+          "widthM": 30,
+          "heightM": 12,
+          "actual": 9.910694688270112,
+          "expected": 9.917567419930275,
+          "relativeError": 0.000692985625320955
+        },
+        {
+          "distanceM": 1,
+          "widthM": 30,
+          "heightM": 15,
+          "actual": 10.175172251910642,
+          "expected": 10.182083798744197,
+          "relativeError": 0.0006787949274594878
+        },
+        {
+          "distanceM": 1,
+          "widthM": 30,
+          "heightM": 19,
+          "actual": 10.255661484194235,
+          "expected": 10.26260811880058,
+          "relativeError": 0.0006768878364964054
+        },
+        {
+          "distanceM": 1,
+          "widthM": 30,
+          "heightM": 20,
+          "actual": 10.265098075408382,
+          "expected": 10.272046929031845,
+          "relativeError": 0.00067648188053186
+        },
+        {
+          "distanceM": 1,
+          "widthM": 30,
+          "heightM": 25,
+          "actual": 10.29117008579069,
+          "expected": 10.298191984353114,
+          "relativeError": 0.0006818574146892345
+        },
+        {
+          "distanceM": 1,
+          "widthM": 30,
+          "heightM": 30,
+          "actual": 10.302315073961974,
+          "expected": 10.309285891371559,
+          "relativeError": 0.0006761687941372027
+        },
+        {
+          "distanceM": 1,
+          "widthM": 30,
+          "heightM": 50,
+          "actual": 10.314625797154786,
+          "expected": 10.321609894127647,
+          "relativeError": 0.000676648027245679
+        },
+        {
+          "distanceM": 1,
+          "widthM": 30,
+          "heightM": 100,
+          "actual": 10.318244193892248,
+          "expected": 10.32528617434256,
+          "relativeError": 0.0006820131017589453
+        },
+        {
+          "distanceM": 2,
+          "widthM": 8,
+          "heightM": 4,
+          "actual": 0.6566630044241815,
+          "expected": 0.656683494563334,
+          "relativeError": 0.000031202457991017456
+        },
+        {
+          "distanceM": 2,
+          "widthM": 8,
+          "heightM": 8,
+          "actual": 3.7687296069396043,
+          "expected": 3.765271009605145,
+          "relativeError": 0.0009185520313508874
+        },
+        {
+          "distanceM": 2,
+          "widthM": 8,
+          "heightM": 10,
+          "actual": 6.459605865531455,
+          "expected": 6.4640790966181925,
+          "relativeError": 0.0006920136681306247
+        },
+        {
+          "distanceM": 2,
+          "widthM": 8,
+          "heightM": 11,
+          "actual": 6.878467530526518,
+          "expected": 6.88293985630904,
+          "relativeError": 0.0006497697024654711
+        },
+        {
+          "distanceM": 2,
+          "widthM": 8,
+          "heightM": 12,
+          "actual": 7.1565549736531455,
+          "expected": 7.161017771875762,
+          "relativeError": 0.0006232072541620303
+        },
+        {
+          "distanceM": 2,
+          "widthM": 8,
+          "heightM": 15,
+          "actual": 7.457069724329969,
+          "expected": 7.461490351289063,
+          "relativeError": 0.000592458979502714
+        },
+        {
+          "distanceM": 2,
+          "widthM": 8,
+          "heightM": 19,
+          "actual": 7.540116849203194,
+          "expected": 7.544607016707743,
+          "relativeError": 0.0005951492893672205
+        },
+        {
+          "distanceM": 2,
+          "widthM": 8,
+          "heightM": 20,
+          "actual": 7.548394503562001,
+          "expected": 7.552872293860279,
+          "relativeError": 0.0005928592625507497
+        },
+        {
+          "distanceM": 2,
+          "widthM": 8,
+          "heightM": 25,
+          "actual": 7.568886655001715,
+          "expected": 7.573430565631736,
+          "relativeError": 0.0005999804963739178
+        },
+        {
+          "distanceM": 2,
+          "widthM": 8,
+          "heightM": 30,
+          "actual": 7.576465946321635,
+          "expected": 7.5809813703157145,
+          "relativeError": 0.000595625259252075
+        },
+        {
+          "distanceM": 2,
+          "widthM": 8,
+          "heightM": 50,
+          "actual": 7.583924962048368,
+          "expected": 7.588452397397728,
+          "relativeError": 0.0005966216973190846
+        },
+        {
+          "distanceM": 2,
+          "widthM": 8,
+          "heightM": 100,
+          "actual": 7.585893333658704,
+          "expected": 7.590483741226557,
+          "relativeError": 0.000604758237333605
+        },
+        {
+          "distanceM": 2,
+          "widthM": 30,
+          "heightM": 4,
+          "actual": 1.1228588738273482,
+          "expected": 1.1228742513098786,
+          "relativeError": 0.000013694750336027985
+        },
+        {
+          "distanceM": 2,
+          "widthM": 30,
+          "heightM": 8,
+          "actual": 4.929689099845406,
+          "expected": 4.926797952222543,
+          "relativeError": 0.0005868208217385917
+        },
+        {
+          "distanceM": 2,
+          "widthM": 30,
+          "heightM": 10,
+          "actual": 7.79242586443425,
+          "expected": 7.798625769542552,
+          "relativeError": 0.0007949996950123403
+        },
+        {
+          "distanceM": 2,
+          "widthM": 30,
+          "heightM": 11,
+          "actual": 8.259845543093155,
+          "expected": 8.266088163039555,
+          "relativeError": 0.0007552084883770219
+        },
+        {
+          "distanceM": 2,
+          "widthM": 30,
+          "heightM": 12,
+          "actual": 8.582887422467785,
+          "expected": 8.58915018152943,
+          "relativeError": 0.0007291476955558256
+        },
+        {
+          "distanceM": 2,
+          "widthM": 30,
+          "heightM": 15,
+          "actual": 8.982167222180133,
+          "expected": 8.988414868504533,
+          "relativeError": 0.0006950776544919095
+        },
+        {
+          "distanceM": 2,
+          "widthM": 30,
+          "heightM": 19,
+          "actual": 9.131448463304082,
+          "expected": 9.137744626530822,
+          "relativeError": 0.0006890281446976593
+        },
+        {
+          "distanceM": 2,
+          "widthM": 30,
+          "heightM": 20,
+          "actual": 9.149640725991652,
+          "expected": 9.155931284558495,
+          "relativeError": 0.0006870473763222217
+        },
+        {
+          "distanceM": 2,
+          "widthM": 30,
+          "heightM": 25,
+          "actual": 9.200568102255918,
+          "expected": 9.206933180162967,
+          "relativeError": 0.000691335299441793
+        },
+        {
+          "distanceM": 2,
+          "widthM": 30,
+          "heightM": 30,
+          "actual": 9.222502347604298,
+          "expected": 9.228831260627834,
+          "relativeError": 0.000685776220715647
+        },
+        {
+          "distanceM": 2,
+          "widthM": 30,
+          "heightM": 50,
+          "actual": 9.246970764075744,
+          "expected": 9.253325490112816,
+          "relativeError": 0.0006867505140570533
+        },
+        {
+          "distanceM": 2,
+          "widthM": 30,
+          "heightM": 100,
+          "actual": 9.254246120710151,
+          "expected": 9.260666122922059,
+          "relativeError": 0.0006932549048514541
+        },
+        {
+          "distanceM": 5,
+          "widthM": 8,
+          "heightM": 4,
+          "actual": 0.9338725491652978,
+          "expected": 0.9338520316500215,
+          "relativeError": 0.000021970841826051313
+        },
+        {
+          "distanceM": 5,
+          "widthM": 8,
+          "heightM": 8,
+          "actual": 2.7481640575460666,
+          "expected": 2.748074699944993,
+          "relativeError": 0.000032516438172308805
+        },
+        {
+          "distanceM": 5,
+          "widthM": 8,
+          "heightM": 10,
+          "actual": 3.2565915999434014,
+          "expected": 3.2580868525633417,
+          "relativeError": 0.0004589357766088754
+        },
+        {
+          "distanceM": 5,
+          "widthM": 8,
+          "heightM": 11,
+          "actual": 3.381604349822618,
+          "expected": 3.383100057960305,
+          "relativeError": 0.00044211170585039525
+        },
+        {
+          "distanceM": 5,
+          "widthM": 8,
+          "heightM": 12,
+          "actual": 3.4949069463740874,
+          "expected": 3.4964046561322952,
+          "relativeError": 0.00042835709979422186
+        },
+        {
+          "distanceM": 5,
+          "widthM": 8,
+          "heightM": 15,
+          "actual": 3.7222820325502233,
+          "expected": 3.7237735184401117,
+          "relativeError": 0.00040053077409316735
+        },
+        {
+          "distanceM": 5,
+          "widthM": 8,
+          "heightM": 19,
+          "actual": 3.8445606687229374,
+          "expected": 3.8460759261286688,
+          "relativeError": 0.0003939749071091628
+        },
+        {
+          "distanceM": 5,
+          "widthM": 8,
+          "heightM": 20,
+          "actual": 3.8600255279525144,
+          "expected": 3.861538057142195,
+          "relativeError": 0.0003916908670323592
+        },
+        {
+          "distanceM": 5,
+          "widthM": 8,
+          "heightM": 25,
+          "actual": 3.9022043731046128,
+          "expected": 3.9037367964449565,
+          "relativeError": 0.0003925529358791046
+        },
+        {
+          "distanceM": 5,
+          "widthM": 8,
+          "heightM": 30,
+          "actual": 3.919230163736921,
+          "expected": 3.9207826638462095,
+          "relativeError": 0.00039596688783699434
+        },
+        {
+          "distanceM": 5,
+          "widthM": 8,
+          "heightM": 50,
+          "actual": 3.937020368788031,
+          "expected": 3.9385966719273284,
+          "relativeError": 0.00040021948693870377
+        },
+        {
+          "distanceM": 5,
+          "widthM": 8,
+          "heightM": 100,
+          "actual": 3.942048176628648,
+          "expected": 3.9436161135282393,
+          "relativeError": 0.00039758862284101736
+        },
+        {
+          "distanceM": 5,
+          "widthM": 30,
+          "heightM": 4,
+          "actual": 1.7647631710208673,
+          "expected": 1.7647200351216552,
+          "relativeError": 0.000024443480185879713
+        },
+        {
+          "distanceM": 5,
+          "widthM": 30,
+          "heightM": 8,
+          "actual": 4.51659605371319,
+          "expected": 4.516727360001956,
+          "relativeError": 0.00002907111240061828
+        },
+        {
+          "distanceM": 5,
+          "widthM": 30,
+          "heightM": 10,
+          "actual": 5.2060150138290355,
+          "expected": 5.208408980020505,
+          "relativeError": 0.0004596348329504959
+        },
+        {
+          "distanceM": 5,
+          "widthM": 30,
+          "heightM": 11,
+          "actual": 5.396488949202863,
+          "expected": 5.398891270870354,
+          "relativeError": 0.00044496574332818586
+        },
+        {
+          "distanceM": 5,
+          "widthM": 30,
+          "heightM": 12,
+          "actual": 5.572485379397283,
+          "expected": 5.574896494891616,
+          "relativeError": 0.0004324951138631801
+        },
+        {
+          "distanceM": 5,
+          "widthM": 30,
+          "heightM": 15,
+          "actual": 5.95443004975905,
+          "expected": 5.956845825952055,
+          "relativeError": 0.00040554620072258375
+        },
+        {
+          "distanceM": 5,
+          "widthM": 30,
+          "heightM": 19,
+          "actual": 6.201298422552769,
+          "expected": 6.203710662662323,
+          "relativeError": 0.00038883826805018737
+        },
+        {
+          "distanceM": 5,
+          "widthM": 30,
+          "heightM": 20,
+          "actual": 6.237278414708533,
+          "expected": 6.2396879632804305,
+          "relativeError": 0.00038616491498888336
+        },
+        {
+          "distanceM": 5,
+          "widthM": 30,
+          "heightM": 25,
+          "actual": 6.345725572970376,
+          "expected": 6.3481618582150965,
+          "relativeError": 0.00038377806034794803
+        },
+        {
+          "distanceM": 5,
+          "widthM": 30,
+          "heightM": 30,
+          "actual": 6.395818725532592,
+          "expected": 6.398265705434157,
+          "relativeError": 0.00038244424570972564
+        },
+        {
+          "distanceM": 5,
+          "widthM": 30,
+          "heightM": 50,
+          "actual": 6.454430408207904,
+          "expected": 6.456930510385369,
+          "relativeError": 0.0003871966987168162
+        },
+        {
+          "distanceM": 5,
+          "widthM": 30,
+          "heightM": 100,
+          "actual": 6.472555683867433,
+          "expected": 6.475075917981408,
+          "relativeError": 0.00038922078225773587
+        },
+        {
+          "distanceM": 10,
+          "widthM": 8,
+          "heightM": 4,
+          "actual": 0.5528353935354119,
+          "expected": 0.5528831942509829,
+          "relativeError": 0.00008645716865338255
+        },
+        {
+          "distanceM": 10,
+          "widthM": 8,
+          "heightM": 8,
+          "actual": 1.0727480356064545,
+          "expected": 1.0730790968883075,
+          "relativeError": 0.00030851526491664167
+        },
+        {
+          "distanceM": 10,
+          "widthM": 8,
+          "heightM": 10,
+          "actual": 1.1591780154631428,
+          "expected": 1.1604449934109262,
+          "relativeError": 0.0010918035365548421
+        },
+        {
+          "distanceM": 10,
+          "widthM": 8,
+          "heightM": 11,
+          "actual": 1.1967962599769855,
+          "expected": 1.1980678066165553,
+          "relativeError": 0.0010613311137712721
+        },
+        {
+          "distanceM": 10,
+          "widthM": 8,
+          "heightM": 12,
+          "actual": 1.2333702765176338,
+          "expected": 1.234646226256511,
+          "relativeError": 0.0010334537228092928
+        },
+        {
+          "distanceM": 10,
+          "widthM": 8,
+          "heightM": 15,
+          "actual": 1.3289991443696507,
+          "expected": 1.3302870806210838,
+          "relativeError": 0.0009681641430598387
+        },
+        {
+          "distanceM": 10,
+          "widthM": 8,
+          "heightM": 19,
+          "actual": 1.4147117355072762,
+          "expected": 1.416002630111527,
+          "relativeError": 0.0009116470385009234
+        },
+        {
+          "distanceM": 10,
+          "widthM": 8,
+          "heightM": 20,
+          "actual": 1.4296292144201759,
+          "expected": 1.4309163038983215,
+          "relativeError": 0.0008994862065930141
+        },
+        {
+          "distanceM": 10,
+          "widthM": 8,
+          "heightM": 25,
+          "actual": 1.478915600100869,
+          "expected": 1.480209370611702,
+          "relativeError": 0.0008740456157891163
+        },
+        {
+          "distanceM": 10,
+          "widthM": 8,
+          "heightM": 30,
+          "actual": 1.5038123122333389,
+          "expected": 1.5051038336440197,
+          "relativeError": 0.0008580945591998602
+        },
+        {
+          "distanceM": 10,
+          "widthM": 8,
+          "heightM": 50,
+          "actual": 1.534301286092392,
+          "expected": 1.5356143505999935,
+          "relativeError": 0.0008550743922707959
+        },
+        {
+          "distanceM": 10,
+          "widthM": 8,
+          "heightM": 100,
+          "actual": 1.5439362777241379,
+          "expected": 1.5452529209123846,
+          "relativeError": 0.0008520567542233502
+        },
+        {
+          "distanceM": 10,
+          "widthM": 30,
+          "heightM": 4,
+          "actual": 1.2761867220153382,
+          "expected": 1.2761749971585443,
+          "relativeError": 0.000009187499222293345
+        },
+        {
+          "distanceM": 10,
+          "widthM": 30,
+          "heightM": 8,
+          "actual": 2.3669966390503574,
+          "expected": 2.36738150630992,
+          "relativeError": 0.00016257086512544005
+        },
+        {
+          "distanceM": 10,
+          "widthM": 30,
+          "heightM": 10,
+          "actual": 2.5405476335849233,
+          "expected": 2.5424099085742395,
+          "relativeError": 0.0007324841612030155
+        },
+        {
+          "distanceM": 10,
+          "widthM": 30,
+          "heightM": 11,
+          "actual": 2.6249141264128104,
+          "expected": 2.626776081458932,
+          "relativeError": 0.0007088366074536085
+        },
+        {
+          "distanceM": 10,
+          "widthM": 30,
+          "heightM": 12,
+          "actual": 2.707384802186991,
+          "expected": 2.7092465363388043,
+          "relativeError": 0.0006871778285372829
+        },
+        {
+          "distanceM": 10,
+          "widthM": 30,
+          "heightM": 15,
+          "actual": 2.9286248860573076,
+          "expected": 2.9304891150569072,
+          "relativeError": 0.0006361494366319772
+        },
+        {
+          "distanceM": 10,
+          "widthM": 30,
+          "heightM": 19,
+          "actual": 3.1413854795286733,
+          "expected": 3.1432468564391662,
+          "relativeError": 0.0005921828591603504
+        },
+        {
+          "distanceM": 10,
+          "widthM": 30,
+          "heightM": 20,
+          "actual": 3.1807952249851503,
+          "expected": 3.182650084690911,
+          "relativeError": 0.000582803530517789
+        },
+        {
+          "distanceM": 10,
+          "widthM": 30,
+          "heightM": 25,
+          "actual": 3.3188910337338786,
+          "expected": 3.3207385748303033,
+          "relativeError": 0.0005563645119276283
+        },
+        {
+          "distanceM": 10,
+          "widthM": 30,
+          "heightM": 30,
+          "actual": 3.394885848702569,
+          "expected": 3.3967378427383985,
+          "relativeError": 0.0005452272508426569
+        },
+        {
+          "distanceM": 10,
+          "widthM": 30,
+          "heightM": 50,
+          "actual": 3.4966714827880594,
+          "expected": 3.4985800440620825,
+          "relativeError": 0.0005455245413813919
+        },
+        {
+          "distanceM": 10,
+          "widthM": 30,
+          "heightM": 100,
+          "actual": 3.5315253133153477,
+          "expected": 3.5334676638118085,
+          "relativeError": 0.000549700940057705
+        },
+        {
+          "distanceM": 20,
+          "widthM": 8,
+          "heightM": 4,
+          "actual": 0.1435827177471241,
+          "expected": 0.14358543231270254,
+          "relativeError": 0.00001890557791768437
+        },
+        {
+          "distanceM": 20,
+          "widthM": 8,
+          "heightM": 8,
+          "actual": 0.23220372212665144,
+          "expected": 0.2322217058933724,
+          "relativeError": 0.00007744222983712456
+        },
+        {
+          "distanceM": 20,
+          "widthM": 8,
+          "heightM": 10,
+          "actual": 0.24424262204331176,
+          "expected": 0.2442856685304425,
+          "relativeError": 0.00017621372301412374
+        },
+        {
+          "distanceM": 20,
+          "widthM": 8,
+          "heightM": 11,
+          "actual": 0.254210990087332,
+          "expected": 0.2542541760337455,
+          "relativeError": 0.0001698534399205796
+        },
+        {
+          "distanceM": 20,
+          "widthM": 8,
+          "heightM": 12,
+          "actual": 0.26410614109835406,
+          "expected": 0.2641494653533243,
+          "relativeError": 0.0001640141686914742
+        },
+        {
+          "distanceM": 20,
+          "widthM": 8,
+          "heightM": 15,
+          "actual": 0.2926741492375404,
+          "expected": 0.2927179380171131,
+          "relativeError": 0.0001495937689001937
+        },
+        {
+          "distanceM": 20,
+          "widthM": 8,
+          "heightM": 19,
+          "actual": 0.32624486877223546,
+          "expected": 0.3262897154199913,
+          "relativeError": 0.0001374442577759794
+        },
+        {
+          "distanceM": 20,
+          "widthM": 8,
+          "heightM": 20,
+          "actual": 0.33362637056728034,
+          "expected": 0.3336715127816816,
+          "relativeError": 0.00013528938693309635
+        },
+        {
+          "distanceM": 20,
+          "widthM": 8,
+          "heightM": 25,
+          "actual": 0.3642881790393297,
+          "expected": 0.3643334060300222,
+          "relativeError": 0.0001241362717333556
+        },
+        {
+          "distanceM": 20,
+          "widthM": 8,
+          "heightM": 30,
+          "actual": 0.38585113218262496,
+          "expected": 0.38589187088400095,
+          "relativeError": 0.00010557025024308815
+        },
+        {
+          "distanceM": 20,
+          "widthM": 8,
+          "heightM": 50,
+          "actual": 0.42371381492727017,
+          "expected": 0.42375617571317936,
+          "relativeError": 0.00009996499953752213
+        },
+        {
+          "distanceM": 20,
+          "widthM": 8,
+          "heightM": 100,
+          "actual": 0.44030937568061335,
+          "expected": 0.4403586491582512,
+          "relativeError": 0.00011189397036261496
+        },
+        {
+          "distanceM": 20,
+          "widthM": 30,
+          "heightM": 4,
+          "actual": 0.42631476160757226,
+          "expected": 0.4263181791318052,
+          "relativeError": 0.000008016369932664296
+        },
+        {
+          "distanceM": 20,
+          "widthM": 30,
+          "heightM": 8,
+          "actual": 0.6842355751263004,
+          "expected": 0.6842736457880226,
+          "relativeError": 0.00005563660380108724
+        },
+        {
+          "distanceM": 20,
+          "widthM": 30,
+          "heightM": 10,
+          "actual": 0.7189880767633424,
+          "expected": 0.7190883307298567,
+          "relativeError": 0.000139418152443799
+        },
+        {
+          "distanceM": 20,
+          "widthM": 30,
+          "heightM": 11,
+          "actual": 0.7494897197518743,
+          "expected": 0.7495901767862378,
+          "relativeError": 0.00013401594294399795
+        },
+        {
+          "distanceM": 20,
+          "widthM": 30,
+          "heightM": 12,
+          "actual": 0.7797914979191806,
+          "expected": 0.7798921634757797,
+          "relativeError": 0.0001290762509402772
+        },
+        {
+          "distanceM": 20,
+          "widthM": 30,
+          "heightM": 15,
+          "actual": 0.8676329517957276,
+          "expected": 0.867734490583866,
+          "relativeError": 0.00011701596426116801
+        },
+        {
+          "distanceM": 20,
+          "widthM": 30,
+          "heightM": 19,
+          "actual": 0.972200640242024,
+          "expected": 0.9723050077462648,
+          "relativeError": 0.0001073402928189442
+        },
+        {
+          "distanceM": 20,
+          "widthM": 30,
+          "heightM": 20,
+          "actual": 0.9954881330244422,
+          "expected": 0.9955934368667715,
+          "relativeError": 0.00010576992417780473
+        },
+        {
+          "distanceM": 20,
+          "widthM": 30,
+          "heightM": 25,
+          "actual": 1.093821192391212,
+          "expected": 1.0939283186639641,
+          "relativeError": 0.00009792805517910627
+        },
+        {
+          "distanceM": 20,
+          "widthM": 30,
+          "heightM": 30,
+          "actual": 1.164959193761204,
+          "expected": 1.1650565518660492,
+          "relativeError": 0.00008356513225833353
+        },
+        {
+          "distanceM": 20,
+          "widthM": 30,
+          "heightM": 50,
+          "actual": 1.295549766054481,
+          "expected": 1.2956669681196402,
+          "relativeError": 0.00009045693688501288
+        },
+        {
+          "distanceM": 20,
+          "widthM": 30,
+          "heightM": 100,
+          "actual": 1.3558705332036096,
+          "expected": 1.3560141126818372,
+          "relativeError": 0.00010588346897339197
+        },
+        {
+          "distanceM": 30,
+          "widthM": 8,
+          "heightM": 4,
+          "actual": 0.05074452340187248,
+          "expected": 0.05074478504171626,
+          "relativeError": 0.000005155994720805979
+        },
+        {
+          "distanceM": 30,
+          "widthM": 8,
+          "heightM": 8,
+          "actual": 0.0787942392650931,
+          "expected": 0.07879599817912837,
+          "relativeError": 0.000022322377733829205
+        },
+        {
+          "distanceM": 30,
+          "widthM": 8,
+          "heightM": 10,
+          "actual": 0.08243773829227038,
+          "expected": 0.08244184100953995,
+          "relativeError": 0.00004976498849770053
+        },
+        {
+          "distanceM": 30,
+          "widthM": 8,
+          "heightM": 11,
+          "actual": 0.08691932698114552,
+          "expected": 0.08692344336681865,
+          "relativeError": 0.000047356449695159276
+        },
+        {
+          "distanceM": 30,
+          "widthM": 8,
+          "heightM": 12,
+          "actual": 0.09138611709328742,
+          "expected": 0.09139024714845653,
+          "relativeError": 0.00004519142138221157
+        },
+        {
+          "distanceM": 30,
+          "widthM": 8,
+          "heightM": 15,
+          "actual": 0.10455473417103328,
+          "expected": 0.10455891276219059,
+          "relativeError": 0.00003996398821413656
+        },
+        {
+          "distanceM": 30,
+          "widthM": 8,
+          "heightM": 19,
+          "actual": 0.12110149708028407,
+          "expected": 0.12110583963398104,
+          "relativeError": 0.00003585750868902941
+        },
+        {
+          "distanceM": 30,
+          "widthM": 8,
+          "heightM": 20,
+          "actual": 0.1249895068448415,
+          "expected": 0.12499392410177614,
+          "relativeError": 0.00003533977324398714
+        },
+        {
+          "distanceM": 30,
+          "widthM": 8,
+          "heightM": 25,
+          "actual": 0.14263219597138585,
+          "expected": 0.14263712931339936,
+          "relativeError": 0.0000345866608313038
+        },
+        {
+          "distanceM": 30,
+          "widthM": 8,
+          "heightM": 30,
+          "actual": 0.15712327392270764,
+          "expected": 0.157128395154363,
+          "relativeError": 0.00003259265551797485
+        },
+        {
+          "distanceM": 30,
+          "widthM": 8,
+          "heightM": 50,
+          "actual": 0.19025721634168496,
+          "expected": 0.19026121410366456,
+          "relativeError": 0.000021011965042007558
+        },
+        {
+          "distanceM": 30,
+          "widthM": 8,
+          "heightM": 100,
+          "actual": 0.21038776562658654,
+          "expected": 0.21039766939676943,
+          "relativeError": 0.00004707167247284775
+        },
+        {
+          "distanceM": 30,
+          "widthM": 30,
+          "heightM": 4,
+          "actual": 0.16763013572830127,
+          "expected": 0.16766123104655858,
+          "relativeError": 0.0001854651672495662
+        },
+        {
+          "distanceM": 30,
+          "widthM": 30,
+          "heightM": 8,
+          "actual": 0.25976439925011674,
+          "expected": 0.2598158167825204,
+          "relativeError": 0.00019789993173015307
+        },
+        {
+          "distanceM": 30,
+          "widthM": 30,
+          "heightM": 10,
+          "actual": 0.27170562555710026,
+          "expected": 0.2717660138583834,
+          "relativeError": 0.00022220696556487038
+        },
+        {
+          "distanceM": 30,
+          "widthM": 30,
+          "heightM": 11,
+          "actual": 0.2868685290668325,
+          "expected": 0.28693130416789525,
+          "relativeError": 0.00021878094216585156
+        },
+        {
+          "distanceM": 30,
+          "widthM": 30,
+          "heightM": 12,
+          "actual": 0.3019844170457731,
+          "expected": 0.3020495727702957,
+          "relativeError": 0.00021571202344372118
+        },
+        {
+          "distanceM": 30,
+          "widthM": 30,
+          "heightM": 15,
+          "actual": 0.34659489984399355,
+          "expected": 0.3466671193286604,
+          "relativeError": 0.00020832516451719916
+        },
+        {
+          "distanceM": 30,
+          "widthM": 30,
+          "heightM": 19,
+          "actual": 0.4028464510647387,
+          "expected": 0.40292790545981155,
+          "relativeError": 0.00020215625169939607
+        },
+        {
+          "distanceM": 30,
+          "widthM": 30,
+          "heightM": 20,
+          "actual": 0.416111621730157,
+          "expected": 0.4161953577779918,
+          "relativeError": 0.00020119409375900547
+        },
+        {
+          "distanceM": 30,
+          "widthM": 30,
+          "heightM": 25,
+          "actual": 0.4766228013810464,
+          "expected": 0.4767173602685756,
+          "relativeError": 0.00019835419351187575
+        },
+        {
+          "distanceM": 30,
+          "widthM": 30,
+          "heightM": 30,
+          "actual": 0.5268242655581183,
+          "expected": 0.5269266860575844,
+          "relativeError": 0.00019437333916862715
+        },
+        {
+          "distanceM": 30,
+          "widthM": 30,
+          "heightM": 50,
+          "actual": 0.6440652668642315,
+          "expected": 0.6441751576543392,
+          "relativeError": 0.0001705914746974295
+        },
+        {
+          "distanceM": 30,
+          "widthM": 30,
+          "heightM": 100,
+          "actual": 0.7176028195440417,
+          "expected": 0.7177342349945759,
+          "relativeError": 0.00018309764830318044
+        }
+      ]
+    },
+    {
       "name": "Surface transport refinement",
       "n": 6,
       "metric": "relativeError",
@@ -1689,9 +3513,9 @@
         {
           "reflectance": 0,
           "endpoint": "observerLux",
-          "coarse": 0.0004055214775401882,
-          "medium": 0.0004055214775401882,
-          "fine": 0.0004055214775401882,
+          "coarse": 0.0004055214775401881,
+          "medium": 0.0004055214775401881,
+          "fine": 0.0004055214775401881,
           "relativeError": 0,
           "fineRefinement": 0
         },
@@ -1707,11 +3531,11 @@
         {
           "reflectance": 0.2,
           "endpoint": "observerLux",
-          "coarse": 0.000439505508694286,
-          "medium": 0.00043950627102356404,
-          "fine": 0.00043950631811606484,
-          "relativeError": 0.0000018416613037837041,
-          "fineRefinement": 1.071486321271296e-7
+          "coarse": 0.0004395055086942859,
+          "medium": 0.00043950627102356393,
+          "fine": 0.00043950631811606473,
+          "relativeError": 0.0000018416613037837045,
+          "fineRefinement": 1.0714863212712963e-7
         },
         {
           "reflectance": 0.6,
@@ -1725,11 +3549,11 @@
         {
           "reflectance": 0.6,
           "endpoint": "observerLux",
-          "coarse": 0.0005074735710024817,
-          "medium": 0.0005074758579903155,
-          "fine": 0.0005074759992678182,
-          "relativeError": 0.000004784985575735407,
-          "fineRefinement": 2.7839248145960965e-7
+          "coarse": 0.0005074735710024816,
+          "medium": 0.0005074758579903154,
+          "fine": 0.0005074759992678181,
+          "relativeError": 0.000004784985575735408,
+          "fineRefinement": 2.783924814596097e-7
         }
       ]
     },
@@ -1751,7 +3575,7 @@
       ]
     },
     {
-      "name": "Planner surface intercepted power",
+      "name": "Version 4 surface intercepted power",
       "n": 1,
       "metric": "relativeError",
       "worst": 0.0003872582148556789,
@@ -1768,38 +3592,57 @@
           "previousError": 0.010524996533203549
         }
       ]
+    },
+    {
+      "name": "Planner surface intercepted power",
+      "n": 1,
+      "metric": "relativeError",
+      "worst": 0.0003256583844777891,
+      "tolerance": 0.0005,
+      "units": "relative",
+      "passed": true,
+      "reference": "Cosine source 10 m over an 8 m square, zero extinction. Compare the 4×4 grid with the exact solid-angle integral.",
+      "cases": [
+        {
+          "actual": 3.3019227876111725,
+          "expected": 3.302998436746016,
+          "relativeError": 0.0003256583844777891
+        }
+      ]
     }
   ],
   "sourceHashes": {
-    "js/model/atlas-facade-reflection.js": "4857839065aa745ff13a586cedfbc25d6813258120d0091d205cd74626acc15b",
-    "js/model/atlas-preview-physics.js": "886439bb5866e29e3e7d3f45ddda60066c629ddfeb55e2cf9c372448f74a0f3b",
+    "js/model/atlas-facade-reflection.js": "6df472260535724b603f5c250f0654a4c506c0a4a0dd9612fe6d17dc7148dbf5",
+    "js/model/atlas-preview-physics.js": "419731a887f1d71b3dad5ea707c21380989e1788f457e49a529f244eeeb035c6",
     "js/model/atlas-utils.js": "f8d9be24f3d8206e65f161b2352a87bb58269007efc6b780243d0e02b8f010a7",
     "js/model/building-light-transport.js": "9275022a2c80486831bea4b109212711d0702a0779733ac3e81619db9fcc8474",
-    "js/model/dark-spots.js": "0a85166457123312a8cb22de630353d8f4745480a5e4abfb3677a3d98c666353",
+    "js/model/dark-spots.js": "1db5c7f972234d56ecbdbd6718d66de1ecb262497cdf51fa2fa1f375afd3aef4",
     "js/model/field-statistics.js": "67fd4e737310295bf93e9dd45eca4d53596bf63393db889459708308ae42448c",
-    "js/model/ground-photometry.js": "70270f026b8a38a67c19784cdd6a5cfc05d2eba075754280092de0230ac5b6c3",
-    "js/model/installation.js": "dfe2d98dbd894bb1ec2cbff31e83dc5a43d215f70e739505b2835228147427d5",
+    "js/model/ground-photometry.js": "b379a27cba27f96f0ed4c2e6f8a2ed86fb674e8d2da0fb53127bc50b55219ffe",
+    "js/model/installation.js": "4047123c8c7e31de804eb31e30064d2796fcefdc89da0e171f1228a33c0f0cce",
     "js/model/lamp-output.js": "1391d6392578bc51d2b0b6e68a906452f00fce6cf23bfcec24bce81ab07d5a59",
     "js/model/messier-catalogue.js": "e0e468517b813cdfe493d90a3dcdbfb22963e9e587273ea88ff1c3190cbc90e0",
-    "js/model/moonlight.js": "cb70558667e3dc2cef9975f03b35155ac56f09b5ea31660ffa1826edac3699dd",
+    "js/model/moonlight.js": "4e8ee6a14cd4a3f60049a3bb7ec8ea6f30a69ad87aeebe60e4a4a281f0c8f2a3",
     "js/model/observation-astronomy.js": "295d691eb51bddff8f2246868cfe082ea8c3bbd3629bb00c1a9525b594a90654",
-    "js/model/observer-illuminance.js": "7ebe8ec8170e32b13b56f7a189dbf44447fa431c2c953f58da453cc9d19e6cb9",
-    "js/model/observing-model.js": "e494c793f736cc14f72ab01457085fc542fa77fce8108ff9898ff0f51b44421b",
-    "js/model/observing-opportunity.js": "d03ced51e891fdf7561406c26bf84f6f6be763ba41eb393f7f06e23804f95a76",
-    "js/model/research-visual-limit.js": "1d80a1f8f078e1ddc8f74487a6a45dcd16ab2a2e944361b18ff9166836e12731",
+    "js/model/observer-illuminance.js": "29b967b981b7877d4d4fdc8768f54347a16319b0cd5a5ee008393a0fec53e3f2",
+    "js/model/observing-model.js": "7fec79199b5d4e4235951136fabced437c975a99f0cae9d98546354fa53a4e8a",
+    "js/model/observing-opportunity.js": "d518da177d8055707484c8872c2e810c523d063e579a30e65e67adf5b3a5c1d9",
+    "js/model/observing-windows.js": "3e0738718e846ef6b1a42ea461ebda82d1ff17482e8ec24ffcf3beabab8be678",
+    "js/model/planner-physics.js": "c1bf355f363654703e033b77e9788a82a96c37b8c5b2f3efc2057d95c5fe605e",
+    "js/model/research-visual-limit.js": "8179bb4fbd6296416668b341d01b628cdb7b20771cb203d3a50e014d6aaf47e5",
     "js/model/satellite-class.js": "10cee2d9442a7e1a19004a2650a3f57604453d9da1422234db21364f7028a5c5",
     "js/model/scene-geometry-adapters.js": "5fdf339c732bfaa45c7d2d84db0e1a9d5459f17a4a775b342caf85122b651d4c",
     "js/model/scene-geometry.js": "594f3dcda812b53b3eb858fb6d88769c4f80c2645f79ca196fb88556ef04e4e0",
     "js/model/stellar-detection.mjs": "0a99bdcb4f178ec45b1f985e4e58ee9b18d2ab23887d4b05c2bf48f711fafab3",
     "js/model/study-geometry.js": "8704adc0efd91ccf55e974d63861de5f1fc1c488d1191ae5470b36b1f8fef4f2",
-    "js/model/surface-sky.js": "56661de1d724678df2f4c7efa61a8c9e9e694c08cca73e8aaecc3ff5f09b99d0",
+    "js/model/surface-sky.js": "60c694b36ef07c1b6102b6f571747c88e379613ee790b90a08ca4ab101e9bba2",
     "js/model/telescope.js": "1a3df0a3d650ef04dd6101952cfd5c51056cf09025900e475ef3713a4ff7c3e6",
     "js/model/total-sky-background.js": "2608ffacd30a23adcbd391e8498d75f7df1ced437e468856da8dc2666b67618e",
-    "js/model/transport-spectrum.js": "6a2e05b3be847c2745db6f2146b51c78883aa4ab61c6f8698057d8faf7eb2153",
-    "js/model/visual-limiting-magnitude.js": "77b9037f2d084153ff920a5925d4fbb00504cc8cebf880400c05bd249b716149",
+    "js/model/transport-spectrum.js": "f371de01c5b4a0364f34b478c8a4120ec4e8e22ae3262efd3e1ff9eaef66eea2",
+    "js/model/visual-limiting-magnitude.js": "660c72e83aa2708821b093de74553f0c60c9716ea432074b45cab66dc6926cff",
     "js/model/visual-targets.js": "bebf4eeb54468821d515a8e60feb21ecdef131a72a961421eb7425494d7c4257",
     "js/vendor/astronomy-engine.js": "068f1445ed0c636c94818fe6d20d7d125120e605e0bab9fc4675c3d531be5ad7",
-    "scripts/checks/numerical-cases.mjs": "1fb17706463a9a0d88b99bdb8012176b4f92f537c88320aaa0c6c271176d31e5",
+    "scripts/checks/numerical-cases.mjs": "b2424e54dc47255357f338e264eaa9e8ce344572c396ace4849976f48bf933b2",
     "tests/fixtures/transport-v1.json": "348400549a503ca8994d14cf87bf4e7a03097415d96af7c3a431a29edf0975d1"
   }
 }

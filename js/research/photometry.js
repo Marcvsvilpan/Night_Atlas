@@ -155,10 +155,11 @@ export function intensityProfile(lamp, diagnostics=true) {
   const {typeC} = photometry;
   const table = typeCPhotometry(typeC);
   const a=rad(yawDeg), b=rad(tiltDeg);
+  const cosYaw=Math.cos(a), sinYaw=Math.sin(a), cosTilt=Math.cos(b), sinTilt=Math.sin(b);
   const intensity = ([x,y,z]) => {
-    const east = x*Math.cos(a)+y*Math.sin(a), north = y*Math.cos(a)-x*Math.sin(a);
-    const localX = east*Math.cos(b)+z*Math.sin(b);
-    const localZ = z*Math.cos(b)-east*Math.sin(b);
+    const east = x*cosYaw+y*sinYaw, north = y*cosYaw-x*sinYaw;
+    const localX = east*cosTilt+z*sinTilt;
+    const localZ = z*cosTilt-east*sinTilt;
     return table.intensity(localZ,(Math.atan2(north,localX)+TAU)%TAU);
   };
   if(!diagnostics) return {flux:table.integral,intensity};

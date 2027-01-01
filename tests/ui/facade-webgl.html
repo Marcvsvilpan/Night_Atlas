@@ -10,6 +10,7 @@ import { previewInput, previewPerLumen } from '../../js/ui/ground-preview.js';
 import { GROUND_GRID } from '../../js/model/atlas-preview-physics.js';
 import { luxColor } from '../../js/ui/lux-palette.js';
 import { circularGroundLux } from '../../js/model/ground-photometry.js';
+import { PLANNER_SKY } from '../../js/model/planner-physics.js';
 import { fixture, metersPerDegree } from '../fixtures/building-case.mjs';
 
 // Serve with npm run dev. A transparent framebuffer makes the display
@@ -34,8 +35,8 @@ const wall = (y,top=19,rho=.4,baseM=0) => ({
 });
 const buildings = [wall(5)];
 let count = 0;
-function check(name, expected, { lamps=[lamp], scene=[], x=100, y=100, matrix=plan, mode=0, traces=[], visible=true }={}) {
-  layer.update({ inputs:lamps.map(f=>previewInput(f,1)), buildings:scene, traces, visible, mode });
+function check(name, expected, { lamps=[lamp], scene=[], x=100, y=100, matrix=plan, mode=0, traces=[], visible=true, skyModel }={}) {
+  layer.update({ inputs:lamps.map(f=>previewInput(f,1,{skyModel})), buildings:scene, traces, visible, mode });
   gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
   layer.render(gl,matrix);
   const pixel = new Uint8Array(4);
@@ -58,8 +59,9 @@ function wallAlpha(dz, flux=2000, rho=.4, n=1.7, extra=0) {
 const face = {matrix:front,scene:buildings,y:50};
 check('nadir',alpha(lux(0)));
 check('gap between dots',0,{x:108});
-check('odd row gap',0,{y:116});
-check('staggered dot',alpha(lux(Math.hypot(.8,1.6))),{x:108,y:116});
+// A 30 m disk has 20 steps of 1.5 m. Sample odd rows at the staggered pixel.
+check('odd row gap',0,{y:115});
+check('staggered dot',alpha(lux(Math.hypot(.8,1.5))),{x:108,y:115});
 check('off axis',alpha(lux(6)),{y:160});
 check('street overlap',alpha(2*lux(0)),{lamps:[lamp,lamp]});
 check('dimming',alpha(.5*lux(0)),{lamps:[{...lamp,dim:.5}]});
@@ -70,9 +72,12 @@ check('above source',wallAlpha(-5),{...face,y:150});
 check('absorber',0,{...face,scene:[wall(5,19,0)]});
 check('less reflective',wallAlpha(5,2000,.2),{...face,scene:[wall(5,19,.2)]});
 check('uniform lower beam',wallAlpha(5,2000,.4,0),{...face,lamps:[{...lamp,downExponent:0}]});
+check('planner wall',wallAlpha(5,2000,.4,1),{...face,skyModel:PLANNER_SKY});
+check('planner off axis',alpha(1720*100/(Math.PI*136**2)),{y:160,skyModel:PLANNER_SKY});
+check('planner calibrated',alpha(2),{lamps:[{...lamp,directReference:{lux:2,radiusM:0,separationM:10}}],skyModel:PLANNER_SKY});
 check('wall overlap',wallAlpha(5,4000),{...face,lamps:[lamp,lamp]});
-const fifthRow = {x:108,y:180};
-const openLux = lux(Math.hypot(.8,8));
+const fifthRow = {x:108,y:175};
+const openLux = lux(Math.hypot(.8,7.5));
 check('shadow',0,{scene:buildings,...fifthRow});
 check('raised base',alpha(openLux),{scene:[wall(5,19,.4,8)],...fifthRow});
 check('over roof',alpha(openLux),{scene:[wall(5,1)],...fifthRow});

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { findDarkSpots, offsetCoordinates, searchIssue } from '../../js/model/dark-spots.js';
-import { exampleScene, sceneResults, selectedUtc } from '../../js/model/installation.js';
+import { exampleScene, plannerResults, sceneResults, selectedUtc } from '../../js/model/installation.js';
 import { observingGeometry, TARGETS } from '../../js/model/observing-model.js';
 import { emptyGeometry } from '../../js/model/scene-geometry.js';
 import { MOUNTED_SKY } from '../../js/model/surface-sky.js';
@@ -19,6 +19,16 @@ assert.deepEqual(result, run());
 assert.ok(progress.length && result.checked > 241);
 assert.equal(result.baseline.skyWm2sr, sceneResults(scene, site, target, site.opticalDepth).skyWm2sr);
 assert.equal(result.spots.length, 3);
+assert.equal(result.baseline.forecast.visible, true);
+assert.deepEqual(structuredClone(result), result);
+for (const skyModel of [undefined, 'surface-glow/3-mounted', MOUNTED_SKY]) {
+  const testScene = { ...exampleScene(), skyModel };
+  const { historicalDirectWm2sr, ...expected } = sceneResults(testScene, site, target, site.opticalDepth);
+  assert.ok(historicalDirectWm2sr > 0);
+  assert.deepEqual(plannerResults(testScene, site, target, site.opticalDepth), expected);
+}
+assert.throws(() => plannerResults(scene, site, target, -1), /Invalid sky model inputs/);
+assert.equal(plannerResults({ ...scene, fixtures: [] }, site, target, site.opticalDepth).skyWm2sr, null);
 for (const [i,p] of result.spots.entries()) {
   assert.ok(p.distanceM <= radius+1e-8 && p.distanceM > 0);
   assert.ok(p.skyWm2sr < result.baseline.skyWm2sr);

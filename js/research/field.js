@@ -3,7 +3,10 @@ import {summary,randomStream} from './statistics.js';
 
 const dot=(a,b)=>sum(a.map((x,i)=>x*b[i]));
 const transpose=a=>a[0].map((_,i)=>a.map(row=>row[i]));
-const gram=a=>transpose(a).map(x=>transpose(a).map(y=>dot(x,y)));
+function gram(a) {
+  const columns=transpose(a);
+  return columns.map(x=>columns.map(y=>dot(x,y)));
+}
 
 function whiten(rows,cov) {
   check(cov.length===rows.length && cov.every((r,i)=>r.length===rows.length &&
@@ -76,6 +79,9 @@ export function fieldStudy(study) {
     'Study time or datum mismatch');
   check(sky||measurement.response==='CIE photopic, horizontal','Use horizontal photopic lux');
   check(!sky||measurement.band===scene.band,'Sky passband mismatch');
+  // A single-lamp solve already predicts all receivers and directions.
+  // Reuse it for repeated states within this study only.
+  const predictions=scene.lamps.map(()=>new Map());
   const seen=new Set(), excluded=[],rows=[];
   for(const [index,r] of observations.entries()){
     if(r.exclude){ excluded.push({index,reason:r.exclude});continue; }
@@ -89,9 +95,14 @@ export function fieldStudy(study) {
     const background=r.quantity==='total'?r.background:0;
     check(Number.isFinite(background)&& (r.quantity!=='total'||r.backgroundSource),'Total measurements need an independent background');
     const predict=(i,dims)=>{
-      const lamps=scene.lamps.map((l,j)=>({...l,dim:j===i?l.dim*(dims?dims[j]:1):0}));
-      const out=solve({...scene,lamps});
-      const v=sky?out.directions[r.index]?.L:out.lux[r.index];
+      const dim=scene.lamps[i].dim*(dims?dims[i]:1);
+      const cache=predictions[i];
+      if(!cache.has(dim)){
+        const lamps=scene.lamps.map((l,j)=>({...l,dim:j===i?dim:0}));
+        const out=solve({...scene,lamps});
+        cache.set(dim,sky?out.directions.map(d=>d.L):out.lux);
+      }
+      const v=cache.get(dim)[r.index];
       check(Number.isFinite(v),'Unsupported measurement direction or receiver');
       return v;
     };

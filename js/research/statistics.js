@@ -108,7 +108,8 @@ export function optimize(study) {
     limits.every(pair=>pair.length===2&&pair.every(Number.isFinite)&&pair[0]>=0&&pair[1]>=pair[0]) &&
     Number.isFinite(epsilon)&&epsilon>=0&&epsilon<1&&Number.isInteger(samples)&&samples>=2&&samples<=100000,'Check designs, joint risk, sample count and receiver bounds');
   const weights=scene.directions.map(d=>d.weight??1);
-  check(weights.every(w=>Number.isFinite(w)&&w>=0)&&sum(weights)>0,'Invalid direction weights');
+  const weightSum=sum(weights);
+  check(weights.every(w=>Number.isFinite(w)&&w>=0)&&weightSum>0,'Invalid direction weights');
   function score(design,runSeed) {
     const {draw}=sampler(study,runSeed);
     check(design.name && (design.lamps || (design.factors?.length===scene.lamps.length &&
@@ -119,10 +120,11 @@ export function optimize(study) {
       const out=solve(vary({...scene,lamps},Object.assign({},...draw())));
       if(out.lux.some((v,j)=>v<limits[j][0]||v>limits[j][1])) failures++;
       check(out.directions.every((d,i)=>!weights[i]||Number.isFinite(d.L)),'Design requires visible weighted directions');
-      objective+=sum(out.directions.map((d,i)=>weights[i]*d.L))/sum(weights);
+      objective+=sum(out.directions.map((d,i)=>weights[i]*d.L))/weightSum;
     }
+    const failureRate=failures/samples;
     return {name:design.name, watts:sum(lamps.map(l=>l.wattage*l.dim)),radiance:objective/samples,
-      failureRate:failures/samples,feasible:failures/samples<=epsilon};
+      failureRate,feasible:failureRate<=epsilon};
   }
   const trials=designs.map((d,index)=>({...score(d,seed),index}));
   const best=trials.filter(d=>d.feasible).sort((a,b)=>a.radiance-b.radiance||a.watts-b.watts)[0];

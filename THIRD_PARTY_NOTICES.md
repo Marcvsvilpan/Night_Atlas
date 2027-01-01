@@ -8,6 +8,12 @@ The astronomy CSV inputs in `data/catalogues/` and the derived data in `js/model
 
 Night Atlas extracts Messier targets, converts coordinates, adds application identifiers and labels, and preserves missing values and the supplied disputed M102 designation. See [provenance and transformations](docs/catalogues/README.md). The supplied inputs do not identify an upstream revision; no revision is asserted here. Preserve attribution, the license link, and an indication of changes when redistributing or adapting this data.
 
+The eyepiece orientation table in `data/catalogues/position-angles.js` contains the nonempty PosAng fields keyed by catalogue name from the OpenNGC Messier extract under the same license.
+
+## HYG star catalogue
+
+The horizon view uses [HYG 4.1 by David Nash / Astronexus](https://github.com/astronexus/HYG-Database/blob/main/hyg/README.md). The [source CSV](https://github.com/astronexus/HYG-Database/blob/main/hyg/CURRENT/hygdata_v41.csv) and derived `data/catalogues/hyg-stars.js` are distributed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The extract excludes the Sun, retains magnitude 6.5 and brighter, sorts by magnitude and rounds J2000 right ascension to five decimal hours, declination to four decimal degrees and B−V to two decimals. Missing color defaults to 0.5. Names are retained for stars brighter than 2.1. The view omits proper motion.
+
 ## Astronomy Engine
 
 [Astronomy Engine](https://github.com/cosinekitty/astronomy), version 2.1.19, is distributed under MIT. Its copyright and full license are retained in `js/vendor/astronomy-engine.js`.

@@ -17,7 +17,63 @@
 .report-section { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--line); }
 .report-section h2 { margin: 0 0 8px; font-size: var(--type-section); font-weight: 600; }
 
+.methods-intro, .physics-guide p, .lamp-example p, #full-reference > p { line-height: 1.55; }
+.methods-intro { margin: 0; font-size: var(--type-body); }
+.lamp-example {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: clamp(20px, 4vw, 48px);
+  margin-block: 28px;
+  padding: clamp(18px, 3vw, 32px);
+  background: var(--panel);
+  border: 1px solid var(--divider);
+  border-radius: var(--radius-panel);
+}
+.example-label { font-size: var(--type-small); font-weight: 600; color: var(--accent); }
+.example-intro h2 { margin: 8px 0 16px; font-size: var(--type-target); }
+.example-intro p, .physics-guide p { margin: 0; }
+.example-intro p + p, .physics-guide p + p { margin-top: .75em; }
+.example-controls { min-width: 0; font-variant-numeric: tabular-nums; }
+.example-controls :is(label, dl, #example-paths) { display: flex; flex-wrap: wrap; gap: 6px 12px; justify-content: space-between; }
+.example-controls label { font-weight: 600; }
+.example-controls output, #example-direct { color: var(--accent); }
+#example-up { display: block; accent-color: var(--accent); }
+.example-controls p { margin: 0; font-size: var(--type-control); }
+.example-controls dl { margin: 16px 0 12px; }
+.example-controls dt { font-size: var(--type-small); color: var(--secondary); }
+.example-controls dd { margin: 2px 0 0; font-weight: 600; font-size: var(--type-value); }
+.example-bar { height: 8px; border-radius: var(--pill); background: var(--observer); overflow: hidden; }
+.example-bar span { display: block; height: 100%; background: var(--accent); }
+#example-reflected { color: var(--observer); }
+#example-paths { margin-block: 6px 16px; }
+#example-limit { color: var(--ink); }
+#example-status { font-size: var(--type-small); margin-bottom: 12px; }
+.example-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.physics-guide section {
+  display: grid;
+  grid-template-columns: 1fr 2.25fr;
+  column-gap: 24px;
+  padding-block: 24px;
+  border-top: 1px solid var(--divider);
+  break-inside: avoid;
+}
+.physics-guide h2 { font-size: var(--type-section); margin: 0; }
+.physics-guide p { grid-column: 2; }
+.physics-guide a { text-decoration: underline; text-underline-offset: .18em; color: var(--observer); }
+#full-reference { border-top: 1px solid var(--divider); scroll-margin-top: 1rem; }
+#full-reference > summary { display: flex; align-items: center; justify-content: space-between; padding-block: 18px; font-size: var(--type-section); font-weight: 600; }
+#full-reference > summary::after { content: '+'; }
+#full-reference[open] > summary::after { content: '−'; }
+#full-reference > p { margin-top: 0; }
+@media (max-width: 740px) {
+  .lamp-example, .physics-guide section { grid-template-columns: 1fr; }
+  .physics-guide h2 { margin-bottom: 10px; }
+  .physics-guide p { grid-column: 1; }
+}
 @media print {
+  .example-actions, #example-up, .example-bar { display: none; }
+  #view-methods .lamp-example { background: var(--paper); break-inside: avoid; }
+  #view-methods .lamp-example :is(span,output,dt) { color: var(--print-ink); }
   body:has(.secondary-view:not([hidden])) { overflow: visible; color-scheme: light; }
   body:has(.secondary-view:not([hidden])) :is(.topbar, .atlas-view, .toast) { display: none; }
   body:has(.secondary-view:not([hidden])) :is(.app-main, .secondary-view) {
@@ -41,6 +97,17 @@
 .maths-contents li { break-inside: avoid; }
 #view-methods .maths-contents + .report-section { margin-top: .5rem; }
 #view-methods .method-equation:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+#view-methods .maths-origin {
+  margin: .5rem 0 0;
+  max-width: 80ch;
+  font-size: var(--type-label);
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.maths-origin strong { font-weight: 600; margin-right: .375rem; }
+.maths-origin a { color: var(--observer); text-decoration: underline; text-underline-offset: .18em; }
+.maths-origin a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+@media print { .maths-equation-row { break-inside: avoid; } }
 #view-methods h2 { scroll-margin-top: 6rem; }
 #view-methods .report-section > :is(h2,h3) { display: flex; align-items: baseline; }
 #view-methods .maths-index { flex: none; }
@@ -62,15 +129,15 @@
 .maths-contents .maths-index { min-width: 4ch; margin-right: 0; color: var(--secondary); }
 .maths-equation-row { scroll-margin-top: 6rem; }
 #view-methods .maths-guide { display: flex; align-items: baseline; margin: 0; max-width: none; color: var(--secondary); font-size: var(--type-label); line-height: 1.4; }
-#view-methods .equation-index { min-width: var(--target-size); flex: none; padding-block: .625rem; color: var(--observer); text-decoration: none; font-variant-numeric: tabular-nums; }
+#view-methods .equation-index { min-width: var(--target-size); flex: none; padding-block: .625rem; margin-right: .5rem; color: var(--observer); text-decoration: none; font-variant-numeric: tabular-nums; }
 #view-methods .equation-index:hover { color: var(--ink); }
 #view-methods details.maths-equation-row { border-top: 1px solid var(--divider); margin-block: 0; }
 #view-methods details.maths-equation-row > summary::after { content: '+'; margin-left: auto; padding-left: .5rem; font-size: 1.125rem; }
 #view-methods details.maths-equation-row[open] > summary::after { content: '−'; }
 #view-methods details.maths-equation-row[open] { padding-bottom: 1rem; }
-#view-methods .maths-equation-row:target .maths-guide,
+#view-methods .maths-equation-row:is(:target, :has(:target)) .maths-guide,
 #view-methods summary.maths-guide:hover { color: var(--ink); }
-#view-methods .maths-equation-row:target .method-equation { box-shadow: inset 2px 0 var(--observer); }
+#view-methods .maths-equation-row:is(:target, :has(:target)) .method-equation { box-shadow: inset 2px 0 var(--observer); }
 @media (max-width: 640px) { #view-methods .method-equation { padding-inline: .5rem; } }
 
 .maths-contents a {

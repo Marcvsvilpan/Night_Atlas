@@ -1,4 +1,11 @@
 export const OPPORTUNITY_VERSION = 'observing-opportunity/1';
+// Both a detection interval and a single stellar margin use inclusive edges.
+export function meetsCriterion(lower, upper, threshold, margin) {
+  if (upper < threshold - margin) return false;
+  if (lower > threshold + margin) return true;
+  return null;
+}
+
 export function classifyOpportunity({ altitudeDeg, obstruction, prediction, criterion,
   missingInputs = [], unsupportedReason = null, inputQualityFlags = [] } = {}) {
   const metric = prediction?.value, range = prediction?.range;
@@ -23,9 +30,9 @@ export function classifyOpportunity({ altitudeDeg, obstruction, prediction, crit
   if (range && (!['uncertainty-interval', 'sensitivity-range'].includes(mode) || !range.provenance || !Number.isFinite(range.lower) || !Number.isFinite(range.upper) || range.lower > metric || range.upper < metric)) missing.push('invalid-range');
   if (missing.length) return finish('Unassessed', [...new Set(missing)], 'Assessment unavailable: ' + [...new Set(missing)].join(', ') + '. ' + (unsupportedReason ?? 'Supply compatible equipment, total background, and detection inputs.'));
   const lower = range?.lower ?? metric, upper = range?.upper ?? metric;
-  const low = criterion.threshold - criterion.margin, high = criterion.threshold + criterion.margin;
+  const passes = meetsCriterion(lower, upper, criterion.threshold, criterion.margin);
   const limitation = mode === 'point-estimate' ? 'Point estimate only; uncertainty is not quantified.' : mode === 'sensitivity-range' ? 'Uncalibrated sensitivity range; it is not a confidence interval.' : 'Uncertainty interval supplied with provenance; no detection probability is inferred.';
-  if (upper < low) return finish('Unfavorable', ['below-detection-criterion'], 'Prediction and supplied range lie below the declared criterion margin. ' + limitation);
-  if (lower <= high) return finish('Borderline', [lower <= criterion.threshold && upper >= criterion.threshold ? 'criterion-straddled' : 'criterion-margin'], 'Prediction or supplied range touches the criterion margin or straddles the criterion. ' + limitation);
+  if (passes === false) return finish('Unfavorable', ['below-detection-criterion'], 'Prediction and supplied range lie below the declared criterion margin. ' + limitation);
+  if (passes === null) return finish('Borderline', [lower <= criterion.threshold && upper >= criterion.threshold ? 'criterion-straddled' : 'criterion-margin'], 'Prediction or supplied range touches the criterion margin or straddles the criterion. ' + limitation);
   return finish('Favorable', [], 'Prediction and any supplied lower bound exceed the declared criterion margin. ' + limitation);
 }

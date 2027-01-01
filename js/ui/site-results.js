@@ -1,7 +1,9 @@
 import { singleLampComparison } from './lamp-catalogue.js';
-import { MOUNTED_SKY, isMountedSky } from '../model/surface-sky.js';
+import { isMountedSky } from '../model/surface-sky.js';
+import { PLANNER_SKY } from '../model/planner-physics.js';
 import { initSpotFinder } from './spot-finder.js';
-import { exportScene, readScene, sceneResults } from '../model/installation.js';
+import { readScene, plannerResults } from '../model/installation.js';
+import { downloadScene, showLampCalculation } from './calculation.js';
 
 function formatShare(fraction) {
   if (fraction > 0 && fraction < .001) return '<0.1%';
@@ -15,8 +17,8 @@ function formatDistance(metres) {
 
 export function initSiteResults(observing, activate, context, mapControls) {
   const get = id => document.getElementById(id);
-  let scene = { skyModel:MOUNTED_SKY, dim: 1, kind: 'hypothetical', source: 'User-placed fixtures.',
-    unknowns: 'The model uses the fixture settings supplied for this scene.', fixtures: [], surfaces: [] };
+  let scene = { skyModel: PLANNER_SKY, dim: 1, kind: 'hypothetical', source: 'User-placed fixtures.',
+    unknowns: 'Assumed lamp beams and clear air. No independent field validation.', fixtures: [], surfaces: [] };
   let measuredBackgrounds = { confirmed: false, report: null, inputs: { reference: '', comparison: '',
     referenceSkyRate: '', comparisonSkyRate: '', referenceExposureS: '', comparisonExposureS: '' } };
   const status = message => { get('study-status').textContent = message; };
@@ -41,6 +43,7 @@ export function initSiteResults(observing, activate, context, mapControls) {
     showMeasurement('ground-value', Number.isFinite(lux) ? lux * scale : null,
       scale === 1e6 ? 'µlx' : scale === 1e3 ? 'mlx' : 'lx');
     const one = inspected ? lamp : result?.contributions.length === 1 ? result.contributions[0] : null;
+    showLampCalculation(scene, reading, one);
     const comparison = isMountedSky(scene.skyModel) && singleLampComparison(scene, receiverSite, one);
     get('catalogue-comparison').hidden = !comparison;
     if (comparison) {
@@ -56,6 +59,11 @@ export function initSiteResults(observing, activate, context, mapControls) {
   }
   function updateLighting() {
     const count = scene.fixtures.length;
+    const calibrated = scene.fixtures.filter(lamp => lamp.directReference).length;
+    const beams = !calibrated ? 'Cosine beam' : calibrated === count ? 'Uniform calibrated beam' : 'Cosine and calibrated beams';
+    get('scene-model').textContent = scene.skyModel === PLANNER_SKY ?
+      beams + ' · Rayleigh scattering at 555 nm' :
+      'Earlier scene · original beam and scattering settings retained';
     const showShares = count > 1 && result?.skyWm2sr > 0;
     get('lamp-share-label').hidden = !showShares;
     get('scene-controls').hidden = count === 0;
@@ -83,14 +91,17 @@ export function initSiteResults(observing, activate, context, mapControls) {
     while (list.children.length > count) list.lastChild.remove();
   }
   const finder = initSpotFinder(observing, mapControls);
-  let lastInputs, lastPlanningInputs;
+  let lastInputs, lastPlanningInputs, lastNight;
   function updateResults() {
     const { site, target, score } = context();
     const inputs = JSON.stringify([scene, site, target, score, mapControls.useBuildings()]);
     if (inputs === lastInputs) return;
+    const night = JSON.stringify([scene, { ...site, minute:undefined }, mapControls.useBuildings()]);
+    if (lastNight !== night && !get('sky-view').open) get('observing-timeline').querySelector('.best-band')?.remove();
+    lastNight = night;
     finder.update(scene, site, target);
     receiverSite = site;
-    result = site ? sceneResults(scene, site, target, site.opticalDepth) : null;
+    result = site ? plannerResults(scene, site, target, site.opticalDepth) : null;
     updateLighting();
     showPrediction();
     const planningInputs = JSON.stringify(score);
@@ -121,7 +132,7 @@ export function initSiteResults(observing, activate, context, mapControls) {
     observing.updateVisibility(site, result);
     get('sky-note').textContent = result.obstruction?.status === 'building_blocked' && Number.isFinite(result.skyWm2sr) ? 'Obstructed · foreground only' :
       target?.altitudeDeg < 10 ? 'Sky requires ≥ 10°' :
-      result.reason || (!scene.surfaces && !scene.geometry ? 'Direct light only' : '');
+      result.reason || ((scene.geometry?.rectangles ?? scene.surfaces)?.length ? '' : 'Uplight only · no saved reflecting surfaces');
     lastInputs = inputs;
   }
   get('study-export').onclick = () => {
@@ -129,9 +140,7 @@ export function initSiteResults(observing, activate, context, mapControls) {
       const settings = observing.snapshot();
       if (!settings) throw new Error('Select site');
       updateResults();
-      const data = exportScene({ scene, observing: settings, measuredBackgrounds });
-      const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
-      const link = document.createElement('a'); link.href = url; link.download = 'night-atlas-scene.json'; link.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+      downloadScene({ scene, observing: settings, measuredBackgrounds }, 'night-atlas-scene.json');
       status('Scene exported');
     } catch (error) { status(error.message); }
   };

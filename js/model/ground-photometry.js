@@ -1,19 +1,27 @@
+import { cosinePowerIntensity, incidentLight, LM_PER_W_555, PLANNER_SKY, COSINE_BEAM, UNIFORM_BEAM } from './planner-physics.js';
+export { cosinePowerIntensity };
 const TAU = 2 * Math.PI;
+// Historical synthetic fixtures and the original field hypothesis.
 export const SYNTHETIC_DOWN_EXPONENT = 1.7;
 export const DIRECT_GROUND_FIELD_VERSION = 'direct-ground/2-field';
 
-export function cosinePowerIntensity(flux, exponent, cosine) {
-  return flux * (exponent + 1) / TAU * cosine ** exponent;
-}
-
+// Existing photometry tables give intensity per lumen and squared distance.
 export function horizontalIlluminance(fluxLm, normalizedIntensity, incidenceCosine, distanceSquaredM) {
   return fluxLm * normalizedIntensity * incidenceCosine / distanceSquaredM;
 }
+
+export function groundRay(radiusM, separationM, downwardLm, exponent) {
+  if (![radiusM, separationM, downwardLm, exponent].every(Number.isFinite) ||
+      radiusM < 0 || downwardLm < 0 || exponent < 0) throw new Error('Invalid direct illuminance geometry or output');
+  const distanceM = Math.sqrt(radiusM ** 2 + separationM ** 2);
+  if (!distanceM) throw new Error('Receiver coincides with point emitter');
+  const cosine = Math.max(0, separationM / distanceM);
+  const intensityCd = cosine > 0 ? cosinePowerIntensity(downwardLm, exponent, cosine) : 0;
+  return { distanceM, cosine, intensityCd, groundLux: incidentLight(intensityCd, cosine, distanceM) };
+}
+
 export function circularGroundLux(radiusM, separationM, downwardLm, exponent = SYNTHETIC_DOWN_EXPONENT) {
-  const distanceSquaredM = radiusM ** 2 + separationM ** 2;
-  const cosine = separationM / Math.sqrt(distanceSquaredM);
-  // The receiving plane contributes one more cosine than the emitting beam.
-  return downwardLm * ((exponent + 1) / TAU) * cosine ** (exponent + 1) / distanceSquaredM;
+  return groundRay(radiusM, separationM, downwardLm, exponent).groundLux;
 }
 
 // Fraction of downward flux in an unobstructed annulus. Evaluate the difference
@@ -27,11 +35,8 @@ export function annularFluxFraction(innerM, outerM, heightM, exponent) {
 }
 
 export function directHorizontalLuxAt({ radiusM, lampHeightM, receiverHeightM, downwardLm, exponent = SYNTHETIC_DOWN_EXPONENT }) {
-  if (![radiusM, lampHeightM, receiverHeightM, downwardLm, exponent].every(Number.isFinite) || radiusM < 0 || downwardLm < 0 || exponent < 0) throw new Error('Invalid direct illuminance geometry or output');
-  const separationM = lampHeightM - receiverHeightM;
-  if (radiusM === 0 && separationM === 0) throw new Error('Receiver coincides with point emitter');
-  if (separationM <= 0) return 0;
-  return circularGroundLux(radiusM, separationM, downwardLm, exponent);
+  if (![lampHeightM, receiverHeightM].every(Number.isFinite)) throw new Error('Invalid direct illuminance geometry or output');
+  return circularGroundLux(radiusM, lampHeightM - receiverHeightM, downwardLm, exponent);
 }
 
 export const radians = degrees => degrees * Math.PI / 180;
@@ -45,14 +50,16 @@ export function referenceIntensityCd(reference) {
   return cd;
 }
 
-export function resolvePhotometry(fixture) {
-  if (fixture.directReference === undefined) return fixture;
+export function resolvePhotometry(fixture, skyModel) {
+  if (fixture.directReference === undefined) {
+    return skyModel === PLANNER_SKY ? { ...fixture, downExponent: COSINE_BEAM } : fixture;
+  }
   const { directReference, ...lamp } = fixture;
   const downwardLm = TAU * referenceIntensityCd(directReference);
   const upwardLm = lamp.wattage * lamp.efficacyLmW * lamp.ufr;
   const flux = downwardLm + upwardLm;
   const efficacyLmW = flux / lamp.wattage;
-  if (!(efficacyLmW > 0 && efficacyLmW <= 683 && upwardLm / flux < 1))
+  if (!(efficacyLmW > 0 && efficacyLmW <= LM_PER_W_555 && upwardLm / flux < 1))
     throw new RangeError('Reference implies inconsistent output. Check lamp power, direct lux and distances.');
-  return { ...lamp, efficacyLmW, ufr: upwardLm / flux, downExponent: 0 };
+  return { ...lamp, efficacyLmW, ufr: upwardLm / flux, downExponent: UNIFORM_BEAM };
 }

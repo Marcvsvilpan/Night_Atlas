@@ -12,7 +12,7 @@ await mkdir(out, { recursive: true });
 const files = new Set([...webFiles,
   ...(await readdir(path.join(root, 'web/styles'))).filter(name => name.endsWith('.css')).map(name => 'web/styles/' + name),
   ...(await readdir(path.join(root, 'data/mit'))).filter(name => /^(?:[a-zA-Z0-9-]+\.pbf|OFL\.txt)$/.test(name)).map(name => 'data/mit/' + name),
-  'LICENSE', 'THIRD_PARTY_NOTICES.md', 'docs/catalogues/README.md',
+  'LICENSE', 'THIRD_PARTY_NOTICES.md', 'docs/catalogues/README.md', 'docs/examples/one-lamp.json',
   'data/catalogues/openngc_messier.csv', 'js/vendor/maplibre/maplibre-gl.css', 'js/vendor/maplibre/maplibre-gl.js', 'js/vendor/maplibre/LICENSE.txt', 'js/vendor/README.md']);
 async function visit(file) {
   if (files.has(file)) return;
@@ -24,6 +24,8 @@ async function visit(file) {
 }
 await visit('js/ui/app.js');
 await visit('js/ui/dark-spots-worker.js');
+await visit('js/ui/night-worker.js');
+await visit('data/catalogues/hyg-stars.js');
 await visit('js/ui/ground-preview-worker.js');
 // Give every script and stylesheet in a release the same cache key.
 const hash = createHash('sha256');
@@ -31,7 +33,7 @@ const sources = new Map();
 for (const file of [...files].sort()) {
   const data = await readFile(path.join(root, sourceFile(file)));
   sources.set(file, data);
-  if (/\.(html|js|css)$/.test(file)) hash.update(file).update(data);
+  if (/\.(html|js|css)$/.test(file) || file === 'docs/examples/one-lamp.json') hash.update(file).update(data);
 }
 const version = hash.digest('hex').slice(0, 12);
 const report = [];

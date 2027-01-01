@@ -1,6 +1,6 @@
 # Observing opportunity contract, version 1
 
-The deterministic classifier is js/model/observing-opportunity.js, independent of DOM and maps. No satellite radiance or legacy planning sum enters classification. This is not a Bortle replacement.
+The [current visual forecast](OBSERVING-MAP.md#visual-forecast) uses the difference between a stellar limit and a target magnitude. The general classifier below supports separate studies with an explicit criterion, such as a minimum signal-to-noise ratio. Both use the same rule for the margin around the threshold. Satellite radiance and the three planning conditions do not enter either decision.
 
 ## Classifier inputs and outputs
 
@@ -20,7 +20,13 @@ Strict precedence:
 
 The margin takes precedence over a raw below-threshold comparison: a point just below threshold but inside the margin is Borderline. No interval means explicit point-estimate wording, not implied certainty. Sensitivity bounds classify conservatively but remain uncalibrated.
 
-The public object list now connects the sky estimate to the target using target-visibility/1. Polaris is the supported individual-star case: limiting magnitude minus catalogue magnitude strictly above +0.5 mag means Visible in model; strictly below -0.5 means Too faint in model; the closed interval between them is Borderline. The decision band is provisional, not empirical uncertainty. Horizon and obstruction take precedence. Missing data and unsupported sky conditions return unavailable. Messier objects remain Visibility uncertain because integrated brightness alone cannot establish extended-object detection. Available axes provide a mean surface-brightness diagnostic under a uniform-ellipse approximation. No contrast threshold or detection probability is inferred. Planning diagnostics stay independent. Single-scene exports preserve the recomputed assessment and version.
+## Interpreting a saved forecast
+
+In a new scene, read `results.forecast`. For Polaris and the point-source approximation to planets, subtract the target magnitude from the stellar limit. A margin above +0.5 mag gives **Within stellar limit**. Below −0.5 mag gives **Beyond stellar limit**. The interval between them, including both endpoints, gives **Near stellar limit**. This half-magnitude band is a planning choice. A detection probability would require independent observations.
+
+Obstruction and the horizon take precedence. Unsupported conditions can leave a target unassessed. Messier objects get catalogue photometry only. Where both apparent axes are available, the planner also gives mean surface brightness for a uniform ellipse. A total magnitude cannot establish detection of an extended object.
+
+Earlier files also report `target-visibility/1` as a separate moonless comparison. Its labels for Polaris are **Visible in model**, **Too faint in model** and **Borderline**. It leaves extended objects uncertain. The planner shows the forecast that includes supported moonlight.
 
 ## Retired labels
 
@@ -33,7 +39,7 @@ Section 2.3 of the [earlier Moscow study](../methods/SCIENTIFIC_CORRECTIONS.md) 
 | 15–50 | Класс 3 (Высокий): strong glow, newspaper text readable |
 | > 50 | Класс 4 (Экстремальный): dazzling brightness, complete night-vision disorientation |
 
-These claims do not establish telescope visibility and must not map to opportunity statuses. Historical ranges do not specify shared-edge ownership. Retain satellite measurements only as contextual radiance with units and provenance. Historical district statistics remain withdrawn. The former visual UI's fixed 6.5 mag limit and instrument gains are retired from the public classification path.
+These claims do not establish telescope visibility and must not map to opportunity statuses. Historical ranges do not specify shared-edge ownership. Retain satellite measurements only as contextual radiance with units and provenance. Historical district statistics remain withdrawn. The current forecast uses 6.5 mag as an assumed zenith reference, then adjusts it for sky brightness, differential extinction and effective aperture.
 
 ## Validation requirements
 
@@ -43,8 +49,8 @@ Before empirical claims, collect matched equipment/passband/aperture/exposure, t
 
 ## Optional calibrated visual limit
 
-The visual limiting-magnitude panel uses an observer-supplied reference and total V-band sky brightness. visual-calibration/1 assumes square-root scaling of threshold stellar flux with background and applies differential atmospheric extinction. This is a heuristic, not a validated human-vision model or a detection classifier. Equipment, eyesight and adaptation must match the reference. The current sky input must be refreshed for the actual pointing/time; changing scene lamps does not modify it. Calibration inputs and provenance are saved in observing.visualCalibration and recomputed for single-scene replay.
+If a scene supplies `observing.visualCalibration`, replay also computes `results.visualLimit` using the observer's reference and total V-band sky brightness. This optional calculation assumes the threshold stellar flux scales with the square root of background and applies differential atmospheric extinction. Equipment, eyesight and adaptation must match the reference. Supply the measured sky for the actual pointing and time. Changing scene lamps does not change that measurement.
 
-## User-authorized hypothetical research mode
+## Historical research comparison
 
-The public star-limit panel uses research-visual-limit/4 as a hypothetical naked-eye sensitivity calculation. It assumes a 21.7 mag/arcsec2 natural sky, a 6.5 mag zenith stellar reference, a 7 mm pupil, square-root background scaling and differential extinction. The lamp term is monochromatic 555 nm radiance. Optional regional input must be compatible 555 nm directional radiance in W m-2 sr-1, excluding local lamps. VIIRS DNB and broadband V-band values cannot be entered directly. With no input, the regional term is set to zero. Moonlight and twilight are unsupported. The result is not an object-detection classification; field validation and visual adaptation measurements are required.
+The earlier star-limit panel used research-visual-limit/4 as a hypothetical naked-eye sensitivity calculation. It assumes a 21.7 mag/arcsec2 natural sky, a 6.5 mag zenith stellar reference, a 7 mm pupil, square-root background scaling and differential extinction. The lamp term is monochromatic 555 nm radiance. Optional regional input must be compatible 555 nm directional radiance in W m-2 sr-1, excluding local lamps. VIIRS DNB and broadband V-band values cannot be entered directly. With no input, the regional term is set to zero. Moonlight and twilight are unsupported. The result is not an object-detection classification; field validation and visual adaptation measurements are required.

@@ -18,22 +18,24 @@ function coneMean(state, pointing, diameterDeg, name, protocol) {
   requireMatch([rings, sectors, cells, subdivisions].every(Number.isInteger) && rings >= 1 && rings <= 32 && sectors >= 4 && sectors <= 128 && cells >= 1 && cells <= 128 && subdivisions >= 16 && subdivisions <= 16384, 'Invalid field quadrature settings');
   const rad = Math.PI / 180;
   const el = pointing.altitudeDeg * rad, az = pointing.azimuthDeg * rad;
+  const sinEl = Math.sin(el), cosEl = Math.cos(el);
   const cap = 2 * Math.sin(diameterDeg * rad / 4) ** 2;
   let total = 0, direct = 0;
   for (let ring = 0; ring < rings; ring++) {
     const mu = 1 - cap * (ring + .5) / rings, transverse = Math.sqrt(1 - mu ** 2);
     for (let sector = 0; sector < sectors; sector++) {
       const phi = 2 * Math.PI * (sector + .5) / sectors;
-      const along = mu * Math.cos(el) - transverse * Math.cos(phi) * Math.sin(el);
+      const radial = transverse * Math.cos(phi);
+      const along = mu * cosEl - radial * sinEl;
       const side = transverse * Math.sin(phi);
-      const altitudeDeg = Math.asin(Math.min(1, Math.max(-1, mu * Math.sin(el) + transverse * Math.cos(phi) * Math.cos(el)))) / rad;
+      const altitudeDeg = Math.asin(Math.min(1, Math.max(-1, mu * sinEl + radial * cosEl))) / rad;
       const azimuthDeg = (az + Math.atan2(side, along)) / rad;
       if (protocol.protocolVersion === 'field-comparison/2') {
         const installation = state.installation, scene = installation[name];
         const result = surfaceGlow(scene.fixtures, state.observing, altitudeDeg, azimuthDeg,
           installation.geometry?.rectangles ?? installation.surfaces ?? [],
           { dim: scene.dim, opticalDepth: state.observing.opticalDepth, cells, subdivisions,
-            sceneGeometry: installation.geometry, transportVersion: 'surface-glow/2-field' });
+            includeReference: false, sceneGeometry: installation.geometry, transportVersion: 'surface-glow/2-field' });
         requireMatch(!result.reason && Number.isFinite(result.radianceWm2sr), result.reason ?? 'Nonfinite field prediction');
         total += result.radianceWm2sr;
         direct += result.paths.direct;

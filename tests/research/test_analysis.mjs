@@ -46,7 +46,14 @@ assert.equal(one.L,0);
 assert.equal(solve({...s,atmosphere:{...s.atmosphere,albedo:0}}).L,0);
 const mono=solve({...direct,bins:[{nm:555,weight:1,filter:1,qe:1}]});
 close(mono.lux[0],one.lux[0]);
-assert.ok(solve({...s,grid:{...s.grid,orders:1}}).L<out.L);
+// Regression values from the separate surface and air exchange passes.
+for (const [orders,expected] of [[1,6.061170155992828e-7],[2,6.061324942475306e-7],[3,6.061399909078706e-7],[5,6.061399967811851e-7]]) {
+  const result=solve({...s,grid:{...s.grid,orders}});
+  close(result.L/expected,1,1e-12);
+}
+const rescaled=solve({...s,bins:s.bins.map(b=>({...b,weight:2*b.weight}))});
+assert.deepEqual(rescaled,solve(s));
+assert.throws(()=>solve({...s,bins:s.bins.map(b=>({...b,weight:0}))}),/positive photopic flux/);
 assert.equal(solve({...s,directions:[{azimuth:0,altitude:-5}]}).L,null);
 const terrain=[{id:'hill',baseM:0,heightM:15,heightProvenance:'measured',source:'test',
   footprint:[[1,-2],[2,-2],[2,2],[1,2]]}];
@@ -84,6 +91,15 @@ assert.throws(()=>fitScales([[1]],[1],[[0]]),/positive definite/);
 const field=fieldStudy(demo);
 close(field.fit.scales[0],12.3/out.lux[0]);
 assert.equal(field.metrics.n,2);
+const switched=structuredClone(demo);
+for (const row of switched.observations.slice(1)) {
+  row.quantity='contrast';
+  row.a=[1];
+  row.b=[.25];
+}
+for (const row of fieldStudy(switched).evaluations) {
+  close(row.basis[0],.75*out.lux[row.index],1e-12);
+}
 assert.equal(field.bootstrap.bias.n,500);
 const changed=structuredClone(demo);
 changed.observations[1].measured+=20;

@@ -6,15 +6,17 @@ function renderEquation(source) {
 }
 export const analysisHeading = '## Research analysis models';
 
-export function citedProse(text, escape, link) {
+export function citedProse(text, escape, link, prose = escape) {
   let result = '', offset = 0;
-  for (const match of text.matchAll(/\[([^\]]+)\]\((https:\/\/[a-zA-Z0-9./_?=-]+)\)/g)) {
-    result += escape(text.slice(offset, match.index)) + link(escape(match[1]), match[2]);
+  // Some DOI suffixes include a parenthesized publication year.
+  for (const match of text.matchAll(/\[([^\]]+)\]\((https:\/\/[a-zA-Z0-9.-]+\/(?:[a-zA-Z0-9./_?=-]|\(\d+\))+)\)/g)) {
+    result += prose(text.slice(offset, match.index)) + link(escape(match[1]), match[2]);
     offset = match.index + match[0].length;
   }
-  return result + escape(text.slice(offset));
+  return result + prose(text.slice(offset));
 }
-export const guideLine = /^\*\*(Core|Model|Detail|Legacy) \((\d+)\)\*\* (.+)$/;
+export const guideLine = /^\*\*(Core|Model|Detail|Legacy) \((\d+(?:–\d+)?)\)\*\* (.+)$/;
+export const originLine = /^\*\*(Source|Adaptation|Derivation|Night Atlas)\*\* (.+)$/;
 // Compact navigation labels retain the original headings as stable fragment IDs.
 const shortHeadings = {
   'Lamp output and angular photometry': 'Lamp photometry',
@@ -30,7 +32,7 @@ const shortHeadings = {
   'Field integration and paired statistics': 'Paired observations',
   'Retained visual heuristic and satellite bins': 'Legacy estimates',
   'Calibrated visual stellar limit': 'Calibrated stellar limit',
-  'Automatic research stellar limit': 'Modelled stellar limit',
+  'Automatic research stellar limit': 'Stellar limit and visibility',
   'Research analysis models': 'Research models',
   'Monte Carlo uncertainty propagation': 'Monte Carlo uncertainty',
   'Global sensitivity and interactions': 'Global sensitivity',
@@ -47,129 +49,139 @@ const shortHeadings = {
   'Moonlight in the planner': 'Moonlight'
 };
 const captions = {
-  1: 'Lamp output at 555 nm',
-  2: 'Upward and downward intensity',
+  '1–2': 'Lamp output and beam intensity',
   3: 'Direct illuminance',
-  4: 'Default beam profile',
-  5: 'Prediction from one reading',
-  6: 'Calibrated luminous flux',
-  7: 'Earth-centred coordinates',
-  8: 'Local east, north and up',
+  4: 'How lux changes with distance',
+  '5–6': 'Calibration from one direct reading',
+  '7–8': 'From geographic to local coordinates',
   9: 'Map projection',
   10: 'Footprint area',
   11: 'Nearest point on a segment',
   12: 'Sightline direction',
-  13: 'Ray intersections',
-  14: 'Wall boundaries',
+  '13–14': 'Ray intersections with planes and finite walls',
   15: 'Skyline clearance',
   16: 'Coordinates at observing date',
   17: 'Moon separation',
   18: 'Air mass and transmission',
-  19: 'Darkness and transmission thresholds',
-  20: 'Moon criteria and planning score',
-  21: 'Scattering phase functions',
-  22: 'Atmospheric coefficients',
+  '19–20': 'Sun, transmission and Moon checks',
+  '21–22': 'Rayleigh scattering in one layer',
   23: 'Scattered radiance',
-  24: 'Integration limits',
-  25: 'Logarithmic sampling',
-  26: 'Quadrature weights',
+  '24–26': 'Logarithmic sampling and weights',
   27: 'Surface grid',
-  28: 'Intercepted and reflected power',
-  29: 'Diffuse intensity',
+  '28–29': 'Incident power and diffuse reflection',
   30: 'Power balance',
   31: 'Spectral normalization',
   32: 'Illuminance at the receiver',
   33: 'Total sky background',
   34: 'Preview radius',
   35: 'Blocked light',
-  36: 'Mean direct illuminance',
-  37: 'Shadow area',
-  38: 'Mean reflected illuminance',
+  '36–38': 'Disk illuminance and shadow area',
   39: 'Wall sample heights',
-  40: 'Diffuse directions',
-  41: 'Reflected flux and sky exposure',
+  '40–41': 'Diffuse packets and open sky',
   42: 'Magnification and exit pupil',
-  43: 'Signal and noise variance',
-  44: 'Signal-to-noise ratio and detection limit',
+  '43–44': 'Aperture noise and detection limit',
   45: 'Exposure and limiting magnitude',
-  46: 'Unfavourable',
-  47: 'Borderline',
-  48: 'Favourable',
+  '46–48': 'Detection interval relative to the threshold',
   49: 'Change from baseline',
   50: 'Minutes since noon UTC',
-  51: 'Instrument field of view',
-  52: 'Paired exposures',
+  '51–52': 'Field of view and paired exposures',
   53: 'Uncertainty of a difference',
   54: 'Paired prediction errors',
-  55: 'Legacy extinction correction',
-  56: 'Legacy sky brightness',
-  57: 'Legacy stellar limit',
+  '55–57': 'Historical sky and stellar limit',
   58: 'Mean surface brightness',
   59: 'Numerical convergence',
   60: 'Limit from a reference star',
   61: 'Effective aperture and gain',
-  62: 'Sky brightness ratio',
-  63: 'Estimated limiting magnitude',
+  '62–63': 'Sky brightness and stellar limit',
   64: 'Visibility margin',
   65: 'Random input draws',
-  66: 'Sample percentiles',
-  67: 'Median, spread and 95% interval',
-  68: 'Sensitivity indices',
-  69: 'Variance estimates',
+  '66–67': 'Percentiles, spread and central interval',
+  '68–69': 'Sensitivity indices and paired estimates',
   70: 'Directional intensity',
   71: 'Integrated luminous flux',
-  72: 'Spectral intensity',
-  73: 'Photopic and scotopic illuminance',
+  '72–73': 'Spectral intensity and visual response',
   74: 'Detected electrons',
-  75: 'Extinction by altitude',
-  76: 'Wavelength scaling',
+  '75–76': 'Extinction by wavelength and altitude',
   77: 'Optical depth and transmission',
-  78: 'Skyline angle',
-  79: 'Transmission through vegetation',
+  '78–79': 'Terrain and foliage transmission',
   80: 'Radiative transfer',
-  81: 'Surface radiosity',
-  82: 'View factor reciprocity',
-  83: 'Equal solid angles',
-  84: 'Mean radiance and horizontal irradiance',
-  85: 'Bias and mean absolute error',
-  86: 'RMSE and residual uncertainty',
+  '81–82': 'Diffuse exchange and reciprocity',
+  '83–84': 'All-sky radiance and horizontal irradiance',
+  '85–86': 'Prediction errors and residual uncertainty',
   87: 'Interval coverage',
   88: 'Lamp strength estimation',
-  89: 'Minimum sky radiance',
-  90: 'Constraint violations',
+  '89–90': 'Design objective and receiver constraints',
   91: 'Numerical tolerances',
-  92: 'Lunar phase and illumination',
-  93: 'Scattered moonlight',
+  '92–93': 'Lunar illumination and scattered light',
   94: 'Sky brightness with moonlight'
 };
 
+const escape = s => s.replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+
+// Retain every original fragment even when several steps share a display.
+function equationNumbers(label) {
+  const [first, last = first] = label.split('–').map(Number);
+  return Array.from({ length: last - first + 1 }, (_, i) => first + i);
+}
+const equationIds = new Set(Object.keys(captions).flatMap(equationNumbers));
+
+function originHtml(line, numbers) {
+  const count = numbers[0];
+  const origin = line.match(originLine);
+  if (!origin) throw new Error('Missing source or derivation for equation ' + count);
+  const [, kind, note] = origin;
+  let cited = false;
+  function citation(label, url) {
+    cited = true;
+    return '<a href="' + escape(url) + '" target="_blank" rel="noopener noreferrer">' + label + '</a>';
+  }
+  function crossReferences(text) {
+    return escape(text).replace(/\b([Ee]quation (\d+))\b/g, (_, label, number) => {
+      if (!equationIds.has(+number) || numbers.includes(+number) || String(+number) !== number) throw new Error('Invalid equation reference: ' + label);
+      return '<a href="#equation-' + number + '">' + label + '</a>';
+    });
+  }
+  const prose = citedProse(note, escape, citation, crossReferences);
+  if (prose.includes('](') || (!cited && (kind === 'Source' || kind === 'Adaptation'))) {
+    throw new Error('Check citation link for equation ' + count);
+  }
+  return '<p class="maths-origin"><strong>' + kind + '</strong> ' + prose + '</p>';
+}
+
 export function referenceHtml(reference) {
-  const escape = s => s.replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
   const slug = s => 'maths-' + s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-$/, '');
   const contents = [];
   let html = '', analysis = false, topic = 0, sectionCount = 0, count = 0;
-  let guide, equation = null;
+  let guide, equation = null, rowTag, numbers;
   for (const line of reference.split('\n')) {
-    if (line === '$$') {
+    if (rowTag && line.trim()) {
+      html += originHtml(line, numbers) + '</' + rowTag + '>\n';
+      rowTag = null;
+    } else if (line === '$$') {
       if (equation === null) equation = [];
       else {
         const source = equation.join('\n');
         if (!guide) throw new Error('Missing assessment for equation ' + (count + 1));
         const [, tier, number] = guide;
-        if (number !== String(++count)) throw new Error('Out of order equation assessment ' + number);
-        if (!captions[count]) throw new Error('Missing web caption for equation ' + number);
+        if (!captions[number]) throw new Error('Missing web caption for equation ' + number);
+        numbers = equationNumbers(number);
+        if (numbers[0] !== count + 1) throw new Error('Out of order equation assessment ' + number);
+        count = numbers.at(-1);
         const folded = tier === 'Detail' || tier === 'Legacy';
         const tag = folded ? 'details' : 'div';
         const caption = folded ? 'summary' : 'p';
-        const id = 'equation-' + number;
+        const id = 'equation-' + numbers[0];
+        const aliases = numbers.slice(1).map(n => '<span id="equation-' + n + '"></span>').join('');
         html += '<' + tag + ' class="maths-equation-row" id="' + id + '">' +
-          '<' + caption + ' class="maths-guide"><a class="equation-index" href="#' + id + '" aria-label="Link to equation ' + number + '">(' + number + ')</a> ' +
-          escape(captions[count]) + '</' + caption + '>' +
-          '<div class="method-equation" tabindex="0" role="region" aria-label="Equation ' + number + '">' + renderEquation(source) + '</div></' + tag + '>\n';
+          '<' + caption + ' class="maths-guide">' + aliases + '<a class="equation-index" href="#' + id + '" aria-label="Link to equation ' + number + '">(' + number + ')</a> ' +
+          escape(captions[number]) + '</' + caption + '>' +
+          '<div class="method-equation" tabindex="0" role="region" aria-label="Equation ' + number + '">' + renderEquation(source) + '</div>';
+        rowTag = tag;
         guide = null;
         equation = null;
       }
     } else if (equation !== null) equation.push(line);
+    else if (originLine.test(line)) throw new Error('Unexpected origin note after equation ' + count);
     else if (guideLine.test(line)) {
       if (guide) throw new Error('Duplicate equation assessment');
       guide = line.match(guideLine);
@@ -192,8 +204,9 @@ export function referenceHtml(reference) {
     }
   }
   if (guide) throw new Error('Unused equation assessment');
+  if (rowTag) throw new Error('Missing source or derivation for equation ' + count);
   if (equation !== null) throw new Error('Unclosed equation');
-  if (count !== Object.keys(captions).length) throw new Error('Check web captions against the numbered equations');
+  if (count !== equationIds.size) throw new Error('Check web captions against the numbered equations');
   return '<nav class="maths-contents" aria-label="Mathematical reference">' +
     '<details><summary>Contents</summary><ol>' + contents.join('') + '</ol></details></nav>\n' +
     html + '</section>\n';

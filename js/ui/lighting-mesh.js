@@ -13,7 +13,7 @@ function offset(origin, point) {
 export function lightGroups(inputs) {
   const groups = [];
   for (const [index, { lamp }] of inputs.entries()) {
-    const radius = computeLightSpreadRadiusM(lamp.heightM, lamp.ufr);
+    const radius = computeLightSpreadRadiusM(lamp.heightM);
     const group = [{ lamp, index, radius }];
     for (let i = groups.length - 1; i >= 0; i--) {
       if (groups[i].some(other => Math.hypot(...offset(lamp, other.lamp)) <= radius + other.radius)) {

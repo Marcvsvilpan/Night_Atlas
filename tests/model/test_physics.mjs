@@ -2,8 +2,10 @@ import assert from "node:assert/strict";
 import { computeLightSpreadRadiusM, previewGroundIlluminanceAt, previewFixture } from "../../js/model/atlas-preview-physics.js";
 import { fixture as originFixture, syntheticWall } from "../fixtures/building-case.mjs";
 
-const rShort = computeLightSpreadRadiusM(5, 0.01);
-const rTall = computeLightSpreadRadiusM(25, 0.14);
+const rShort = computeLightSpreadRadiusM(5);
+const rTall = computeLightSpreadRadiusM(25);
+assert.equal(rShort, 15);
+assert.equal(rTall, 75);
 assert.ok(rTall > rShort * 3, "Taller pole must illuminate a wider ground radius in meters");
 const wallBuilding = [
   {
@@ -69,7 +71,7 @@ const closeWallRing = [[.25, -2], [.4, -2], [.4, 2], [.25, 2], [.25, -2]]
 assert.ok(previewFixture(originFixture, [{ ring: closeWallRing, heightM: 30 }]).upwardVisibility < 1,
   "An exterior wall less than 0.5 m from a fixture can block upward directions");
 
-const radius = 31.75;
+const radius = 30;
 const diskArea = Math.PI * radius ** 2;
 const height = 10;
 const downwardFlux = 120 * 130 * 0.86;

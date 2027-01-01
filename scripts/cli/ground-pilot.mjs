@@ -1,11 +1,13 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { pathToFileURL } from 'node:url';
-import { directHorizontalLuxAt, resolvePhotometry } from '../../js/model/ground-photometry.js';
+import { directHorizontalLuxAt, resolvePhotometry, SYNTHETIC_DOWN_EXPONENT } from '../../js/model/ground-photometry.js';
+import { COSINE_BEAM } from '../../js/model/planner-physics.js';
 
 const read = file => readFileSync(file,'utf8');
 const digest = text => createHash('sha256').update(text).digest('hex');
-const modelHash = digest(read(new URL('../../js/model/ground-photometry.js',import.meta.url)));
+const modelHash = digest(['ground-photometry.js', 'planner-physics.js']
+  .map(name => read(new URL('../../js/model/' + name, import.meta.url))).join('\n'));
 const scriptHash = digest(read(new URL(import.meta.url)));
 const header = read(new URL('../../docs/field/ground-pilot.csv',import.meta.url)).split(/\r?\n/)[0].split(',');
 const mean = xs => xs.reduce((a,b)=>a+b,0)/xs.length;
@@ -111,7 +113,10 @@ function prepare(csv,lamp,freeze){
 }
 
 export function freezePilot(csv,lamp){
-  const {inputs}=prepare(csv,lamp,true);
+  // Record the choice before the held-out readings are entered. Scoring
+  // uses that saved exponent even if the map's defaults change later.
+  const downExponent=lamp.downExponent ?? SYNTHETIC_DOWN_EXPONENT;
+  const {inputs}=prepare(csv,{...lamp,downExponent},true);
   return {format:'night-atlas-ground-pilot/1',createdAt:new Date().toISOString(),inputs,
     sha256:digest(JSON.stringify(inputs))};
 }
@@ -132,17 +137,20 @@ export function scorePilot(csv,record){
     return {maeLx:mean(errors.map(Math.abs)),biasLx:mean(errors),rmseLx:Math.sqrt(mean(errors.map(e=>e*e)))};
   });
   return {scope:'One pilot session. No independent field accuracy claim.',predictionHash:record.sha256,
+    nominalExponent:inputs.lamp.downExponent,
     sheetHash:digest(csv),plannedTestPositions:tests.length,scoredTestPositions:positions.length,
     excluded,metrics,positions};
 }
 if(process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href){
   const [command,sheet,file,...args]=process.argv.slice(2);
-  if(command==='predict' && args.length===3){
-    const [wattage,efficacyLmW,ufr]=args.map(Number);
-    const record=freezePilot(read(sheet),{wattage,efficacyLmW,ufr});
+  const planner=args.length===4 && args[3]==='--planner';
+  if(command==='predict' && (args.length===3 || planner)){
+    const [wattage,efficacyLmW,ufr]=args.slice(0,3).map(Number);
+    const downExponent=planner ? COSINE_BEAM : SYNTHETIC_DOWN_EXPONENT;
+    const record=freezePilot(read(sheet),{wattage,efficacyLmW,ufr,downExponent});
     writeFileSync(file,JSON.stringify(record,null,2)+'\n',{flag:'wx'});
-    console.log('Saved predictions for '+record.inputs.predictions.length+' positions.');
+    console.log('Saved predictions for '+record.inputs.predictions.length+' positions with beam exponent '+downExponent+'.');
   } else if(command==='score' && file && !args.length){
     console.log(JSON.stringify(scorePilot(read(sheet),JSON.parse(read(file))),null,2));
-  } else throw new Error('Use predict sheet.csv predictions.json watts efficacy upwardFraction or score sheet.csv predictions.json');
+  } else throw new Error('Use predict sheet.csv predictions.json watts efficacy upwardFraction [--planner] or score sheet.csv predictions.json');
 }

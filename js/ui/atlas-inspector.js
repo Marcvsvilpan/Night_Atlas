@@ -21,7 +21,10 @@ export function initInspector(sheet, onChange, onInspect = () => {}) {
     control('reset').hidden = !reading;
     reference.querySelector('summary').textContent = reading
       ? 'Calibration · ' + reading.lux + ' lx' : 'Calibration';
-    for (const [key, input] of Object.entries(inputs)) input.value = reading?.[key] ?? '';
+    for (const [key, input] of Object.entries(inputs)) {
+      input.value = reading?.[key] ?? '';
+      input.removeAttribute('aria-invalid');
+    }
     feedback.textContent = reading ? 'Downward · ' +
       Number(referenceIntensityCd(reading).toPrecision(4)) + ' cd' : '';
   }
@@ -29,7 +32,18 @@ export function initInspector(sheet, onChange, onInspect = () => {}) {
     if (!selected) return;
     const directReference = Object.fromEntries(Object.entries(inputs).map(([k, el]) => [k, el.valueAsNumber]));
     try { resolvePhotometry({...selected, directReference}); }
-    catch (error) { feedback.textContent = error.message; return; }
+    catch (error) {
+      let first;
+      for (const [key, input] of Object.entries(inputs)) {
+        const v = directReference[key];
+        const bad = !Number.isFinite(v) || (key === 'radiusM' ? v < 0 : v <= 0);
+        input.setAttribute('aria-invalid', String(bad));
+        if (bad) first ??= input;
+      }
+      feedback.textContent = error.message;
+      first?.focus();
+      return;
+    }
     selected.directReference = directReference;
     syncReading();
     onChange();

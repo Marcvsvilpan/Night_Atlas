@@ -5,10 +5,10 @@ import { sampleLuxField } from './lux-palette.js';
 
 // Geometry and reflection are independent of total flux. Sample per lumen,
 // then scale the linear values before color mapping, including at zero output.
-export function previewInput(fixture, dim) {
-  const resolved = resolvePhotometry(fixture);
+export function previewInput(fixture, dim, { skyModel, maxBounces } = {}) {
+  const resolved = resolvePhotometry(fixture, skyModel);
   const { lon, lat, heightM, ufr, downExponent, z_ground } = resolved;
-  const lamp = { lon, lat, heightM, ufr, downExponent, z_ground, wattage: 1, efficacyLmW: 1 };
+  const lamp = { lon, lat, heightM, ufr, downExponent, z_ground, maxBounces, wattage: 1, efficacyLmW: 1 };
   return { lamp, key: JSON.stringify(lamp), flux: emittedLumens(resolved, dim) };
 }
 
@@ -36,7 +36,7 @@ export function displayBounce(cells) {
 }
 
 export function previewPerLumen(lamp, buildings, includeDots = true) {
-  const trace = previewFixture(lamp, buildings);
+  const trace = previewFixture(lamp, buildings, 1, { maxBounces: lamp.maxBounces });
   const closest = trace.rayHits.reduce((best, hit, i, hits) =>
     hit.hitWall && (best < 0 || hit.z > hits[best].z) ? i : best, -1);
   const dots = includeDots ? sampleLuxField(trace.groundRadiusM, (radius, x, y, size) =>
@@ -99,13 +99,13 @@ export function createGroundPreview(refresh) {
     }
   }
   return {
-    update(fixtures, buildings, dim, includeDots = true) {
+    update(fixtures, buildings, dim, includeDots = true, options) {
       if (geometry !== buildings) {
         geometry = buildings;
         revision++;
         cache.clear();
       }
-      const inputs = fixtures.map(f => previewInput(f, dim));
+      const inputs = fixtures.map(f => previewInput(f, dim, options));
       cache = new Map(inputs.map(({ key }) => [key, cache.get(key)]));
       return inputs.map(({ key, lamp, flux }) => {
         if (!busy && cache.get(key) === undefined) request(key, lamp, includeDots);

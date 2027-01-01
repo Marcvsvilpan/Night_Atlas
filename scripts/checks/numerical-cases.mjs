@@ -1,4 +1,6 @@
 import { surfaceGlow, MOUNTED_SKY } from '../../js/model/surface-sky.js';
+import { PLANNER_SKY } from '../../js/model/planner-physics.js';
+import { plannerResults } from '../../js/model/installation.js';
 import { emptyGeometry, toEnu } from '../../js/model/scene-geometry.js';
 import { directHorizontalLuxAt } from '../../js/model/ground-photometry.js';
 import { previewFixture, previewGroundIlluminanceAt } from '../../js/model/atlas-preview-physics.js';
@@ -29,6 +31,8 @@ export function runBenchmarks(sceneJson) {
   checkShadows(check);
   checkSkyRadiance(check);
   checkMountedLamps(check);
+  checkPlanner(check);
+  checkPlannerSurfaces(check);
   checkSurfaceTransport(check, sceneJson);
   return checks;
 }
@@ -72,8 +76,8 @@ function checkGroundPhotometry(check) {
   for (const r of [0, 5, 20, 100])
     for (const h of [4, 8, 20])
       for (const dim of [0.1, 0.5, 1]) {
-        const expected = (120 * 130 * 0.86 * dim * 2.7 * h ** 2.7) / (2 * Math.PI * (r * r + h * h) ** 2.35);
-        const actual = previewGroundIlluminanceAt(r, h, 120, 130, dim, 0.14);
+        const expected = 13416 * dim * h ** 2 / (Math.PI * (r * r + h * h) ** 2);
+        const actual = previewGroundIlluminanceAt(r, h, 120, 130, dim, 0.14, 1);
         preview.push({ r, h, dim, actual, expected, relativeError: relative(actual, expected) });
       }
   check(
@@ -81,7 +85,7 @@ function checkGroundPhotometry(check) {
     preview,
     'relativeError',
     1e-12,
-    'Closed-form reference evaluated independently of the production helper.'
+    'Cosine beam. Closed-form reference evaluated independently of the production helper.'
   );
 }
 
@@ -283,6 +287,79 @@ function checkMountedLamps(check) {
   );
 }
 
+// The closest point on the infinite view line is s0 metres along it, b
+// metres from the lamp. Use s = s0 + b tan(theta). Then ds/r² = dtheta/b
+// and cos²(scattering angle) = sin²(theta). Independent of log quadrature.
+function checkPlanner(check) {
+  const site = { latitudeDeg: 0, longitudeDeg: 0 };
+  const zenith = [], oblique = [];
+  const views = [[90, 0], [10, 90], [45, 0], [30, 270]];
+  for (const [altitudeDeg, azimuthDeg] of views) {
+    const a = altitudeDeg * Math.PI / 180, A = azimuthDeg * Math.PI / 180;
+    const target = { altitudeDeg, azimuthDeg };
+    for (const d of [2, 10, 100, 1000]) for (const tau of [.01, .05, .3]) {
+      const lamp = { ...fixture, lon: Math.asin(d / 6378137) * 180 / Math.PI };
+      const scene = { fixtures: [lamp], dim: 1, skyModel: PLANNER_SKY, surfaces: [] };
+      const actual = plannerResults(scene, site, target, tau).skyWm2sr;
+      const s0 = d * Math.cos(a) * Math.sin(A) + 10 * Math.sin(a);
+      const b = Math.sqrt(d*d + 100 - s0*s0);
+      const start = Math.atan((10 / Math.sin(a) - s0) / b);
+      const end = Math.atan((8000 / Math.sin(a) - s0) / b);
+      const count = 32768, step = (end - start) / count, beta = tau / 8000;
+      let integral = 0;
+      for (let i = 0; i <= count; i++) {
+        const theta = start + step * i;
+        const path = s0 + b * (1 + Math.sin(theta)) / Math.cos(theta);
+        const weight = i === 0 || i === count ? 1 : i % 2 ? 4 : 2;
+        integral += weight * (1 + Math.sin(theta) ** 2) * Math.exp(-beta * path);
+      }
+      const expected = (2184 / (2 * Math.PI * 683)) * beta *
+        (3 / (16 * Math.PI * b)) * (step / 3) * integral;
+      const cases = altitudeDeg === 90 ? zenith : oblique;
+      cases.push({ ...target, distanceM: d, opticalDepth: tau, actual, expected, relativeError: relative(actual, expected) });
+    }
+  }
+  const reference = 'Independent Simpson integration in angle, 32,768 intervals, 10 m lamp, 2,184 lm upward.';
+  check('Planner zenith radiance', zenith, 'relativeError', 1e-7, reference);
+  check('Planner oblique radiance', oblique, 'relativeError', 1e-6,
+    reference + ' Sightlines toward, across and away from the lamp, including the 10 degree altitude cutoff.');
+}
+
+function checkPlannerSurfaces(check) {
+  const site = { latitudeDeg: 0, longitudeDeg: 0 };
+  const patch = { lon: 0, lat: 0, reflectance: .2, bearingDeg: 0, source: 'Synthetic rectangle' };
+  const power = (heightM, surface, observer = site) => surfaceGlow([{ ...fixture, heightM }], observer, 45, 0, [surface],
+    { opticalDepth: 0, transportVersion: PLANNER_SKY }).budget.interceptedW;
+  const ground = [], walls = [];
+  // Moving only the observer must not alter how much power hits the square.
+  for (const heightM of [3, 10, 20]) for (const sideM of [8, 20, 50, 100]) for (const offsetM of [0, 75]) {
+    const observer = { ...site, longitudeDeg: Math.asin(offsetM / 6378137) * 180 / Math.PI };
+    const actual = power(heightM, { ...patch, kind: 'ground', widthM: sideM, lengthM: sideM }, observer);
+    // Integrate the cosine beam over eight symmetric sectors of a square.
+    const k = sideM/2 / Math.hypot(heightM, sideM/2);
+    const expected = 13416 / 683 * 4 / Math.PI * k * Math.atan(k);
+    ground.push({ heightM, sideM, offsetM, actual, expected, relativeError: relative(actual, expected) });
+  }
+  check('Planner pavement at different scales', ground, 'relativeError', .001,
+    'Exact cosine-source power on a centred square, including a 3 m lamp above a 100 m square. Observer at the centre or 75 m away.');
+
+  for (const d of [1, 2, 5, 10, 20, 30]) for (const widthM of [8, 30])
+    for (const heightM of [4, 8, 10, 11, 12, 15, 19, 20, 25, 30, 50, 100]) {
+      const actual = power(10, { ...patch, kind: 'facade', bearingDeg: 270, widthM, lengthM: heightM,
+        lon: Math.asin(d / 6378137) * 180 / Math.PI });
+      // Below the 10 m lamp, integrate d*z/(d²+x²+z²)² over the wall.
+      // Above it, uniform intensity multiplies the subtended solid angle.
+      const a = widthM/2, b = Math.max(0, heightM - 10);
+      const edge = z => d / Math.hypot(d, z) * Math.atan(a / Math.hypot(d, z));
+      const down = 13416 * (edge(Math.max(0, 10 - heightM)) - edge(10));
+      const up = 2184 * Math.atan(a*b / (d * Math.hypot(d, a, b)));
+      const expected = (down + up) / (683 * Math.PI);
+      walls.push({ distanceM: d, widthM, heightM, actual, expected, relativeError: relative(actual, expected) });
+    }
+  check('Planner wall across lamp height', walls, 'relativeError', .002,
+    'Closed-form wall integral for the cosine lower beam and uniform upper beam, zero extinction.');
+}
+
 function checkSurfaceTransport(check, sceneJson) {
   const scene = readTransportScene(sceneJson);
   const transport = [];
@@ -338,10 +415,20 @@ function checkSurfaceTransport(check, sceneJson) {
     { sceneGeometry: scene.geometry, opticalDepth: 0, transportVersion }).budget.interceptedW;
   const actual = intercept(MOUNTED_SKY), previous = intercept('surface-glow/3-mounted');
   check(
-    'Planner surface intercepted power',
+    'Version 4 surface intercepted power',
     [{ actual, previous, expected: expectedIntercept, relativeError: relative(actual, expectedIntercept),
       previousError: relative(previous, expectedIntercept) }],
     'relativeError', .0005,
     'Same independent angular integral with the default 4×4 planner grid. The previous grid used cell centres.'
   );
+  // For a cosine source at height h, flux inside a disk is r²/(h²+r²).
+  // Split a centred square into eight sectors with r = 4/cos(phi). The
+  // substitution t = tan(phi) gives a closed form for the captured fraction.
+  const fraction = 4 / Math.PI * 4 / Math.sqrt(116) * Math.atan(4 / Math.sqrt(116));
+  const expected = 13416 / 683 * fraction;
+  const current = intercept(PLANNER_SKY);
+  check('Planner surface intercepted power',
+    [{ actual: current, expected, relativeError: relative(current, expected) }],
+    'relativeError', .0005,
+    'Cosine source 10 m over an 8 m square, zero extinction. Compare the 4×4 grid with the exact solid-angle integral.');
 }

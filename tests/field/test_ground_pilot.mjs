@@ -22,12 +22,27 @@ function observe(r,i){
 }
 example.forEach((r,i)=>{if(r.role==='calibration')observe(r,i);});
 const record=freezePilot(csv(example),lamp);
+const cosine=freezePilot(csv(example),{...lamp,downExponent:1});
+assert.equal(record.inputs.lamp.downExponent,1.7);
+assert.equal(cosine.inputs.lamp.downExponent,1);
+assert.notEqual(cosine.sha256,record.sha256);
+for(const [i,p] of cosine.inputs.predictions.entries()){
+  const range2=49+p.geometry.radiusM**2;
+  const expected=13416 * 49 / (Math.PI * range2**2);
+  assert.ok(Math.abs(p.lux.nominal-expected)<1e-10);
+  assert.ok(Math.abs(p.lux.scaledCosine-cosine.inputs.directReference.lux*(74/range2)**2)<1e-10);
+  assert.equal(p.lux.uniform,record.inputs.predictions[i].lux.uniform);
+}
 assert.equal(record.inputs.predictions.length,8);
 assert.equal(record.inputs.referenceId,'A05');
 assert.throws(()=>scorePilot(csv(example),record),/timestamp/);
 example.forEach(observe);
 assert.throws(()=>freezePilot(csv(example),lamp),/Freeze/);
 const result=scorePilot(csv(example),record);
+const current=scorePilot(csv(example),cosine);
+assert.equal(current.nominalExponent,1);
+assert.deepEqual(current.metrics.uniform,result.metrics.uniform);
+assert.notDeepEqual(current.metrics.nominal,result.metrics.nominal);
 assert.ok(result.metrics.uniform.maeLx<1e-12);
 assert.ok(result.metrics.scaledCosine.maeLx>.1);
 assert.equal(result.scoredTestPositions,8);

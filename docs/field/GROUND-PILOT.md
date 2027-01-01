@@ -24,17 +24,34 @@ Use the meter's calibration, angular and spectral response, repeatability, level
 
 ## Make three predictions
 
+The original protocol uses exponent 1.7 for A and B. Choose the following version **before collecting the test readings** and preserve that choice with the prediction file. To test the current planner, pass `--planner` when saving predictions. This sets exponent 1 for A and B. C uses the same constant-intensity calibration in both versions.
+
 Use the exact meter position and height for each prediction. The [ground photometry functions](../../js/model/ground-photometry.js) calculate the direct term. In the formulas below, r is horizontal distance, h is lamp elevation minus meter elevation, and R is the straight-line distance. Both h and R must be positive. The subscript 0 denotes the reference position. Use unrounded values throughout.
 
     R = sqrt(r² + h²)
     F = rated watts × efficacy in lm/W × (1 - nominal upward fraction)
-    A = F × 2.7 × (h/R)^2.7 / (2πR²)
+    A = F × (n + 1) × (h/R)^(n + 1) / (2πR²)
     B = A × y₀ / A₀
     C = y₀ × (R₀/R)^3 × h/h₀
 
-- **A, nominal lamp**, uses the app's original cosine-power beam and no meter data.
-- **B, scaled original beam**, uses the same reference as C while keeping the original angular profile. This comparison separates calibration from changing the beam shape.
+- **A, nominal lamp**, uses the chosen cosine-power beam and no meter data.
+- **B, scaled beam**, uses the same reference as C while keeping the chosen angular profile. This comparison separates calibration from changing the beam shape.
 - **C, uniform downward intensity**, uses the app's direct reading option. Enter the reference mean, horizontal distance and vertical gap in the lamp inspector. Preserve the original settings for A.
+
+### Where do the two calibrated beams disagree most?
+
+This adapts the distance comparison in the original research plan to the new cosine beam. For the same vertical gap at both points and $x=R/R_0>1$, both models start at $y_0$. The constant-intensity beam falls as $x^{-3}$ and the cosine beam as $x^{-4}$. Their difference is
+
+$$
+C-B=y_0\frac{x-1}{x^4},\qquad
+\frac{d(C-B)}{dx}=y_0\frac{4-3x}{x^5}.
+$$
+
+The derivative changes from positive to negative at $x=4/3$. For a reference 5 m horizontally from the lamp and a 7 m vertical gap, the largest absolute difference occurs at a horizontal distance of $\sqrt{(5^2+7^2)(4/3)^2-7^2}=9.09$ m, rounded. The gap there is $27y_0/256$, about 10.5% of the reference. This is the prediction with `--planner`. The original exponent 1.7 gives 8.75 m for the same setup.
+
+The maximum locates a useful comparison in an ideal level scene. Include measurement uncertainty and available positions in the actual plan. Preserve previously chosen test positions when scoring a session.
+
+### Check the reference
 
 Check that B and C reproduce the reference by construction. Exclude it from every score, including A. A nonpositive or unresolved reference, invalid geometry or rejected lamp calibration makes the comparison unavailable. Log these failures. Keep the same eligible positions for all three models.
 
@@ -47,6 +64,10 @@ Use a copy of the CSV. Keep the original header, IDs and row order. For an inacc
 3. Save the predictions. The final three arguments are watts, lumens per watt and nominal upward fraction. These example values are app defaults. Use measured or documented settings when available and record their origin.
 
        node scripts/cli/ground-pilot.mjs predict session.csv predictions.json 120 130 0.14
+
+   For a new test of the current planner, use the following command instead. The forecast records `inputs.lamp.downExponent` and the score reports `nominalExponent`.
+
+       node scripts/cli/ground-pilot.mjs predict session.csv predictions.json 120 130 0.14 --planner
 
 4. Archive the prediction file and the initial sheet. The tool refuses to overwrite a prediction file. Fill the test readings, UTC times, raw file references and any exclusions in the working sheet. Every missing test triplet needs a reason. Keep the calibration rows unchanged.
 5. Generate the comparison, using a fresh output filename for each session.
@@ -93,4 +114,4 @@ Plot measured versus predicted lux with a line of equality, and signed errors ve
 
 ## Separate follow-up for sky radiance
 
-The [sky field protocol](README.md) covers controlled lighting contrasts. That tool uses the earlier surface-glow/2-field calculation. Test the current surface-glow/4-mounted model explicitly before attributing a field result to the map. Compare changes at fixed pointing with matched spectrum, angular response, exposure and background treatment. Report radiance errors in W m⁻² sr⁻¹. The ground-light pilot cannot establish total-sky accuracy or astronomical visibility.
+The [sky field protocol](README.md) covers controlled lighting contrasts. That tool uses the earlier surface-glow/2-field calculation. Test surface-glow/5-rayleigh explicitly before attributing a field result to the current map. Compare changes at fixed pointing with matched spectrum, angular response, exposure and background treatment. Report radiance errors in W m⁻² sr⁻¹. The ground-light pilot cannot establish total-sky accuracy or astronomical visibility.

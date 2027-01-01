@@ -432,6 +432,10 @@ button:disabled, .btn:disabled, #observing-panel .btn:disabled { opacity:.55; co
 #fx-reference input { width:100%; padding:8px; color:var(--ink); background:var(--control); border:1px solid var(--line-strong); border-radius:8px; font-size:16px; }
 #fx-reference #fx-feedback { color:var(--ink); }
 #fx-reference #fx-feedback:empty { display:none; }
+#fx-reference input[aria-invalid="true"] { border-color:var(--danger); }
+.bounce-choice { display:flex; align-items:center; gap:8px; min-height:44px; cursor:pointer; }
+.bounce-choice input { width:18px; height:18px; accent-color:var(--observer); }
+#reflection-help { margin:0 0 12px; font-size:var(--type-small); line-height:1.45; }
 
 /* Predictions, scene controls and darker spots */
 #observing-panel .predictions { border-top: 1px solid var(--divider); padding: 14px 0; }
@@ -444,6 +448,16 @@ button:disabled, .btn:disabled, #observing-panel .btn:disabled { opacity:.55; co
 #observing-panel .predictions p { margin:0; font-size:var(--type-small); overflow-wrap:anywhere; }
 #observing-panel #prediction-scope { margin-top:4px; }
 #observing-panel #sky-share { color:var(--ink); font-weight:500; }
+#observing-panel .calculation { border-block-start:1px solid var(--divider); }
+#observing-panel .calculation > summary { color:var(--observer); }
+#observing-panel .calculation dl:not([hidden]) { margin:12px 0; display:grid; gap:6px; }
+#observing-panel .calculation dl[hidden] { display:none; }
+#observing-panel .calculation dl > div { display:flex; align-items:baseline; justify-content:space-between; gap:4px 8px; flex-wrap:wrap; }
+#observing-panel .calculation :is(dt,dd,p), #observing-panel #scene-model { margin:0; font-size:var(--type-small); line-height:1.45; color:var(--secondary); }
+#observing-panel .calculation dd { margin-left:auto; color:var(--ink); font-weight:500; }
+#observing-panel .calculation #ground-formula { color:var(--ink); }
+#observing-panel .calculation a { display:inline-flex; align-items:center; min-height:44px; font-size:var(--type-control); color:var(--observer); text-decoration:underline; text-underline-offset:3px; }
+#stellar-calculation { padding-bottom:10px; }
 #layer-context:empty, #qgis-status:empty, #building-geometry-status:empty, #planning-summary:empty, #visual-limit:empty, #visibility-reason:empty, .predictions p:empty, #study-status:empty { display:none; }
 #lamp-inspector .predictions { border-bottom:1px solid var(--divider); margin-bottom:12px; }
 #scene-controls, #scene-controls:not([hidden]) + #scene-files { border-top:1px solid var(--divider); }
@@ -602,3 +616,6 @@ button:disabled, .btn:disabled, #observing-panel .btn:disabled { opacity:.55; co
 }
 .search-field input:not(:placeholder-shown) ~ kbd, .search-field:focus-within kbd { display: none; }
 @media (pointer: coarse), (max-width: 760px) { .search-field kbd { display: none; } }
+#spot-windows { border-top: 1px solid var(--divider); margin-top: 12px; }
+#spot-windows button { width: 100%; margin-top: 10px; }
+#observing-panel #spot-recommendation:not(:empty) { margin-top: 8px; color: var(--positive); }

@@ -99,7 +99,8 @@ assert.deepEqual(legacy.contributions.map(c=>c.skyFraction),[0,1]);
 
 const html=readFileSync('web/index.html','utf8');
 const elements=Object.fromEntries([...html.matchAll(/ id="([^"]+)"/g)].map(([,id])=>[id,{
-  querySelector:()=>({}),addEventListener(){},hidden:true
+  querySelector:()=>({}),addEventListener(){},hidden:true,
+  setAttribute(k,v){this[k]=v;}, removeAttribute(k){delete this[k];}, focus(){this.focused=true;}
 }]));
 globalThis.document={getElementById:id=>elements[id],querySelector:s=>elements[s.slice(1)],addEventListener(){}};
 let changes=0;
@@ -118,8 +119,11 @@ assert.deepEqual(lamp.directReference,directReference);
 assert.ok(fx('edit-watt').disabled&&fx('edit-ufr').disabled);
 fx('lux').valueAsNumber=NaN;
 fx('apply').onclick();
+assert.equal(fx('lux')['aria-invalid'],'true');
+assert.ok(fx('lux').focused);
 assert.equal(changes,1);
 assert.equal(lamp.directReference.lux,8.2);
 fx('reset').onclick();
+assert.equal(fx('lux')['aria-invalid'],undefined);
 assert.equal(changes,2);
 assert.ok(!lamp.directReference&&!fx('edit-watt').disabled&&!fx('edit-ufr').disabled);

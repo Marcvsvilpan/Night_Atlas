@@ -1,14 +1,19 @@
-import { guideLine, citedProse, analysisHeading, referenceHtml } from './maths-html.mjs';
+import { guideLine, originLine, citedProse, analysisHeading, referenceHtml } from './maths-html.mjs';
 import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { resolve } from 'node:path';
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const read = p => readFileSync(resolve(root, p), 'utf8');
-const walk = dir => readdirSync(resolve(root, dir), { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(dir + '/' + e.name) : [dir + '/' + e.name]).sort();
+// The model inventory covers source modules only. Finder can add .DS_Store
+// files to any of these directories on macOS.
+const modules = dir => readdirSync(resolve(root, dir), { recursive: true })
+  .filter(name => /\.m?js$/.test(name))
+  .map(name => dir + '/' + name.replaceAll('\\', '/'))
+  .sort();
 const reference = read('docs/maths/REFERENCE.md');
 const sourcePaths = [...new Set([...reference.matchAll(/(?:js|scripts|tests|docs)\/[\w/.-]+\.(?:mjs|js|md)/g)].map(m => m[0]))];
-const models = [...walk('js/model'), ...walk('js/research').filter(p=>p!=='js/research/revision.js')];
+const models = [...modules('js/model'), ...modules('js/research').filter(p => p !== 'js/research/revision.js')];
 for (const p of models) if (!sourcePaths.includes(p)) throw new Error('Model not documented: ' + p);
 sourcePaths.forEach(read);
 const files = [...new Set([...models, ...sourcePaths])].sort();
@@ -20,9 +25,12 @@ const args = process.argv.slice(2);
 if (args.some(a => !['--check', '--reviewed'].includes(a)) || args.length > 1) throw new Error('Use --check or --reviewed');
 if (args.includes('--reviewed')) writeFileSync(resolve(root, manifest), hashes);
 if (!existsSync(resolve(root, manifest)) || read(manifest) !== hashes) throw new Error('Mathematical sources changed: review REFERENCE.md against code, then run npm run maths:reviewed. Hashes detect review needs; they do not prove mathematical equivalence.');
-const esc = text => text.replace(/[\\{}$&#_%~^]/g, c => ({'\\':'\\textbackslash{}','{':'\\{','}':'\\}','$':'\\$','&':'\\&','#':'\\#','_':'\\_','%':'\\%','~':'\\textasciitilde{}','^':'\\textasciicircum{}'}[c])).replaceAll('–', '--').replaceAll('−', '$-$').replaceAll('²', '$^2$').replaceAll('³', '$^3$').replaceAll('×', '$\\times$');
-let tex = '\\documentclass[10pt]{article}\n\\usepackage[a4paper,margin=18mm]{geometry}\n\\usepackage{amsmath,amssymb}\n\\usepackage[T1]{fontenc}\n\\usepackage{hyperref}\n\\usepackage{xurl}\n\\setlength{\\emergencystretch}{3em}\n\\allowdisplaybreaks\n\\begin{document}\n';
+const esc = text => text.replace(/[\\{}$&#_%~^]/g, c => ({'\\':'\\textbackslash{}','{':'\\{','}':'\\}','$':'\\$','&':'\\&','#':'\\#','_':'\\_','%':'\\%','~':'\\textasciitilde{}','^':'\\textasciicircum{}'}[c]))
+  .replaceAll('–', '--').replaceAll('−', '$-$').replaceAll('²', '$^2$').replaceAll('³', '$^3$').replaceAll('×', '$\\times$')
+  .replaceAll('π', '$\\pi$').replaceAll('±', '$\\pm$').replace(/√(\d+)/g, (_, n) => '$\\sqrt{' + n + '}$').replaceAll('’', "'");
+let tex = '\\documentclass[10pt]{article}\n\\usepackage[a4paper,margin=18mm]{geometry}\n\\usepackage{amsmath,amssymb}\n\\usepackage[T1]{fontenc}\n\\usepackage[colorlinks,linkcolor=black,urlcolor=blue]{hyperref}\n\\usepackage{xurl}\n\\setlength{\\emergencystretch}{3em}\n\\allowdisplaybreaks\n\\begin{document}\n';
 let equation = false, count = 0, sectionCount = 0, analysis = false;
+const texProse = line => citedProse(line, esc, (label, url) => '\\href{' + url + '}{' + label + '}');
 const notes = [];
 for (const line of reference.split('\n')) {
   if (line === '$$') {
@@ -30,9 +38,13 @@ for (const line of reference.split('\n')) {
     else { count++; tex += '\\[\n'; }
     equation = !equation;
   } else if (equation) tex += line + '\n';
+  else if (originLine.test(line)) {
+    const [, kind, note] = line.match(originLine);
+    tex += '\\noindent{\\small\\textbf{' + kind + '}\\enspace ' + texProse(note) + '\\par}\\end{minipage}\\par\n';
+  }
   else if (guideLine.test(line)) {
     const [, tier, number, explanation] = line.match(guideLine);
-    tex += '\\par\\medskip\\noindent\\textbf{' + tier + ' (' + number + ')} ' + esc(explanation) + '\\nopagebreak\n';
+    tex += '\\par\\medskip\\noindent\\begin{minipage}{\\linewidth}\\textbf{' + tier + ' (' + esc(number) + ')} ' + esc(explanation) + '\n';
   }
   else if (line.startsWith('# ')) tex += '\\title{' + esc(line.slice(2)) + '}\\author{Night Atlas}\\date{}\\maketitle\\setcounter{tocdepth}{1}\\tableofcontents\n';
   else if (!sectionCount && line.trim() && !line.startsWith('#')) tex += '\\section*{Reading guide}\n' + esc(line) + '\\newpage\n';
@@ -43,12 +55,12 @@ for (const line of reference.split('\n')) {
     tex += '\\section{' + esc(line.slice(3)) + '}\n';
   }
   else if (analysis && line.startsWith('### ')) tex += '\\subsection{' + esc(line.slice(4)) + '}\n';
-  else if (analysis && !/^Sources?: /.test(line) && line.trim()) tex += citedProse(line, esc, (label, url) => '\\href{' + url + '}{' + label + '}') + '\n\n';
+  else if (analysis && !/^Sources?: /.test(line) && line.trim()) tex += texProse(line) + '\n\n';
   else if (/^Sources?: /.test(line)) { }
   else if (line.trim() && !line.startsWith('Canonical source:')) notes.push('(*) ' + (sectionCount ? sectionCount + '. ' : '') + line);
 }
 if (equation) throw new Error('Unclosed equation');
-tex += '\\section*{Notes}\n' + notes.map(esc).join('\n\n') + '\n\\end{document}\n';
+tex += '\\section*{Notes}\n' + notes.map(texProse).join('\n\n') + '\n\\end{document}\n';
 const inventory = '# Mathematical implementation inventory\n\nGenerated by npm run maths:sync. Current models are covered in [REFERENCE.md](REFERENCE.md).\n\n' + files.map(p => '- [' + p + '](../../' + p + ')').join('\n') + '\n';
 function replaceRegion(html, name, content) {
   const start = `<!-- ${name}:start -->`, end = `<!-- ${name}:end -->`;

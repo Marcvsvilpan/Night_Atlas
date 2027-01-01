@@ -21,14 +21,22 @@ export function validateBand(input = LEGACY_555) {
   if (band.mode === '555nm' && (n !== 1 || band.wavelengthsNm[0] !== 555 || band.photopic[0] !== 1)) throw new Error('555nm requires the delta-line convention');
   return band;
 }
+// Relative weights need not sum to one. Their scale cancels against
+// the photopic normalization in both the scene and research solvers.
+export function spectralPower(lumens, weights, response) {
+  const norm = 683 * weights.reduce((s, w, i) => s + w * response[i], 0);
+  if (!(norm > 0 && Number.isFinite(norm))) return null;
+  return weights.map(w => lumens * w / norm);
+}
+
 export function lampBinPower(lumens, spectrum, band) {
   if (band.mode === '555nm') return [lumens / 683];
   requireProvenance(spectrum?.provenance);
   const f = spectrum?.fractions;
   if (f?.length !== band.wavelengthsNm.length || !f.every(v => Number.isFinite(v) && v >= 0) || Math.abs(f.reduce((a, b) => a + b, 0) - 1) > 1e-10) throw new Error('Radiant bin fractions must sum to one');
-  const efficacyLmW = 683 * f.reduce((s, v, i) => s + v * band.photopic[i], 0);
-  if (!(efficacyLmW > 0)) throw new Error('Spectrum has zero luminous efficacy');
-  return f.map(v => lumens * v / efficacyLmW);
+  const power = spectralPower(lumens, f, band.photopic);
+  if (!power) throw new Error('Spectrum has zero luminous efficacy');
+  return power;
 }
 export function surfaceBinReflectance(surface, band) {
   if (band.mode === '555nm') return [surface.reflectance];

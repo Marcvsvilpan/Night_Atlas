@@ -1,0 +1,33 @@
+import assert from 'node:assert/strict';
+import { skyGeometry } from '../../js/model/scene-geometry-adapters.js';
+import { emptyGeometry, directionEnu } from '../../js/model/scene-geometry.js';
+import { camera, skyline } from '../../js/ui/horizon.js';
+import { stars } from '../../data/catalogues/hyg-stars.js';
+import { positionAngles } from '../../data/catalogues/position-angles.js';
+
+const view = camera(800,600,0,30,0);
+assert.deepEqual(view.project(directionEnu(0,30)),[400,300]);
+assert.equal(view.project(directionEnu(180,0)),null);
+assert.ok(view.project(directionEnu(5,30))[0]>400);
+assert.ok(view.project(directionEnu(355,30))[0]<400);
+assert.ok(Math.abs(view.project(directionEnu(0,0))[1]-view.horizon)<1e-10);
+const zoom = camera(800,600,90,35,1.25);
+assert.ok(Math.abs(zoom.project(directionEnu(90,35+.625))[1]-(300-.39*600))<1e-9);
+const scene = { fixtures:[],dim:1 }, site = { latitudeDeg:0,longitudeDeg:0 };
+const north = { ring:[[-.001,.001],[.001,.001],[.001,.002],[-.001,.002]],heightM:8 };
+const over = { ring:[[-.001,-.001],[.001,-.001],[.001,.001],[-.001,.001]],heightM:8 };
+assert.equal(skyline(scene,site,[north]).mapped.length,1);
+assert.equal(skyline(scene,site,[north,over]).mapped.length,0);
+const saved = { ...scene,geometry:emptyGeometry(site) };
+assert.deepEqual(skyline(saved,site,[north]).buildings,skyGeometry(saved.geometry,site).buildings);
+assert.equal(stars.length,8920);
+assert.ok(stars.every(([ra,dec,mag])=>ra>=0 && ra<24 && Math.abs(dec)<=90 && mag<=6.5));
+assert.equal(positionAngles.NGC0224,35);
+
+const courtyard = skyline(scene,site,[{ ...over,holes:[over.ring.map(([x,y])=>[x/2,y/2])] }]);
+assert.equal(courtyard.inside,false);
+assert.equal(courtyard.mapped.length,1);
+assert.equal(courtyard.buildings.length,2);
+assert.equal(skyline(scene,{ ...site,h_observer:9 },[over,north]).inside,false);
+const longWall = {ring:[[-.02,.0001],[.02,.0001],[.02,.0002],[-.02,.0002]],heightM:30};
+assert.equal(skyline(scene,site,[longWall]).mapped.length,1);

@@ -185,3 +185,80 @@
   #sky-view:not([open]) { opacity: 0; }
   @starting-style { #sky-view[open] { opacity: 0; } }
 }
+
+/* The observer view and sky chart share a time range and a target. */
+#sky-view[open] {
+  grid-template-rows: auto minmax(230px,1fr) auto auto;
+  gap: 14px;
+  padding: clamp(14px,2.4vmin,26px);
+  background: #080b10;
+}
+#sky-view header { display: grid; grid-template-columns: 1fr auto 1fr; }
+#close-sky { justify-self: end; }
+.sky-modes, #horizon-tools { display: flex; padding: 3px; border-radius: var(--pill); background: #191f29; }
+#sky-view :is(.sky-modes, #horizon-tools) button, #night-duration, #sky-view #night-jump {
+  width: auto; height: 36px; border-radius: var(--pill); padding: 0 16px;
+  background: transparent; color: var(--secondary); font: 500 .875rem var(--font-sans);
+}
+#sky-view :is(.sky-modes, #horizon-tools) button[aria-pressed=true] { color: white; background: #364354; }
+#sky-field { position: relative; border-radius: 16px; overflow: hidden; }
+#sky-field[data-mode=horizon] #observing-sky, #sky-field[data-mode=chart] :is(#horizon,#horizon-tools) { display:none; }
+#horizon { position: absolute; width: 100%; height: 100%; inset: 0; cursor: grab; touch-action: none; }
+#horizon:focus-visible { outline-offset: -3px; }
+#horizon:active { cursor: grabbing; }
+#horizon-tools { position: absolute; right: 12px; top: 12px; background: #0c1523d9; border: 1px solid var(--line); }
+#sky-view #horizon-tools button { font-size: .8125rem; height: 32px; padding: 0 12px; }
+#sky-view #center-sky:disabled { display: none; }
+#night-plan { width: min(100%,1080px); justify-self: center; min-width: 0; font-variant-numeric: tabular-nums; }
+.night-controls, #night-info, .night-scale { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.night-controls > div { margin-right: auto; }
+#night-plan.has-window #night-title { color: var(--positive); }
+#night-title { color: var(--ink); font-size: 1.06rem; font-weight: 580; }
+#night-detail { display: block; font-size: .8125rem; color: var(--secondary); margin-top: 3px; }
+#sky-view #night-jump { background: var(--positive); color:#102a20; font-weight: 600; }
+#sky-view #night-jump:hover:not(:disabled) { background: #c3f6d8; }
+#night-duration { color: var(--ink); background: var(--control); border: none; padding: 0 8px; cursor: pointer; }
+#night-track { height: 46px; margin-top: 12px; }
+#night-graph { width: 100%; height: 100%; border-radius: 6px; }
+#night-time { position:absolute; inset:0 -7px; width:calc(100% + 14px); height:100%; opacity:0; touch-action:pan-y; }
+.night-scale { font:var(--technical); color:var(--secondary); }
+#night-info { position:relative; font-size:.8125rem; color:var(--secondary); margin-top:6px; }
+#night-info summary { display:flex; align-items:center; color:var(--observer); white-space:nowrap; cursor:pointer; }
+#night-info details[open] { position:absolute; bottom:0; right:0; width:min(100%,400px); padding:16px; border-radius:14px; background:#1b222d; box-shadow:var(--elevation); max-height:60dvh; overflow:auto; }
+#night-info p { line-height:1.45; margin:10px 0 0; }
+#sky-view footer { min-width: 0; }
+@media (max-width:760px) {
+  #sky-view[open] { gap:10px; padding:12px; }
+  #sky-view header { grid-template-columns: minmax(0,1fr) auto; gap:8px; }
+  .sky-modes { grid-row:2; grid-column:1 / -1; justify-self:center; }
+  #sky-view .sky-modes button { height:32px; }
+  .night-controls { display:grid; grid-template-columns:auto auto; gap:8px; }
+  .night-controls > div { grid-column:1 / -1; }
+  #night-detail, #night-info { font-size:.75rem; }
+  #night-title { font-size:1rem; }
+  #night-track { height:44px; margin-top:9px; }
+  #sky-view #night-jump, #night-duration { height:34px; }
+  #night-info { min-height:32px; margin:0; }
+}
+/* Keep the time and target controls reachable on short screens. */
+@media (max-width: 760px) and (max-height: 700px) {
+  #sky-view[open] { grid-template-rows: auto minmax(150px,1fr) auto auto; gap: 6px; padding: 8px; }
+  #night-track { margin-top: 5px; }
+}
+@media (min-width: 650px) and (max-height: 520px) {
+  #sky-view[open] {
+    grid-template-columns: minmax(0,1fr) minmax(310px,42%);
+    grid-template-rows: auto minmax(150px,1fr) auto;
+    gap: 8px 14px; padding: 10px;
+  }
+  #sky-view header { grid-column: 1 / -1; grid-template-columns: minmax(0,1fr) auto auto; }
+  .sky-modes { grid-column: 2; grid-row: 1; }
+  #sky-field { grid-row: 2 / 4; }
+  #night-plan { align-self: center; }
+  .night-controls { display: grid; grid-template-columns: auto auto; gap: 5px; }
+  .night-controls > div { grid-column: 1 / -1; }
+  #night-track { margin-top: 6px; }
+  #night-info { margin: 0; font-size: .75rem; }
+  #sky-selection { width: min(200px,24vw); }
+  #sky-view footer { gap: 4px; }
+}

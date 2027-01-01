@@ -17,10 +17,11 @@ export function makeStudy(scene,site) {
   const origin=observerPosition(geometry,site);
   const frame=geometry.frame;
   const lamps=scene.fixtures.map(f=>{
-    const l=resolvePhotometry(f);
+    const l=resolvePhotometry(f,scene.skyModel);
     const z=(l.z_ground??0)+l.heightM;
     const [x,y]=toEnu(l.lon,l.lat,z,frame);
-    return {id:l.id,...(f.directReference?{downExponent:0,sourceReading:{...f.directReference}}:{}),p:[x,y,z-frame.originHeightM],wattage:l.wattage,efficacyLmW:l.efficacyLmW,
+    return {id:l.id,...(l.downExponent !== undefined ? {downExponent:l.downExponent}:{}),
+      ...(f.directReference?{sourceReading:{...f.directReference}}:{}),p:[x,y,z-frame.originHeightM],wattage:l.wattage,efficacyLmW:l.efficacyLmW,
       dim:effectiveDim(l,scene.dim),ufr:l.ufr,tiltDeg:0,yawDeg:0};
   });
   const patches=geometry.rectangles.map(r=>{
